@@ -155,6 +155,7 @@ heading here.
 - [Following a topic at Important, what names you on a file it lists lights the topic: a mention or a reply in your conversation blue, a reaction to your message orange; the file's other conversations never do](at-important-what-names-you-on-a-listed-file-lights-the-topic.md) — Accepted, 2026-11-10; the files under a listed file, one level down, added the same day
 - [Intelligence works for you in the background and never takes your attention: what it finds lands in its home, and it reaches you only the way a person's message does, by naming you](intelligence-works-in-the-background-and-reaches-you-only-by-naming-you.md) — Accepted, 2026-11-13
 - [When an agent or a loop marks your message or block, you are told in Activity, as when a person names you](a-loop-that-marks-your-message-tells-you-in-activity.md) — Accepted, 2026-11-19; a Journal entry's named decider told once, as being named, by a-journal-entry-shows-who-decided-and-who-wrote-it-and-the-decider-is-told-once, 2026-11-16
+- [A Journal entry is new to everyone who can read it, from the first time they open that Journal, until they open the entry; it is a mark in the list, never an Activity row](a-journal-entry-is-new-to-its-teams-readers-from-their-first-look.md) — Accepted, 2026-11-29
 
 ## Messages
 
@@ -276,6 +277,7 @@ properties and its history.
 - [The person an agent works for can end that at once, and the relay cuts the agent off](an-agents-owner-ends-its-access-at-once.md) — Accepted, 2026-10-27
 - [Nothing an agent or a loop does to memory is hidden: each mark says why, each change says who, what and why, and a person can undo it](nothing-an-agent-does-to-memory-is-hidden.md) — Accepted, 2026-11-19; where the why goes answered by the one below, 2026-11-29
 - [A change an agent or a loop makes says why in its note, and every app shows that note beside the change](an-agents-change-says-why-in-its-note.md) — Accepted, 2026-11-29
+- [The person an agent works for is a member of every file their agent writes, so a comment on it reaches them](an-agents-owner-is-a-member-of-the-files-their-agent-writes.md) — Accepted, 2026-11-29
 - [A loop may change an Accepted item, merging or updating it; the item says who, what and why, whoever added it is told in Activity, and they can undo it](a-loop-may-change-an-accepted-item-and-whoever-added-it-can-undo-it.md) — Accepted, 2026-11-19
 - [Memory has two layers: a place's shared memory, which its loops read and the relay holds to that place's readers, and your personal memory, which only your own agent reads; what your agent writes from it is yours to answer for](a-loop-reads-only-shared-memory-and-your-own-agent-writes-as-you.md) — Accepted, 2026-11-27
 - [A company picks the AI models its apps and agents use once, from any provider, and a team cannot narrow that choice](a-company-picks-its-ai-models-once-from-any-provider.md) — Accepted, 2026-11-19
