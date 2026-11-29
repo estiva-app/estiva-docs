@@ -166,8 +166,10 @@ state naming what the team holds.
 What a team **lists** is its `kind:30890`; who may **read** a file is the
 membership of the channel its `h` names (RFC 0.4 §4.2, §4.4). The two are
 independent, and a listing never grants, widens or narrows access. A file
-listed in team B while its `h` names team A is readable by A's members and
-by nobody else, wherever it is drawn. A root placed with `buzz-channel` instead
+listed in team B while its `h` names team A is readable by whoever reads
+A, and by nobody else, wherever it is drawn: A's members when A is private,
+and everyone in the workspace when A is open, since anyone may join it (§3.3;
+*corrected 2026-11-29*, it said "A's members" for an open team too). A root placed with `buzz-channel` instead
 of `h` (§7.3, a Ship project record) is stored globally and readable by every
 member of the workspace, whichever team lists it.
 
@@ -1233,7 +1235,16 @@ That is the order Ship's `buildChange` and `@estiva-app/interop` write.
   so who changed which field is a signed fact. An app writes only the fields
   it changes, and never one it does not know.
 - `content` MAY carry a human-readable note. This is what makes an activity feed
-  readable.
+  readable. **The note is the change's why** (*added 2026-11-29*, record
+  [an-agents-change-says-why-in-its-note](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agents-change-says-why-in-its-note.md)):
+  in words a person can check, such as "Miky answered in the session, 29 Nov".
+  A change an agent or a loop signs MUST carry one, and a reader shows it
+  beside that change in the file's history. A first record's `content` is
+  empty (§6.1), so a creation's why goes on its first change. An archive's
+  resolution (§6.5) is the same note. The note is plain text, drawn as the
+  characters it is, never as markup, and it is the signer's own words: a
+  reader attributes it to whoever signed the change and never shows it as
+  another person's approval.
 - The kind MUST be in the regular range (1000–9999), so every change is stored
   and append-only. A replaceable kind would destroy the history.
 
