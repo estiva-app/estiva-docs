@@ -1241,7 +1241,10 @@ That is the order Ship's `buildChange` and `@estiva-app/interop` write.
   A change an agent or a loop signs MUST carry one, and a reader shows it
   beside that change in the file's history. A first record's `content` is
   empty (§6.1), so a creation's why goes on its first change. An archive's
-  resolution (§6.5) is the same note.
+  resolution (§6.5) is the same note. The note is plain text, drawn as the
+  characters it is, never as markup, and it is the signer's own words: a
+  reader attributes it to whoever signed the change and never shows it as
+  another person's approval.
 - The kind MUST be in the regular range (1000–9999), so every change is stored
   and append-only. A replaceable kind would destroy the history.
 
