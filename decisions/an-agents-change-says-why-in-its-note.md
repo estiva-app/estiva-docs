@@ -9,8 +9,8 @@
 
 Miky opens a Journal entry in Ship and reads in its history "Claude (Miky's
 agent) accepted · why: Miky answered in the session, 29 Nov". Katerina sees
-the same line in Peek or Leaf, and an outside company's app shows it the same
-way. When a loop later re-sorts an Insight into a Concern, its why is on that
+the same line in Peek or Leaf once they draw a file's history, and an outside
+company's app shows it the same way. When a loop later re-sorts an Insight into a Concern, its why is on that
 change, not lost in the text.
 
 ## Context

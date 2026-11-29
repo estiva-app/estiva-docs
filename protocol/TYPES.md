@@ -156,8 +156,9 @@ made), and its title and word as first values; a text given at creation is
 its first change ([SPEC §6.1](SPEC.md)). **`about` and `decider` are always
 changes, never first values** (*added 2026-11-29*): a first record carries no
 `o` or `p`, so a highlight set there would never be found on its file, and its
-decider never placed on it. An Update that lands is `accepted`; how an app
-labels it is its own. A change an agent signs carries its why as its note
+decider never placed on it. An app may write an Update as `accepted` when it
+is posted, as Osnova's agent does, and labels it as it likes; who accepts
+stays each company's rule (below). A change an agent signs carries its why as its note
 ([SPEC §6.2](SPEC.md)).
 
 | field | tag | value |
