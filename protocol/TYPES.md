@@ -153,7 +153,12 @@ Miky, 2026-11-28). Ship opens it: a project's highlights whose word is
 Its first record is a `kind:30852` with `["k", "osnova.highlight"]`, the team
 it is filed in as its `h` (its readers are that team's, fixed when it is
 made), and its title and word as first values; a text given at creation is
-its first change ([SPEC §6.1](SPEC.md)).
+its first change ([SPEC §6.1](SPEC.md)). **`about` and `decider` are always
+changes, never first values** (*added 2026-11-29*): a first record carries no
+`o` or `p`, so a highlight set there would never be found on its file, and its
+decider never placed on it. An Update that lands is `accepted`; how an app
+labels it is its own. A change an agent signs carries its why as its note
+([SPEC §6.2](SPEC.md)).
 
 | field | tag | value |
 | --- | --- | --- |
