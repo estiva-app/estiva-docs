@@ -4705,6 +4705,7 @@ does not already work. This section fixes the identifiers for the Estiva suite.
 | reply floor | `reply-floor` | the literal key, one per blob — see §11.3 and §11.6 |
 | reactions seen | `reactions:<context>` (*added 2026-11-13*) | `reactions:` and a channel, file or `file:<d>` context from the rows above — see below |
 | reactions floor | `reactions-floor` (*added 2026-11-13*) | the literal key, one per blob — see §11.3 and §11.6 |
+| highlights start | `highlights:<word>:file:<d>` (*added 2026-11-29*) | `highlights:`, a highlight's word (`[a-z][a-z0-9-]{0,31}`, TYPES.md), `:`, and a `file:<d>` context; a team is `file:<channel-uuid>` — see below |
 
 **A container context is the scope a message carries on the wire, verbatim.**
 The `h` tag scopes a message to a channel, and the channel uuid is the context.
@@ -4775,6 +4776,23 @@ carried as a key the client does not know (below), and lights or clears nothing.
 key names what it remembers, never how an app draws it. `reactions-floor` is
 the person's floor under every `reactions:` key (§11.3), and only a trim raises
 it (§11.6).
+
+**A highlights start is when `P` first looked at a list** (*added 2026-11-29*,
+THE-28). `highlights:<word>:file:<d>` is the time `P` first opened a list of
+the highlights (`osnova.highlight`, TYPES.md) of that word about the file `<d>`:
+a project's, an issue's, a team's. A highlight of that word about `<d>`,
+created after it, is **new** to `P` in that list until `P`'s marker for the
+highlight (its file marker, §11.6) reaches its `created_at`. An app that groups
+several words in one list, such as a Journal (`decision`, `update`), writes and
+reads one key per word, so a look at one list never starts another. A highlight
+is judged by the list it is drawn in. When its `about` or its word changes, the
+list it appears in now is the one that counts. It is a **start, not a
+frontier**: no stream, thread or floor marker reaches it, and it reaches none.
+Being new is a mark in that list. It is not an unread count, it makes nobody a
+member, and it tells nobody (§11.8). A key beginning `highlights:` whose
+remainder is not a word and a `file:` context, as above, is carried as a key
+the client does not know. The key names the protocol's type and word, never
+the list an app draws.
 
 **A key a client does not know is carried, never judged** (*added
 2026-11-13*, ACT-7). A client MUST carry a well-formed key it does not know (at
@@ -4855,6 +4873,14 @@ Seeing the reactions advances no other key: the conversation opened is read by
 the rules above, apart from it. Nothing else advances a `reactions:` key:
 reading a stream, a thread or a message sees none of its reactions unless the
 screen draws them.
+
+Opening a list of highlights (*added 2026-11-29*, THE-28) writes, for each word
+the list draws, its `highlights:<word>:file:<d>` (§11.1) and nothing else. The
+value is the clock when no slot holds the key. When another slot holds it, the
+app copies that value into its own slot, so the start outlives a device that
+goes unused past the horizon. It never advances one: a start is written once.
+The list advances none of its highlights. Opening a highlight reads it, by the
+rules above, under its file marker.
 
 Advancing the parent when a person reads one reply silently marks every later
 top-level message read. **This became load-bearing the moment one channel
@@ -5069,6 +5095,12 @@ blob. Like `reply-floor`, it is merged by maximum, never dropped, raised only
 this way and never written as an ordinary marker, and a reader takes a slot's
 `reactions-floor` as at most that slot's `created_at`. What it costs is the
 oldest reactions nobody saw: those at or before it count as seen.
+
+**A highlights start needs no floor** (*added 2026-11-29*, THE-28). It never
+advances, so the trim drops it before the markers written after it. Dropping
+it costs the next look starting later: highlights created between the two
+looks and never opened are not marked new. That is fewer marks, never one
+for something already seen, so nothing pays for it.
 
 Superseded blobs at a NIP-RS coordinate are **hard-deleted** by the relay, and a
 watermark survives a NIP-09 deletion so an old signed blob cannot be
