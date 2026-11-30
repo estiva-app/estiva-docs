@@ -23,7 +23,7 @@ public repository and is not published on docs.estiva.app.
 Write a record only for a decision that is **hard to undo**, would be
 **surprising without its context**, and was **a real trade-off** between options
 that each had something going for them. Anything else stays a comment at the
-code or a Decided line on its issue. When unsure, write it as Proposed: Miky's
+code or a Decision on its project's Journal. When unsure, write it as Proposed: Miky's
 accept or reject settles the bar too.
 
 ## The rules
@@ -59,7 +59,7 @@ accept or reject settles the bar too.
   answer the record goes Accepted in a pull request, and his merge of it is the
   accept, with `Decided by` naming the brief and where he answered; the options he turned down become its
   Rejected alternatives; the brief goes in `briefs/` and the record links it.
-  The issue's Decided line links the record. A brief that describes a gap not
+  The issue's Decision on the Journal links the record. A brief that describes a gap not
   fixed yet is published by the issue that closes the gap, which reads it again
   first. A brief whose call is below the bar for a record is published on its
   own and listed here:
