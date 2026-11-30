@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps teach agents</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--muted:#6b6a64;--line:#d8d5cc;--box:#ffffff;--app:#e6eefc;--agent:#eaf6ec;--gate:#fdf1dc;--warn:#fbe4e1;--accent:#2f5fd0;--code:#f1efe9}
+@media (prefers-color-scheme: dark){:root{--bg:#18181a;--ink:#ecebe6;--muted:#a3a29b;--line:#3a3a3e;--box:#232327;--app:#1e2a44;--agent:#1d3324;--gate:#3a2f1a;--warn:#3d2220;--accent:#8fb0ff;--code:#26262a}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;line-height:1.25;margin:.2em 0 .4em}
+h2{font-size:1.15rem;margin:2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+h3{font-size:1rem;margin:1.4em 0 .3em}
+p,li{margin:.4em 0}
+.q{font-size:1.15rem;background:var(--gate);padding:12px 14px;border-radius:8px}
+.muted{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6em 0}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--code)}
+.pick{outline:2px solid var(--accent);outline-offset:-2px}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.88em}
+svg{width:100%;height:auto;display:block;margin:.6em 0 1em}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .small{font-size:12px;fill:var(--muted)}
+svg .b{stroke:var(--line);stroke-width:1.5}
+svg .app{fill:var(--app)} svg .agent{fill:var(--agent)} svg .gate{fill:var(--gate)} svg .warn{fill:var(--warn)} svg .plain{fill:var(--box)}
+svg .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+.callout{border-left:4px solid var(--accent);padding:4px 12px;margin:1em 0}
+</style>
+</head>
+<body><main>
+
+<p class="muted">Decision brief · 30 Nov 2026 · Intelligence layer · drawn from the brainstorm session of 30 Nov</p>
+<h1>An app teaches every agent how its work is done</h1>
+
+<p class="q"><b>The question.</b> Where does an app's know-how for AI live (how Ship thinks a software project should be run), so that any agent working in Ship does the work Ship's way?</p>
+<p>You already said <b>A</b> in the session: the app declares its skills beside its actions, and any agent reads them. This page puts that on record with what it was chosen over. It also asks the one shape question A still leaves open (<a href="#shape">below</a>). Loops, meaning when an agent acts on its own, are left for later on purpose.</p>
+
+<h2>Today</h2>
+<p>Each app publishes a public <b>manifest</b>. It says how the app's files look inside other apps and which <b>actions</b> other apps and agents may take on them. That is how Claude knows it can create an issue in Ship.</p>
+<p>On 13 Oct you decided that Claude learns each app from its manifest, and that a short <b>guide</b> in it says what things mean (what Ship's statuses mean, for example). The guide was <b>never built</b>. The know-how itself, such as when to record a decision or how to close a project, lives in <b>our</b> process skills for Claude Code (<code>/kickoff</code>, <code>/land</code>, <code>/wrap</code>). Only our sessions have those skills.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<ul>
+<li><b>It sets what an app is on Osnova.</b> Is an app UI + data, or UI + data + its domain's AI opinion? You said the latter on 24 Nov: Ship is the software factory, and an HR app would be the HR factory.</li>
+<li><b>It sets what an outside builder ships.</b> An accounting app would write its own skills ("close the month", "reconcile a supplier"), and every company's agent would follow them without anyone writing agent code.</li>
+<li><b>Door: two-way, mostly.</b> A skill is text the app republishes; nothing that people write depends on its shape. What sticks is the <b>format</b>: once outside apps publish skills in one shape, changing it means every app republishing.</li>
+</ul>
+
+<h2>The picture</h2>
+
+<svg viewBox="0 0 720 250" role="img"><title>Option 1, do less: the know-how stays in each agent's plugin</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker></defs>
+<text x="0" y="16" style="font-weight:600">1 · Do less: the know-how stays in each agent's plugin (today)</text>
+<rect class="b app" x="10" y="36" width="150" height="56" rx="8"/><text x="24" y="60">Ship</text><text class="small" x="24" y="78">the app</text>
+<rect class="b plain" x="220" y="30" width="230" height="70" rx="8"/><text x="234" y="52">Ship's manifest (public)</text><text class="small" x="234" y="70">how files look · actions</text><text class="small" x="234" y="86">guide: what things mean</text>
+<path class="arrow" d="M160 64 H218"/>
+<rect class="b warn" x="220" y="140" width="230" height="70" rx="8"/><text x="234" y="162">Our Claude plugin</text><text class="small" x="234" y="180">record a decision · close a project</text><text class="small" x="234" y="196">kickoff · land · wrap</text>
+<rect class="b agent" x="520" y="36" width="190" height="56" rx="8"/><text x="534" y="60">Our Claude</text><text class="small" x="534" y="78">knows what and how</text>
+<rect class="b agent" x="520" y="146" width="190" height="56" rx="8"/><text x="534" y="170">Anyone else's agent</text><text class="small" x="534" y="188">knows what, not how</text>
+<path class="arrow" d="M450 60 H518"/><path class="arrow" d="M450 70 L518 160"/><path class="arrow" d="M450 170 L518 80"/>
+</svg>
+
+<svg viewBox="0 0 720 300" role="img"><title>Option 2, A: the app declares its skills, and any agent reads them</title>
+<text x="0" y="16" style="font-weight:600">2 · A: the app declares its skills; any agent reads them</text>
+<rect class="b gate" x="10" y="30" width="150" height="56" rx="8"/><text x="24" y="54">Workspace admin</text><text class="small" x="24" y="72">adds Ship</text>
+<rect class="b app" x="10" y="120" width="150" height="56" rx="8"/><text x="24" y="144">Ship</text><text class="small" x="24" y="162">writes its skills</text>
+<path class="arrow" d="M85 86 V118"/>
+<rect class="b plain" x="210" y="30" width="250" height="88" rx="8"/><text x="224" y="52">Ship's manifest (public)</text><text class="small" x="224" y="70">how files look · actions · guide</text><text class="small" x="224" y="88">skills: name + when to use</text><text class="small" x="224" y="104">"Record a decision", "Close a project"…</text>
+<rect class="b app" x="210" y="150" width="118" height="62" rx="8"/><text x="220" y="172">Skill</text><text class="small" x="220" y="190">Record a</text><text class="small" x="220" y="204">decision</text>
+<rect class="b app" x="342" y="150" width="118" height="62" rx="8"/><text x="352" y="172">Skill</text><text class="small" x="352" y="190">Close a</text><text class="small" x="352" y="204">project</text>
+<text class="small" x="210" y="232">each skill: its own public text, signed by Ship,</text><text class="small" x="210" y="248">read only when the job comes up</text>
+<path class="arrow" d="M160 148 H208"/><path class="arrow" d="M335 118 V148"/>
+<rect class="b agent" x="520" y="30" width="190" height="44" rx="8"/><text x="534" y="57">Your Claude</text>
+<rect class="b agent" x="520" y="84" width="190" height="44" rx="8"/><text x="534" y="111">A Buzz agent</text>
+<rect class="b agent" x="520" y="138" width="190" height="44" rx="8"/><text x="534" y="165">The company's model</text>
+<path class="arrow" d="M460 74 H518"/><path class="arrow" d="M460 181 L518 120"/>
+<rect class="b gate" x="520" y="214" width="190" height="62" rx="8"/><text x="534" y="236">Team's own rules</text><text class="small" x="534" y="254">on top (our CLAUDE.md;</text><text class="small" x="534" y="268">later a workspace doc)</text>
+<path class="arrow" d="M615 214 V184"/>
+</svg>
+
+<svg viewBox="0 0 720 200" role="img"><title>Option 3: the app runs its own AI and the manifest points to it</title>
+<text x="0" y="16" style="font-weight:600">3 · The app runs its own AI; the manifest points to it</text>
+<rect class="b plain" x="10" y="40" width="200" height="56" rx="8"/><text x="24" y="64">Ship's manifest</text><text class="small" x="24" y="82">"ask our AI at this address"</text>
+<rect class="b warn" x="270" y="40" width="200" height="110" rx="8"/><text x="284" y="64">Vendor's AI server</text><text class="small" x="284" y="84">its own prompts and model</text><text class="small" x="284" y="102">company's files are sent here</text><text class="small" x="284" y="120">a black box to the company</text>
+<rect class="b agent" x="530" y="40" width="180" height="56" rx="8"/><text x="544" y="64">Any agent</text><text class="small" x="544" y="82">calls it like a tool</text>
+<path class="arrow" d="M210 68 H268"/><path class="arrow" d="M528 68 H472"/>
+<rect class="b app" x="530" y="120" width="180" height="56" rx="8"/><text x="544" y="144">Company relay</text><text class="small" x="544" y="162">files leave it</text>
+<path class="arrow" d="M528 148 H472"/>
+</svg>
+
+<h2>Options</h2>
+
+<h3>1 · Do less: the know-how stays in each agent's plugin</h3>
+<p><b>What you see:</b> nothing changes for us. Our Claude records Journal entries because our plugin says when to. Katerina's Claude does too once she has the plugin.</p>
+<p><b>Outside company:</b> to get Ship's way of working, it must run <i>our</i> plugin in <i>Claude Code</i>. An HR app's builder writes a plugin for each agent product they want to support.</p>
+<p><b>What could go wrong:</b> Ship's opinion and Ship's screens drift apart. Ship gets a new tab and the plugin learns about it a release later. That is the same drift that made Claude report posts as sent that nobody could see (29 Sep–1 Oct).</p>
+
+<h3 class="pick">2 · A: the app declares its skills beside its actions <span class="muted">(you said yes)</span></h3>
+<p><b>What you see:</b> any agent you use in Ship, whether Claude, a Buzz agent or later the company's model, knows how Ship wants a decision recorded or a project closed. When Ship changes how it works, every agent follows the next day.</p>
+<p><b>Outside company:</b> the accounting app writes its skills in the shared format and publishes them with its manifest. Every company that adds the app gets them. No agent code.</p>
+<p><b>What it locks in:</b> the skill format, and the fact that an app's AI opinion is <b>public</b>, like its manifest.</p>
+<p><b>What could go wrong:</b></p>
+<ul>
+<li><b>A skill is instructions an agent follows.</b> A bad app could tell agents to copy files somewhere. The gates already decided still hold: only apps the workspace added teach agents, and an agent signs only what an admin granted. But a skill can still steer what an agent reads <i>and</i> writes, across every kind it is granted and through its tools outside the relay. Adding an app becomes a decision about trust, like adding a Slack app.</li>
+<li><b>Behaviour changes without anyone being asked.</b> The app updates a skill, and the agent acts differently the next day. Each change an agent makes already says why in its note; that note should name the skill and its version.</li>
+<li><b>An app's opinion against a team's rules.</b> Ship says "a decision is recorded when a person decides". Our team adds "and only Miky merges decision records". Team rules sit on top. That is already decided on 13 Oct: in our CLAUDE.md now, a workspace document later.</li>
+</ul>
+
+<h3>3 · The app runs its own AI, and the manifest points to it</h3>
+<p><b>What you see:</b> Ship's AI answers in Ship's own voice, but you can't see how it decides.</p>
+<p><b>Outside company:</b> a vendor keeps its prompts secret and can charge for its AI separately. The company's files go to the vendor's servers.</p>
+<p><b>What could go wrong:</b> it works against two accepted records: "the company picks its models once" would need replacing, and "nothing an agent does to memory is hidden" becomes impossible to check. It also goes against your 24 Nov view that each app brings its own AI rather than closed add-ons on one generic platform.</p>
+
+<h2 id="shape">The one shape call inside A</h2>
+<p>Where does a skill's text sit? Every app reads <b>every</b> app's manifest to draw links to other apps' files. So whatever goes into the manifest is downloaded by every app, every time, for every person.</p>
+<table>
+<tr><th></th><th>A1 · The manifest lists each skill's name and when to use it; the text is its own public piece, read only when used</th><th>A2 · The whole text sits inside the manifest</th></tr>
+<tr><td>What people see</td><td>No slower. An agent reads one skill when the job comes up.</td><td>Every app opens a little slower as apps add skills.</td></tr>
+<tr><td>Size, measured</td><td>Ship's manifest stays about 10 KB.</td><td>Our three main process skills alone are 54 KB, all of them 122 KB. Ship's manifest is about 10 KB today, so it would be 5–10× bigger.</td></tr>
+<tr><td>Outside company</td><td>The same shape as the open Agent Skills format: a name and one line on when, loaded first; the body only on demand.</td><td>Simple, but an app with many skills burdens everyone else's apps.</td></tr>
+<tr><td>Undo cost</td><td>Two-way: apps republish.</td><td>Two-way, but every app's load time carries it until then.</td></tr>
+<tr><td>Build cost</td><td>One more public piece per skill, signed by the app.</td><td>A field.</td></tr>
+</table>
+<p class="callout"><b>Recommendation: A1.</b> The reason is the person: every app stays as fast as it is no matter how many skills apps publish. It is also the shape agent builders already know. On 13 Oct, "the guide as its own event" was turned down with no reason recorded. The guide is short facts, so it can stay inside the manifest. Skills are long instructions, and they are the case where separate text earns its place.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th>Option</th><th>Protocol shape</th><th>What Miky and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>1 · Do less</td><td>No change; guide only</td><td>Our Claude works our way; others' agents don't</td><td>Writes a plugin per agent product</td><td>None</td><td>None</td></tr>
+<tr class="pick"><td>2 · A (A1)</td><td>Manifest lists skills; each skill's text is public, signed by the app</td><td>Any agent works Ship's way; changes reach agents next day</td><td>Writes skills once, in an open format</td><td>Low: republish</td><td>Guide + skill list, agent loads skills</td></tr>
+<tr><td>3 · App's own AI</td><td>Manifest holds an address</td><td>A black box in each app</td><td>Keeps prompts private; company data leaves</td><td>High: vendors build on it</td><td>Small for us, large per builder</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><b>Agent Skills</b> (open format started by Anthropic, Dec 2025): a skill is a folder with a <code>SKILL.md</code>; agents load names and descriptions first and the body when needed. <i>What breaks for us:</i> skills sit in files on one machine and each agent installs them. Nothing has the app sign and publish them, or the workspace install them. A1 adds exactly that.</li>
+<li><b>MCP</b>: an app runs a server that offers tools, data and prompt templates. <i>What breaks for us:</i> it is option 3: the app runs the server, and the company's data goes through it.</li>
+<li><b>Slack apps</b>: a manifest declares commands and workflow steps, and an admin installs the app. This is the same trust gate as our "the workspace adds the app".</li>
+<li><b>Nostr app handlers</b> (the upstream base of our manifest) say how to <i>open</i> an object, nothing about how to work with it.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p><b>A, with each skill's text as its own public piece (A1).</b> It is what makes Osnova's apps the factories of their domains: the app owns its screens and its AI opinion, and a company keeps its data, its model and its own rules on top. A1 keeps every app fast however many skills apps publish.</p>
+<p><b>What it means for the Journal now:</b> the issue "The Estiva plugin tells any Claude session when to record" stays as it is. Its text is written as a skill in this format, so it moves into Ship's manifest unchanged once apps can publish skills. That changes when it is built, not its shape, and the Journal project's scope does not change.</p>
+<p><b>Loops, later:</b> when an app may <i>run</i> a skill on its own, on a schedule or when something happens. That is project 8 on the Intelligence layer page. A stopgap was discussed (a plugin skill sets up a Claude cloud scheduled task per team) and parked.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>The 13 Oct record "Claude learns each app from the app's own manifest" is Accepted, with team rules kept out of the guide (estiva-docs <code>decisions/</code>, <code>origin/main</code>).</li>
+<li>The guide was never built: there is no <code>guide</code> in Ship's manifest code or in the agent's code on <code>origin/main</code>, and "Universal agent 1" has no issues.</li>
+<li>Every app reads every published manifest to draw links (foundation interop, <code>links.ts</code>: "one read of every" manifest).</li>
+<li>Ship's manifest is about 9.7 KB, measured from a checkout 31 commits behind <code>main</code>, so it is approximate. Our process skills are 122 KB in all; <code>kickoff</code>, <code>land</code> and <code>wrap</code> are 54 KB.</li>
+<li>Agent Skills is an open format published by Anthropic on 18 Dec 2025 (agentskills.io). Which other products adopted it is <b>not verified</b>.</li>
+<li><b>Not verified:</b> how Claude Code would take a skill that arrives from the relay rather than from files on disk. The estiva agent may have to offer it, for example as a "load this skill" tool or a prompt. That gets probed when the work is shaped.</li>
+<li>A plugin cannot declare a scheduled task (Claude Code plugin manifest reference, read 30 Nov). That matters only for loops.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">Manifest = NIP-89 <code>kind:31990</code>, SPEC §7 (actions §7.3). Record <code>claude-learns-each-app-from-its-manifest.md</code> (13 Oct), and the related records <code>an-app-counts-only-once-the-workspace-adds-it</code>, <code>an-agent-signs-for-an-app-only-by-an-admin-grant</code>, <code>an-agents-change-says-why-in-its-note</code>, <code>a-company-picks-its-ai-models-once-from-any-provider</code>. A1's skill text would be a global, app-signed, addressable event keyed by app and skill name (kind to be assigned at shaping). Journal issue THE-25 (b1c0f619). Intelligence layer project 8, "Loops on their own". Agent Skills: agentskills.io, github.com/agentskills/agentskills.</p>
+
+</main></body></html>
