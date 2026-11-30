@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who opens an entry</title>
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.q { background: var(--chip); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; font-size: 1.05rem; }
+.rec { background: var(--ok-bg); border-left: 4px solid var(--ok); padding: 10px 14px; border-radius: 6px; }
+.warn { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .arrow { stroke: var(--ink); stroke-width: 1.5; fill: none; marker-end: url(#a); }
+svg .dash { stroke: var(--warn); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#a); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 10px 0; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--box); }
+.small { font-size: .88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>When another app meets a Journal entry, how does it know where to send you?</h1>
+<p class="sub">Brief for Miky · 30 Nov 2026 · the Journal in Ship · protocol · two-way, but every app builds its links to the answer</p>
+
+<p class="q"><strong>The question.</strong> Katerina mentions you in the conversation of a decision in Ship's Journal. It shows on your Peek Desk. You press Open. Which rule tells Peek (and any outside company's app) that this entry opens in Ship?</p>
+
+<h2>Today</h2>
+<ul>
+<li>A mention on an <em>issue</em> reaches your Desk, because Ship's listing (its app manifest) says "I open issues", and Peek reads the listings to draw the row and to know where Open goes.</li>
+<li>A mention on a <em>Journal entry</em> reaches the relay with you tagged, but Peek drops it: no app's listing says it opens Journal entries, so Peek has nothing to draw it with. Checked on production today: QA-2 mentioned QA-1 under an entry, and QA-1's Desk stayed empty for 90 seconds.</li>
+<li>Two earlier calls point different ways:
+  <ul>
+  <li><strong>16 Nov</strong> (record, Accepted): <em>"Who opens a type: apps name the types they open in their own listing"</em>, for an outside company's types and ours alike. The Journal project's own plan says "Ship claims the type, so another app can send you to Ship for an entry".</li>
+  <li><strong>29 Nov</strong> (asked as "does Ship claim Journal entries in its manifest?"): <em>"No. Highlights are generic concept. Nobody owns it."</em> The same entry can show in a Journal, a Peek conversation or another app; what makes one Ship's is that it is about a Ship project or issue.</li>
+  </ul>
+</li>
+</ul>
+<p class="warn">The 29 Nov question was framed as <em>owning</em>. The 16 Nov listing is not ownership: it says "I can open this", and several apps may say it about the same type. So the two answers may not conflict at all, but nothing can be built until you say which rule holds.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>This is the rule for every shared type beyond Estiva's four base types (issue, project, document, topic): Insights, Risks, Concerns, and an outside company's own types, such as an HR app's candidate. Whatever we pick, Peek, Leaf and any outside app build "Open" on it. Nothing stored on the relay changes, so it can be undone, but each app's links would need rewriting.</p>
+
+<h2>The picture</h2>
+<figure>
+<svg viewBox="0 0 720 470" role="img">
+<title>Three ways Peek finds where a Journal entry opens</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+
+<text x="10" y="22" class="h">A · Apps say "I open Journal entries" in their listing</text>
+<rect x="10" y="34" width="150" height="56" rx="6" class="box"/><text x="22" y="56">Peek Desk row</text><text x="22" y="76" class="m">mention under a decision</text>
+<rect x="200" y="34" width="220" height="56" rx="6" class="box"/><text x="212" y="56">The apps' listings</text><text x="212" y="76" class="m">Ship: "I open Journal entries"</text>
+<rect x="460" y="34" width="250" height="56" rx="6" class="ok"/><text x="472" y="56">Ship: the entry, beside</text><text x="472" y="76">its project's Journal</text>
+<path d="M160,62 L198,62" class="arrow"/><path d="M420,62 L458,62" class="arrow"/>
+<text x="200" y="108" class="m">Two apps say it? The one that also opens what the entry is about wins.</text>
+<text x="200" y="124" class="m">No app says it? The row still draws, and Open shows its conversation in Peek.</text>
+
+<text x="10" y="172" class="h">B · No app says it; the entry opens where the file it is about opens</text>
+<rect x="10" y="184" width="150" height="56" rx="6" class="box"/><text x="22" y="206">Peek Desk row</text><text x="22" y="226" class="m">mention under a decision</text>
+<rect x="200" y="184" width="220" height="56" rx="6" class="box"/><text x="212" y="206">What is it about?</text><text x="212" y="226" class="m">a project → who opens projects?</text>
+<rect x="460" y="184" width="250" height="56" rx="6" class="ok"/><text x="472" y="206">Ship: the entry, beside</text><text x="472" y="226">its project's Journal</text>
+<path d="M160,212 L198,212" class="arrow"/><path d="M420,212 L458,212" class="arrow"/>
+<rect x="460" y="252" width="250" height="44" rx="6" class="bad"/><text x="472" y="270">About a Peek topic or a Leaf doc:</text><text x="472" y="288" class="m">sent to a page that app never built</text>
+<path d="M420,226 C440,250 440,268 458,272" class="dash"/>
+
+<text x="10" y="340" class="h">C · Do less: Open goes to the file the entry is about</text>
+<rect x="10" y="352" width="150" height="56" rx="6" class="box"/><text x="22" y="374">Peek Desk row</text><text x="22" y="394" class="m">mention under a decision</text>
+<rect x="200" y="352" width="220" height="56" rx="6" class="box"/><text x="212" y="374">What is it about?</text><text x="212" y="394" class="m">a project</text>
+<rect x="460" y="352" width="250" height="56" rx="6" class="box"/><text x="472" y="374">Ship: the project page</text><text x="472" y="394" class="m">you find the entry yourself</text>
+<path d="M160,380 L198,380" class="arrow"/><path d="M420,380 L458,380" class="arrow"/>
+<text x="200" y="428" class="m">No app takes on anything new. You land one click from the entry,</text>
+<text x="200" y="444" class="m">and the comment that mentioned you is not on screen.</text>
+</svg>
+<figcaption>Green: lands on the entry. Red: lands on a page that does not exist. Grey: lands near it.</figcaption>
+</figure>
+
+<h2>Options</h2>
+
+<h3>A · Apps that can open Journal entries say so in their listing (the 16 Nov rule)</h3>
+<ul>
+<li><strong>You and Katerina:</strong> Open on the Desk lands on the entry in Ship, its conversation beside it, the mention in view.</li>
+<li><strong>Outside company:</strong> one mechanism for everything. Its HR app says "I open candidates" and, if it wants, "I open Journal entries". It is never sent an entry it did not offer to open.</li>
+<li><strong>"Nobody owns it" still holds:</strong> saying "I can open this" is not owning it. Ship, and later Peek or Leaf or an outside app, may each say it. When two do, the one that also opens the file the entry is about wins, which is your 29 Nov "it is Ship's because it is about a Ship project".</li>
+<li><strong>What could go wrong:</strong> a workspace with no app that says it: the row still draws, Open shows the conversation in Peek. Ship can also say which words it opens (Decision, Update), so an entry re-sorted to Insight is not sent to a Journal tab that hides it.</li>
+</ul>
+
+<h3>B · Nobody says it; the entry opens in whichever app opens the file it is about</h3>
+<ul>
+<li><strong>You and Katerina:</strong> today, the same as A: every entry is about a Ship project or issue.</li>
+<li><strong>Outside company:</strong> two mechanisms. Its own types follow the listing; shared ones follow "about". Every app that opens any file must also be ready to open entries about it, at its own link, with no way to say "I don't".</li>
+<li><strong>What could go wrong:</strong> the first entry about a Peek topic or a Leaf document is sent to a page that does not exist. Needs a new record that replaces the 16 Nov one in part.</li>
+</ul>
+
+<h3>C · Do less: Open goes to the project or issue the entry is about</h3>
+<ul>
+<li><strong>You and Katerina:</strong> you land on the project, not the entry, and look for the decision and the comment yourself.</li>
+<li><strong>Outside company:</strong> nothing new to build or declare.</li>
+<li><strong>What could go wrong:</strong> the ticket's second Done-when ("Open lands on the entry") fails as written. An entry about nothing specific has nowhere to go.</li>
+</ul>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What you see</th><th>Outside company</th><th>Undo</th><th>Build</th></tr>
+<tr><td><strong>A</strong></td><td>One rule for every type: apps opt in by listing it</td><td>Lands on the entry</td><td>Declares its types one way; never gets a dead link</td><td>Drop a listing line</td><td>Listing by type (owed by the project anyway), a line in Ship's listing, Peek reads it</td></tr>
+<tr><td><strong>B</strong></td><td>Shared types follow "about", own types follow the listing</td><td>Lands on the entry, until an entry is about a topic or doc</td><td>Must open entries in every app it ships</td><td>Reader code, but apps build pages to it</td><td>Smallest</td></tr>
+<tr><td><strong>C</strong></td><td>No opener for entries at all</td><td>Lands on the project, one click away</td><td>Nothing</td><td>Free</td><td>Small</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul class="small">
+<li>Android intents and NIP-89 app handlers: an app declares what it can open, the system asks the declarers. That is A.</li>
+<li>Slack and Linear: one company owns every object, so the question never comes up; it does for us because entries are shared.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p class="rec"><strong>A.</strong> It keeps one rule for every type, ours and an outside company's; an app is only ever sent what it said it can open; and "nobody owns it" stays true, because several apps may say it, with your "the app of the file it is about" as the tie-break. Concretely for this ticket: Ship's listing says it opens Journal entries, Peek reads that, and the Done-when line "no app's manifest claims Journal entries" becomes "only Ship says it opens them, and it owns nothing".</p>
+
+<h2>Checked</h2>
+<ul class="small">
+<li>The 16 Nov record "an app names the types it opens in its own listing" is Accepted on estiva-docs main.</li>
+<li>The Journal project's description plans "Ship claims the type in the same SPEC PR".</li>
+<li>Peek drops a Desk row for any file no listing claims (interop's resolve; Peek's Desk) — and the production repro today (QA-2 → QA-1, no row in 90 s).</li>
+<li>Ship's link for an entry already opens it beside its project's Journal (ship.estiva.app <code>/o/…</code>, shipped 29 Nov).</li>
+<li>Entries would not appear in team file lists in Peek or Leaf under any option: the relay's team lists name no entries (read today: two teams, 12 entries, none listed).</li>
+<li>Not checked: whether Peek or Leaf's generic file page can draw an entry's conversation (only matters for A's and B's fallbacks).</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="small">THEJ-1. Records: an-app-names-the-types-it-opens-in-its-own-listing (Accepted 16 Nov), an-item-can-be-about-any-file-of-any-app-and-every-app-that-opens-that-file-shows-it (Accepted 16 Nov), a-highlight-is-one-type-and-its-word-is-a-field (Accepted 28 Nov). SPEC §6.1 "Until §7 can name a type, a manifest cannot say which app opens or draws a named type". A: a kind:31990 claim keyed by 30852 + k=osnova.highlight (shape in the SPEC PR, e.g. a <code>k</code> tag naming the type), interop resolves 30852 per k, prefers the claimant that also claims the o-file's kind, caches per type not per kind:pubkey; TYPES.md's "Ship opens it" line rewritten to the rule. B: a Proposed record superseding the 16 Nov one in part. Repos: estiva-docs, estiva-foundation (interop), ship (manifest), peek (bump).</p>
+</main>
+</body>
+</html>

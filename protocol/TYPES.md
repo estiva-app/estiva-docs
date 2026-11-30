@@ -147,8 +147,11 @@ read them as a team's memory. Whether it is a Decision, an Update, an Insight,
 a Concern, a Question or a Blocker is its **word**, a field that can change,
 so re-sorting a highlight never makes a new file (record
 [a-highlight-is-one-type-and-its-word-is-a-field](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-one-type-and-its-word-is-a-field.md),
-Miky, 2026-11-28). Ship opens it: a project's highlights whose word is
-`decision` or `update` are its Journal tab (being built, November 2026).
+Miky, 2026-11-28). **Every app shows a highlight, and no app claims it**, as
+with a conversation ([SPEC §6.1](SPEC.md); record
+[every-app-shows-a-highlight-as-it-shows-a-conversation](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-app-shows-a-highlight-as-it-shows-a-conversation.md),
+Miky, 2026-11-30). In Ship, for example, a project's highlights whose word is
+`decision` or `update` are its Journal tab.
 
 Its first record is a `kind:30852` with `["k", "osnova.highlight"]`, the team
 it is filed in as its `h` (its readers are that team's, fixed when it is

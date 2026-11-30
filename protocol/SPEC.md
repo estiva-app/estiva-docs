@@ -1021,6 +1021,16 @@ manifest cannot say which app opens or draws a named type: `records`,
 every named type shares `30852`. That is specified with apps declaring their
 types to the relay.
 
+**A highlight is shown by every app, and no app claims it** (*decided
+2026-11-30*, record
+[every-app-shows-a-highlight-as-it-shows-a-conversation](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-app-shows-a-highlight-as-it-shows-a-conversation.md)).
+A reader draws a `30852` whose `k` is `osnova.highlight` from its fields in
+[TYPES.md](TYPES.md), as it draws a bare file (§6.7), without reading any
+manifest for it; a manifest claiming the type is not read for it. Its "Open
+in" link is the `naddr` `web` template of the newest manifest declaring the
+`highlight` aspect (§7.8), else of the one declaring `conversation`, as for a
+bare file. The file in its `about` opens in its own app.
+
 **One id, one file** (record
 [a-files-id-is-unique-across-every-kind](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-files-id-is-unique-across-every-kind.md)).
 The relay refuses a first record whose `d` another file already holds, by any
@@ -4261,7 +4271,10 @@ consumer find it. It MAY declare that aspect in `content`:
 { "name": "Peek", "aspect": "conversation", "projections": {} }
 ```
 
-`aspect` is one of `conversation` or `document`. A specialized app omits it.
+`aspect` is one of `conversation`, `document` or `highlight`. A specialized app omits it.
+`highlight` is for an app made for viewing and managing every file's
+highlights, as Peek is for conversations (§6.1; *added 2026-11-30*); none
+declares it yet.
 **An app MAY own kinds and declare an aspect.** The two are read separately:
 the `k` tags for what it owns, `aspect` for what it renders of everybody
 else's files. Peek owns no kind; Leaf owns documents (`kind:30842`, §6.11) and
