@@ -61,10 +61,11 @@ shows them on the project's Journal tab, and `ship show` lists them.
   (`/kickoff`) or during it. The PR is reviewed against them, and where one
   contradicts older text in the description, the Decision wins. A decision that
   lives only in a conversation or a handoff gets reopened, or reviewed against
-  the wrong version. It is **accepted** only when a person gave it: in a
-  session, or as their own answer in the conversation, which the entry links.
-  The agent's own call, or one relayed from someone else, waits **Proposed**
-  until a person accepts it; it binds nobody until then.
+  the wrong version. The agent records it **accepted** only when Miky gave it
+  himself: in his session, or as his own signed answer in the conversation,
+  which the entry links. Anything else (Katerina's answer, a call relayed by
+  someone, the agent's own choice) waits **Proposed** until she or Miky
+  accepts it on the Journal; it binds nobody until then.
 - **An Update** records a stopping point a person cares about: merged and
   checked on production, cancelled (why, and what replaced it), or stuck on
   something other than a question to Miky. Its title is **one sentence anyone
