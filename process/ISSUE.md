@@ -23,20 +23,7 @@ QA-1/QA-2 by probe, or Miky/Katerina by hand. Not the mechanism.>
 ## Milestone
 <The project milestone it belongs to; omit the section if the project has none.>
 
-## Decided
-*One bullet per decision; omit the section until there is one.*
-- <YYYY-MM-DD — a product, design or protocol question in a few words → the answer
-  (who gave it — Miky, or Katerina for design — and where: a link, "in the issue
-  conversation", or "in the kickoff session")>
-
 ---
-
-## Progress
-*One dated bullet per stopping point, newest last; omit until there is one. At
-most about six: fold older ones into one line rather than letting it grow.*
-- <YYYY-MM-DD — one plain sentence of what it means for the person ("You can
-  now…", "Waiting on Katerina for the empty state", "Built; it reaches you once
-  the PR merges"), then the PR link and what was checked on production as whom.>
 
 ## Engineering
 <What is wrong or missing and where, the approach, repos, Prior, links to the PR,
@@ -60,43 +47,51 @@ SPEC sections and related issues.>
   person it protects or the issue it unblocks: "No direct user — unblocks <issue
   title>". Do not invent a story for it.
 - If the work shows the done-when to be wrong, **change the done-when in the
-  description and say so in a Progress line**. Do not quietly satisfy a different one.
-- **Decided lines record what Miky or Katerina settled**, before the build (`/kickoff`) or
-  during it. The PR is reviewed against them, and where one contradicts older text
-  in the description, the Decided line wins. A decision that lives only in a
-  conversation or a handoff gets reopened, or reviewed against the wrong version.
-  Only an answer a person actually gave is written as a Decided line — never the
-  agent's own choice, however obvious. A line that names nobody is not a decision.
+  description and record why as a Decision on the Journal** (below). Do not
+  quietly satisfy a different one.
+
+## Decisions and updates: the project's Journal
+
+What was decided and what happened are **entries on the project's Journal**,
+never lines in the description (since 2026-11-30, THE-24). Each entry is a file
+of its own, about the issue (or the project), and every app can read it: Ship
+shows them on the project's Journal tab, and `ship show` lists them.
+
+- **A Decision** records what Miky or Katerina settled, before the build
+  (`/kickoff`) or during it. The PR is reviewed against them, and where one
+  contradicts older text in the description, the Decision wins. A decision that
+  lives only in a conversation or a handoff gets reopened, or reviewed against
+  the wrong version. It is **accepted** only when a person gave it: in a
+  session, or as their own answer in the conversation, which the entry links.
+  The agent's own call, or one relayed from someone else, waits **Proposed**
+  until a person accepts it; it binds nobody until then.
+- **An Update** records a stopping point a person cares about: merged and
+  checked on production, cancelled (why, and what replaced it), or stuck on
+  something other than a question to Miky. Its title is **one sentence anyone
+  outside the project understands**: what a person can now do, or what the
+  change means for them ("You can now move a project to another Folder from its
+  menu, and its conversation comes with it"). Its why names the PR and what was
+  checked on production as whom. Kickoff done and a PR opened record nothing:
+  the issue's status says it. Findings go in the PR description.
+- **Issues written before then** keep their `## Decided` and `## Progress`
+  sections, and they are read alongside the entries. Nothing is migrated.
 
 ## Comments
 
 A comment lands in the project's conversation in Peek, where people who were not
 involved read it. Since 2026-10-09 (Miky) **that conversation is for real
-questions to Miky or Katerina**, and their answers. Progress and decisions go in
-the description — `## Progress` and `## Decided` — and findings in the PR
-description; a status change is never announced as a comment.
+questions to Miky or Katerina**, and their answers. Decisions and updates go on
+the Journal, and findings in the PR description; a status change is never
+announced as a comment.
 
 A question **mentions who should answer** — Miky for product, protocol and
 business, Katerina for design, both when it is both — and carries the user
 moment, the options with their consequence, and the recommendation first, in one
-comment per issue under 600 characters. The answer is copied under `## Decided`.
+comment per issue under 600 characters. The answer is recorded as a Decision
+that links their comment, never copied.
 The agent mentions them with `ship comment --mention miky|katerina`, a plain
 mention (never urgent) that lights the issue on their Desk in Peek, and still
 says in its session which issues wait on whom.
-
-Writing Progress edits the description. Until AGE-8 lands, `ship edit-issue`
-flattens a description written in Ship's editor and detaches its anchored
-comments: the agent checks the content format first and, for an editor-written
-description, says so instead of rewriting it.
-
-## Progress lines
-
-A stopping point is kickoff done, a PR opened, merged and checked on
-production, blocked, or cancelled. Each line **opens with one sentence anyone
-outside the project understands** — what a person can now do, or what the
-change means for them: "You can now move a project to another Folder from its
-menu, and its conversation comes with it." Then the PR link. Findings go in the
-PR description.
 
 ## Assignee
 
