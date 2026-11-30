@@ -250,6 +250,7 @@ properties and its history.
 - [A mark can be a Highlight, not sorted into a word yet, and a To-do is a fourth, light type anyone marks; both are a trial judged on the prototype](a-highlight-is-a-mark-not-sorted-yet-and-a-to-do-is-a-light-task.md) — Proposed, 2026-11-19
 - [A highlight is one shared type, and whether it is a Decision, an Update, an Insight, a Concern, a Question or a Blocker is its word, a field that can change](a-highlight-is-one-type-and-its-word-is-a-field.md) — Accepted, 2026-11-28
 - [Every app shows a highlight itself, as it shows a conversation: no app claims the type, and an app made for highlights says so as Peek says it is made for conversations](every-app-shows-a-highlight-as-it-shows-a-conversation.md) — Accepted, 2026-11-30
+- [A decision marked Superseded names the one that replaced it, in the same change, so the old one says "Replaced by" and the new one "Replaces"](a-replaced-decision-names-the-one-that-replaced-it.md) — Accepted, 2026-11-30
 
 ## Documents
 

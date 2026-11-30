@@ -171,6 +171,7 @@ stays each company's rule (below). A change an agent signs carries its why as it
 | `status` | — | the company's own status, below. A change carries its `stage` ([SPEC §6.2](SPEC.md)). A highlight with no status change is `proposed`, at stage `proposed` |
 | `about` | `o` | the id of the file it is about (an issue, a project, any file of any app), with `["o", <id>]` beside it; empty when it is just the team's. A reader that finds highlights by `#o` keeps one only while its current `about` is a file it asked about ([SPEC §6.2](SPEC.md)) |
 | `decider` | `p` | the pubkey of who will decide a Question and who decided a Decision, with `["p", <pubkey>]` beside it; one field, so it stays set when a Question becomes a Decision |
+| `replacement` | `o` | the id of the highlight that replaced this one, with `["o", <id>]` beside it; set in the same change that sets a status at stage `superseded`, and shown only while the status is at that stage (*added 2026-11-30*, below) |
 | `summary` | — | its short line ([SPEC §6.12](SPEC.md)) |
 | `description` | — | its details, a block document ([SPEC §6.10](SPEC.md)) |
 | `archived`, `deleted` | — | as on any file ([SPEC §6.5](SPEC.md)). Anyone who can read a highlight can delete it, whatever its word or status |
@@ -199,6 +200,18 @@ file. The defaults:
 Who may accept, reject or close one is each app's, company's or team's own
 rule; a reader weighs a status by who signed the change that set it (record
 [who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status](https://github.com/estiva-app/estiva-docs/blob/main/decisions/who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status.md)).
+
+**A replaced highlight names what replaced it** (*added 2026-11-30*; record
+[a-replaced-decision-names-the-one-that-replaced-it](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-replaced-decision-names-the-one-that-replaced-it.md),
+Miky). Whoever marks a highlight `superseded` sets its `replacement` in the
+same change, so the link and the status are signed together and undone
+together: setting the status back clears it in the same change. An app may let
+a person make the link while writing the new one; it is still written on the
+old one. A reader shows "Replaced by" on the old one only while its status is
+at stage `superseded`, and may show "Replaces" on the new one by asking for the
+changes whose `o` is its id. One highlight names one replacement; a split is
+said in the text. A replacement is not a source: sources, specified with
+marking, say where a highlight came from.
 
 **It is not a NIP-84 highlight.** A `kind:9802` is a fixed quote of a source,
 with no status, team or word that can change; one can later be a highlight's

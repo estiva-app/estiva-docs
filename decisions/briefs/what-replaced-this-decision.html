@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What replaced it</title>
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.q { background: var(--chip); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; font-size: 1.05rem; }
+.rec { background: var(--ok-bg); border-left: 4px solid var(--ok); padding: 10px 14px; border-radius: 6px; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .arrow { stroke: var(--ink); stroke-width: 1.5; fill: none; marker-end: url(#a); }
+svg .link { stroke: var(--ok); stroke-width: 2; fill: none; marker-end: url(#g); }
+svg .dash { stroke: var(--warn); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#r); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 10px 0; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--box); }
+.small { font-size: .88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>When a decision is replaced, how does it say which one replaced it?</h1>
+<p class="sub">Brief for Miky · 30 Nov 2026 · the Journal in Ship · protocol · cheap to add, but every app and every agent reads the link the way we write it first</p>
+
+<p class="q"><strong>The question.</strong> You open a project's Journal and see an older decision struck through. Can you click through to the decision that holds now, and where is "this one replaced that one" kept, so Ship, Peek, Leaf, Claude and another company's app all follow it the same way?</p>
+
+<h2>Today</h2>
+<ul>
+<li>A Journal entry can already be marked <strong>Superseded</strong>: it is one of the shared statuses, and Ship's tab shows it struck through under Decided.</li>
+<li>Nothing says <em>what</em> replaced it. The shared description of a highlight has no place for that link.</li>
+<li>When the project was shaped (28 Nov), the link was parked "until sources ship with marking". The ticket you approved the same day promises "shows <em>Replaced by</em>", and the approved prototype draws it both ways: "Replaced by …" on the old decision, "Replaces …" on the new one. The two disagree, so this comes to you.</li>
+</ul>
+
+<h2>Why it reaches beyond this ticket</h2>
+<ul>
+<li>It is the first link between two highlights. Whatever we pick is how a Concern later points at the Decision that resolved it, and how an agent reading the Journal as memory walks from an old call to the one that holds.</li>
+<li><strong>Mostly two-way.</strong> Adding a field to a shared type only adds: an app that does not know it ignores it. But once Claude and people have written links, they stay on the relay for good, so moving the link to the other end later means every reader understands both forms.</li>
+<li>Marking will give a highlight its <em>sources</em>: "this came from that message". A replacement link must not become a second way of saying the same thing.</li>
+</ul>
+
+<h2>The options, drawn</h2>
+
+<h3>A. Do less: Superseded only, no link</h3>
+<figure>
+<svg viewBox="0 0 640 150" role="img"><title>Option A: the old decision is marked Superseded and nothing points at the new one</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect class="box" x="10" y="50" width="120" height="44" rx="6"/><text x="70" y="77" text-anchor="middle" class="h">Miky</text>
+<line class="arrow" x1="130" y1="72" x2="228" y2="72" style="color:var(--ink)"/><text x="179" y="64" text-anchor="middle" class="m">marks Superseded</text>
+<rect class="box" x="230" y="40" width="170" height="64" rx="6"/><text x="315" y="66" text-anchor="middle" class="h">Old decision</text><text x="315" y="86" text-anchor="middle" class="m">Superseded · by Miky · 30 Nov</text>
+<rect class="box" x="460" y="40" width="170" height="64" rx="6"/><text x="545" y="66" text-anchor="middle" class="h">New decision</text><text x="545" y="86" text-anchor="middle" class="m">no link either way</text>
+<text x="430" y="130" text-anchor="middle" class="m">you find the new one by reading or searching</text>
+</svg>
+<figcaption>The old one is struck through and says who did it. Nothing connects the two.</figcaption>
+</figure>
+<ul>
+<li><strong>You see:</strong> "Superseded by Miky · 30 Nov", and no way to jump to what holds now. The ticket's third Done-when line is reworded to "shows Superseded".</li>
+<li><strong>Claude reading memory:</strong> knows the old call is dead, not what replaced it, unless someone wrote it in the text.</li>
+<li><strong>Outside company:</strong> nothing new.</li>
+<li><strong>What could go wrong:</strong> the "which call holds?" problem this project exists to remove (the 8 Oct decision you had to make twice) stays for every replaced decision.</li>
+</ul>
+
+<h3>B. The old decision says what replaced it</h3>
+<figure>
+<svg viewBox="0 0 640 170" role="img"><title>Option B: one change on the old decision sets Superseded and names the new one</title>
+<defs>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+</defs>
+<rect class="box" x="10" y="50" width="120" height="44" rx="6"/><text x="70" y="77" text-anchor="middle" class="h">Miky</text>
+<line x1="130" y1="72" x2="228" y2="72" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#a2)" style="color:var(--ink)"/><text x="179" y="56" text-anchor="middle" class="m">one change:</text><text x="179" y="64" text-anchor="middle" class="m" dy="0"></text>
+<text x="179" y="92" text-anchor="middle" class="m">Superseded + by which</text>
+<rect class="ok" x="230" y="40" width="170" height="64" rx="6"/><text x="315" y="64" text-anchor="middle" class="h">Old decision</text><text x="315" y="84" text-anchor="middle" class="m">Replaced by “Main and All”</text>
+<line class="link" x1="400" y1="72" x2="458" y2="72"/>
+<rect class="box" x="460" y="40" width="170" height="64" rx="6"/><text x="545" y="64" text-anchor="middle" class="h">New decision</text><text x="545" y="84" text-anchor="middle" class="m">Replaces “One search box”</text>
+<text x="430" y="135" text-anchor="middle" class="m">the link and the status are signed together, by whoever replaced it</text>
+<text x="430" y="155" text-anchor="middle" class="m">"Replaces" on the new one is read back from the same link</text>
+</svg>
+<figcaption>The link lives with the status it explains. Undo is one change.</figcaption>
+</figure>
+<ul>
+<li><strong>You see:</strong> the old decision reads "Replaced by <em>title</em>", one click away; the new one reads "Replaces <em>title</em>", as the prototype draws. You make the link either from the old one ("Mark as replaced → by which?") or while writing the new one ("Replaces…"): both write the same change on the old one.</li>
+<li><strong>Claude reading memory:</strong> follows old → new directly. When Claude records a decision that changes an earlier one, it writes the same link.</li>
+<li><strong>Outside company:</strong> the familiar "Superseded by" of decision logs, as one more field in the shared description.</li>
+<li><strong>What could go wrong:</strong> one old decision split into two new ones can name only one (the other is said in the text). A reader who cannot open the new one sees that a replacement exists but not its title. If someone later sorts the old one into another word, the link stays but is not shown.</li>
+</ul>
+
+<h3>C. The new decision says what it replaces</h3>
+<figure>
+<svg viewBox="0 0 640 170" role="img"><title>Option C: the new decision names the old one; the old one's status is a separate change</title>
+<defs>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>
+</defs>
+<rect class="box" x="460" y="40" width="170" height="64" rx="6"/><text x="545" y="64" text-anchor="middle" class="h">New decision</text><text x="545" y="84" text-anchor="middle" class="m">Replaces “One search box”</text>
+<line class="dash" x1="458" y1="72" x2="402" y2="72"/>
+<rect class="bad" x="230" y="40" width="170" height="64" rx="6"/><text x="315" y="64" text-anchor="middle" class="h">Old decision</text><text x="315" y="84" text-anchor="middle" class="m">still Accepted?</text>
+<rect class="box" x="10" y="50" width="120" height="44" rx="6"/><text x="70" y="77" text-anchor="middle" class="h">someone</text>
+<line x1="130" y1="72" x2="228" y2="72" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#a3)" style="color:var(--ink)"/><text x="179" y="92" text-anchor="middle" class="m">Superseded, separately</text>
+<text x="430" y="135" text-anchor="middle" class="m">two files, two signed facts, possibly two people: they can disagree</text>
+<text x="430" y="155" text-anchor="middle" class="m">the old one finds its replacement by asking who points at it</text>
+</svg>
+<figcaption>The claim lives on the new one; the old one's status is set on its own.</figcaption>
+</figure>
+<ul>
+<li><strong>You see:</strong> the same two labels.</li>
+<li><strong>Claude reading memory:</strong> must ask "who points at this?" for every old decision.</li>
+<li><strong>Outside company:</strong> once marking ships, two ways to say "this came from that": a replace link and a source.</li>
+<li><strong>What could go wrong:</strong> a new decision can claim to replace one that is still Accepted, written by someone your team's rule would not let change the old one. If it is kept as a source instead, the relay's readers check for sources refuses it across teams with different readers, which a replacement should not be.</li>
+</ul>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><strong>A</strong> Superseded only</td><td>nothing new</td><td>struck through, no way to what holds</td><td>nothing</td><td>none</td><td>least</td></tr>
+<tr><td><strong>B</strong> old says what replaced it</td><td>one field, signed with the status, one meaning</td><td>Replaced by / Replaces, both clickable</td><td>one field, the familiar "Superseded by"</td><td>one change</td><td>one field in the shared description; Ship asks "by which?"</td></tr>
+<tr><td><strong>C</strong> new says what it replaces</td><td>one field on the other file; overlaps sources</td><td>same labels</td><td>two ways to say lineage</td><td>two changes on two files</td><td>like B, plus a read per old decision</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><strong>Our own decision records</strong> write it both ways by hand: "Superseded by …" on the old one, "Supersedes …" on the new one. B keeps that shape and reads the other direction back.</li>
+<li><strong>Architecture decision logs (ADRs)</strong> mark the old one "Superseded by ADR-n": the old one carries the pointer.</li>
+<li><strong>Linear and Notion</strong> have no replaced-by between project updates; a newer update simply sits on top. That is A.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p class="rec"><strong>B: the old decision says what replaced it, in the same change that marks it Superseded.</strong> "Replaced" is part of what Superseded means, so the link belongs with that status, signed by the same person, and undone in one step. It leaves sources free to mean only "where this came from" when marking specifies them. You can still make the link while writing the new decision; only where it is stored is decided here. If you would rather not fix the link before marking is shaped, A is the honest stage, and the ticket's third Done-when line changes to "shows Superseded".</p>
+
+<h2>Checked</h2>
+<ul>
+<li>The shared description of a highlight has no field for a link to another highlight; Superseded is one of its statuses (TYPES.md on main, 30 Nov).</li>
+<li>The protocol already has a way to say "this field names a file", so B adds one row to the description and changes no rule.</li>
+<li>The project's Later line "A superseded Decision points at the one that replaced it, once sources ship with marking" is current on the project.</li>
+<li>The approved prototype draws "Replaced by" on the old one and "Replaces" on the new one (estiva-ship concept branch).</li>
+<li>No highlight on the relay is Superseded with a link today, so nothing has to be migrated.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="small">THE-27 Done-when leg 3. TYPES.md <code>osnova.highlight</code>; SPEC §6.2 (<code>o</code> beside a field naming a file). B = a field (working name <code>replaced-by</code>) set with <code>["o", &lt;new id&gt;]</code> in the same kind:1851 change as <code>status superseded</code> + <code>stage superseded</code>; shown only while the stage is superseded. C = <code>replaces</code> + <code>o</code> on the new one, or the old one as a source. Records: what-a-project-learns… (13 Nov, "names it among its sources"), an-item-shows-its-source-as-marked…, who-accepts-an-item…, a-file-keeps-every-change-for-good.</p>
+</main>
+</body>
+</html>
