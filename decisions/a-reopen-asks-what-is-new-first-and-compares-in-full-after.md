@@ -1,7 +1,8 @@
 # A reopen compares who is in which team in full, asks only what is new for the rest, and compares everything in full in the background after
 
 - Date: 2026-11-30
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in the THE-22 session (2026-11-30), and by merging estiva-app/estiva-docs#505
 - Area: Devices & sessions
 - Amends: [a-copy-on-the-device-catches-up-with-nip-77.md](a-copy-on-the-device-catches-up-with-nip-77.md), on the order of a reopen's catch-up only
 
