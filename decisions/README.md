@@ -288,9 +288,10 @@ properties and its history.
 
 ## Devices & sessions
 
-- [The copy on the device is the person's, shared by Peek, Ship and Leaf, so what one app fetched the others already have](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md) — Accepted, 2026-11-04
+- [The copy on the device is the person's, shared by Peek, Ship and Leaf, so what one app fetched the others already have](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md) — Accepted, 2026-11-04; when Ship adopts it, and what a sign-out wipes until then, amended by the next one, 2026-11-30
+- [Until the shared copy exists, Ship keeps its own copy on the device; it lasts as long as the Ship sign-in and catches up in the order Peek's does](until-the-shared-copy-ship-keeps-its-own-for-as-long-as-its-sign-in.md) — Accepted, 2026-11-30
 - [A copy on the device catches up with Nostr's own set reconciliation (NIP-77), so it downloads only what it is missing or no longer may hold](a-copy-on-the-device-catches-up-with-nip-77.md) — Accepted, 2026-11-04; the order of a reopen's catch-up amended by the one below, 2026-11-30
-- [A reopen compares who is in which team in full, asks only what is new for the rest, and compares everything in full in the background after](a-reopen-asks-what-is-new-first-and-compares-in-full-after.md) — Accepted, 2026-11-30; amended by the next one for the times read
+- [A reopen compares who is in which team in full, asks only what is new for the rest, and compares everything in full in the background after](a-reopen-asks-what-is-new-first-and-compares-in-full-after.md) — Accepted, 2026-11-30; amended by the next one for the times read, and widened from Peek to every app on the shared reopen by "Until the shared copy exists…" above
 - [When each file last changed only grows, so a copy keeps it current by asking only what is new, never by comparing it in full](a-times-answer-only-grows-so-a-copy-asks-only-what-is-new.md) — Accepted, 2026-11-30
 - [A copy catches up a file list with NIP-77 too: the relay compares it against each file's current changes, so a reopen downloads only the files that changed](a-file-list-catches-up-with-nip-77-too.md) — Accepted, 2026-11-25
 - [Signing in to Estiva ID is plain OAuth 2.0 with PKCE, and Estiva's own request format is retired](sign-in-is-plain-oauth.md) — Accepted, 2026-10-16
