@@ -3100,8 +3100,10 @@ first records. The answer is an object:
   by a new first record or a new change (a delete, a restore and a move are
   changes), or by the reader's reach. A copy may keep it current by asking only
   what is newer than its last whole answer, less the relay's floor: new files
-  under the parents by `#a`, changes to the files it holds by `#a`, and files
-  moved in by `#A`. It folds each field's newest change into its rows, leaves
+  under the parents by `#a`, and changes to the files it holds by `#a` (a
+  file moved in is not in an answer by `#a`, which picks a file by the parent
+  it was first filed under; a reader finds it by `#A` and asks its times by
+  `#d`). It folds each field's newest change into its rows, leaves
   out `member:<P>` changes as the read does, and compares who is in each
   held row's team (§5.3) instead of asking the times read again in full.
 

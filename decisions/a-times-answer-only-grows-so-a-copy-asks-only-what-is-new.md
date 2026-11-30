@@ -45,9 +45,11 @@ It came up in THE-21, "When a file changed is read from the copy on a reopen".
 
 A copy keeps a times answer current by asking only what is newer than its
 last whole answer, less the relay's floor, with plain questions: new files
-under the parents it asked about by `#a`, changes to the files it holds by
-`#a`, and files moved in by `#A`. It folds those changes into the rows it
-holds. It does not compare a times answer in full afterwards. Team membership
+under the parents it asked about by `#a`, and changes to the files it holds
+by `#a`. It folds those changes into the rows it holds. A file moved in is
+not in a times answer by `#a`, which picks a file by the parent it was first
+filed under; a reader finds moves with its own `#A` question and asks their
+times by `#d`, an answer the copy keeps current the same way. It does not compare a times answer in full afterwards. Team membership
 is compared first, as the reopen record says, and that covers the files of
 every team a held row names.
 
