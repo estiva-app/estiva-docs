@@ -2166,7 +2166,10 @@ The one thing a client does with it today: **a message by an agent you own
 counts as your own** for what you are told about. It is never unread for you
 and makes no Screener row (§11.8), and for everyone else it is a message from
 someone else. Edit and Delete in the apps stay on the viewer's own messages
-(above); the relay's owner path is unchanged.
+(above). On the relay, the owner path for deletion is unchanged; Buzz's
+identity archive (`9035`/`9036`) already accepts the owner this tag names, so
+publishing it lets an owner archive their own agent wherever a kind ceiling
+grants those kinds (none does today).
 Record: `an-agents-profile-says-whose-it-is`.
 
 ### 6.6 Reactions
