@@ -79,11 +79,6 @@ can do when it lands.*
 ## 2. <…>
 - <issue title>
 
-# Progress
-*One dated line per issue closed, newest last — the plain sentence of what a
-person can now do, and the issue's title (refs collide across projects). Written by the agent instead of a
-comment; the project's conversation is for questions to Miky or Katerina.*
-
 # Later
 *Empty at shaping. One line per nice-to-have found while building — polish, an
 edge case nobody has hit, parity on another surface, an idea. Not issues.*
@@ -100,6 +95,13 @@ engineering-only goes here, below the parts everyone reads.*
   swept for its own sake, not in a bulk rewrite.
 - **Projects shaped before 2026-10-23** have no architecture page. Draw one when
   the project is next reshaped, not for a project that is already building.
+- **What was decided and what happened are on the project's Journal**, not in
+  this description (since 2026-11-30, THE-24; [ISSUE.md](ISSUE.md)). The
+  Solution says the design and its reasons, without a "Decided by" list: each
+  call Miky made while shaping is also a Decision on the Journal. The project
+  closes with an Update titled `Completed: <what a person can now do>`, and
+  `/sweep` archives it two weeks after that entry. Projects written before then
+  keep their `# Progress` section; nothing is migrated.
 - **The issue list is fixed when the project is shaped.** An issue is added only
   for a blocker — it stops the Done when, or it is a production bug a person hits
   now — or on Miky's call. Everything else found on the way is a line in Later.
