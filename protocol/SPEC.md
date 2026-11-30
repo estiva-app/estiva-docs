@@ -3092,6 +3092,20 @@ first records. The answer is an object:
   judge from the fields, never the relay's.
 - **Every filter asks for `"times"`**, or none does, and `"times"` takes
   neither `text` nor `search`; otherwise the read is refused (`400`).
+- **A times answer only grows** (*added 2026-11-30*, record
+  [a-times-answer-only-grows-so-a-copy-asks-only-what-is-new](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-times-answer-only-grows-so-a-copy-asks-only-what-is-new.md)).
+  No first record and no field's current change is ever removed (§9.2,
+  R5–R7), and
+  a file's team never changes, so the answer to a times filter changes only
+  by a new first record or a new change (a delete, a restore and a move are
+  changes), or by the reader's reach. A copy may keep it current by asking only
+  what is newer than its last whole answer, less the relay's floor: new files
+  under the parents by `#a`, and changes to the files it holds by `#a` (a
+  file moved in is not in an answer by `#a`, which picks a file by the parent
+  it was first filed under; a reader finds it by `#A` and asks its times by
+  `#d`). It folds each field's newest change into its rows, leaves
+  out `member:<P>` changes as the read does, and compares who is in each
+  held row's team (§5.3) instead of asking the times read again in full.
 
 **Every file is kept in order** (*decided 2026-11-19*, record
 [every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file.md)).
