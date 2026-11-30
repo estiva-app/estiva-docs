@@ -71,8 +71,9 @@ shows them on the project's Journal tab, and `ship show` lists them.
   something other than a question to Miky. Its title is **one sentence anyone
   outside the project understands**: what a person can now do, or what the
   change means for them ("You can now move a project to another Folder from its
-  menu, and its conversation comes with it"). Its why names the PR and what was
-  checked on production as whom. Kickoff done and a PR opened record nothing:
+  menu, and its conversation comes with it"). Its why names, for work merged,
+  the PR and what was checked on production as whom; for a cancellation, why
+  and what replaced it; for stuck work, what it waits on. Kickoff done and a PR opened record nothing:
   the issue's status says it. Findings go in the PR description.
 - **Issues written before then** keep their `## Decided` and `## Progress`
   sections, and they are read alongside the entries. Nothing is migrated.
