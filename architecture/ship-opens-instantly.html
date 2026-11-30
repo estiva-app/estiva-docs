@@ -113,7 +113,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 
 <h3>After</h3>
 <figure>
-<svg viewBox="0 0 720 350" role="img">
+<svg viewBox="0 0 720 370" role="img">
 <title>After: the speed kit measures a reopen of Ship (milestone 1). Peek's reopen code moves into the shared package and Peek uses it from there (milestone 1). Ship keeps its own copy on the device and draws every screen from it first (milestone 2). Ship then catches up with the relay through the shared package, downloading only what changed, also with Peek open beside it (milestone 3). The relay is unchanged. Leaf adopts the same parts in its own project.</title>
 <rect class="b" x="20" y="20" width="200" height="60" rx="8"/><text x="34" y="44" class="h">Peek</text><text x="34" y="62" class="m">uses the shared reopen;</text><text x="34" y="74" class="m">its Desk numbers hold</text><text x="188" y="44" class="tag">M1</text>
 <rect class="ok" x="20" y="110" width="200" height="126" rx="8"/><text x="34" y="134" class="h">Ship</text><text x="188" y="134" class="tag">M2</text>
@@ -134,6 +134,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="an" d="M506,150 L454,150"/>
 <text x="240" y="268" class="m">M3: Ship asks only what is new,</text><text x="240" y="284" class="m">then what is gone, over the live</text><text x="240" y="300" class="m">socket; HTTP stays as the fallback</text>
 <g class="f"><rect class="b" x="510" y="262" width="190" height="48" rx="8"/><text x="524" y="284" class="h">Leaf</text><text x="524" y="300" class="m">adopts the same parts, later</text></g>
+<rect class="q" x="20" y="326" width="680" height="30" rx="6"/><text x="34" y="346">Waits on Miky: how soon drawn, how soon current, how many MB. Set after M1 measures.</text>
 </svg>
 <figcaption>Nothing changes on the relay or in SPEC. The copy is Ship's own; one copy for all three apps is a later project, and this is the copy Safari keeps then. The three numbers in the project's Done when (drawn, current, downloaded) wait for milestone 1's measurement and Miky.</figcaption>
 </figure>
@@ -151,9 +152,9 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="120" y="80" class="m">1  placeholders</text>
 <path class="a" d="M105,112 L611,112"/><text x="120" y="106">2  the whole workspace again: 42 reads over HTTP</text>
 <rect class="bad" x="380" y="128" width="225" height="40" rx="6"/><text x="390" y="146">3  each answered in full:</text><text x="390" y="162" class="m">10.5 MB</text>
-<path class="a" d="M615,196 L109,196"/><text x="120" y="190">4  Topics fills in: typically 6.4 s for Miky</text>
+<path class="a" d="M615,196 L109,196"/><text x="120" y="190">4  Topics fills in: typically 6.4 s, sign-in included</text>
 </svg>
-<figcaption>Reads and MB: the speed kit as Miky, 30 Nov, a fresh browser. The wait: Miky's own eight new-tab opens of Topics, 24–30 Nov, from Sentry. The other screens cost 8.5–19.6 MB each.</figcaption>
+<figcaption>Reads and MB: the speed kit as Miky, 30 Nov, a fresh browser. The wait: Miky's own eight new-tab opens of Topics, 24–30 Nov, from Sentry; a new tab's wait includes signing in, which this project does not change. The other screens cost 8.5–19.6 MB each.</figcaption>
 </figure>
 
 <h3>After</h3>
