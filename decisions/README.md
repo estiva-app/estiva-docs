@@ -268,7 +268,8 @@ properties and its history.
 
 - [An app speaks for a file type only once the workspace has added it, and with no app added, nobody does](an-app-counts-only-once-the-workspace-adds-it.md) — Accepted, 2026-10-03
 - [A file's id is unique across every file type and author, deleted files included](a-files-id-is-unique-across-every-kind.md) — Accepted, 2026-10-03
-- [Claude learns each app from the app's own manifest, and what it must know about the app goes in a guide there](claude-learns-each-app-from-its-manifest.md) — Accepted, 2026-10-13
+- [Claude learns each app from the app's own manifest, and what it must know about the app goes in a guide there](claude-learns-each-app-from-its-manifest.md) — Accepted, 2026-10-13; extended with an app's skills by the one below, 2026-11-30
+- [An app teaches any agent how its work is done with skills it declares beside its actions; its manifest lists each skill's name and when to use it, and each skill's text is its own public piece the app signs, read only when used](an-app-teaches-agents-its-skills-beside-its-actions.md) — Accepted, 2026-11-30
 - [Which kinds an agent may sign is an admin's explicit grant per app, never derived from the apps](an-agent-signs-for-an-app-only-by-an-admin-grant.md) — Accepted, 2026-10-13
 - [An app may offer another app's "New …", and the app that owns that kind makes the file](another-apps-new-file-is-made-by-that-app.md) — Accepted, 2026-10-16; its part "the app that owns that kind makes the file" superseded by "A file's type is a shared meaning", 2026-10-26
 - [An app that owns a "New …" declares a create link in its manifest, and a launcher opens it](an-app-declares-a-create-link-for-its-new-action.md) — Accepted, 2026-10-19; its "Peek stops making Ship projects itself" and "No app's signing limits widen" superseded by the one below, 2026-11-24
