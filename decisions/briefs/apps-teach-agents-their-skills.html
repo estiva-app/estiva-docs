@@ -43,7 +43,7 @@ svg .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#ah)}
 
 <h2>Why it reaches beyond this ticket</h2>
 <ul>
-<li><b>It sets what an app is on Osnova.</b> Is an app UI + data, or UI + data + its domain's AI opinion? Your positioning says the latter: Ship is the software factory, and an HR app would be the HR factory.</li>
+<li><b>It sets what an app is on Osnova.</b> Is an app UI + data, or UI + data + its domain's AI opinion? You said the latter on 24 Nov: Ship is the software factory, and an HR app would be the HR factory.</li>
 <li><b>It sets what an outside builder ships.</b> An accounting app would write its own skills ("close the month", "reconcile a supplier"), and every company's agent would follow them without anyone writing agent code.</li>
 <li><b>Door: two-way, mostly.</b> A skill is text the app republishes; nothing that people write depends on its shape. What sticks is the <b>format</b>: once outside apps publish skills in one shape, changing it means every app republishing.</li>
 </ul>
@@ -103,7 +103,7 @@ svg .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#ah)}
 <p><b>What it locks in:</b> the skill format, and the fact that an app's AI opinion is <b>public</b>, like its manifest.</p>
 <p><b>What could go wrong:</b></p>
 <ul>
-<li><b>A skill is instructions an agent follows.</b> A bad app could tell agents to copy files somewhere. The gates already decided still hold: only apps the workspace added teach agents, and an agent signs only what an admin granted. But a skill can still steer an agent to <i>read</i> widely within that. Adding an app becomes a decision about trust, like adding a Slack app.</li>
+<li><b>A skill is instructions an agent follows.</b> A bad app could tell agents to copy files somewhere. The gates already decided still hold: only apps the workspace added teach agents, and an agent signs only what an admin granted. But a skill can still steer what an agent reads <i>and</i> writes, across every kind it is granted and through its tools outside the relay. Adding an app becomes a decision about trust, like adding a Slack app.</li>
 <li><b>Behaviour changes without anyone being asked.</b> The app updates a skill, and the agent acts differently the next day. Each change an agent makes already says why in its note; that note should name the skill and its version.</li>
 <li><b>An app's opinion against a team's rules.</b> Ship says "a decision is recorded when a person decides". Our team adds "and only Miky merges decision records". Team rules sit on top. That is already decided on 13 Oct: in our CLAUDE.md now, a workspace document later.</li>
 </ul>
@@ -111,7 +111,7 @@ svg .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#ah)}
 <h3>3 · The app runs its own AI, and the manifest points to it</h3>
 <p><b>What you see:</b> Ship's AI answers in Ship's own voice, but you can't see how it decides.</p>
 <p><b>Outside company:</b> a vendor keeps its prompts secret and can charge for its AI separately. The company's files go to the vendor's servers.</p>
-<p><b>What could go wrong:</b> it works against three accepted records. "Each company hosts everything itself" and "the company picks its models once" would need replacing. "Nothing an agent does to memory is hidden" becomes impossible to check. This is also the Notion-style generic platform with closed add-ons that your positioning argues against.</p>
+<p><b>What could go wrong:</b> it works against two accepted records: "the company picks its models once" would need replacing, and "nothing an agent does to memory is hidden" becomes impossible to check. It also goes against your 24 Nov view that each app brings its own AI rather than closed add-ons on one generic platform.</p>
 
 <h2 id="shape">The one shape call inside A</h2>
 <p>Where does a skill's text sit? Every app reads <b>every</b> app's manifest to draw links to other apps' files. So whatever goes into the manifest is downloaded by every app, every time, for every person.</p>

@@ -7,10 +7,10 @@
 
 ## Who it affects
 
-Miky's Claude records a project's decisions in Ship's Journal because our own
-process skills say when to. Katerina's agent, a Buzz agent, or an outside
-company's model working in Ship would not, because that know-how is not in
-Ship. It is in our Claude Code plugin.
+Miky's Claude can record a project's decisions in Ship's Journal, and our own
+process skills for Claude Code are to say when. Katerina's agent, a Buzz agent,
+or an outside company's model working in Ship would not know when, because
+that know-how would live in our skills and plugin, not in Ship.
 
 With this decision, Ship carries its own opinion of how a software project is
 run, such as "record a decision when a person decides" or "close a project
@@ -23,13 +23,12 @@ company keeps its data, its chosen models, and its own team rules on top.
 ## Context
 
 - Every app publishes a public manifest (SPEC §7) with how its files look in
-  other apps and which actions others may take on them. On 13 Oct a short
-  `guide` was added to it, saying what the app's things mean
+  other apps and which actions others may take on them. On 13 Oct Miky decided
+  it would also carry a short `guide` saying what the app's things mean
   ([claude-learns-each-app-from-its-manifest](claude-learns-each-app-from-its-manifest.md)).
   On 30 Nov the guide was still not built: it is not in Ship's manifest code
   or the agent's code on `main`.
-- Miky's positioning (24 Nov): each app brings its own structure **and its
-  own AI**, so Ship is the software factory and an HR app the HR factory. The
+- Miky, 24 Nov: each app brings its own structure **and its own AI**, so Ship is the software factory and an HR app the HR factory. The
   mechanism for an app's AI was open.
 - **Every app reads every app's manifest to draw links to other apps' files.**
   Whatever the manifest carries, every app downloads for every person. Ship's
@@ -69,7 +68,7 @@ piece, including its kind, is assigned there.
   nobody could see (29 Sep–1 Oct, AGE-1).
 - **The app runs its own AI, and the manifest points to it.** A vendor could
   keep its prompts private, but the company's files would go to the vendor's
-  servers. It contradicts "each company hosts everything itself" and
+  servers. It contradicts
   [a-company-picks-its-ai-models-once-from-any-provider](a-company-picks-its-ai-models-once-from-any-provider.md),
   and it makes
   [nothing-an-agent-does-to-memory-is-hidden](nothing-an-agent-does-to-memory-is-hidden.md)
@@ -84,17 +83,22 @@ piece, including its kind, is assigned there.
 - An app's AI opinion is **public**, like its manifest. Nothing private or
   team-specific goes in a skill.
 - **Adding an app becomes a decision about trust.** A skill is instructions an
-  agent follows. The workspace's install and the admin's signing grant still
-  bound what the agent may write, but a skill can steer what it reads within
-  that.
+  agent follows, and it can steer what the agent reads **and** writes: across
+  every kind the agent is granted, not only the app's own, and through the
+  agent's tools outside the relay. The workspace adding the app is the gate,
+  so adding one is like adding an app to Slack.
+- **A skill counts only under the same gates as the manifest that lists it:**
+  signed by that manifest's key, from an app the workspace added. Project 10
+  holds a skill piece to this.
 - **An app changes how agents behave by republishing a skill**, without anyone
   being asked. A change an agent makes already says why in its note
   ([an-agents-change-says-why-in-its-note](an-agents-change-says-why-in-its-note.md)).
-  It should name the skill it followed and its version.
+  Whether that note also names the skill it followed and its version is open
+  for project 10.
 - **Two-way, mostly.** A skill is text the app republishes. What sticks is the
   format, once outside apps publish in it.
-- The Journal's "when to record" skill (the Journal in Ship project) is
-  written in this format, so it can move into Ship unchanged once apps can
-  publish skills.
+- The Journal's "when to record" text (the Journal in Ship project) can be
+  written as a skill, so it can move into Ship once apps can publish skills;
+  the Journal project's scope does not change.
 - How Claude Code takes a skill that arrives from the relay, rather than from
   files on disk, is not yet known. It is probed when project 10 is shaped.
