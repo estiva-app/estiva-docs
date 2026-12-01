@@ -2163,14 +2163,16 @@ agent cannot vouch for itself. A valid tag names the owner; an absent,
 conditioned or invalid one names nobody.
 
 The one thing a client does with it today: **a message by an agent you own
-counts as your own** for what you are told about. It is never unread for you
-and makes no Screener row (§11.8), and for everyone else it is a message from
-someone else. Edit and Delete in the apps stay on the viewer's own messages
+counts as your own** for what you are told about, **unless it mentions you**.
+Such a message is never unread for you and makes no Screener row (§11.8); one
+that mentions you lights as any mention does. Your direct messages with your
+own agent are a conversation with it, and its messages there light as any DM
+does. For everyone else it is a message from someone else. Edit and Delete in the apps stay on the viewer's own messages
 (above). On the relay, the owner path for deletion is unchanged; Buzz's
 identity archive (`9035`/`9036`) already accepts the owner this tag names, so
 publishing it lets an owner archive their own agent wherever a kind ceiling
 grants those kinds (none does today).
-Record: `an-agents-profile-says-whose-it-is`.
+Records: `an-agents-profile-says-whose-it-is`, and `your-own-agent-still-reaches-you-when-it-names-you-or-in-your-dm` for a mention and a DM.
 
 ### 6.6 Reactions
 
@@ -4512,7 +4514,7 @@ throwaway relay or a fake query.
 | C15 | **Attachment fold.** An edit carrying `imeta` replaces the message's set. A later edit with none leaves the message with no files. An edit carrying one file on a message with two leaves one (§6.8) |
 | C16 | **Reply shape.** A reply to a comment is a `kind:1111` with the comment's `A`/`K`/`P`, `e`/`k`/`p` naming the top-level comment, the comment's `h`, and no lowercase `a` for the object. A reply to a comment carrying a `block` copies its `block` and `quote` verbatim, before the `h` (§13.6). A reply read back threads under that comment in every conforming app (§6.4). The relay refuses a reply whose parent is missing, deleted, unreadable to its writer, not a `kind:1111`, or in another team with `invalid: reply parent not found in this team`, and accepts a top-level comment without that check (§6.4, *Replies*; *2026-11-06*) |
 | C17 | **Membership fold.** The file's author is a member from its first record (the earliest version, for a root written twice before its type was kept in order, §6.1); a membership change targeted by `O` counts as one by `a`, and one whose `h` is not the file's team is ignored (§11.8). A `member:<P>` change with no `prev` is accepted on every type. Writing in the stream, a body mention, an assignee change carrying `["p", P]`, and `member:<P>`=`true` by anyone each make the person a member. A comment's `p` tag alone does not, nor an assignee change without a `p`, nor an unassign, nor a `kind:9` with an `a`. An edit of the root after the author left does not re-join them. A `member:<P>`=`false` signed by someone else is ignored. One signed by `P` ends membership until a later trigger, and member-since is then that trigger's second. Two changes inside one second order by `ts` (§11.8). On a topic or space, writing in the stream and a mention in a message put the person only in that conversation, not the place, a name in its summary places nobody, and its author is in it at Important (§11.8, *Places and following*; *added 2026-11-02*) |
-| C18 | **Unread for a member.** Someone mentioned for the first time on a year-old file has one unread message, the mention. The person's own messages, and their own agents' (§6.5), are never unread. A reply is read once its thread's marker or the reply floor passes it, or the file's marker passes it and it is at or before T0; the channel's marker never reads a file. A muted file shows only the messages that mention the person (§11.3, §11.8) |
+| C18 | **Unread for a member.** Someone mentioned for the first time on a year-old file has one unread message, the mention. The person's own messages, and their own agents' (§6.5) unless they mention the person, are never unread; in a DM with their agent only their own are excluded. A reply is read once its thread's marker or the reply floor passes it, or the file's marker passes it and it is at or before T0; the channel's marker never reads a file. A muted file shows only the messages that mention the person (§11.3, §11.8) |
 | C19 | **Urgent mention.** A message urgent for `P` carries `["urgent", P]` and `["p", P]` and names `P` in its body as published as an ordinary reference. It is urgent for `P` and for nobody else it names. An `urgent` tag for a person the body does not name is not urgent. An app that does not draw urgency renders it as an ordinary mention (§13.1) |
 | C20 | **Card fold.** A message with `["embed", V, "compact"]` whose body names `V` draws `V`'s row under it, and one with `detailed` its card. An edit with `["embed", V, "none"]` removes it and, with a byte-identical body, does not mark the message edited. A later edit with no `embed` leaves it removed. An `embed` for a value the folded body does not name draws nothing, and one for a value first named in an edit draws, with no `a` on the edit. With a `part` and an `embed` on the same address, the part wins. An unknown layout draws as `compact`. A reader that does not know `embed` draws the reference (§6.8, §13.6.2) |
 | C21 | **Where a link sits.** A message with no `embed` whose body is only `nostr:naddr1…` for a file `V`, or only an app URL that names `V` by §7.7, or a bullet item that is only either, with `["a", V]`, draws `V`'s row in place and no card. A body that names `V` in a sentence, in a quote line, in a heading, inside `**…**` or beside a second reference on its line draws `V`'s chip and no card. A link on words to `V` draws its words as a link and no card. A line that is only a person's or a team's reference draws its chip. A line that is only an app URL that resolves to nothing, or to an object the reader cannot read, draws the URL; a line that is only a `nostr:` reference to an object the reader cannot read draws the unreadable row. A link to one block of `V` (`…#block-<id>`, §7.7) with no `part` draws as a link to `V` does: `V`'s row alone on its line, `V`'s chip in a sentence, each opening the URL as written (§13.2, §13.6.2) |
@@ -5384,7 +5386,8 @@ A message in a file's stream is **unread for `P`** when all of these hold:
    mentions `P`;
 2. `P` did not write it, and neither did an agent `P` owns — one whose
    `kind:0` carries a NIP-OA `auth` tag naming `P` that verifies (§6.5,
-   *The owner on the agent's profile*);
+   *The owner on the agent's profile*) — unless it mentions `P`; in a DM, only
+   `P`'s own messages are excluded;
 3. its `created_at` is at or after the second `P` became a member — so the
    message that mentioned or placed them counts;
 4. it is newer than `P`'s effective marker for it (§11.3).
@@ -5531,7 +5534,7 @@ it at All moves nothing), never from before it, so choosing All brings back
 no backlog; what Important lights keeps the start above (Miky, 2026-11-03).
 
 **What is unread on a place.** A message on place `X` is unread for `P` when
-`P` is in `X`, neither `P` nor an agent `P` owns wrote it, its `created_at` is at or after `P`'s
+`P` is in `X`, `P` did not write it and neither did an agent `P` owns unless it mentions `P`, its `created_at` is at or after `P`'s
 start, it is newer than `P`'s effective marker for it (§11.3), and `P`'s level
 lights it (the table above), and `P` has not muted `X` (an older mute, *Muting
 is private*, which then lights only mentions). On a place this replaces
