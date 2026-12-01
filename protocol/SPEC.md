@@ -988,7 +988,8 @@ follows the same rule (§3). Every relay refuses a file's event with any other
 
 **These four are Osnova's base types** (*added 2026-10-30*; record
 [osnovas-base-types-keep-their-records-and-every-new-type-starts-named](https://github.com/estiva-app/estiva-docs/blob/main/decisions/osnovas-base-types-keep-their-records-and-every-new-type-starts-named.md)),
-and they keep their own first records. Each kind is read as its type's name: a
+and they keep their own first records (all but a form a convert adds, which
+carries `d`, `h` and `writers` only, §6.15). Each kind is read as its type's name: a
 `30850` is `osnova.project`, a `30851` `osnova.issue`, a `30842`
 `osnova.document` and a `30840` `osnova.topic` ([TYPES.md](TYPES.md)). A new
 project, issue, document or topic is still written on its own kind.
@@ -2789,8 +2790,8 @@ the bare file has no owner.
 **A document and a topic are two types.** A topic does not become a document
 just because somebody writes a text on it, and a document does not become a
 topic when its conversation grows: a reader MUST NOT apply §6.7's built-in
-projection to a `30842`, nor a document owner's projection to a `30840`. A
-file does change type only by a convert (§6.15, *changed 2026-12-01*: this
+projection to a `30842`, nor a document owner's projection to a `30840`. Existing `30840`s stay topics: no app migrates a
+file's type, and a file changes type only by a convert someone signs (§6.15, *changed 2026-12-01*: this
 said "no conversion, in either direction"); the type directory does not name
 a topic-to-document mapping yet.
 
@@ -3457,8 +3458,12 @@ content: "Miky asked to make it an issue."
 tags: ["a", <the current form's address>] ["O", <id>] ["K", <the current form's type>]
       ["set", "form", <the target form's address>, <prev>]
       ["set", <field>, <value>, <prev>] …          the values the target form shows
-      ["h", <the file's team>] ["ts", <ms>] ["stage", "status", <stage>]
+      ["h", <the file's team>] ["ts", <ms>] ["A", <new parent>] ["stage", "status", <stage>]
 ```
+
+`["A", <new parent>]` only when the convert sets the target's parent field
+(an issue's `project`, its `movedBy` field) to an address: it is a move, so it
+names the new parent twice (§7.3), and the issue is found under its project.
 
 - It is taken whole or refused whole. A turn-back is the same change naming an
   earlier form's address, so a file can go back and forth for ever, by anyone
@@ -3493,7 +3498,10 @@ tags: ["a", <the current form's address>] ["O", <id>] ["K", <the current form's 
 **Each field is one line per file, across its forms.** The relay keeps each
 field's current change by the file's id, whichever form wrote it, and `prev`
 names that change. So a `title` set while the file was a To-do is the change
-the issue's next `title` follows. A change whose `a` is a form that is not
+the issue's next `title` follows. A field never changed starts its line at
+the file's first form: its first change names that form's first record as
+`prev`, whichever form it is written under; a later form's first record
+starts no line. A change whose `a` is a form that is not
 current is refused `conflict: form follows <event id>`, so a tab that still
 shows the old form reads the file again before it writes.
 

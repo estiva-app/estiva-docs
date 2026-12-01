@@ -235,9 +235,9 @@ who asked. It sets the issue's values from the To-do's, and readers never map:
 | `form` | the issue form's address, `30851:<signer>:<id>` |
 | `title`, `summary` | the To-do's current values |
 | `status` | `todo`, with `["stage", "status", "open"]`: a To-do that becomes an issue is To do, and whether it is in the plan is its milestone |
-| `project` | the project its `about` names, when that is a project; empty otherwise |
+| `project` | the project its `about` names, when that is a project, with `["A", <its address>]` as on any move ([SPEC §7.3](SPEC.md)); empty otherwise |
 | `assignee` | whoever the person asking names, with its `p`; empty when nobody is named |
-| `ref` | its project's `key` and the next number ([SPEC §6.15](SPEC.md): a ref stays taken) |
+| `ref` | its project's `key` and the next number ([SPEC §6.15](SPEC.md): a ref stays taken); empty when it has no project |
 
 Its `description` is one line across both forms, so the issue shows the To-do's
 text as it was. Its `word`, `about` and `decider` stay on the file, unseen

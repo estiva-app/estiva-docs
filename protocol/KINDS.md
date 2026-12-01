@@ -39,7 +39,7 @@ nobody held the whole list.
 | Kind | Name | Notes |
 | --- | --- | --- |
 | `30850` | Project | Addressable. Root event carries immutable facts only. Its `key` (3–6 letters, root seed + `1851` override) prefixes its issues' refs — SPEC §6.1 |
-| `30851` | Issue | Addressable. **Status and assignee are not on it** — see §4. A file converted into an issue (SPEC §6.15, *added 2026-12-01*) has a second, empty `30851` on its id: `d` and `h` only |
+| `30851` | Issue | Addressable. **Status and assignee are not on it** — see §4. A file converted into an issue (SPEC §6.15, *added 2026-12-01*) has an empty `30851` on its id, the issue form the convert added: `d` and `h` only, its title and ref being changes |
 | `1851` | Change | Regular, append-only. Authored by whoever acts, not by the object's author. `field` `summary` is a file's one-line summary, plain text, on every file kind — SPEC §6.12. `field` `lists:<d>` lists file `<d>` in the file it changes (a topic's list), with `O` = that file's `d` and `o` = `<d>` — SPEC §6.14. On a topic, `field` `order:<d>` (a place key) and `look:<d>` (`row` or `card`) arrange listed file `<d>`, with the same `O` and `o` and with `prev`, which an `order:` change always carries — SPEC §6.14. `field` `member:<P>` (`true`/`false`) is who is on a file, and on a place (a team's chat, a space or a topic) who is in it; `field` `follow:<P>` (`all`, `important` or empty) is `P`'s own level on a place, refused by the relay and ignored by readers unless signed by `P`. Both carry `["p", P]`, place nobody and are never in a `set`; they need no `prev`, except an Add after `P`'s own leave, which names that leave — SPEC §11.8. Every other change to a file names its `prev`, on every file kind, and one without it is refused (`requires-prev`, SPEC §6.13). `field` `deleted` (`true` or empty) deletes and restores a file, by anyone who may write in its team, and touches nothing else (SPEC §6.5). A file's current `description` change is read with its fields by the list read's `"text": true` (NIP-11 `file_list`), and one refused `conflict: <field> follows <id>` is merged by SPEC §13.3's rule, never resent over the current text — SPEC §6.2, §6.13 |
 | `31989` / `31990` | Handler recommendation / information | NIP-89 manifest. Global, not channel-scoped — discovery must work before you are a member of anything |
 
@@ -188,7 +188,7 @@ over a `REQ` and `/query`:
 | --- | --- |
 | `0`, `9`, `1111` | `content` |
 | `30850`, `30840`, `30842`, any object kind `30000`–`39999` except `39000`–`39009` and the private kinds below | root `title` |
-| `30851` | root `title` and root `ref` |
+| `30851` | root `title` and root `ref` (a file converted into an issue: its current `title` and `ref` changes, SPEC §6.15) |
 | `1851` | `value`, only for a `title` change aimed at an object or a `ref` change aimed at a `30851` |
 | `30850` through the list read's `search` (SPEC §6.13), not the plain search of this table | its current title, summary, key and text, under its home's read access |
 | `5`, `7`, `9007`, `9030`, `9031`, `30078`, the author-only or ciphertext kinds `30179`, `30300`, `30350`, `30622` (and a `1851` aimed at one), any other `1851` | not searchable |
