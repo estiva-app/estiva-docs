@@ -16,6 +16,7 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [A To-do becomes an issue](a-to-do-becomes-an-issue.html)
 - [The Journal in Ship, with Claude recording into it](the-journal-in-ship-with-claude-recording-into-it.html)
   — Shaped, 2026-11-28. A Claude session writes a Decision or an Update as a
   highlight, a file of its own in the project's team, and Ship lists a

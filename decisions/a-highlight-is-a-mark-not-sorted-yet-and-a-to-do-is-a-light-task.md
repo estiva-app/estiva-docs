@@ -6,6 +6,11 @@
 
 ## Who it affects
 
+> Superseded in part, 2026-12-01, by
+> [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md):
+> a To-do is a word of the one highlight type, not a fourth type. The
+> Highlight not sorted yet stays a trial.
+
 Katerina reads a message she wants to keep but cannot say yet whether it is
 an Insight or a Concern. She marks it as a Highlight and moves on; a person, a
 suggestion or a loop gives it one of the seven words later, or nobody does.
