@@ -100,17 +100,17 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h3>After</h3>
 <figure>
 <svg viewBox="0 0 720 360" role="img">
-<title>As built: a Claude session records a Journal entry with the agent's journal command, guided by a skill in the plugin, and reads a project's entries with ship show. Ship lists a project's entries on a Journal tab, shows what is new, lets a person accept, turn down or replace what waits, and write one by hand. Peek tells a person mentioned under an entry, or named as its decider, on their Desk and opens the entry there; Peek, Ship and Leaf tell you of a comment on a file your agent wrote. Estiva ID signs with Claude's key, which an admin granted. The relay keeps each entry as a file in the project's team.</title>
+<title>As built: a Claude session records a Journal entry with the agent's journal command, guided by a skill in the plugin, and reads a project's entries with ship show. Ship lists a project's entries on a Journal tab, shows what is new, lets a person accept or turn down what waits, mark an accepted decision replaced by a newer one, and write one by hand. Peek tells a person mentioned under an entry on their Desk, draws the entry and lets its Status and decider be corrected there; Peek, Ship and Leaf tell you of a comment on a file your agent created. Estiva ID signs with Claude's key, which an admin granted a named file. The relay keeps each entry as a file in the project's team.</title>
 <rect class="ok" x="20" y="20" width="310" height="80" rx="8"/><text x="36" y="44" class="h">A Claude session</text><text x="270" y="44" class="tag">M1 M3</text><text x="36" y="63" class="m">the agent: ship journal records an entry,</text><text x="36" y="80" class="m">ship show lists a project's Journal</text><text x="36" y="95" class="m">plugin skill says when; our skills follow</text>
-<rect class="ok" x="390" y="20" width="310" height="80" rx="8"/><text x="406" y="44" class="h">Ship</text><text x="656" y="44" class="tag">M2</text><text x="406" y="63" class="m">a project: Overview · Issues · Journal</text><text x="406" y="80" class="m">an issue lists its own · Accept / ✕ · Replace</text><text x="406" y="95" class="m">write an update or a decision by hand</text>
-<rect class="ok" x="200" y="128" width="320" height="64" rx="8"/><text x="216" y="150" class="h">Peek and Leaf</text><text x="476" y="150" class="tag">M2</text><text x="216" y="167" class="m">Peek: a mention or a decider is told on the Desk;</text><text x="216" y="183" class="m">a comment on your agent's file reaches you</text>
-<rect class="ok" x="20" y="214" width="680" height="40" rx="8"/><text x="36" y="239" class="h">Estiva ID</text><text x="120" y="239" class="tag">M1</text><text x="190" y="239" class="m">Claude's key is granted the named file, by an admin with a passkey</text>
+<rect class="ok" x="390" y="20" width="310" height="80" rx="8"/><text x="406" y="44" class="h">Ship</text><text x="656" y="44" class="tag">M2</text><text x="406" y="63" class="m">a project: Overview · Issues · Journal</text><text x="406" y="80" class="m">an issue lists its own · Accept / ✕</text><text x="406" y="95" class="m">write one by hand · mark one replaced</text>
+<rect class="ok" x="200" y="126" width="320" height="76" rx="8"/><text x="216" y="146" class="h">Peek and Leaf</text><text x="476" y="146" class="tag">M2</text><text x="216" y="164" class="m">Peek: a mention on an entry reaches the Desk;</text><text x="216" y="180" class="m">draws the entry, corrects Status, Decided by</text><text x="216" y="196" class="m">all three: a comment on your agent's file</text>
+<rect class="ok" x="20" y="214" width="680" height="40" rx="8"/><text x="36" y="239" class="h">Estiva ID</text><text x="120" y="239" class="tag">M1</text><text x="190" y="239" class="m">an admin grants Claude's key a named file</text>
 <rect class="ok" x="20" y="276" width="680" height="72" rx="8"/><text x="36" y="300" class="h">The relay</text><text x="118" y="300" class="tag">M1</text><text x="36" y="319" class="m">keeps each Journal entry as a file in the project's team, with its status and who signed each change</text><text x="36" y="336" class="m">one type, osnova.highlight, its word a field (record merged 28 Nov) · no new rule</text>
 <path class="an" d="M175,100 L175,272"/><text x="183" y="116" class="m">write · read entries</text>
 <path class="an" d="M545,272 L545,104"/><text x="553" y="116" class="m">list, accept, write</text>
-<path class="an" d="M360,272 L360,196"/><text x="368" y="208" class="m">read, correct</text>
+<path class="an" d="M470,272 L470,206"/>
 </svg>
-<figcaption>Changed from the shaped page: Peek draws an entry itself, built in from the shared conversation package, instead of sending you to Ship, because every app shows a highlight and no app claims it (record of 30 November). A comment on any file your agent wrote reaches you in Peek, Ship and Leaf as one on your own file does (record an-agents-owner-is-a-member-of-the-files-their-agent-writes, 29 November). A decision in your name can be corrected in Peek's card or in Ship. Kickoff, the reviewers, the sweep and project close read entries through <code>ship show</code>.</figcaption>
+<figcaption>Changed from the shaped page: Peek draws an entry itself, built in from the shared conversation package, instead of sending you to Ship, because every app shows a highlight and no app claims it (record of 30 November). A comment on any file your agent created reaches you in Peek, Ship and Leaf as one on your own file does (record an-agents-owner-is-a-member-of-the-files-their-agent-writes, 29 November), and a topic or space it creates puts you in it at Important, as if you had made it (Miky, 1 December). Leaf does not draw an entry yet. A decision in your name can be corrected in Peek's card or in Ship. Kickoff, the reviewers, the sweep and project close are written to read entries through <code>ship show</code>; a kickoff doing so on a real project is not yet seen.</figcaption>
 </figure>
 
 <h2 id="objects">Objects</h2>
@@ -129,7 +129,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="276" y="196" class="m">every change signed, kept in its history</text>
 <rect class="b" x="20" y="250" width="200" height="60" rx="8"/><text x="36" y="274" class="h">An issue or a project</text><text x="36" y="292" class="m">what the entry is about</text>
 <rect class="b" x="260" y="250" width="200" height="60" rx="8"/><text x="276" y="274" class="h">A comment</text><text x="276" y="292" class="m">linked, when it was said there</text>
-<rect class="b" x="500" y="250" width="200" height="60" rx="8"/><text x="516" y="274" class="h">The decider</text><text x="660" y="274" class="tag">M2</text><text x="516" y="292" class="m">a member, told in Peek</text>
+<rect class="b" x="500" y="250" width="200" height="60" rx="8"/><text x="516" y="274" class="h">The decider</text><text x="660" y="274" class="tag">M2</text><text x="516" y="292" class="m">a member, as an assignee</text>
 <path class="an" d="M260,48 L224,48"/>
 <path class="an" d="M300,210 L140,246"/><text x="150" y="226" class="m">about</text>
 <path class="an" d="M380,210 L370,246"/><text x="384" y="232" class="m">links</text>
@@ -156,7 +156,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="424" y="288" class="m">To decide: Claude's own call,</text><text x="424" y="304" class="m">Accept / ✕</text>
 <path class="an" d="M590,330 L404,330"/><text x="430" y="324" class="m">Accept, signed by Miky</text>
 </svg>
-<figcaption>As built. Nothing interrupts Miky: entries wait on the project. When Miky answers in the issue's conversation instead, from his own account, the Decision lands accepted and links his comment; anyone else's words stay Proposed. An entry that names Katerina as the decider makes her a member of it, as an assignee is of an issue, so Peek tells her and she can correct it there or in Ship.</figcaption>
+<figcaption>As built. Nothing interrupts Miky: entries wait on the project. When Miky answers in the issue's conversation instead, from his own account, the Decision lands accepted and links his comment; anyone else's words stay Proposed. An entry that names Katerina as the decider makes her a member of it, as an assignee is of an issue, so a comment on it reaches her Desk, as on an assigned issue, and she can correct it in Peek or in Ship. Being named tells her nothing on its own.</figcaption>
 </figure>
 
 <h2 id="access">Access</h2>
@@ -165,8 +165,8 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tr class="new"><td>A Journal entry</td><td>The people of the team its project is in, fixed when it is made</td><td>Anyone who may write in that team, Claude's key included once granted</td><td>The relay, as for every file in a team; Estiva ID, for what Claude's key may sign</td></tr>
 <tr class="new"><td>Accepting or turning down an entry</td><td>Shown with who signed it</td><td>Our rule: a person; Claude only for an Update, a decision the person gave in the session, or one Miky answered in a comment from his own account</td><td>The app and the agent (the protocol sets no rule)</td></tr>
 <tr class="new"><td>Deleting an entry</td><td>—</td><td>Anyone who can read it, whatever its word or status (TYPES.md, <code>osnova.highlight</code>)</td><td>The relay, as for any file</td></tr>
-<tr class="new"><td>The decider of a Decision</td><td>Becomes a member, as an assignee; told in Peek</td><td>Can correct it, as any member, in Peek or Ship</td><td>As for an issue's members</td></tr>
-<tr class="new"><td>A file your agent writes</td><td>You become a member, so a comment on it reaches you</td><td>Unchanged</td><td>Each app, from the agent's profile naming its owner (SPEC §11.8)</td></tr>
+<tr class="new"><td>The decider of a Decision</td><td>Becomes a member, as an assignee: a comment on it reaches their Desk</td><td>Can correct it, as any member, in Peek or Ship</td><td>As for an issue's members</td></tr>
+<tr class="new"><td>A file your agent creates</td><td>You become a member, so a comment on it reaches you (not yet when it writes in someone else's file); a topic or space it creates puts you in it at Important</td><td>Unchanged</td><td>Each app, from the agent's profile naming its owner (SPEC §11.8)</td></tr>
 <tr><td>An issue's or project's description</td><td>Unchanged</td><td>Unchanged; sessions stop adding Decided and Progress lines</td><td>Unchanged</td></tr>
 </table></div>
 
@@ -177,6 +177,8 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <li>The agent 0.43.0 on origin/main has <code>ship journal</code> and lists a project's Journal in <code>ship show</code>; its plugin carries a <code>journal</code> skill.</li>
 <li>This project's own Journal on production holds 11 entries: Decisions Miky gave in sessions (accepted, "Decided by Miky · written by Claude"), Claude's own calls (one accepted and one turned down by Miky on 30 November, one still Proposed), Updates, and Miky's hand-written one.</li>
 <li>Peek, Ship and Leaf tell an agent's owner of a comment on the agent's file (peek#743, ship#468, leaf#169, peek#745, 1 December).</li>
+<li>Ship's project and issue pages open no slower with the Journal read (<code>app-speed.mjs --compare</code> on Miky's workspace, 29 November, ship#457).</li>
+<li>Not yet seen: a ticket's kickoff on a real project quoting a Decision from its Journal.</li>
 </ul>
 <p>As shaped, 28 November:</p>
 <ul>
