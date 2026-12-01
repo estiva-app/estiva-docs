@@ -5,6 +5,10 @@
 - Decided by: Miky, in the PEE-79 kickoff session, on the brief "Whose agent is it" ([page](briefs/whose-agent-is-it.html))
 - Area: Apps & agents
 
+> Superseded in part, 2026-12-01: a message by your own agent that names you,
+> or one in your direct messages with it, still reaches you, by
+> [your-own-agent-still-reaches-you-when-it-names-you-or-in-your-dm](your-own-agent-still-reaches-you-when-it-names-you-or-in-your-dm.md).
+
 ## Who it affects
 
 Katerina's own Claude posted an untagged update on a Ship issue she is a
