@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a file converts</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1f2328;--mute:#5f6670;--line:#c9ccd1;--box:#ffffff;--soft:#f0eee8;--a:#2f6f4f;--abg:#e3f1e8;--w:#9a5b00;--wbg:#fbefd6;--x:#a23b3b;--xbg:#f8e3e3}
+@media (prefers-color-scheme: dark){:root{--bg:#16181b;--ink:#e6e8eb;--mute:#9aa1ab;--line:#3a3f46;--box:#1f2226;--soft:#24282d;--a:#7cc79d;--abg:#1d3327;--w:#e2b25c;--wbg:#3a2e14;--x:#e08c8c;--xbg:#3b2020}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 4px}
+h2{font-size:21px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:24px 0 6px}
+p,li{margin:8px 0}
+.sub{color:var(--mute)}
+.rec{background:var(--abg);border-left:4px solid var(--a);padding:10px 14px;border-radius:6px;margin:14px 0}
+.warn{background:var(--wbg);border-left:4px solid var(--w);padding:10px 14px;border-radius:6px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+svg{width:100%;height:auto;display:block;margin:12px 0}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+svg .m{fill:var(--mute);font-size:12px}
+svg .b{fill:var(--box);stroke:var(--ink);stroke-width:1.2}
+svg .g{fill:var(--abg);stroke:var(--a);stroke-width:1.4}
+svg .r{fill:var(--xbg);stroke:var(--x);stroke-width:1.4}
+svg .d{fill:var(--soft);stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 3}
+svg .l{stroke:var(--ink);stroke-width:1.3;fill:none}
+svg .lx{stroke:var(--x);stroke-width:1.3;fill:none;stroke-dasharray:4 3}
+svg .h{font-weight:600}
+code{background:var(--soft);padding:1px 4px;border-radius:3px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">Decision brief · 1 December 2026 · for Miky · shaping "A To-do becomes an issue"</p>
+<h1>How a file converts into another type</h1>
+<p>You decided on 29 October that a file converts in place and keeps its id, links, conversation and history. It was never built. Building it needs three calls from you. They are separate questions; none depends on another's answer.</p>
+<ol>
+<li><b>Can a convert be turned back?</b></li>
+<li><b>Who says which converts are allowed: the server, or the apps?</b></li>
+<li><b>Does turning a To-do into an issue also accept it?</b></li>
+</ol>
+
+<h2>Today</h2>
+<p>A file's type is fixed when it is made. The server turns away any attempt to make a second file with the same id, and any change that names the wrong type. So a To-do stays a To-do, and a topic stays a topic.</p>
+<p>Most things already find a file by its id alone: its short link, its conversation, what is unread, what points at it. Those keep working through a convert with no change. A file's long address is different: it also contains the file's type and who made it, so it changes when the file converts.</p>
+
+<h2>Why this reaches beyond the To-do</h2>
+<p>The rule set here is the rule for a topic that becomes a document, a document that becomes a project, and any type an outside company adds. Every server and every app that speaks Osnova has to follow it. Once converted files are on a server, changing the rule means every app must read both the old and the new way for as long as those files exist.</p>
+
+<h2>1. Can a convert be turned back?</h2>
+<svg viewBox="0 0 720 330" role="img"><title>Three shapes for a convert: final, a file keeps its forms, type as a setting</title>
+<text x="8" y="18" class="h">A. Final</text>
+<rect x="8" y="28" width="150" height="46" rx="6" class="d"/><text x="20" y="48">To-do</text><text x="20" y="64" class="m">old form, closed for good</text>
+<path d="M158 51 H236" class="l"/><path d="M230 46 l8 5 -8 5" class="l"/><text x="170" y="43" class="m">convert</text>
+<rect x="240" y="28" width="150" height="46" rx="6" class="b"/><text x="252" y="48">Issue</text><text x="252" y="64" class="m">same id, conversation</text>
+<path d="M240 86 C200 104,180 104,150 86" class="lx"/><text x="402" y="48" class="m">A mistake stays: the server</text><text x="402" y="64" class="m">refuses the way back.</text><text x="150" y="112" class="m" style="fill:var(--x)">no way back</text>
+
+<text x="8" y="142" class="h">A′. A file keeps every form it has had (recommended)</text>
+<rect x="8" y="152" width="150" height="46" rx="6" class="g"/><text x="20" y="172">To-do</text><text x="20" y="188" class="m">form kept, not current</text>
+<path d="M158 167 H236" class="l"/><path d="M230 162 l8 5 -8 5" class="l"/><text x="170" y="160" class="m">convert</text>
+<path d="M240 185 H162" class="l"/><path d="M168 180 l-8 5 8 5" class="l"/><text x="166" y="210" class="m">convert back</text>
+<rect x="240" y="152" width="150" height="46" rx="6" class="g"/><text x="252" y="172">Issue</text><text x="252" y="188" class="m">current form</text>
+<text x="402" y="172" class="m">One file, one current form.</text><text x="402" y="188" class="m">Going back picks an earlier form.</text>
+
+<text x="8" y="244" class="h">B. Type is a setting on the file</text>
+<rect x="8" y="254" width="382" height="46" rx="6" class="b"/><text x="20" y="274">One file, made as a To-do, with "type: issue" set on it</text><text x="20" y="290" class="m">address never changes; undo is setting it back</text>
+<text x="402" y="274" class="m">"List every issue" misses it unless</text><text x="402" y="290" class="m">each reader opens every file to check.</text>
+</svg>
+
+<h3>A. Final</h3>
+<p><b>What you see:</b> Claude turns the wrong To-do into an issue. You cancel the issue; the To-do is gone from where To-dos are listed, and nobody can bring it back as one.</p>
+<p><b>Outside company:</b> the least to build. <b>What goes wrong:</b> every mistaken convert is permanent, for every type, on every server.</p>
+<h3>A′. A file keeps every form it has had</h3>
+<p><b>What you see:</b> "Turn back into a To-do" on the issue's History puts it back, with everything said in between still under it.</p>
+<p><b>Outside company:</b> its server keeps one current form per file and lets a convert point back at an earlier one. <b>What goes wrong:</b> what was set while it was an issue (an assignee) has no place on a To-do; it stays on the file, unseen, until the file is an issue again.</p>
+<h3>B. Type is a setting</h3>
+<p><b>What you see:</b> the same as A′. <b>Outside company:</b> can no longer ask a server for "all issues" and trust the answer. That goes against the Accepted record that the four base types are found by what they are made as. <b>What goes wrong:</b> every list in every app has to be rebuilt around it.</p>
+<h3>Do less</h3>
+<p>No convert: a new issue that names the To-do. You turned this down on 29 October, and again today: the conversation would not come along.</p>
+
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build</th></tr>
+<tr><td>A. Final</td><td>One-way rule</td><td>A mistake cannot be fixed</td><td>Simplest</td><td>Adding "back" later changes every server</td><td>Least</td></tr>
+<tr><td><b>A′. Keeps its forms</b></td><td>A file is its id; a form is how it reads now</td><td>Convert and back, nothing lost</td><td>One more server rule</td><td>Low</td><td>A little more</td></tr>
+<tr><td>B. A setting</td><td>Type leaves what a file is made as</td><td>As A′</td><td>Loses trustworthy lists</td><td>Every list rewritten</td><td>Most</td></tr>
+</table>
+<div class="rec"><b>Recommendation: A′.</b> A protocol where a mistaken convert can never be reversed is one an outside company would not take, and "a file is its id, and its type is how it reads now" is the shape your 29 October call already describes.</div>
+<div class="warn">This corrects the draft, which said converting back could be added later at no cost. Under A it could not.</div>
+
+<h2>2. Who says which converts are allowed?</h2>
+<p>Your 29 October call says a convert is "allowed only for types whose directory entry names the target". It does not say who checks. An Accepted record of 30 October says the server never refuses a save because of its type.</p>
+<svg viewBox="0 0 720 200" role="img"><title>Who checks a convert: the server against the type list, or the apps</title>
+<text x="8" y="18" class="h">1. The server checks the type list</text>
+<rect x="8" y="28" width="120" height="40" rx="6" class="b"/><text x="20" y="53">App converts</text>
+<path d="M128 48 H176" class="l"/><path d="M170 43 l8 5 -8 5" class="l"/>
+<rect x="180" y="28" width="150" height="40" rx="6" class="b"/><text x="192" y="53">Our server: allowed</text>
+<rect x="350" y="28" width="170" height="40" rx="6" class="r"/><text x="362" y="53">Partner's server: refused</text>
+<text x="532" y="45" class="m">Older type list there:</text><text x="532" y="61" class="m">the shared file splits.</text>
+<text x="8" y="112" class="h">2. The server checks only what holds for every type (recommended)</text>
+<rect x="8" y="122" width="120" height="40" rx="6" class="g"/><text x="20" y="140">App offers what</text><text x="20" y="155">the list names</text>
+<path d="M128 142 H176" class="l"/><path d="M170 137 l8 5 -8 5" class="l"/>
+<rect x="180" y="122" width="340" height="40" rx="6" class="g"/><text x="192" y="140">Any server: same file, same team, signer may</text><text x="192" y="155">edit it, not deleted, not converted twice at once</text>
+<text x="532" y="139" class="m">Every server agrees,</text><text x="532" y="155" class="m">whatever its type list.</text>
+</svg>
+<p><b>1. The server checks the list.</b> Nobody can make an odd convert, even with a hand-written app. But two companies sharing a team must run the same version of the type list, or one server takes a convert the other refuses, and the file is one thing here and another there. It also replaces part of the 30 October record.</p>
+<p><b>2. The server checks only universal rules.</b> The type list decides what each app offers. Someone with their own app could convert a To-do into a type nobody planned for; other apps would open it as that type, and it could be converted back (if A′). Every server always agrees.</p>
+<p><b>Do less:</b> no list at all, any type into any type. Simplest, and apps offer nonsense.</p>
+<div class="rec"><b>Recommendation: 2.</b> Servers that can disagree about one file is the worse failure, and it keeps the record you already accepted. It changes one line of the draft's Done when: the server refuses a convert by someone who may not edit the file or into another team, and the apps offer only the converts the list names.</div>
+
+<h2>3. Does turning a To-do into an issue also accept it?</h2>
+<p>A To-do starts Proposed, like every highlight. An issue today starts at To do, which means "accepted, not started".</p>
+<p><b>1. No: the convert keeps where it stood.</b> A Proposed To-do becomes a proposed issue. It waits, visibly not yet in the plan, until a person accepts it. Changing a file's type and accepting it are two facts, each signed by whoever did it. Issues get a "Proposed" status they do not have today, which is what the next project's Scope to decide list needs anyway.</p>
+<p><b>2. Yes: converting is accepting.</b> The issue is To do at once, and whoever converted it is shown as the one who accepted it. When Claude converts, Claude accepted, which goes against our rule that only a person accepts.</p>
+<p><b>Do less:</b> only an accepted To-do can be converted. One rule fewer, and one more step for the person every time.</p>
+<div class="rec"><b>Recommendation: 1.</b> It follows your 28 November rule that a re-sort keeps its meaning, and it means a convert by an agent can never put work into a plan on its own.</div>
+
+<h2>How others do it</h2>
+<ul>
+<li><b>Notion "Turn into"</b> and <b>Linear triage</b>: in place and reversible, on one company's server. Nothing to agree between servers.</li>
+<li><b>GitHub "Convert to issue"</b>: a new item and a locked old one; one-way. The discussion's comments are copied by the server, which no Osnova server can do, since each comment is signed by its author.</li>
+<li><b>Matrix room upgrades</b>: a new room that points at the old; history stays behind a hop. The shape you turned down.</li>
+</ul>
+
+<h2>Checked</h2>
+<ul>
+<li>The 29 October call and its turned-down alternative: read in the record, on main.</li>
+<li>The server refuses a second file with one id and a change that names the wrong type: SPEC and the server's code, on its deployed branch.</li>
+<li>Short link, conversation, unread state and "about" find a file by id alone: SPEC.</li>
+<li>Peek, Ship, Leaf and the agent may all create an issue: Estiva ID's seed.</li>
+<li>The 30 October record on type declarations and the 28 November "re-sort keeps its meaning" rule: read in the records.</li>
+<li><b>Not verified:</b> whether a To-do's comments show under the issue in Ship, which reads an issue's conversation from its project's team. Probed first in the build.</li>
+<li><b>Not verified:</b> how "Used in" and each app's member lists name a file.</li>
+<li><b>Not tried on a server:</b> none of the three shapes. The first milestone probes the chosen one before anything is built on it.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="sub">Records: every-file-is-an-artifact-the-relay-keeps-in-order (D6); a-types-declaration-changes-how-files-are-found-never-what-is-accepted; osnovas-base-types-keep-their-records; a-highlight-is-one-type-and-its-word-is-a-field; who-accepts-an-item-is-each-companys-own-rule. Kinds 30852 (highlight, by <code>k</code>) to 30851 (issue); the address <code>kind:pubkey:d</code> changes, <code>d</code> stays. SPEC §6.1, §6.2, §6.4, §6.13, §3.3, §7.7; TYPES <code>osnova.highlight</code>. Server: buzz <code>crates/buzz-core/src/fields.rs</code>. Estiva ID <code>src/db/seed.ts</code>.</p>
+</main>
+</body>
+</html>
