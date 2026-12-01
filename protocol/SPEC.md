@@ -400,6 +400,11 @@ last owner. No new refusal code. Record
     is the same whether or not such a file is stored. The app made the id
     wrong: it writes the file again under a random uuid, and keeps the id it
     knows the file by as a field.
+  - `form-mismatch` (`invalid:`): a new form's first record on an id a file
+    holds, with another `h` or `writers` than the file's, or carrying a seed;
+    or a `form` change whose value is not the address of a first record of
+    the same id (§6.15, *added 2026-12-01*). The app writes the form as §6.15
+    says; a convert to another team is never possible.
 
   A `kind:9000` naming several people is refused with a code only when
   everyone in it is refused for that same code; otherwise it is refused
@@ -1037,14 +1042,17 @@ The relay refuses a first record whose `d` another file already holds, by any
 author and under any of the five kinds, deleted ones included, and one whose
 `d` a channel holds (a team, a DM or a conversation space); and it refuses a
 new channel whose id a file already holds, deleted ones included. An app that
-is refused makes a new id and tries again without telling the person.
+is refused makes a new id and tries again without telling the person. The one
+exception is a new form of the same file, written by a convert (§6.15, *added
+2026-12-01*): the forms of one file share its id.
 
 **Written once.** On every file kind (§6.13), the relay refuses a second, different event at a first record's
 address: the first record of a `30840`, `30842`,
 `30850`, `30851` or `30852` is never replaced, which changes NIP-01's
 replaceable rule for these kinds. Sending the same event again is a
 `duplicate:`, not a refusal. Everything that changes after creation is a field
-(§6.2). Checked on production 2026-10-30: of 1,583 first records of the four
+(§6.2), the file's type included: a convert adds a form at another address
+and changes the `form` field, and never replaces a first record (§6.15). Checked on production 2026-10-30: of 1,583 first records of the four
 base kinds, only five issues were ever stored in more than one version, all
 written by one probe and all deleted; Ship, Peek, Leaf and the agent never
 replace a root.
@@ -1217,6 +1225,9 @@ The bracketed tags and those after `ts` appear only where a rule asks for them:
   type-mismatch:` (§3.3), as it refuses an `a` and `O` that disagree; a reader
   drops no change for its `K` (*decided 2026-11-20*; record
   [the-relay-refuses-a-change-that-says-the-wrong-type](https://github.com/estiva-app/estiva-docs/blob/main/decisions/the-relay-refuses-a-change-that-says-the-wrong-type.md)).
+  For a converted file, `K` is the type of the form its `a` names, which was
+  current when the change was written; an `a` naming any form of the file
+  holding the `O`'s id agrees with that `O` (§6.15, *added 2026-12-01*).
   A change with no `K` is accepted: changes written
   before this carry none, and so does a tab or an agent loaded before it, so a
   reader that needs every change asks by `#a` or `#O`, never by `#K` alone.
@@ -1569,7 +1580,10 @@ and the type's `K` from its comment, and its lowercase tags stay `e`,
 would show under one file for a reader asking `#A` and under another for one
 asking `#O`. They name one file only when the `A` is the full address of the
 file holding the `O`'s id — that file's kind, the author of its first record,
-and the id (*added 2026-11-03*); a matching `d` alone is not enough. A comment
+and the id (*added 2026-11-03*); a matching `d` alone is not enough. A file
+converted into another type has one such address per form, and the `A` of any
+of them names it (§6.15, *added 2026-12-01*): a comment made on a To-do stays
+under the issue it became. A comment
 carries at most one `O` and at most one `A`, and one with two different values of either is ignored. The
 comment is about its `A`'s file; with no `A` it is read by its `a`, so one
 whose `a` and `O` disagree is ignored too; the `O` alone decides only when
@@ -2772,11 +2786,13 @@ what NIP-89's ownership by kind says. A kind of its own lets an app own
 documents without owning every subject nobody built an app for, which is why
 the bare file has no owner.
 
-**No conversion, in either direction.** A topic does not become a document
-because somebody wants a text on it, and a document does not become a topic
-when its conversation grows. Existing `30840`s stay topics. A reader MUST NOT
-apply §6.7's built-in projection to a `30842`, nor a document owner's
-projection to a `30840`.
+**A document and a topic are two types.** A topic does not become a document
+just because somebody writes a text on it, and a document does not become a
+topic when its conversation grows: a reader MUST NOT apply §6.7's built-in
+projection to a `30842`, nor a document owner's projection to a `30840`. A
+file does change type only by a convert (§6.15, *changed 2026-12-01*: this
+said "no conversion, in either direction"); the type directory does not name
+a topic-to-document mapping yet.
 
 **Shape.** `kind:30842`, addressable. Its tags, in the order the reference
 writer emits them; a reader finds each by name (§6.1):
@@ -3408,6 +3424,135 @@ and by `#a` held no entry; after QA-1's `false` entry the document's topics
 folded to none while the project stayed listed. An entry filed in a team
 QA-2 cannot read was returned to QA-1 by `#o` and not to QA-2. Conformance:
 C31 (§9).
+
+### 6.15 Converting a file into another type
+
+*Added 2026-12-01.* Records
+[a-file-converts-in-place-keeps-every-form-it-has-had-and-can-be-turned-back](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-file-converts-in-place-keeps-every-form-it-has-had-and-can-be-turned-back.md)
+and
+[a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md)
+(both Miky, 2026-12-01).
+
+A file can become another type and keep everything it has: its id, its
+conversation, its short link, what is unread, what points at it and its
+history. Miky asks for a To-do to become an issue; the same link opens the
+issue, and what Katerina said about the To-do is under it. If it was the wrong
+To-do, it is turned back in one step and nothing said in between is lost.
+
+**A file keeps every form it has had, and one is current.** A *form* is a
+first record of one type: a `kind:30851` for an issue, a `kind:30852` with its
+`k` for a named type (§6.1). Each form has its own address (kind, author, id);
+every form of a file holds the file's id. The file's earliest first record is
+its first form, and the one its `form` field names is current; a file whose
+`form` was never set is its first form.
+
+**A convert is one change.** Converting, and turning back, is a `kind:1851`
+like any several-field change (§6.2), so it is one entry in the file's
+history with who signed it, when, and its note (an agent's says who asked,
+§6.2):
+
+```
+kind: 1851
+content: "Miky asked to make it an issue."
+tags: ["a", <the current form's address>] ["O", <id>] ["K", <the current form's type>]
+      ["set", "form", <the target form's address>, <prev>]
+      ["set", <field>, <value>, <prev>] …          the values the target form shows
+      ["h", <the file's team>] ["ts", <ms>] ["stage", "status", <stage>]
+```
+
+- It is taken whole or refused whole. A turn-back is the same change naming an
+  earlier form's address, so a file can go back and forth for ever, by anyone
+  who may edit it, its first author included.
+- The writer maps the values: it sets every value the target form shows
+  (`title` and `status` included), from the type directory's mapping for the
+  pair ([TYPES.md](TYPES.md)), and clears one that no longer applies with an
+  empty value. **Readers never map**: they fold the fields as for any file.
+- **A form the file has not had yet** gets its first record just before the
+  convert: `d` the file's id, `h` the file's team, `k` on a `30852`, and
+  `writers` exactly as the file's first form has it, and nothing else: no
+  `title`, `a`, `ref` or `set`, and empty `content`. It counts for nothing
+  until a `form` change names it. Creating is two writes, as for any file
+  (§6.1), and a first record no `form` change names is ignored by readers.
+
+**What the relay checks**, and only this; it never checks a list of types
+(record
+[a-types-declaration-changes-how-files-are-found-never-what-is-accepted](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-types-declaration-changes-how-files-are-found-never-what-is-accepted.md)):
+
+- A first record whose id a file already holds is accepted only as a new form
+  of that file: the same `h`, the same `writers`, no seeds, a signer who may
+  edit the file (§6.2), and a file not deleted (§6.5). Anything else is refused
+  as "One id, one file" says (§6.1), and a mismatch says `form-mismatch`
+  (§3.3). A channel's id is never a file's.
+- A `form` change is accepted only when its value is the address of a first
+  record of the same id, it follows the current `form` change by `prev`, its
+  signer may edit the file, and the file is not deleted. Two converts at once:
+  the second is refused `conflict: form follows <event id>` (§6.2).
+- **A convert never changes who reads a file or which team it is in**: every
+  form carries the file's `h`, and the file's readers are that team's.
+
+**Each field is one line per file, across its forms.** The relay keeps each
+field's current change by the file's id, whichever form wrote it, and `prev`
+names that change. So a `title` set while the file was a To-do is the change
+the issue's next `title` follows. A change whose `a` is a form that is not
+current is refused `conflict: form follows <event id>`, so a tab that still
+shows the old form reads the file again before it writes.
+
+**Nothing set on a file is removed.** No event is removed by a convert, and no
+field's line is cut. A field only the other form knows (a To-do's `word` and
+`about`, an issue's `assignee`) stays current and unseen, shows in the file's
+history, and is read again when a form that knows it is current. A field both
+forms know is one line: the convert writes its new value, and the old one is
+in the history. A turn-back sets a shared field whose value means nothing in
+the target's vocabulary back to the value it had when that form was last
+current (`status`: an issue's `todo` is no highlight status); one that does
+(`title`) keeps the edits made in between.
+
+**Reading a converted file.**
+
+- **By its id**, a file is all its forms: `#d` across the file kinds, `ids`,
+  `#O` for its changes and comments, `#o` for what points at it. A reader
+  takes the current form from the `form` field and draws that type.
+- **An address of any form names the file.** A change (§6.2), a comment
+  (§6.4), a read marker (§11.6), a link (§7.7), an embed (§13) or a mention
+  whose address is the address of any form of the file holding its id is
+  about that file. NIP-22's `P` on a new comment is the author of the address
+  in its `A`.
+- **`K` says the type the file had when the change was written**, and `#K`
+  finds a change by it. A reader of a type's changes by `#K` keeps only those
+  whose file's current form is that type, as it keeps a highlight only while
+  its `about` is a file it asked about.
+- **Lists show a file under its current form only.** A read by kind, `#k` or
+  `#h`, a list read and its catch-up (§6.13) return a first record only while
+  it is its file's current form; the times read answers an earlier form as it
+  answers a deleted file, so a reader can tell the file has become something
+  else. Reads by `#d`, `ids` and `#O` return every form, for the history.
+- **Who created a file** (§11.8) is the author of its first form, never of a
+  form a convert added.
+- **A `ref` stays taken.** A ref held by a file whose current form is not an
+  issue still counts when the next one is numbered, as a deleted issue's does
+  (§6.5, "Finding a team's deleted files"), so converting it back brings back
+  no duplicate.
+
+**Which converts an app offers** is the app's, from the type directory
+([TYPES.md](TYPES.md)), which names a mapping for each pair it describes; the
+first is a To-do into an issue. Whether any type may become any other freely,
+each type states its own conditions, or a file only grows, and whether who a
+file is on, what it sits under and its short handle become shared names, are
+not decided: they belong to the shaping of "Transforming file types".
+
+**Where it stands (2026-12-01).** No relay accepts a convert yet. Probed on a
+local relay patched to let a new form's first record through, as QA-1: the
+file read back whole by its id (both forms, every change, the comment); its
+old address still opened the To-do form; Ship's issue conversation, read by
+`#A` with the issue's address, found none of the To-do's comments, nor the
+changes written to the To-do; a turn-back and a second convert by the same
+signer were accepted, and the second of two turn-backs on one `prev` was
+refused `conflict: form follows …`; a read of the team's issues and one of its
+highlights each returned the file. And the relay kept each field's line per
+address, not per id (a change as the issue was refused `conflict: status
+follows <the issue form's first record>`). The relay, `@estiva-app/interop`
+and Ship, Peek and Leaf follow this section in the project "A To-do becomes an
+issue"; until they do, no app writes a convert.
 
 ---
 
@@ -4218,7 +4363,8 @@ An origin is a scheme, a host and a port together.
   Among the shapes that count, the most specific reading names the object, and
   every one that reads the same identity adds its kind, whatever its
   specificity and whatever order the manifests came in: the reader resolves
-  the identity under all of those kinds, and one author must hold it (§13.1),
+  the identity under all of those kinds, and one file must hold it (§13.1;
+  the forms of a converted file are one file, whoever wrote each, §6.15),
   so two manifests claiming one word for different kinds turn the link plain
   rather than handing it to either. Two equally specific readings of
   different identities name nothing.
@@ -5122,7 +5268,8 @@ the question — that is a read it did not make.
 
 **A file whose comments move to its id keeps what was read** (*added
 2026-10-30*, §6.4). Its marker is the later of its address key (§11.1's bare
-address) and its `file:<d>` key, wherever this section reads a file's marker,
+address; for a converted file, the key of any of its forms, §6.15) and its
+`file:<d>` key, wherever this section reads a file's marker,
 the absent-marker rule above included: a file with either key has a marker. An app MAY copy the old value under the new key: that records a
 read the person did make, so it is not the marker the paragraph above forbids.
 A new read is written under `file:<d>`. While an app that reads only the
@@ -5215,7 +5362,7 @@ and already carries what the rule needs:
 
 | trigger | the event |
 | --- | --- |
-| created it | `F`'s root event, whose address names `P` as its pubkey. It joins at the earliest `created_at` of the root the reader holds. |
+| created it | `F`'s root event, whose address names `P` as its pubkey. It joins at the earliest `created_at` of the root the reader holds. For a converted file, only its first form's root counts: converting a file makes nobody its creator (§6.15). |
 | took part in its conversation | a message in `F`'s stream (§11.1) authored by `P` |
 | was mentioned in it | a message in `F`'s stream whose content mentions `P` (§13) |
 | was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) and whose `value` is not empty — an assignee, a lead |
@@ -6962,7 +7109,8 @@ rule changed.*
 - **First per value.** A reader takes the first `embed` for a value and ignores
   the rest. When a `part` and an `embed` name the same file, the part wins,
   and a writer MUST NOT write both. A file's address and its id are one value
-  (*added 2026-11-02*, ALO-4): an `embed` by `<d>` and one by the address of
+  (*added 2026-11-02*, ALO-4; the address of any form of a converted file,
+  §6.15): an `embed` by `<d>` and one by the address of
   the same file draw one card, the first, and an edit whose set carries
   `["embed", <either>, "none"]` removes it.
 - **Unknown layout.** A reader draws a layout value it does not know as
