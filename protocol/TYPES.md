@@ -219,23 +219,20 @@ marking, say where a highlight came from.
 Miky). A light task anyone marks or records, about a project, an issue or any
 file: what a project parks for later is a To-do about that project, and it
 moves to another project by changing its `about`, never by copying. Its
-statuses are `proposed` and `rejected` for now (Miky, 2026-12-01); which
-others it gets, and what Later and Not doing mean among them, belong to the
-project that builds Ship's Issues tab. Until that tab lists them, a To-do
-opens by its link only.
+statuses are `proposed` and `rejected` (Miky, 2026-12-01); others may be
+added to this list later.
 
 **A To-do becomes an issue by converting** ([SPEC §6.15](SPEC.md)): the same
 file, with its id, conversation, short link and history, now an
 `osnova.issue`. The convert is one change written by the app or agent that
-converts it, and in our workspace only when a person says so; its note names
-who asked. It sets the issue's values from the To-do's, and readers never map:
+converts it; an agent's note names who asked. It sets the issue's values from the To-do's, and readers never map:
 
 | issue field | set by the convert to |
 | --- | --- |
 | `form` | the issue form's address, `30851:<signer>:<id>` |
 | `title`, `summary` | the To-do's current values |
 | `status` | `todo`, with `["stage", "status", "open"]`: a To-do that becomes an issue is To do, and whether it is in the plan is its milestone |
-| `project` | the project its `about` names, when that is a project, with `["A", <its address>]` as on any move ([SPEC §7.3](SPEC.md)); empty otherwise |
+| `project` | the project its `about` names, when that is a project; when it is an issue, that issue's current project (Miky, 2026-12-01); with `["A", <its address>]` as on any move ([SPEC §7.3](SPEC.md)); empty otherwise |
 | `assignee` | whoever the person asking names, with its `p`; empty when nobody is named |
 | `ref` | its project's `key` and the next number ([SPEC §6.15](SPEC.md): a ref stays taken); empty when it has no project |
 

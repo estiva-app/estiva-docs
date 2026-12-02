@@ -401,7 +401,9 @@ last owner. No new refusal code. Record
     wrong: it writes the file again under a random uuid, and keeps the id it
     knows the file by as a field.
   - `form-mismatch` (`invalid:`): a new form's first record on an id a file
-    holds, with another `h` or `writers` than the file's, or carrying a seed;
+    holds, with another `h` or `writers` than the file's, any tag beyond
+    `d`, `h`, `k` and `writers`, a `created_at` not later than the file's
+    first form's, or a kind read more widely than the file's team (a `30850`);
     or a `form` change whose value is not the address of a first record of
     the same id (§6.15, *added 2026-12-01*). The app writes the form as §6.15
     says; a convert to another team is never possible.
@@ -3485,9 +3487,15 @@ names the new parent twice (§7.3), and the issue is found under its project.
 
 - A first record whose id a file already holds is accepted only as a new form
   of that file: the same `h`, the same `writers`, no seeds, a signer who may
-  edit the file (§6.2), and a file not deleted (§6.5). Anything else is refused
-  as "One id, one file" says (§6.1), and a mismatch says `form-mismatch`
-  (§3.3). A channel's id is never a file's.
+  edit the file (§6.2), and a file not deleted (§6.5). Its tags are exactly
+  `d`, `h`, `k` on a `30852`, and `writers` when the file has it: no
+  `buzz-channel`, `p` or other tag. Its `created_at` is later than the file's
+  first form's, so the first form, and who created the file (§11.8), never
+  change. Its kind is one the relay serves only to the file's team: a `30850`,
+  which every member of the workspace reads (§6.13), is never a form of a file
+  filed in a team, since a convert never changes who reads a file. Anything
+  else is refused as "One id, one file" says (§6.1), and a mismatch says
+  `form-mismatch` (§3.3). A channel's id is never a file's.
 - A `form` change is accepted only when its value is the address of a first
   record of the same id, it follows the current `form` change by `prev`, its
   signer may edit the file, and the file is not deleted. Two converts at once:
