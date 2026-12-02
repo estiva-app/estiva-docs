@@ -406,8 +406,8 @@ last owner. No new refusal code. Record
     first form's, a type the file already has, or a project (`30850`) on
     either side, being read more widely than the file's team;
     or a `form` change whose value is not the address of a first record of
-    the same id (§6.15, *added 2026-12-01*). It is said only to a signer who
-    may edit the file; anyone else is refused as "One id, one file" says, so
+    the same id (§6.15, *added 2026-12-01*). It is said only to a member of
+    the file's team; anyone else is refused as "One id, one file" says, so
     the code tells nothing about a file they cannot read. The app writes the
     form as §6.15 says; a convert to another team is never possible.
 
@@ -3498,8 +3498,9 @@ names the new parent twice (§7.3), and the issue is found under its project.
 [a-types-declaration-changes-how-files-are-found-never-what-is-accepted](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-types-declaration-changes-how-files-are-found-never-what-is-accepted.md)):
 
 - A first record whose id a file already holds is accepted only as a new form
-  of that file: the same `h`, the same `writers`, no seeds, a signer who may
-  edit the file (§6.2), and a file not deleted (§6.5). Its tags are exactly
+  of that file: the same `h`, the same `writers`, no seeds, a signer who is a
+  member of the file's team, and a file not deleted (§6.5). A file filed by an
+  old `buzz-channel` tag alone, with no `h`, takes no new form. Its tags are exactly
   `d`, `h`, `k` on a `30852`, and `writers` when the file has it: no
   `buzz-channel`, `p` or other tag. Its `created_at` is later than the file's
   first form's, so the first form, and who created the file (§11.8), never
@@ -3509,7 +3510,7 @@ names the new parent twice (§7.3), and the issue is found under its project.
   reads a file. **A file has at most one form of each type**: a type it has
   had is converted back to, never written again. Anything
   else is refused as "One id, one file" says (§6.1), and a mismatch says
-  `form-mismatch` (§3.3) to a signer who may edit the file. A channel's id is
+  `form-mismatch` (§3.3) to a member of the file's team. A channel's id is
   never a file's.
 - **A named type into another named type** needs a form by another author:
   a `30852`'s address holds no `k`, so the same author's second `30852` on the
@@ -3517,7 +3518,7 @@ names the new parent twice (§7.3), and the issue is found under its project.
   convert yet.
 - A `form` change is accepted only when its value is the address of a first
   record of the same id, it follows the current `form` change by `prev`, its
-  signer may edit the file, and the file is not deleted. Two converts at once:
+  signer is a member of the file's team, and the file is not deleted. Two converts at once:
   the second is refused `conflict: form follows <event id>` (§6.2).
 - **A convert never changes who reads a file or which team it is in**: every
   form carries the file's `h`, and the file's readers are that team's.
@@ -3581,19 +3582,19 @@ each type states its own conditions, or a file only grows, and whether who a
 file is on, what it sits under and its short handle become shared names, are
 not decided: they belong to the shaping of "Transforming file types".
 
-**Where it stands (2026-12-01).** No relay accepts a convert yet. Probed on a
-local relay patched to let a new form's first record through, as QA-1: the
-file read back whole by its id (both forms, every change, the comment); its
-old address still opened the To-do form; Ship's issue conversation, read by
-`#A` with the issue's address, found none of the To-do's comments, nor the
-changes written to the To-do; a turn-back and a second convert by the same
-signer were accepted, and the second of two turn-backs on one `prev` was
-refused `conflict: form follows …`; a read of the team's issues and one of its
-highlights each returned the file. And the relay kept each field's line per
-address, not per id (a change as the issue was refused `conflict: status
-follows <the issue form's first record>`). The relay, `@estiva-app/interop`
-and Ship, Peek and Leaf follow this section in the project "A To-do becomes an
-issue"; until they do, no app writes a convert.
+**Where it stands (2026-12-02).** The relay accepts a convert and refuses a
+wrong one (buzz#75). Probed on production as QA-1 in a private team QA-2 is not
+in: a To-do converted into an issue, its next change as the issue followed the
+convert, and a change on the old address was refused `conflict: form follows
+…` while a comment on it landed; a turn-back and a second convert were
+accepted, and the second of two turn-backs on one `prev` was refused; a list of
+the team's issues showed the file only while it was an issue, a list of its
+highlights only while it was a To-do, and a read by its id returned both forms,
+every change and both comments. A form in another team, one carrying a title,
+and a project form were refused `form-mismatch`; QA-2's convert and form were
+refused as not a member. `@estiva-app/interop` and Ship, Peek and Leaf follow
+this section in the project "A To-do becomes an issue"; until they do, no app
+writes a convert.
 
 ---
 
