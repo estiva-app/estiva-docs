@@ -403,10 +403,13 @@ last owner. No new refusal code. Record
   - `form-mismatch` (`invalid:`): a new form's first record on an id a file
     holds, with another `h` or `writers` than the file's, any tag beyond
     `d`, `h`, `k` and `writers`, a `created_at` not later than the file's
-    first form's, or a kind read more widely than the file's team (a `30850`);
+    first form's, a type the file already has, or a project (`30850`) on
+    either side, being read more widely than the file's team;
     or a `form` change whose value is not the address of a first record of
-    the same id (§6.15, *added 2026-12-01*). The app writes the form as §6.15
-    says; a convert to another team is never possible.
+    the same id (§6.15, *added 2026-12-01*). It is said only to a signer who
+    may edit the file; anyone else is refused as "One id, one file" says, so
+    the code tells nothing about a file they cannot read. The app writes the
+    form as §6.15 says; a convert to another team is never possible.
 
   A `kind:9000` naming several people is refused with a code only when
   everyone in it is refused for that same code; otherwise it is refused
@@ -1320,7 +1323,11 @@ false whose message starts `conflict:`:
 For a stale `prev` the message names the field and its current change,
 `conflict: <field> follows <event id>`, so an app can read that change by its
 id rather than the whole file again. The relay names the id only to a signer
-who can read the file's home (§6.13); anyone else gets `conflict: <field>`. Any other `conflict:` message, such as a
+who can read the file's home (§6.13); anyone else gets `conflict: <field>`.
+`conflict: form follows <event id>` says the file was converted (§6.15) since
+the app read it: the app reads the file again by its id, draws its current
+form, and writes the change again on that form's address only if the person
+still means it there. Any other `conflict:` message, such as a
 change that does not sort after its `prev`, names no current change: the app
 reads the field again.
 
@@ -3151,7 +3158,8 @@ first records. The answer is an object:
   by a new first record or a new change (a delete, a restore and a move are
   changes), or by the reader's reach. A copy may keep it current by asking only
   what is newer than its last whole answer, less the relay's floor: new files
-  under the parents by `#a`, and changes to the files it holds by `#a` (a
+  under the parents by `#a`, and changes to the files it holds by `#O`, their
+  ids, which finds a change under any form of a converted file (§6.15) (a
   file moved in is not in an answer by `#a`, which picks a file by the parent
   it was first filed under; a reader finds it by `#A` and asks its times by
   `#d`). It folds each field's newest change into its rows, leaves
@@ -3480,6 +3488,10 @@ names the new parent twice (§7.3), and the issue is found under its project.
   `title`, `a`, `ref` or `set`, and empty `content`. It counts for nothing
   until a `form` change names it. Creating is two writes, as for any file
   (§6.1), and a first record no `form` change names is ignored by readers.
+- **A relay that predates converts** refuses the new form's first record as
+  "One id, one file" says. The app then tells the person the file cannot
+  change type there, and never writes the target type under a new id: that
+  would be another file, without the conversation, the link or the history.
 
 **What the relay checks**, and only this; it never checks a list of types
 (record
@@ -3492,10 +3504,17 @@ names the new parent twice (§7.3), and the issue is found under its project.
   `buzz-channel`, `p` or other tag. Its `created_at` is later than the file's
   first form's, so the first form, and who created the file (§11.8), never
   change. Its kind is one the relay serves only to the file's team: a `30850`,
-  which every member of the workspace reads (§6.13), is never a form of a file
-  filed in a team, since a convert never changes who reads a file. Anything
+  which every member of the workspace reads (§6.13), is never a form of a
+  file, and a project takes no other form, since a convert never changes who
+  reads a file. **A file has at most one form of each type**: a type it has
+  had is converted back to, never written again. Anything
   else is refused as "One id, one file" says (§6.1), and a mismatch says
-  `form-mismatch` (§3.3). A channel's id is never a file's.
+  `form-mismatch` (§3.3) to a signer who may edit the file. A channel's id is
+  never a file's.
+- **A named type into another named type** needs a form by another author:
+  a `30852`'s address holds no `k`, so the same author's second `30852` on the
+  id would be the first one written again (§6.1). No app offers such a
+  convert yet.
 - A `form` change is accepted only when its value is the address of a first
   record of the same id, it follows the current `form` change by `prev`, its
   signer may edit the file, and the file is not deleted. Two converts at once:
@@ -3511,7 +3530,10 @@ the file's first form: its first change names that form's first record as
 `prev`, whichever form it is written under; a later form's first record
 starts no line. A change whose `a` is a form that is not
 current is refused `conflict: form follows <event id>`, so a tab that still
-shows the old form reads the file again before it writes.
+shows the old form reads the file again before it writes (§6.2). A
+`member:<P>` or `follow:<P>` change, a comment and a read marker are
+accepted on any form's address: they are about the file, whichever type a
+tab shows, and a comment typed in a stale tab is never lost.
 
 **Nothing set on a file is removed.** No event is removed by a convert, and no
 field's line is cut. A field only the other form knows (a To-do's `word` and
@@ -3539,9 +3561,12 @@ current (`status`: an issue's `todo` is no highlight status); one that does
   its `about` is a file it asked about.
 - **Lists show a file under its current form only.** A read by kind, `#k` or
   `#h`, a list read and its catch-up (§6.13) return a first record only while
-  it is its file's current form; the times read answers an earlier form as it
-  answers a deleted file, so a reader can tell the file has become something
-  else. Reads by `#d`, `ids` and `#O` return every form, for the history.
+  it is its file's current form; search (§6.13) finds a file as its current
+  form only, by the fields it has as a whole, whichever form set them. Reads
+  by `#d`, `ids` and `#O` return every form, for the history. The times read
+  answers every form its filter picks, current or not, as it answers a
+  deleted file: a times answer only grows, and a reader takes which form is
+  current from the `form` field.
 - **Who created a file** (§11.8) is the author of its first form, never of a
   form a convert added.
 - **A `ref` stays taken.** A ref held by a file whose current form is not an
