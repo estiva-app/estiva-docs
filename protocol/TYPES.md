@@ -167,7 +167,7 @@ stays each company's rule (below). A change an agent signs carries its why as it
 | field | tag | value |
 | --- | --- | --- |
 | `title` | — | its name, one line |
-| `word` | — | `decision`, `update`, `insight`, `concern`, `question` or `blocker`. Optional: a highlight with no word, or a word the reader does not know (a company's own), is read as a plain highlight |
+| `word` | — | `decision`, `update`, `insight`, `concern`, `question`, `blocker` or `todo` (*added 2026-12-01*, below). Optional: a highlight with no word, or a word the reader does not know (a company's own), is read as a plain highlight |
 | `status` | — | the company's own status, below. A change carries its `stage` ([SPEC §6.2](SPEC.md)). A highlight with no status change is `proposed`, at stage `proposed` |
 | `about` | `o` | the id of the file it is about (an issue, a project, any file of any app), with `["o", <id>]` beside it; empty when it is just the team's. A reader that finds highlights by `#o` keeps one only while its current `about` is a file it asked about ([SPEC §6.2](SPEC.md)) |
 | `decider` | `p` | the pubkey of who will decide a Question and who decided a Decision, with `["p", <pubkey>]` beside it; one field, so it stays set when a Question becomes a Decision |
@@ -183,14 +183,15 @@ word is not offered the current status, the app that changes the word sets, in
 the same change, the new word's status at the same stage (an `open` Question
 that becomes a Decision is `accepted`); a status at a stage the new word does
 not use goes to that word's standing one (`resolved` → `accepted`, `outdated`
-or `superseded` → `open`, `accepted` → `open` for a Concern). `proposed` and
-`rejected` stay as they are. A company names its own on top in its `osnova.schema`
+or `superseded` → `open`, `accepted` → `open` for a Concern; any status but
+`rejected` → `proposed` for a To-do). `proposed` and `rejected` stay as they
+are. A company names its own on top in its `osnova.schema`
 file. The defaults:
 
 | status | label | stage | offered for |
 | --- | --- | --- | --- |
-| `proposed` | Proposed | `proposed` | every word |
-| `rejected` | Rejected | `dropped` | every word |
+| `proposed` | Proposed | `proposed` | every word, `todo` included |
+| `rejected` | Rejected | `dropped` | every word, `todo` included |
 | `accepted` | Accepted | `accepted` | `decision`, `update`, `insight` |
 | `open` | Open | `accepted` | `concern`, `question`, `blocker` |
 | `superseded` | Superseded | `superseded` | `decision`, `update` |
@@ -212,6 +213,46 @@ at stage `superseded`, and may show "Replaces" on the new one by asking for the
 changes whose `o` is its id. One highlight names one replacement; a split is
 said in the text. A replacement is not a source: sources, specified with
 marking, say where a highlight came from.
+
+**A To-do is a word of a highlight** (*added 2026-12-01*; record
+[a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md),
+Miky). A light task anyone marks or records, about a project, an issue or any
+file: what a project parks for later is a To-do about that project, and it
+moves to another project by changing its `about`, never by copying. Its
+statuses are `proposed` and `rejected` (Miky, 2026-12-01); others may be
+added to this list later.
+
+**A To-do becomes an issue by converting** ([SPEC §6.15](SPEC.md)): the same
+file, with its id, conversation, short link and history, now an
+`osnova.issue`. The convert is one change written by the app or agent that
+converts it; an agent's note names who asked. It sets the issue's values from the To-do's, and readers never map:
+
+| issue field | set by the convert to |
+| --- | --- |
+| `form` | the issue form's address, `30851:<signer>:<id>` |
+| `title`, `summary` | the To-do's current values |
+| `status` | `todo`, with `["stage", "status", "open"]`: a To-do that becomes an issue is To do, and whether it is in the plan is its milestone |
+| `project` | the project its `about` names, when that is a project; when it is an issue, that issue's current project (Miky, 2026-12-01); with `["A", <its address>]` as on any move ([SPEC §7.3](SPEC.md)); empty otherwise |
+| `assignee` | whoever the person asking names, with its `p`; empty when nobody is named |
+| `ref` | its project's `key` and the next number ([SPEC §6.15](SPEC.md): a ref stays taken); empty when it has no project |
+
+Its `description` is one line across both forms, so the issue shows the To-do's
+text as it was. Its `word`, `about` and `decider` stay on the file, unseen
+while it is an issue, and read again if it is turned back.
+
+**Turned back into a To-do**, the change sets `form` to the To-do form's
+address and `status` back to the value it had when the file was last a To-do
+(an issue's statuses are not a highlight's); `title`, `summary` and the text
+keep what was written in between, and the issue's `assignee`, `project` and
+`ref` stay on the file, unseen, until it is an issue again.
+
+**The rules of a highlight hold only while the file is one.** A converted
+file's changes written while it was a highlight still carry `["K",
+"osnova.highlight"]` and its `about`'s `o`, so a reader of a file's highlights
+(below) keeps one only while its current form is `osnova.highlight`
+([SPEC §6.15](SPEC.md)). Likewise "anyone who can read it may delete it" and
+"it goes with its last source unless a person accepted it" apply to a
+highlight, never to the issue it became.
 
 **It is not a NIP-84 highlight.** A `kind:9802` is a fixed quote of a source,
 with no status, team or word that can change; one can later be a highlight's
