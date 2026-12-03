@@ -78,7 +78,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h1>Scope to decide in Ship</h1>
 <p class="sub"><span class="state">Shaped, 2026-12-03</span> · <a href="https://ship.estiva.app/project/scope-to-decide-in-ship-c0ef7a4d-7c21-402d-9d4d-6f6889bdb515">Ship project</a> · Goal: a project's To-dos are listed in Ship's Issues tab, and a person decides each one there: make it an issue, keep it for Later, or mark it Not doing. · Builds on <a href="https://docs.estiva.app/architecture/a-to-do-becomes-an-issue.html">A To-do becomes an issue</a></p>
 
-<p>Nothing new is stored and no new read is made. Ship starts showing the To-dos its Journal read already brings, and writes a person's answer to one. A To-do gains the kept and done states other highlights have. Claude writes To-dos where it wrote Later bullets. Look at Objects first: it is the one place the protocol changes.</p>
+<p>No new kind of thing is stored and no new read is made. Ship starts showing the To-dos its Journal read already brings, and writes a person's answer to one. A To-do gains the kept and done states other highlights have. Claude writes To-dos where it wrote Later bullets. Look at Objects first: it is the one place the protocol changes.</p>
 
 <div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
 
@@ -161,7 +161,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tbody>
 <tr><td>A To-do and its status</td><td>The people of the team it is filed in</td><td>Whoever may edit the file</td><td>The relay</td></tr>
 <tr><td>Making a To-do an issue, or turning it back</td><td>The same people</td><td>Whoever may edit the file; the team and its readers never change</td><td>The relay</td></tr>
-<tr><td>Our rule that only a person answers</td><td>—</td><td>Claude never moves a To-do to Later, Not doing or the issues by itself</td><td>Ship and Claude's CLI. It is our team's rule, not the protocol's: each company sets its own, and every change says who signed it</td></tr>
+<tr><td>Our rule that only a person answers</td><td>—</td><td>Claude never moves a To-do to Later, Not doing or the issues by itself, and a highlight it re-words into a To-do stays Proposed</td><td>Ship and Claude's CLI. It is our team's rule, not the protocol's: each company sets its own, and every change says who signed it</td></tr>
 </tbody>
 </table>
 </div>
@@ -170,12 +170,12 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <ul>
 <li>A To-do is <code>proposed</code> or <code>rejected</code> only; <code>open</code> and <code>resolved</code> exist for concern, question and blocker; a re-sort into a To-do sends any status but rejected to proposed: TYPES <code>osnova.highlight</code> on <code>origin/main</code>, lines 181 to 222.</li>
 <li>Ship's project page has Overview, Issues (Table, Board) and Journal: estiva-ship <code>src/router.ts</code> 132 to 158. No milestone exists in Ship's code.</li>
-<li>The Journal's read already fetches every highlight about the project and its issues and drops To-dos by their word: <code>src/api/useJournal.ts</code>, <code>readJournal</code> and <code>entryOf</code>.</li>
-<li>A To-do opens by its link beside the Journal and is in no list: <code>useTodo</code>, <code>src/pages/ProjectPage.tsx</code> 730.</li>
+<li>The Journal's read already fetches the highlights about the project and its issues, the newest 300, and drops To-dos by their word, so To-dos will share that limit with Decisions and Updates: <code>src/api/useJournal.ts</code>, <code>readJournal</code> and <code>entryOf</code>.</li>
+<li>A To-do opens by its link beside the Journal and is in no list: <code>useTodo</code>, <code>src/pages/ProjectPage.tsx</code> 731.</li>
 <li>Peek's Desk falls back to "Highlight": foundation <code>packages/interop/src/projection.ts</code> 1885, <code>HIGHLIGHT_WORDS</code> has no <code>todo</code>.</li>
 <li>Only Claude's CLI writes a convert today (<code>ship convert</code>); neither Ship nor the shared package has a writer.</li>
-<li>The relay accepts a convert from whoever may edit the file and refuses others: checked on production as QA-1 and QA-2 on 3 Dec ("A To-do becomes an issue", Done when).</li>
-<li>The relay checks no highlight word, status or stage, so a To-do's new statuses need no relay change: buzz <code>origin/nfb-demo-kinds</code>, <code>buzz-core/src/fields.rs</code>. Making a To-do an issue always gives a To do issue, and turning it back restores the To-do's last status: TYPES convert table, SPEC §6.15.</li>
+<li>The relay accepts a convert from whoever may edit the file and refuses others: checked on production as QA-1 and QA-2 ("A To-do becomes an issue", Done when, the relay leg).</li>
+<li>The relay checks no highlight word, status or stage, so a To-do's new statuses need no relay change: buzz <code>origin/nfb-demo-kinds</code>, <code>crates/buzz-core/src/fields.rs</code>. Making a To-do an issue always gives a To do issue, and turning it back restores the To-do's last status: TYPES convert table, SPEC §6.15.</li>
 <li>Not verified: that Ship, Peek and the CLI read the new statuses as the directory says (milestone 3's probe), and that Ship shows "written by" and History as the SPEC says when the person who converts is not the writer (milestone 4's probe).</li>
 </ul>
 

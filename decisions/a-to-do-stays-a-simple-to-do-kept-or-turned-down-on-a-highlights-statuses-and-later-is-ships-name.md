@@ -9,8 +9,8 @@
 > [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md):
 > its "Not decided here: a To-do's statuses" is decided below, and its
 > consequence that our skills keep writing Later lines until the project that
-> carries To-dos between projects. A milestone as a property of an issue stays
-> undecided.
+> carries To-dos between projects no longer holds: they switch in this one.
+> A milestone as a property of an issue stays undecided.
 
 ## Who it affects
 
@@ -44,14 +44,18 @@ ticket, records a To-do and says where it would put it; it never answers one.
   turned-down To-dos. The item itself stays a To-do: kept means it is in the
   backlog with nobody assigned. Another app shows a kept one as a To-do that
   is Open.
-- **Re-wording a highlight into a To-do keeps its meaning**, as for a Concern:
-  a kept, outdated or superseded one becomes a kept To-do.
-- **Making a To-do an issue always gives a To do issue**, whatever the To-do's
-  status, in its own project or another of the same team; turning it back
-  restores the status the To-do last had.
+- *Claude's, following from the first line:* **re-wording a highlight into a
+  To-do keeps its meaning**, as for a Concern: a kept, outdated or superseded
+  one becomes a kept To-do. In our workspace that too is a person's move:
+  Claude re-wording one into a To-do leaves it Proposed.
+- **A To-do made an issue goes to this project or a different one.** As the
+  1 December record and the SPEC already say, it is always a To do issue,
+  whatever the To-do's status, and turning it back restores the status the
+  To-do last had.
 - **An unanswered To-do fades like any Proposed highlight**
   ([an-item-shows-where-it-was-used-and-a-proposed-one-nobody-uses-fades](an-item-shows-where-it-was-used-and-a-proposed-one-nobody-uses-fades.md)):
-  it is never deleted, its link opens it, and anyone can restore it.
+  fading deletes nothing, a faded one still opens from its link, and anyone
+  can restore it.
 - **Where Claude would put a To-do is a sentence in its note.** In our
   workspace only a person answers a To-do.
 - **Our skills record what they park as To-dos from this project on.** Old
@@ -75,15 +79,27 @@ ticket, records a To-do and says where it would put it; it never answers one.
   another accepts", which is a project of its own, never a field only Ship
   reads.
 - **To-dos never fade.** Turned down: fading deletes nothing.
+- **Our skills keep writing Later lines until the project that carries To-dos
+  between projects**, or move the old lines now as well. Turned down: Ship's
+  lists would show a few hand-made To-dos while the real lines stay bullets,
+  and moving the old ones belongs to that later project.
 
 ## Consequences
 
-- TYPES `osnova.highlight` offers Open and Resolved for a To-do and states the
-  re-sort rule in full; SPEC does not change.
+- TYPES `osnova.highlight` offers Open and Resolved for a To-do and says that
+  re-wording a highlight into a To-do keeps it kept; SPEC does not change.
+  Its convert may name a project the person picks; the project the To-do is
+  about stays the default, and the directory's convert table gains that line.
+  A convert never changes the file's team, so for now "a different project"
+  is one of the To-do's own team, which the app offers.
 - A kept To-do outlives the message it was marked on, because a person
-  accepted it.
+  accepted it. A turned-down one does not
+  ([an-item-goes-with-its-last-source-unless-a-person-accepted-it](an-item-goes-with-its-last-source-unless-a-person-accepted-it.md)):
+  once To-dos are marked on messages, one in Not doing goes when its message
+  is deleted. The To-dos Claude records have no source and stay.
 - A chip that reads "Open" on a kept To-do in another app can be taken for
   "nobody has looked". If that confuses people, a status of its own is the
-  next step, and the kept To-dos are saved again.
+  next step, and every kept To-do is moved to the new status.
 - When fading is built, an unanswered To-do nobody reads leaves Scope to
-  decide after the set time.
+  decide after the set time, and Ship must open an archived To-do from its
+  link, which it does not do today.
