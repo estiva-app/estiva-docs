@@ -84,7 +84,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <main>
 
 <h1>A To-do becomes an issue</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-01</span> · Goal: one "convert" turns a file into another type in place, and its first use turns a To-do into an issue: same link, same conversation, same history.</p>
+<p class="sub"><span class="state">As built, 2026-12-03</span> · shaped 2026-12-01 · Goal: one "convert" turns a file into another type in place, and its first use turns a To-do into an issue: same link, same conversation, same history.</p>
 
 <p>Today a file's type is fixed when it is made. After this project a file keeps every form it has had, one of them current, and one signed save changes which. The relay learns the rule, the shared read that every app uses learns to follow it, and Claude gets the two commands that use it. No screen changes. Look at Objects first.</p>
 
@@ -99,14 +99,14 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect class="ok" x="380" y="20" width="150" height="54" rx="8"/><text x="396" y="44" class="h">Leaf</text><text x="396" y="62" class="m">opens the old link</text>
 <g class="f"><rect class="b" x="560" y="20" width="140" height="54" rx="8"/><text x="576" y="44" class="h">Estiva ID</text><text x="576" y="62" class="m">no change</text></g>
 <rect class="ok" x="20" y="110" width="510" height="44" rx="8"/><text x="36" y="130" class="h">The shared read</text><text x="36" y="146" class="m">one file by its id, across every form it has had</text><text x="470" y="136" class="tag">M2</text>
-<rect class="ok" x="200" y="210" width="330" height="64" rx="8"/><text x="216" y="234" class="h">Relay</text><text x="216" y="252" class="m">accepts a convert · same file, same team, may edit</text><text x="216" y="267" class="m">keeps one current form per file</text><text x="490" y="234" class="tag">M1</text>
+<rect class="ok" x="200" y="210" width="330" height="64" rx="8"/><text x="216" y="234" class="h">Relay</text><text x="216" y="252" class="m">accepts a convert · same file, same team, may edit</text><text x="216" y="267" class="m">one form of each type per file, one current</text><text x="490" y="234" class="tag">M1</text>
 <rect class="ok" x="20" y="210" width="150" height="64" rx="8"/><text x="36" y="234" class="h">Agent</text><text x="36" y="252" class="m">records a To-do</text><text x="36" y="267" class="m">converts it</text><text x="134" y="234" class="tag">M3</text>
 <path class="a" d="M95,74 L95,106"/><path class="a" d="M275,74 L275,106"/><path class="a" d="M455,74 L455,106"/>
 <path class="a" d="M365,154 L365,206"/>
 <path class="an" d="M170,242 L196,242"/>
 <g class="f"><rect class="b" x="560" y="210" width="140" height="64" rx="8"/><text x="576" y="234" class="h">Type directory</text><text x="576" y="252" class="m">says how a To-do</text><text x="576" y="267" class="m">reads as an issue</text></g>
 </svg>
-<figcaption>The apps change only through the shared read. The type directory gains the To-do word and one mapping (milestone 1, with the SPEC text). The agent's line into the shared read is left out.</figcaption>
+<figcaption>The apps change only through the shared read. The type directory gains the To-do word and one mapping (milestone 1, with the SPEC text). The agent's line into the shared read is left out. As built, Leaf opens a converted file from its old link but shows no unread for a file's comments, in line with Miky's call of 2 Dec: a file's unread is Peek's and Ship's.</figcaption>
 </figure>
 
 <h2>Objects</h2>
@@ -133,7 +133,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect class="b" x="520" y="56" width="180" height="138" rx="8"/><text x="536" y="78" class="h">Hang on the id</text><text x="536" y="98" class="m">its conversation</text><text x="536" y="116" class="m">its short link</text><text x="536" y="134" class="m">what is unread</text><text x="536" y="152" class="m">what points at it</text><text x="536" y="176" class="tag">M2</text>
 <path class="a" d="M520,124 L484,124"/>
 </svg>
-<figcaption>Milestone 1 makes the relay keep one current form per file and carry a file's properties across its forms. Past changes and comments stay signed with the old type; milestone 2 makes every reader find them by the id.</figcaption>
+<figcaption>Milestone 1 makes the relay keep at most one form of each type per file, one of them current, so turning a file back makes the form it had current again rather than a new one. A project never converts, and nothing becomes a project. The relay carries a file's properties across its forms. Past changes and comments stay signed with the old type; milestone 2 makes every reader find them by the id.</figcaption>
 </figure>
 
 <h2>Flow</h2>
@@ -147,7 +147,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="a" d="M76,128 L234,128"/><text x="88" y="122">"make it an issue"</text>
 <path class="an" d="M238,164 L414,164"/><text x="250" y="158">one convert, naming Miky</text><text x="250" y="180" class="m">writes the issue's values itself</text>
 <rect class="ok" x="330" y="190" width="176" height="44" rx="6"/><text x="340" y="208" class="m">same file? same team?</text><text x="340" y="224" class="m">may the signer edit it?</text><text x="474" y="208" class="tag">M1</text>
-<path class="an" d="M422,262 L632,262"/><text x="436" y="256">the same link opens an issue,</text><text x="436" y="280" class="m">comment under it, unread once</text><text x="660" y="256" class="tag">M2</text>
+<path class="an" d="M422,262 L632,262"/><text x="436" y="256">the same link opens an issue,</text><text x="436" y="280" class="m">comment under it, unread in Ship, Peek</text><text x="660" y="256" class="tag">M2</text>
 </svg>
 <figcaption>The Done when, as one run. Converted back, the same arrows run with the To-do form made current again.</figcaption>
 </figure>
@@ -157,18 +157,21 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tr><th>What</th><th>Who can</th><th>Checked by</th></tr>
 <tr><td>Read the file, before and after</td><td>Its team, unchanged: a convert never changes the team or the readers</td><td>The relay</td></tr>
 <tr class="new"><td>Convert it, or turn it back</td><td>Anyone who may edit it, which is anyone in its team</td><td>The relay (M1)</td></tr>
+<tr class="new"><td>Convert a project, or make a file a project</td><td>Nobody</td><td>The relay (M1)</td></tr>
 <tr class="new"><td>Which types an app offers to convert into</td><td>The app, from the type directory</td><td>The app; the relay never checks a list of types</td></tr>
 <tr class="new"><td>Claude converting</td><td>Only when a person says so; History names that person</td><td>Our process, not the relay</td></tr>
 </table></div>
 
 <h2>Checked</h2>
+<p class="sub">As built, on production, 2 Dec, with two test accounts and Claude.</p>
 <ul>
-<li>A file's type is fixed by its first record, and the relay refuses a second one with the same id and a change that names the wrong type: SPEC §6.1 and §6.2, and the relay's code on its deployed branch, 1 Dec.</li>
-<li>The conversation, the short link, unread state and "about" name a file by its id alone: SPEC, 1 Dec.</li>
-<li>Every app may make an issue: Estiva ID's seed, 1 Dec.</li>
-<li>Apps read through one shared read: the project "Move Ship onto the shared read", Completed.</li>
-<li>Not verified: whether a To-do's comments show under the issue in Ship, which reads an issue's conversation from its project's team. Probed first in milestone 1.</li>
-<li>Not verified: how "Used in" and each app's member lists name a file.</li>
+<li>The relay converts a file in place, turns it back and converts it again; it refuses a convert from someone who may not edit the file, one that names another team, and a second form of a type the file already has; a comment from a tab opened before the convert still lands (estiva-app/buzz#75, its forms in <code>crates/buzz-core/src/forms.rs</code>).</li>
+<li>The public SPEC says how any file converts and turns back, and the type directory makes To-do a word of a highlight and says how its properties read as an issue's (estiva-docs#519, #520).</li>
+<li>The shared read follows a file by its id across its forms: Claude opens a converted To-do by its old address and its short link as the issue, with the convert in its history (estiva-foundation#305, estiva-agent#123).</li>
+<li>Peek, Ship and Leaf open the issue from a link to the To-do, with every comment made on either form; someone who had it unread sees it unread in Ship and Peek, and one open clears it (estiva-foundation#308, #309, peek#749, ship#480, leaf#171).</li>
+<li>Claude records a To-do and converts it only with a person named, and the issue's History says who asked (estiva-agent#124, ship#481).</li>
+<li>Opening Peek, Ship and Leaf on Miky's workspace reads no more than before: the speed kit, HTTP and socket together.</li>
+<li>Not covered yet: Ship's issue Activity lists mentions by the issue's current address, and a few readers that name a file by address (topic lists, a link to a type no app declares) see only its current form. Both are on the project's Later list.</li>
 </ul>
 <p class="sub">The wider question, which converts are allowed between all types, is analysed apart and belongs to "Transforming file types".</p>
 </main>
