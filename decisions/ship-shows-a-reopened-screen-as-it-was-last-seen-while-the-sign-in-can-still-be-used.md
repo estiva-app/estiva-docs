@@ -1,7 +1,8 @@
 # Until the shared copy exists, Ship keeps its own copy on the device and shows a reopened screen as it was last seen while the device holds a sign-in it can use or renew
 
 - Date: 2026-12-03
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in a Claude session (3 December 2026, answer "While renewable"), and by merging estiva-app/estiva-docs#522, which added this record
 - Area: Devices & sessions
 - Supersedes: until-the-shared-copy-ship-keeps-its-own-for-as-long-as-its-sign-in.md
 - Amends: [the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md), on when Ship adopts the shared copy and what a sign-out wipes until then; [a-reopen-asks-what-is-new-first-and-compares-in-full-after.md](a-reopen-asks-what-is-new-first-and-compares-in-full-after.md), on which apps its order covers
@@ -114,4 +115,4 @@ one copy, and a sign-out in any app wipes it for all three.
 For the record: estiva-app/ship#483; Ship issue
 30851:b38fd2687b17bbde2e8079577cba601936acfe1b731d2d2ba7cdef29a063db46:04da864b-b003-4ead-8a44-7a27e36d3cc3.
 Miky's answer was said in a Claude session on 3 December 2026; the record
-stays Proposed until he merges this pull request.
+was Accepted by his merge of estiva-app/estiva-docs#522.
