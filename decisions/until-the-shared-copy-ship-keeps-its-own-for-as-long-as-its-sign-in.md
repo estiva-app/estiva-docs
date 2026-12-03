@@ -1,7 +1,7 @@
 # Until the shared copy exists, Ship keeps its own copy on the device; it lasts as long as the Ship sign-in and catches up in the order Peek's does
 
 - Date: 2026-11-30
-- Status: Accepted
+- Status: Superseded by ship-shows-a-reopened-screen-as-it-was-last-seen-while-the-sign-in-can-still-be-used.md
 - Decided by: Miky, in the session that shaped the project "Ship opens instantly" (2026-11-30), and by merging this record's pull request; the order of the builds is his of 2026-11-16, on the page "On the device and live, redrawn" in the Initiative "Re-architecting Osnova protocol"
 - Area: Devices & sessions
 - Amends: [the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md), on when Ship adopts the shared copy and what a sign-out wipes until then; [a-reopen-asks-what-is-new-first-and-compares-in-full-after.md](a-reopen-asks-what-is-new-first-and-compares-in-full-after.md), on which apps its order covers
