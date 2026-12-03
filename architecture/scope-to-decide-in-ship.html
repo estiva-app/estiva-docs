@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope to decide in Ship</title>
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>Scope to decide in Ship</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-03</span> · <a href="https://ship.estiva.app/project/scope-to-decide-in-ship-c0ef7a4d-7c21-402d-9d4d-6f6889bdb515">Ship project</a> · Goal: a project's To-dos are listed in Ship's Issues tab, and a person decides each one there: make it an issue, keep it for Later, or mark it Not doing. · Builds on <a href="https://docs.estiva.app/architecture/a-to-do-becomes-an-issue.html">A To-do becomes an issue</a></p>
+
+<p>Nothing new is stored and no new read is made. Ship starts showing the To-dos its Journal read already brings, and writes a person's answer to one. A To-do gains the kept and done states other highlights have. Claude writes To-dos where it wrote Later bullets. Look at Objects first: it is the one place the protocol changes.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+<figure>
+<svg viewBox="0 0 720 310" role="img">
+<title>After: Claude records what it parks as To-dos (milestone 2); Ship lists a project's To-dos and writes a person's answer (milestone 4); the shared package knows the word To-do and writes the convert (milestones 3 and 4); the type directory names a To-do's statuses (milestone 3); the relay is unchanged</title>
+<rect class="ok" x="20" y="20" width="176" height="58" rx="8"/><text x="34" y="44" class="h">Claude</text><text x="34" y="62" class="m">parks a To-do, not a bullet</text>
+<rect class="ok" x="210" y="20" width="170" height="58" rx="8"/><text x="224" y="44" class="h">Ship</text><text x="224" y="62" class="m">lists To-dos · writes answers</text>
+<rect class="ok" x="410" y="20" width="140" height="58" rx="8"/><text x="424" y="44" class="h">Peek</text><text x="424" y="62" class="m">Desk says "To-do"</text>
+<g class="f"><rect class="b" x="580" y="20" width="120" height="58" rx="8"/><text x="594" y="44" class="h">Leaf</text><text x="594" y="62" class="m">opens a To-do's link</text></g>
+<rect class="ok" x="210" y="130" width="340" height="54" rx="8"/><text x="224" y="153" class="h">Shared package</text><text x="224" y="171" class="m">knows the word To-do · writes the convert</text>
+<rect class="ok" x="566" y="130" width="140" height="54" rx="8"/><text x="578" y="153" class="h">Type directory</text><text x="578" y="171" class="m">a To-do's statuses</text>
+<rect class="b" x="210" y="236" width="340" height="54" rx="8"/><text x="224" y="259" class="h">Relay</text><text x="224" y="277" class="m">stores the To-do · checks who may edit it</text>
+<path class="an" d="M100,78 L100,263 L206,263"/><text x="110" y="216" class="tag">M2</text>
+<path class="an" d="M295,78 L295,126"/><text x="303" y="108" class="tag">M4</text>
+<path class="a" d="M480,78 L480,126"/><text x="488" y="108" class="tag">M3</text>
+<path class="a" d="M380,184 L380,232"/>
+<text x="562" y="204" class="tag">M3</text>
+<text x="446" y="204" class="tag">M3 · M4</text>
+</svg>
+<figcaption>Three places change what they do; the relay does not. Ship's arrow is green because Ship, for the first time, writes a To-do's status and its convert. The read stays the Journal's own. Milestone 1, the prototype, touches no box here: it is stories in Ship's Storybook.</figcaption>
+</figure>
+
+<h2>Objects</h2>
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 150" role="img">
+<title>Today: a To-do is Proposed or Rejected; only Claude, asked by a person, can make it an issue</title>
+<rect class="b" x="20" y="46" width="170" height="56" rx="8"/><text x="34" y="69" class="h">To-do · Proposed</text><text x="34" y="87" class="m">opens by its link only</text>
+<rect class="b" x="290" y="10" width="170" height="52" rx="8"/><text x="304" y="32" class="h">Rejected</text><text x="304" y="50" class="m">from the CLI</text>
+<rect class="b" x="530" y="84" width="170" height="56" rx="8"/><text x="544" y="107" class="h">Issue · To do</text><text x="544" y="125" class="m">same file, same link</text>
+<path class="a" d="M190,62 L286,40"/>
+<path class="a" d="M190,90 L526,112"/><text x="290" y="92" class="m">convert: Claude signs, when a person says so</text>
+</svg>
+<figcaption>A To-do has nowhere to wait once someone has looked at it.</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 300" role="img">
+<title>After: a Proposed To-do waits under Scope to decide; a person keeps it (Open, shown as Later), turns it down (Rejected, shown as Not doing) or makes it an issue; a kept one can be done (Resolved) or made an issue</title>
+<rect class="b" x="20" y="110" width="170" height="56" rx="8"/><text x="34" y="133" class="h">To-do · Proposed</text><text x="34" y="151" class="m">Scope to decide</text>
+<rect class="ok" x="280" y="24" width="170" height="56" rx="8"/><text x="294" y="47" class="h">Open</text><text x="294" y="65" class="m">Ship says: Later</text>
+<rect class="b" x="280" y="204" width="170" height="56" rx="8"/><text x="294" y="227" class="h">Rejected</text><text x="294" y="245" class="m">Ship says: Not doing</text>
+<rect class="ok" x="530" y="24" width="170" height="56" rx="8"/><text x="544" y="47" class="h">Resolved</text><text x="544" y="65" class="m">simply done, no issue</text>
+<rect class="b" x="530" y="130" width="170" height="56" rx="8"/><text x="544" y="153" class="h">Issue · To do</text><text x="544" y="171" class="m">same file, same link</text>
+<path class="an" d="M190,124 L276,62"/><text x="196" y="80" class="tag">M3</text>
+<path class="a" d="M190,152 L276,222"/>
+<path class="an" d="M450,52 L526,52"/><text x="474" y="44" class="tag">M3</text>
+<path class="an" d="M190,140 L526,156"/><text x="300" y="138" class="tag">M4 · Ship signs as the person</text>
+<path class="an" d="M450,72 L526,138"/></svg>
+<figcaption>Open and Resolved are the statuses a Concern, a Question and a Blocker already have; a To-do joins them, so no new meaning is added. Every arrow can be walked back: a kept or turned-down To-do can be put back, and an issue turned back into its To-do. The item stays a simple To-do: Later and Not doing are the names of Ship's lists, and another app shows a kept one as a To-do that is Open. Claude's pick is a sentence in the To-do's note, not a button.</figcaption>
+</figure>
+
+<h2>Flow</h2>
+<figure>
+<svg viewBox="0 0 720 360" role="img">
+<title>Claude, landing a ticket, records a To-do about the project; the relay checks and stores it as Proposed; Miky opens the project's Issues tab and sees it under Scope to decide; he presses Make it an issue; Ship signs the convert as Miky; the relay checks he may edit and stores it; the line is now an issue in the list and its old link opens the issue</title>
+<rect class="b" x="20" y="14" width="170" height="40" rx="8"/><text x="34" y="39" class="h">Claude · a ticket</text>
+<rect class="b" x="285" y="14" width="150" height="40" rx="8"/><text x="335" y="39" class="h">Relay</text>
+<rect class="b" x="530" y="14" width="170" height="40" rx="8"/><text x="544" y="39" class="h">Ship · Miky</text>
+<line class="life" x1="105" y1="54" x2="105" y2="350"/><line class="life" x1="360" y1="54" x2="360" y2="350"/><line class="life" x1="615" y1="54" x2="615" y2="350"/>
+<path class="an" d="M105,96 L356,96"/><text x="116" y="88">1  parks it as a To-do</text><text x="252" y="88" class="tag">M2</text>
+<rect class="b" x="370" y="108" width="200" height="40" rx="6"/><text x="380" y="126">2  checks Claude may write</text><text x="380" y="142" class="m">here, stores it Proposed</text>
+<path class="a" d="M360,182 L611,182"/><text x="372" y="174">3  arrives with the Journal's read</text>
+<text x="452" y="208">4  under Scope to decide</text><text x="452" y="224" class="tag">M4</text>
+<path class="an" d="M615,258 L364,258"/><text x="372" y="250">5  "Make it an issue", signed as Miky</text>
+<rect class="b" x="150" y="270" width="200" height="40" rx="6"/><text x="160" y="288">6  checks Miky may edit it,</text><text x="160" y="304" class="m">stores the convert</text>
+<text x="452" y="322">7  an issue in the list;</text><text x="452" y="338" class="m">the To-do's link opens it</text>
+</svg>
+<figcaption>From Miky's 3 Dec triage, as it would run. Step 5 is Later or Not doing just as well: then Ship writes a status change, and the line moves to that list. Steps 2 and 6 are the checks the relay makes today; nothing is added to them.</figcaption>
+</figure>
+
+<h2>Access</h2>
+<p>Unchanged. Who can read a To-do and who can change it stay as they are; this project adds no check and removes none.</p>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr><td>A To-do and its status</td><td>The people of the team it is filed in</td><td>Whoever may edit the file</td><td>The relay</td></tr>
+<tr><td>Making a To-do an issue, or turning it back</td><td>The same people</td><td>Whoever may edit the file; the team and its readers never change</td><td>The relay</td></tr>
+<tr><td>Our rule that only a person answers</td><td>—</td><td>Claude never moves a To-do to Later, Not doing or the issues by itself</td><td>Ship and Claude's CLI. It is our team's rule, not the protocol's: each company sets its own, and every change says who signed it</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Checked</h2>
+<ul>
+<li>A To-do is <code>proposed</code> or <code>rejected</code> only; <code>open</code> and <code>resolved</code> exist for concern, question and blocker; a re-sort into a To-do sends any status but rejected to proposed: TYPES <code>osnova.highlight</code> on <code>origin/main</code>, lines 181 to 222.</li>
+<li>Ship's project page has Overview, Issues (Table, Board) and Journal: estiva-ship <code>src/router.ts</code> 132 to 158. No milestone exists in Ship's code.</li>
+<li>The Journal's read already fetches every highlight about the project and its issues and drops To-dos by their word: <code>src/api/useJournal.ts</code>, <code>readJournal</code> and <code>entryOf</code>.</li>
+<li>A To-do opens by its link beside the Journal and is in no list: <code>useTodo</code>, <code>src/pages/ProjectPage.tsx</code> 730.</li>
+<li>Peek's Desk falls back to "Highlight": foundation <code>packages/interop/src/projection.ts</code> 1885, <code>HIGHLIGHT_WORDS</code> has no <code>todo</code>.</li>
+<li>Only Claude's CLI writes a convert today (<code>ship convert</code>); neither Ship nor the shared package has a writer.</li>
+<li>The relay accepts a convert from whoever may edit the file and refuses others: checked on production as QA-1 and QA-2 on 3 Dec ("A To-do becomes an issue", Done when).</li>
+<li>The relay checks no highlight word, status or stage, so a To-do's new statuses need no relay change: buzz <code>origin/nfb-demo-kinds</code>, <code>buzz-core/src/fields.rs</code>. Making a To-do an issue always gives a To do issue, and turning it back restores the To-do's last status: TYPES convert table, SPEC §6.15.</li>
+<li>Not verified: that Ship, Peek and the CLI read the new statuses as the directory says (milestone 3's probe), and that Ship shows "written by" and History as the SPEC says when the person who converts is not the writer (milestone 4's probe).</li>
+</ul>
+
+</main>
+</body>
+</html>
