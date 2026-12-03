@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Scope to decide in Ship](scope-to-decide-in-ship.html)
+  — Shaped, 2026-12-03. Ship's Issues tab lists a project's To-dos and a
+  person decides each: an issue, Later or Not doing; a To-do gains the kept
+  and done statuses other highlights have; Claude parks To-dos, not bullets.
 - [A To-do becomes an issue](a-to-do-becomes-an-issue.html)
   — As built, 2026-12-03. A file changes its type in place and can be turned
   back, keeping its id, link, conversation and unread; Claude turns a To-do

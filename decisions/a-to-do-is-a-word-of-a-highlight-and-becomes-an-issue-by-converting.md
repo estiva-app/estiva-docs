@@ -10,6 +10,12 @@
 > (Proposed): its To-do, "a fourth type", is a seventh word of the one
 > highlight type. Its Highlight not sorted yet stays a trial.
 
+> Superseded in part, 2026-12-03, by
+> [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md):
+> a To-do's statuses are decided there, and our skills record To-dos from the
+> project "Scope to decide in Ship" on. A milestone as a property of an issue
+> stays undecided.
+
 ## Who it affects
 
 Claude finds something worth doing later while building a ticket. It records
