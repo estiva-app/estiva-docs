@@ -1255,6 +1255,9 @@ The bracketed tags and those after `ts` appear only where a rule asks for them:
 - **`p`**, the person a change names, where the relay indexes them (§11.8).
 - **`stage`**, on a change to a staged choice field such as a status: what the
   chosen option means (below).
+- **`e` with the marker `accepts` or `declines`**, last, on a change that
+  answers a suggestion about its file (§6.16, *added 2026-12-04*):
+  `["e", <the suggestion's id>, "", "accepts"]`. The relay does not read it.
 
 That is the order Ship's `buildChange` and `@estiva-app/interop` write.
 
@@ -1824,6 +1827,9 @@ the resolve before it, so who resolved, who reopened and why stay readable.
 | `ts` | as §6.2 |
 
 The note, when there is one, is the `content`.
+
+A `9101` whose `t` is `suggestion` turns a suggestion down and is read by
+§6.16 alone; nothing here applies to it, and a reader of threads ignores it.
 
 - **Who.** Anyone who may write in the message's team may resolve or reopen
   its thread. A reader does not weigh one person's `9101` above another's.
@@ -3595,6 +3601,123 @@ and a project form were refused `form-mismatch`; QA-2's convert and form were
 refused as not a member. `@estiva-app/interop` and Ship, Peek and Leaf follow
 this section in the project "A To-do becomes an issue"; until they do, no app
 writes a convert.
+
+### 6.16 A suggested change
+
+*Added 2026-12-04. Decided 2026-12-04 (Miky): a suggestion is its signer's own
+statement beside the file, an accept is one change that names it, a no is
+signed and kept, and anyone who can change the file may suggest* (why:
+https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-suggestion-is-a-signed-statement-beside-the-item-and-an-accept-is-one-change-that-names-it.md).
+
+A **suggestion** says that a file should change, and why. It is a `kind:1853`
+*about* the file, never a field of it: a file's fields stay what its changes
+set (§6.3), and a reader folds no suggestion into them. One side proposes, such
+as an agent recording a To-do, a loop that thinks an item is outdated or a
+person; a person accepts with one press, and the app they pressed it in writes
+the change, signed as them.
+
+```
+kind: 1853
+content: "This project made the chip, so the fix belongs here."
+tags: ["a", <the file's current form's address>] ["O", <id>] ["K", <its type>]
+      ["h", <the file's team>] ["ts", <ms>]
+      <the answer, below>
+```
+
+- **`a`, `O`, `K`, `h` and `ts` are a change's** (§6.2): the same file, named
+  the same way, in the same team. `O` and `K` MUST be present.
+- **`content` is the reason**, in the signer's own words, plain text as a
+  change's note is. It MUST NOT be empty: a suggestion with no reason is not
+  shown.
+- **The kind is regular**, so every suggestion is stored and none replaces
+  another on the relay.
+
+**The answer is what should become true, never a ready change.** The change a
+person's accept signs cannot be written ahead of time: a convert's `form`
+names the accepting signer's own address, a ref is the next number at that
+moment, and each `prev` is the field's current change then (§6.2, §6.15). So a
+suggestion carries only:
+
+| tag | proposes |
+| --- | --- |
+| `["set", <field>, <value>, <based on>]` | that field at that value. With `["stage", <field>, <stage>]` after the `set`s when the field is staged, and the `p`, `o` or `A` the same change would carry (§6.2) |
+| `["form", <type>, <based on>]` | converting the file into that type (§6.15), by the type's name. The values the new form shows are the writer's to map at accept time (TYPES.md) |
+| `["A", <address>]` | with a `form`: the parent the converted file goes under, by its full address. A parent is always named absolutely, never as "the one it is about now", so a file that moved since is not accepted into a place nobody suggested |
+| `["new", <type>, <title>]` | with a `form`, in place of `A`: a parent that does not exist yet, of that type, with that title. Whoever accepts makes it first, in the file's team, then converts into it |
+
+`<based on>` is the id of the change that field followed when the suggestion
+was written, as a `prev` is (§6.2), or `""` when the field had none; for a
+`form` it is the file's current `form` change, or `""` for a file never
+converted. A suggestion names at least one `set` or one `form`, and at most one
+`form`. TYPES.md lists the answers a type's suggestion may propose; a reader
+shows an answer it does not know as the suggestion's reason alone and offers no
+accept for it.
+
+**Accepting is one change that names the suggestion.** The accepting app works
+out the real change from the answer at that moment (the mapped values, each
+field's `prev`, a new form's first record, a new parent), and the person signs
+it as any change (§6.2). That change carries, after its other tags:
+
+```
+["e", <the suggestion's id>, "", "accepts"]
+```
+
+An `e` with no marker, or another marker, says nothing about a suggestion. When
+accepting takes several writes (a new parent, a new form's first record), the
+marker goes on the one change to the suggested file. The note of that change
+is the accepting person's own; it does not repeat the suggestion's reason.
+
+**A no is signed and kept**, in one of two ways:
+
+- **Another answer.** A change to the file that sets a field the suggestion
+  would set, or converts it, to something else, SHOULD carry
+  `["e", <the suggestion's id>, "", "declines"]`.
+- **Turned down on its own**, when the file itself does not change: a
+  `kind:9101` (§6.4) with `["h", <the file's team>]`,
+  `["e", <the suggestion's id>]`, `["t", "suggestion"]`,
+  `["action", "declined"]` and `ts`; the note, when there is one, is its
+  `content`. A `9101` whose `t` is `suggestion` is no thread's resolution, and
+  one whose `t` is `resolution` says nothing about a suggestion.
+
+**What a suggestion reads as**, the first of these that holds:
+
+| state | when |
+| --- | --- |
+| *withdrawn* | its signer deleted it with a `kind:5` (§6.5). It is not shown |
+| *accepted* | a stored change to the same file (its `O` is the suggestion's) carries the `accepts` marker for it. Accepted by that change's signer, at its time. It stays accepted if the file is later changed again, or converted back |
+| *declined* | a stored change to the same file carries the `declines` marker for it, or a `9101` as above names it, filed in the file's team. Declined by its signer |
+| *replaced* | the same signer wrote a newer suggestion about the same file, in §6.3's order |
+| *lapsed* | a field it would set is no longer at the change it was based on, or the file's `form` is no longer at its `form`'s. A change to any other field, a comment, or an edit to the file's text does not lapse it. So does a suggestion whose `A` names a file that is deleted or archived |
+| *waiting* | otherwise |
+
+Only a *waiting* suggestion is offered for accept. An accept and a decline of
+one suggestion are told apart by this order, not by time: an accepted one stays
+accepted. A marker on a change to another file, and a `9101` filed in another
+team, change nothing. Suggestions on a deleted file are not shown.
+
+**Who.** Anyone who may change the file may suggest a change to it, person or
+agent, and anyone who may change it may decline one. **Who may accept is each
+company's own rule**, as for a highlight's status (TYPES.md): the protocol
+carries who signed the accepting change, and a reader weighs it by that. An
+app MUST NOT write the accepting change without a person's press unless its
+company's rule allows it, and an agent that suggests never accepts its own
+suggestion for a person.
+
+**The relay** takes a `1853` as it takes a change: its signer may write in its
+`h`; the `h` is the file's team; its `a` is the address of the file its `O`
+names and that form is current; its `K` is that file's type; the file exists
+and is not deleted. It refuses with the same reasons (§3.3). It does not read
+the answer, the `based on` ids or the markers: those are the readers'. It
+serves a `1853` only to those it serves the file's changes to.
+
+**Reading.** An app asks for the suggestions on the files it shows with
+`{kinds:[1853], "#O":[<ids>]}`, beside the read that brings those files'
+changes, and reads the markers off the changes it already has. An app that
+does not know the kind shows the file alone.
+
+Checked on production: nothing yet. `@estiva-app/interop` and Osnova's agent
+follow this section in the project "Scope to decide in Ship"; until they do, no
+app writes a suggestion.
 
 ---
 
