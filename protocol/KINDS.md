@@ -41,7 +41,7 @@ nobody held the whole list.
 | `30850` | Project | Addressable. Root event carries immutable facts only. Its `key` (3–6 letters, root seed + `1851` override) prefixes its issues' refs — SPEC §6.1 |
 | `30851` | Issue | Addressable. **Status and assignee are not on it** — see §4. A file converted into an issue (SPEC §6.15, *added 2026-12-01*) has an empty `30851` on its id, the issue form the convert added: `d` and `h` only, its title and ref being changes |
 | `1851` | Change | Regular, append-only. Authored by whoever acts, not by the object's author. `field` `summary` is a file's one-line summary, plain text, on every file kind — SPEC §6.12. `field` `lists:<d>` lists file `<d>` in the file it changes (a topic's list), with `O` = that file's `d` and `o` = `<d>` — SPEC §6.14. On a topic, `field` `order:<d>` (a place key) and `look:<d>` (`row` or `card`) arrange listed file `<d>`, with the same `O` and `o` and with `prev`, which an `order:` change always carries — SPEC §6.14. `field` `member:<P>` (`true`/`false`) is who is on a file, and on a place (a team's chat, a space or a topic) who is in it; `field` `follow:<P>` (`all`, `important` or empty) is `P`'s own level on a place, refused by the relay and ignored by readers unless signed by `P`. Both carry `["p", P]`, place nobody and are never in a `set`; they need no `prev`, except an Add after `P`'s own leave, which names that leave — SPEC §11.8. Every other change to a file names its `prev`, on every file kind, and one without it is refused (`requires-prev`, SPEC §6.13). `field` `deleted` (`true` or empty) deletes and restores a file, by anyone who may write in its team, and touches nothing else (SPEC §6.5). A file's current `description` change is read with its fields by the list read's `"text": true` (NIP-11 `file_list`), and one refused `conflict: <field> follows <id>` is merged by SPEC §13.3's rule, never resent over the current text — SPEC §6.2, §6.13 |
-| `1853` | Suggestion | **Allocated 2026-12-04; not yet accepted by the relay.** Regular, append-only. A statement *about* a file that it should change, and why: named like a change (`a`, `O`, `K`, `h`, `ts`), carrying the answer it proposes (`set`, `form`, `A`, `new`) and the reason as its `content`. Never folded into the file. Written by whoever may change the file, in every app; accepted by a person's own `1851` carrying `["e", <id>, "", "accepts"]`, declined by one carrying `declines` or by a `9101` with `t` = `suggestion` — SPEC §6.16 |
+| `1853` | Suggestion | **Allocated 2026-12-04; accepted by the relay since that day.** Regular, append-only. A statement *about* a file that it should change, and why: named like a change (`a`, `O`, `K`, `h`, `ts`), carrying the answer it proposes (`set`, `form`, `A`, `new`) and the reason as its `content`. Never folded into the file. Written by whoever may change the file, in every app; accepted by a person's own `1851` carrying `["e", <id>, "", "accepts"]`, declined by one carrying `declines` or by a `9101` with `t` = `suggestion` — SPEC §6.16 |
 | `31989` / `31990` | Handler recommendation / information | NIP-89 manifest. Global, not channel-scoped — discovery must work before you are a member of anything |
 
 ### Documents — owned through a manifest; Leaf the first owner
@@ -148,7 +148,7 @@ of the three.
 | Scope | Meaning | Estiva kinds |
 | --- | --- | --- |
 | `UsersWrite` | User-owned global state | `0`, `31989`, `31990` |
-| `MessagesWrite` | A write into a channel | `5`, `7`, `9`, `1111`, `1851`, `30840`, `30842`, `30850`, `30851`, `40003` |
+| `MessagesWrite` | A write into a channel | `5`, `7`, `9`, `1111`, `1851`, `1853`, `30840`, `30842`, `30850`, `30851`, `40003` |
 | `AdminChannels` | Channel administration | `9007` |
 | `AdminUsers` | Membership administration | `9030`, `9031` |
 
@@ -156,9 +156,9 @@ of the three.
 only. A client's `45011` is refused: only the relay writes one. `30852` is
 `MessagesWrite` like the four base kinds.
 
-`1853` will be `MessagesWrite` too, checked as a `1851` is against the file it
-names (SPEC §6.16); until the relay registers it, it is refused as an unknown
-kind and no app holds it in §5.
+`1853` is `MessagesWrite` too, checked as a `1851` is against the file it
+names (SPEC §6.16). Osnova's agent credentials hold it; no app's sign-in does
+yet, so no app writes one.
 
 `MessagesWrite` on `1851` is doing real work: it is what lets one member set a
 field on another member's object, which is the normal case in a tracker.

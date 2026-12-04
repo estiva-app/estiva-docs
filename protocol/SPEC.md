@@ -3744,9 +3744,17 @@ NOT offer an accept, since it cannot tell a waiting suggestion from one a
 person already turned down. An app that does not know the kind shows the file
 alone.
 
-Checked on production: nothing yet. `@estiva-app/interop` and Osnova's agent
-follow this section in the project "Scope to decide in Ship"; until they do, no
-app writes a suggestion.
+Checked on production 2026-12-04, as Claude (an agent), QA-1 and QA-2. Claude
+recorded four To-dos in a team, each with a suggestion, and the relay took all
+four. It refused one whose `a` named a form the file no longer has, one
+carrying an `expiration`, a `kind:5` naming a stored one, and one about a
+deleted file. QA-1 accepted two with a change of their own carrying the
+`accepts` marker (one To-do became an issue, one was turned down) and both then
+read accepted by QA-1; a third, whose To-do QA-1 changed without the marker,
+read no longer offered; the fourth read waiting. In a private team, QA-1 (a
+member) read its suggestion and QA-2 (not one) read none. Written and read
+through `@estiva-app/interop` 0.130.0 and Osnova's agent 0.46.0; no app draws a
+suggestion or offers an accept yet.
 
 ---
 
