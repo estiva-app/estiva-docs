@@ -12,6 +12,11 @@
 > carries To-dos between projects no longer holds: they switch in this one.
 > A milestone as a property of an issue stays undecided.
 
+> Superseded in part, 2026-12-04, by
+> [where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts](where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts.md):
+> where Claude would put a To-do is a suggestion a person accepts, not a
+> sentence in its note.
+
 ## Who it affects
 
 Miky opens a project's Issues tab in Ship and sees the To-dos that came up
