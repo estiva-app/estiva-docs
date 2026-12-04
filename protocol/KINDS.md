@@ -32,7 +32,7 @@ nobody held the whole list.
 | Kind | Name | Notes |
 | --- | --- | --- |
 | `5` | Deletion | NIP-09, for what is not a file: a message, a comment, a reaction. A *request* — relays may decline. Accepted from the author **or** the author's NIP-OA owner, which no client can evaluate. **Refused on a file's first record or change** (`delete-by-field`): a file is deleted by its `deleted` field ([SPEC §6.5](SPEC.md)) |
-| `9101` | **Estiva assertion** | A statement *about* something in the channel rather than a message in it. `resolution` is the first subtype, named by the `t` tag, and `suggestion` the second (it turns a suggestion down, SPEC §6.16). `resolution`: it resolves or reopens a thread, `h` its top-level message's team, and the newest counts (SPEC §6.4, "Resolving a thread"). Estiva-specific |
+| `9101` | **Estiva assertion** | A statement *about* something in the channel rather than a message in it. `resolution` is the first subtype, named by the `t` tag, and `suggestion` the second (with `action` = `declined` it turns a suggestion down, and with `withdrawn` its own signer takes it back, SPEC §6.16). `resolution`: it resolves or reopens a thread, `h` its top-level message's team, and the newest counts (SPEC §6.4, "Resolving a thread"). Estiva-specific |
 
 ### Issue tracking — written by Estiva Ship
 

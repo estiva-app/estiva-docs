@@ -238,9 +238,18 @@ offer one accept. The answers a To-do's suggestion may propose:
 | Keep it | `["set", "status", "open", <based on>]`, `["stage", "status", "accepted"]` | that status. Offered once a To-do's statuses include its kept one (record [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md)) |
 | Turn it down | `["set", "status", "rejected", <based on>]`, `["stage", "status", "dropped"]` | that status |
 
+Each of these also carries a `based` for the field it does not set
+(`["based", "status", <based on>]` beside a `form`, `["based", "form", <based
+on>]` beside a `set`): a To-do's place rests on both, so a To-do answered
+another way no longer offers the suggestion, whichever app wrote the answer. A
+suggestion whose project is not in the To-do's team, or is deleted or
+archived, is not offered for accept.
+
 A person who gives a different answer declines the suggestion in that same
-change. Our own rule is that only a person accepts one, and Osnova's agent
-never does.
+change. Our own rule is that only a person answers one, by accepting it or by
+saying no: Osnova's agent does neither, and takes back only a suggestion of
+its own. A To-do put back among the ones to decide waits with no suggestion
+until someone suggests again.
 
 **A To-do becomes an issue by converting** ([SPEC §6.15](SPEC.md)): the same
 file, with its id, conversation, short link and history, now an

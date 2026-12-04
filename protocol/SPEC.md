@@ -3644,11 +3644,14 @@ suggestion carries only:
 | `["form", <type>, <based on>]` | converting the file into that type (§6.15), by the type's name. The values the new form shows are the writer's to map at accept time (TYPES.md) |
 | `["A", <address>]` | with a `form`: the parent the converted file goes under, by its full address. A parent is always named absolutely, never as "the one it is about now", so a file that moved since is not accepted into a place nobody suggested |
 | `["new", <type>, <title>]` | with a `form`, in place of `A`: a parent that does not exist yet, of that type, with that title. Whoever accepts makes it first, in the file's team, then converts into it |
+| `["based", <field>, <based on>]` | nothing: it names a field the answer rests on without setting it, and the suggestion lapses once that field has changed. A To-do's place rests on its status and its form (TYPES.md), so an answer through the other one retires the suggestion even when the app that wrote it added no marker |
 
 `<based on>` is the id of the change that field followed when the suggestion
-was written, as a `prev` is (§6.2), or `""` when the field had none; for a
+was written, as a `prev` is (§6.2), or `""` when no change had set it; for a
 `form` it is the file's current `form` change, or `""` for a file never
-converted. A suggestion names at least one `set` or one `form`, and at most one
+converted. A reader treats the id of the file's first record the same as
+`""`: a field read names that record for a field no change has set. A
+suggestion names at least one `set` or one `form`, and at most one
 `form`. TYPES.md lists the answers a type's suggestion may propose; a reader
 shows an answer it does not know as the suggestion's reason alone and offers no
 accept for it.
@@ -3662,10 +3665,17 @@ it as any change (§6.2). That change carries, after its other tags:
 ["e", <the suggestion's id>, "", "accepts"]
 ```
 
-An `e` with no marker, or another marker, says nothing about a suggestion. When
-accepting takes several writes (a new parent, a new form's first record), the
-marker goes on the one change to the suggested file. The note of that change
-is the accepting person's own; it does not repeat the suggestion's reason.
+An `e` with no marker, or another marker, says nothing about a suggestion. The
+marker accepts only on a change that makes the suggested change: one that sets
+each suggested field to the suggested value, and sets `form` when a convert
+was suggested. On any other change it says nothing, so no suggestion reads
+accepted while its file never moved. When accepting takes several writes (a
+new parent, a new form's first record), the marker goes on the one change to
+the suggested file. One press that accepts several suggestions naming the same
+new parent (the same type and title) makes that parent once and converts each
+file into it; each change still names its own suggestion. The note of that
+change is the accepting person's own; it does not repeat the suggestion's
+reason.
 
 **A no is signed and kept**, in one of two ways:
 
@@ -3679,16 +3689,27 @@ is the accepting person's own; it does not repeat the suggestion's reason.
   `content`. A `9101` whose `t` is `suggestion` is no thread's resolution, and
   one whose `t` is `resolution` says nothing about a suggestion.
 
+**Its signer takes it back with a signed statement**, never a deletion: a
+`kind:9101` signed by the suggestion's own signer, with
+`["h", <the file's team>]`, `["e", <the suggestion's id>]`,
+`["t", "suggestion"]`, `["action", "withdrawn"]` and `ts`. A suggestion is kept
+for good, as a change is (§6.5): the relay refuses a `kind:5` that names one
+and a `1853` that carries an `expiration`, so the answer a person signed still
+names what was suggested, and why.
+
 **What a suggestion reads as**, the first of these that holds:
 
 | state | when |
 | --- | --- |
-| *withdrawn* | its signer deleted it with a `kind:5` (§6.5). It is not shown |
-| *accepted* | a stored change to the same file (its `O` is the suggestion's) carries the `accepts` marker for it. Accepted by that change's signer, at its time. It stays accepted if the file is later changed again, or converted back |
-| *declined* | a stored change to the same file carries the `declines` marker for it, or a `9101` as above names it, filed in the file's team. Declined by its signer |
-| *replaced* | the same signer wrote a newer suggestion about the same file, in §6.3's order |
-| *lapsed* | a field it would set is no longer at the change it was based on, or the file's `form` is no longer at its `form`'s. A change to any other field, a comment, or an edit to the file's text does not lapse it. So does a suggestion whose `A` names a file that is deleted or archived |
+| *accepted* | a stored change to the same file (its `O` is the suggestion's) carries the `accepts` marker for it and makes the suggested change, as above. Accepted by that change's signer, at its time. It stays accepted if the file is later changed again, or converted back, and if its signer takes the suggestion back |
+| *declined* | a stored change to the same file carries the `declines` marker for it, or a `9101` with `action` = `declined` names it, filed in the file's team. Declined by its signer |
+| *withdrawn* | its own signer's `9101` with `action` = `withdrawn` names it, filed in the file's team. It is not shown |
+| *replaced* | the same signer wrote a newer suggestion about the same file, in §6.3's order. It is not shown |
+| *lapsed* | a field it would set, or one it is `based` on, is no longer at the change it was based on, or the file's `form` is no longer at its `form`'s. A change to any other field, a comment, or an edit to the file's text does not lapse it. So does a suggestion whose `A` names a file that is deleted, archived, or not in the suggested file's team (a convert never changes the team) |
 | *waiting* | otherwise |
+
+An answer counts only from a signer its company lets answer (**Who**, below):
+a marker or a `9101` from anyone else says nothing.
 
 Only a *waiting* suggestion is offered for accept. An accept and a decline of
 one suggestion are told apart by this order, not by time: an accepted one stays
@@ -3696,24 +3717,32 @@ accepted. A marker on a change to another file, and a `9101` filed in another
 team, change nothing. Suggestions on a deleted file are not shown.
 
 **Who.** Anyone who may change the file may suggest a change to it, person or
-agent, and anyone who may change it may decline one. **Who may accept is each
+agent. **Who may answer one, by accepting it or by saying no, is each
 company's own rule**, as for a highlight's status (TYPES.md): the protocol
-carries who signed the accepting change, and a reader weighs it by that. An
-app MUST NOT write the accepting change without a person's press unless its
-company's rule allows it, and an agent that suggests never accepts its own
-suggestion for a person.
+carries who signed the answer, and a reader weighs it by that, so a no from a
+signer the rule does not let answer hides nothing from anyone. An app MUST NOT
+write an answer without a person's press unless its company's rule allows it,
+and an agent that suggests never accepts its own suggestion for a person. Only
+its own signer takes a suggestion back.
 
 **The relay** takes a `1853` as it takes a change: its signer may write in its
 `h`; the `h` is the file's team; its `a` is the address of the file its `O`
 names and that form is current; its `K` is that file's type; the file exists
 and is not deleted. It refuses with the same reasons (§3.3). It does not read
 the answer, the `based on` ids or the markers: those are the readers'. It
-serves a `1853` only to those it serves the file's changes to.
+serves a `1853` only to those it serves the file's changes to, and it keeps
+one for good: a `kind:5` naming a `1853`, and a `1853` with an `expiration`,
+are refused.
 
 **Reading.** An app asks for the suggestions on the files it shows with
 `{kinds:[1853], "#O":[<ids>]}`, beside the read that brings those files'
-changes, and reads the markers off the changes it already has. An app that
-does not know the kind shows the file alone.
+changes, and reads the markers off the changes it already has. It then asks
+for the statements about those suggestions with
+`{kinds:[9101], "#e":[<the suggestions' ids>]}`: the ones turned down on their
+own and the ones taken back. An app that has not made that second read MUST
+NOT offer an accept, since it cannot tell a waiting suggestion from one a
+person already turned down. An app that does not know the kind shows the file
+alone.
 
 Checked on production: nothing yet. `@estiva-app/interop` and Osnova's agent
 follow this section in the project "Scope to decide in Ship"; until they do, no
