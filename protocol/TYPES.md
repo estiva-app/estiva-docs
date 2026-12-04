@@ -222,6 +222,35 @@ moves to another project by changing its `about`, never by copying. Its
 statuses are `proposed` and `rejected` (Miky, 2026-12-01); others may be
 added to this list later.
 
+**Whoever records a To-do may suggest where it goes** (*added 2026-12-04*;
+records
+[where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts](https://github.com/estiva-app/estiva-docs/blob/main/decisions/where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts.md)
+and
+[a-suggestion-is-a-signed-statement-beside-the-item-and-an-accept-is-one-change-that-names-it](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-suggestion-is-a-signed-statement-beside-the-item-and-an-accept-is-one-change-that-names-it.md),
+Miky). It is a suggestion about the To-do ([SPEC §6.16](SPEC.md)), with the
+reason as its `content`, and any app that shows the To-do may show it and
+offer one accept. The answers a To-do's suggestion may propose:
+
+| answer | the suggestion carries | accepting writes |
+| --- | --- | --- |
+| Make it an issue in a project | `["form", "osnova.issue", <based on>]`, `["A", <the project's address>]` | the convert below, into that project, whatever the To-do is about by then. The project is in the To-do's team: a convert never changes the team |
+| Make it the first issue of a new project | `["form", "osnova.issue", <based on>]`, `["new", "osnova.project", <title>]` | a project with that title in the To-do's team, then the convert into it |
+| Keep it | `["set", "status", "open", <based on>]`, `["stage", "status", "accepted"]` | that status. Offered once a To-do's statuses include its kept one (record [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md)) |
+| Turn it down | `["set", "status", "rejected", <based on>]`, `["stage", "status", "dropped"]` | that status |
+
+Each of these also carries a `based` for the field it does not set
+(`["based", "status", <based on>]` beside a `form`, `["based", "form", <based
+on>]` beside a `set`): a To-do's place rests on both, so a To-do answered
+another way no longer offers the suggestion, whichever app wrote the answer. A
+suggestion whose project is not in the To-do's team, or is deleted or
+archived, is not offered for accept.
+
+A person who gives a different answer declines the suggestion in that same
+change. Our own rule is that only a person answers one, by accepting it or by
+saying no: Osnova's agent does neither, and takes back only a suggestion of
+its own. A To-do put back among the ones to decide waits with no suggestion
+until someone suggests again.
+
 **A To-do becomes an issue by converting** ([SPEC §6.15](SPEC.md)): the same
 file, with its id, conversation, short link and history, now an
 `osnova.issue`. The convert is one change written by the app or agent that
