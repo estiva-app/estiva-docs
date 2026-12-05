@@ -184,8 +184,8 @@ the same change, the new word's status at the same stage (an `open` Question
 that becomes a Decision is `accepted`); a status at a stage the new word does
 not use goes to that word's standing one (`resolved` → `accepted`, `outdated`
 or `superseded` → `open`, `accepted` → `open` for a Concern, Question,
-Blocker or To-do, so a kept one stays kept; *changed 2026-12-05*: a To-do went
-back to `proposed`). `proposed` and `rejected` stay as they
+Blocker or To-do, so a kept one stays kept; *changed 2026-12-05*, until then
+a To-do went back to `proposed`). `proposed` and `rejected` stay as they
 are. A company names its own on top in its `osnova.schema`
 file. The defaults:
 
