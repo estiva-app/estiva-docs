@@ -81,7 +81,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <main>
 
 <h1>Ship opens instantly</h1>
-<p class="sub"><span class="state">As built, 2026-12-04</span> · shaped 2026-11-30 ·<a href="https://ship.estiva.app/project/ship-opens-instantly-d6953579-d356-4a9d-9756-ea1e76b1cfa4">Ship project</a> · follows <a href="the-relay-says-what-a-copy-is-missing.html">The relay says what a copy is missing</a> · Goal: a Ship screen you opened before is there at once, current within a couple of seconds, and downloads only what changed.</p>
+<p class="sub"><span class="state">As built, 2026-12-05</span> · shaped 2026-11-30 ·<a href="https://ship.estiva.app/project/ship-opens-instantly-d6953579-d356-4a9d-9756-ea1e76b1cfa4">Ship project</a> · follows <a href="the-relay-says-what-a-copy-is-missing.html">The relay says what a copy is missing</a> · Goal: a Ship screen you opened before is there at once, current within a couple of seconds, and downloads only what changed.</p>
 
 <p>Ship keeps nothing on the device: every new tab and reload reads the whole workspace again, 8.5–19.6 MB as Miky. Peek no longer does this. This project gives Ship the copy Peek has, caught up the same way, and first moves the parts of Peek's reopen that are still Peek's own code into the shared package. Look at the Map first: the change is where the reopen's code lives.</p>
 
@@ -116,14 +116,14 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h3>After, as built</h3>
 <figure>
 <svg viewBox="0 0 720 390" role="img">
-<title>As built: the speed kit measures a reopen of Ship, also with Peek open beside it (milestone 1 and SPD-7). Peek's reopen code moved into the shared package, platform 0.19.2, and Peek uses it from there (milestone 1). Ship keeps its own copy on the device, wiped at sign-out, and a saved picture of each screen; a reopen shows the picture first, then the live screen drawn from the copy (milestone 2). Ship then catches up with the relay through the shared package over the live socket, downloading only what changed; refused, it waits for the relay's next window (milestone 3). The relay is unchanged. Leaf adopts the same parts in its own project.</title>
+<title>As built: the speed kit measures a reopen of Ship, also with Peek open beside it (milestone 1 and SPD-7). Peek's reopen code moved into the shared package, platform 0.20, and Peek uses it from there (milestone 1). Ship keeps its own copy on the device, wiped at sign-out, and a saved picture of each screen; a reopen shows the picture first, then the live screen drawn from the copy (milestone 2). Ship then catches up with the relay through the shared package: it compares over the live socket and asks over HTTP only for what changed; refused, it waits for the relay's next window (milestone 3). The relay is unchanged. Leaf adopts the same parts in its own project.</title>
 <rect class="ok" x="20" y="20" width="200" height="60" rx="8"/><text x="34" y="44" class="h">Peek</text><text x="34" y="62" class="m">uses the shared reopen;</text><text x="34" y="74" class="m">its Desk numbers hold</text><text x="188" y="44" class="tag">M1</text>
 <rect class="ok" x="20" y="96" width="200" height="170" rx="8"/><text x="34" y="120" class="h">Ship</text><text x="188" y="120" class="tag">M2</text>
 <rect class="ok" x="32" y="130" width="176" height="38" rx="6"/><text x="42" y="146">A saved picture of each</text><text x="42" y="161" class="m">screen, shown first</text>
 <rect class="w" x="32" y="174" width="176" height="38" rx="6"/><text x="42" y="190">Every screen draws from</text><text x="42" y="205">the copy, then catches up</text>
 <rect class="w" x="32" y="218" width="176" height="38" rx="6"/><text x="42" y="234">Ship's own copy</text><text x="42" y="249" class="m">wiped at sign-out</text>
 <rect class="ok" x="20" y="282" width="200" height="48" rx="8"/><text x="34" y="304" class="h">Speed kit</text><text x="34" y="320" class="m">Ship's reopen, Peek beside it</text><text x="188" y="304" class="tag">M1</text>
-<rect class="ok" x="270" y="20" width="180" height="230" rx="8"/><text x="284" y="44" class="h">Shared package</text><text x="284" y="60" class="m">platform 0.19.2</text><text x="418" y="44" class="tag">M1</text>
+<rect class="ok" x="270" y="20" width="180" height="230" rx="8"/><text x="284" y="44" class="h">Shared package</text><text x="284" y="60" class="m">platform 0.20</text><text x="418" y="44" class="tag">M1</text>
 <rect class="w" x="282" y="70" width="156" height="26" rx="6"/><text x="292" y="88">The copy on the device</text>
 <rect class="w" x="282" y="102" width="156" height="26" rx="6"/><text x="292" y="120">Comparing in full</text>
 <rect class="ok" x="282" y="134" width="156" height="106" rx="6"/><text x="292" y="154">The reopen, moved</text><text x="292" y="168">from Peek</text><text x="292" y="186" class="m">what is new first;</text><text x="292" y="200" class="m">times of files; file</text><text x="292" y="214" class="m">lists from the copy; the</text><text x="292" y="228" class="m">relay reader and pacer</text>
@@ -135,7 +135,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="an" d="M220,192 L266,192"/><text x="232" y="184" class="tag">M3</text>
 <path class="an" d="M450,94 L506,94"/><text x="452" y="86" class="tag">M3</text>
 <path class="an" d="M506,150 L454,150"/><text x="466" y="142" class="tag">M3</text>
-<text x="240" y="276" class="m">M3: Ship asks only what is new,</text><text x="240" y="290" class="m">then what is gone, over the live</text><text x="240" y="304" class="m">socket. Refused, it waits for the</text><text x="240" y="318" class="m">relay's next window: it never</text><text x="240" y="332" class="m">downloads it all</text>
+<text x="240" y="276" class="m">M3: Ship compares over the live</text><text x="240" y="290" class="m">socket and asks only what is new,</text><text x="240" y="304" class="m">then what is gone. Refused, it</text><text x="240" y="318" class="m">waits for the relay's next window:</text><text x="240" y="332" class="m">it never downloads it all</text>
 <g class="f"><rect class="b" x="510" y="282" width="190" height="48" rx="8"/><text x="524" y="304" class="h">Leaf</text><text x="524" y="320" class="m">adopts the same parts, later</text></g>
 <rect class="w" x="20" y="346" width="680" height="30" rx="6"/><text x="34" y="366">Miky's bar, 1 Dec: drawn within 0.5 s · current within 3 s · no more than 2 MB with nothing new</text>
 </svg>
@@ -160,15 +160,15 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <figcaption>Reads and MB: the speed kit as Miky, 30 Nov, a fresh browser. The wait: Miky's own eight new-tab opens of Topics, 24–30 Nov, from Sentry; a new tab's wait includes signing in, which this project does not change. The other screens cost 8.5–19.6 MB each.</figcaption>
 </figure>
 
-<h3>After</h3>
+<h3>After, as built</h3>
 <figure>
 <svg viewBox="0 0 720 330" role="img">
-<title>After: Topics draws from Ship's copy at once. Ship compares who is in which team first, then asks the relay only what is new since the last visit. Topics is current within a couple of seconds. Afterwards, in the background, it compares the rest and drops what is gone.</title>
+<title>As built: Topics shows as Miky left it at once, from the saved picture, and the live screen drawn from Ship's copy replaces it. Ship compares who is in which team first, then asks the relay only what is new since the last visit. Topics is current within a couple of seconds. Afterwards, in the background, it compares the rest and drops what is gone.</title>
 <rect class="b" x="20" y="14" width="170" height="40" rx="8"/><text x="34" y="39" class="h">Miky · Ship's Topics</text>
 <rect class="ok" x="275" y="14" width="170" height="40" rx="8"/><text x="289" y="39" class="h">Ship's copy</text>
 <rect class="b" x="530" y="14" width="170" height="40" rx="8"/><text x="590" y="39" class="h">Relay</text>
 <line class="life" x1="105" y1="54" x2="105" y2="320"/><line class="life" x1="360" y1="54" x2="360" y2="320"/><line class="life" x1="615" y1="54" x2="615" y2="320"/>
-<path class="an" d="M360,84 L109,84"/><text x="120" y="78">1  Topics as he left it, at once</text><text x="300" y="100" class="tag">M2</text>
+<path class="an" d="M360,84 L109,84"/><text x="120" y="78">1  Topics as he left it, at once, then live from the copy</text><text x="300" y="100" class="tag">M2</text>
 <path class="an" d="M360,128 L611,128"/><text x="372" y="122">2  who is in which team, first</text>
 <path class="an" d="M360,166 L611,166"/><text x="372" y="160">3  "what is new since my last visit?"</text><text x="300" y="184" class="tag">M3</text>
 <path class="an" d="M615,204 L364,204"/><text x="372" y="198">4  only what changed</text>
