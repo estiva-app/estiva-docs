@@ -57,15 +57,28 @@ suggestions shows the item alone, never something wrong.
 - **Accepting is one change, signed by the person, that names the suggestion.**
   The person's app works out the real change at that moment and signs it as
   them; that same change points at the suggestion it accepts. A reader shows
-  the suggestion as accepted by whoever signed that change.
+  the suggestion as accepted by whoever signed that change. Only a change that
+  makes the suggested change accepts it, so nothing reads accepted while the
+  item never moved.
 - **A person can say no, and the no is signed and kept.** A change that gives
   another answer names the suggestion it passed over, and a suggestion can be
   turned down on its own, without changing the item. A suggestion that was
-  accepted or turned down is no longer offered, in any app.
+  accepted or turned down is no longer offered, in any app, also when the item
+  is later put back to be decided again: it waits with no suggestion until
+  someone suggests again.
+- **Who may say no is each company's own rule, as for accepting** (Miky, 4
+  December 2026, at the review of the build). A no hides a suggestion from
+  everyone as surely as an accept does, so an answer from a signer the rule
+  does not let answer says nothing. In our workspace only a person answers;
+  Claude takes back only a suggestion of its own.
 - **A suggestion lapses when what it would change has changed since it was
   made.** A change to something else on the item, such as its wording or a
   comment, does not lapse it. A newer suggestion from the same signer about the
-  same item replaces the older one for readers. Its signer can withdraw it.
+  same item replaces the older one for readers. Its signer can take it back,
+  with a signed statement and never by deleting it (Miky, 4 December 2026):
+  the server refuses to delete a suggestion, as it refuses for a change, so an
+  answered one keeps reading accepted or turned down, with what was suggested
+  and why.
 - **Anyone who can change the item may suggest a change to it**, person or
   agent. The server checks a suggestion as it checks a change (it is in the
   item's team, the item exists) and serves it only to those who can read the
