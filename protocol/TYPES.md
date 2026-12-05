@@ -183,8 +183,9 @@ word is not offered the current status, the app that changes the word sets, in
 the same change, the new word's status at the same stage (an `open` Question
 that becomes a Decision is `accepted`); a status at a stage the new word does
 not use goes to that word's standing one (`resolved` → `accepted`, `outdated`
-or `superseded` → `open`, `accepted` → `open` for a Concern; any status but
-`rejected` → `proposed` for a To-do). `proposed` and `rejected` stay as they
+or `superseded` → `open`, `accepted` → `open` for a Concern, Question,
+Blocker or To-do, so a kept one stays kept; *changed 2026-12-05*: a To-do went
+back to `proposed`). `proposed` and `rejected` stay as they
 are. A company names its own on top in its `osnova.schema`
 file. The defaults:
 
@@ -193,10 +194,10 @@ file. The defaults:
 | `proposed` | Proposed | `proposed` | every word, `todo` included |
 | `rejected` | Rejected | `dropped` | every word, `todo` included |
 | `accepted` | Accepted | `accepted` | `decision`, `update`, `insight` |
-| `open` | Open | `accepted` | `concern`, `question`, `blocker` |
+| `open` | Open | `accepted` | `concern`, `question`, `blocker`, `todo` |
 | `superseded` | Superseded | `superseded` | `decision`, `update` |
 | `outdated` | Outdated | `outdated` | `insight` |
-| `resolved` | Resolved | `done` | `concern`, `question`, `blocker` |
+| `resolved` | Resolved | `done` | `concern`, `question`, `blocker`, `todo` |
 
 Who may accept, reject or close one is each app's, company's or team's own
 rule; a reader weighs a status by who signed the change that set it (record
@@ -218,9 +219,25 @@ marking, say where a highlight came from.
 [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md),
 Miky). A light task anyone marks or records, about a project, an issue or any
 file: what a project parks for later is a To-do about that project, and it
-moves to another project by changing its `about`, never by copying. Its
-statuses are `proposed` and `rejected` (Miky, 2026-12-01); others may be
-added to this list later.
+moves to another project by changing its `about`, never by copying.
+
+**A To-do is kept or turned down on the statuses a Concern has** (*changed
+2026-12-05*; record
+[a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md),
+Miky; until then a To-do was only `proposed` or `rejected`). The item stays a
+To-do whatever its status:
+
+| status | a To-do that is |
+| --- | --- |
+| `proposed` | not answered yet: nobody has said whether to keep it |
+| `open` | kept: in the backlog, with nobody assigned. Not "nobody has looked": that is `proposed` |
+| `rejected` | turned down, and kept in view so the idea is not raised again without a new fact |
+| `resolved` | kept, then simply done, with no issue made for it |
+
+Becoming an issue is a convert (below), never a status. An app may give its
+own name to its list of kept or turned-down To-dos (Ship calls them Later and
+Not doing), but the status, and the label every other app shows, stay the
+type's: elsewhere a kept To-do reads as a To-do that is Open.
 
 **Whoever records a To-do may suggest where it goes** (*added 2026-12-04*;
 records
@@ -235,7 +252,7 @@ offer one accept. The answers a To-do's suggestion may propose:
 | --- | --- | --- |
 | Make it an issue in a project | `["form", "osnova.issue", <based on>]`, `["A", <the project's address>]` | the convert below, into that project, whatever the To-do is about by then. The project is in the To-do's team: a convert never changes the team |
 | Make it the first issue of a new project | `["form", "osnova.issue", <based on>]`, `["new", "osnova.project", <title>]` | a project with that title in the To-do's team, then the convert into it |
-| Keep it | `["set", "status", "open", <based on>]`, `["stage", "status", "accepted"]` | that status. Offered once a To-do's statuses include its kept one (record [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md)) |
+| Keep it | `["set", "status", "open", <based on>]`, `["stage", "status", "accepted"]` | that status |
 | Turn it down | `["set", "status", "rejected", <based on>]`, `["stage", "status", "dropped"]` | that status |
 
 Each of these also carries a `based` for the field it does not set
@@ -270,8 +287,8 @@ text as it was. Its `word`, `about` and `decider` stay on the file, unseen
 while it is an issue, and read again if it is turned back.
 
 **Turned back into a To-do**, the change sets `form` to the To-do form's
-address and `status` back to the value it had when the file was last a To-do
-(an issue's statuses are not a highlight's); `title`, `summary` and the text
+address and `status` back to the value it had when the file was last a To-do,
+with that status's stage (an issue's statuses are not a highlight's); `title`, `summary` and the text
 keep what was written in between, and the issue's `assignee`, `project` and
 `ref` stay on the file, unseen, until it is an issue again.
 
