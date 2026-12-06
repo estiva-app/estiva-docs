@@ -16,6 +16,12 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Ship opens instantly](ship-opens-instantly.html)
+  — As built, 2026-12-06. Ship keeps its own copy on the device and a saved
+  picture of each screen: a reopen shows the picture at once, then the live
+  screen from the copy; the parts of Peek's reopen that were Peek's own code
+  moved to the shared package, and Ship catches up through them. The relay
+  answers the issue-list comparison faster, and a slow one is waited for.
 - [Scope to decide in Ship](scope-to-decide-in-ship.html)
   — Shaped, 2026-12-03. Ship's Issues tab lists a project's To-dos and a
   person decides each: an issue, Later or Not doing; a To-do gains the kept
