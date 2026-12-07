@@ -29,8 +29,8 @@ An issue's assignee is a person. A person may hand an issue assigned to them to
 their own agent. The issue then says both: the person, and their agent under
 them. The person stays the one answerable for it.
 
-Whether the same holds for other files that name who is doing them is decided
-when one needs it.
+Not decided here: whether the same holds for other files that name who is
+doing them.
 
 ## Rejected alternatives
 

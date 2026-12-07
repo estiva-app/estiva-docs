@@ -29,6 +29,12 @@ are lists of people.
   in, with its owner's role. The relay applies that to reading and writing.
   For changing a team (adding someone, marking a space, renaming it) it checks
   the signer's own place on the team's list.
+- Direct messages were left out of that on purpose: an agent did not reach
+  its owner's direct messages, on the reasoning that inheriting somebody's
+  teams is delegation and inheriting their private conversations is not. This
+  record changes that line.
+- A private team's inside is "read and written by the team's members only"
+  ([record](a-private-team-has-a-front-room-and-an-inside-room.md)).
 - An agent could be added to a team as a member in its own right, was listed
   under its own heading, and could be removed from a team while its owner
   stayed in ([the record this one supersedes](removing-an-agent-from-a-folder-keeps-it-out.md)).
@@ -39,8 +45,8 @@ are lists of people.
   ([record](an-agents-profile-says-whose-it-is.md)), and every change it makes
   says who made it and why
   ([record](nothing-an-agent-does-to-memory-is-hidden.md)).
-- "An agent working for you is you, and the same responsibility applies to
-  both"
+- The record on memory already puts it this way, in its own words: "an agent
+  working for you is you, and the same responsibility applies to both"
   ([record](a-loop-reads-only-shared-memory-and-your-own-agent-writes-as-you.md)).
 
 ## Decision
@@ -59,16 +65,17 @@ A person and their own agent are twins.
   its change carries its why. Apps draw what it did with its person's picture
   and a clear mark that it was their agent.
 - **What the agent creates is its person's.** The person owns it.
-- **Running the workspace stays the person's own.** Admitting or removing
-  people, which apps are installed and company-wide settings are not the
-  agent's, as SPEC §6.1 already says of an owner's role.
+- **Running the workspace stays the person's own.** Admitting people to the
+  company or removing them from it, which apps are installed and company-wide
+  settings are not the agent's. SPEC §6.1 already says an agent does not
+  borrow its owner's role for a file only workspace admins write; this extends
+  that to the rest of running the workspace.
 - **An admin's grant still bounds it.** What an agent may sign at all never
   grows by itself.
 - **An agent that belongs to no person stands alone,** such as the relay's
   own. This record is about a person's own agent.
 
-The sign-in Claude can hold as Miky for a day, and the test accounts, are
-Estiva's own development tooling and no part of this rule.
+Estiva's own development tooling is outside this rule.
 
 ## Rejected alternatives
 
@@ -112,5 +119,20 @@ Estiva's own development tooling and no part of this rule.
   access. The person's membership of the files their agent writes
   ([record](an-agents-owner-is-a-member-of-the-files-their-agent-writes.md))
   now follows from this rule.
+- A private team's "members only" now means a member and their own agent
+  ([record](a-private-team-has-a-front-room-and-an-inside-room.md)), and a
+  direct message is read by its two people and each one's own agent.
+- SPEC §3.3 still gives rights through an agent's own place on a team: the
+  person who owns an agent removing it, and an owner-role agent counting as an
+  owner for renaming, deleting and an ownerless team. Those go with the agent's
+  own membership, and the team an agent made is its person's.
+- An agent's own key holding a workspace role does not fit "running the
+  workspace stays the person's own". The record on ownerless teams
+  ([record](a-team-with-no-owner-is-looked-after-by-the-workspaces-admins.md))
+  counts the agent's key among the workspace's admins; the build takes that
+  role away.
+- The opening scenario needs an admin to grant the agent the kinds that add
+  someone to a team and rename it. That grant is an admin's deliberate step,
+  as before.
 - Hard to take back: once agents are off the lists, anything that counted them
   as members has to be rebuilt to bring them back.
