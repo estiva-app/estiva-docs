@@ -54,6 +54,43 @@ it. Its first record is a `kind:30850` ([SPEC §6.1](SPEC.md)).
 | `archived` | — | `true` while it is archived; empty otherwise ([SPEC §6.5](SPEC.md)) |
 | `deleted` | — | `true` while it is deleted; empty otherwise ([SPEC §6.5](SPEC.md)). A deleted project keeps its `key` |
 | `description` | — (`description`, else `content`, on projects written before the issues switch only) | the project's text, a new project's as its first change ([SPEC §6.1, §6.10](SPEC.md)): a block document labelled `estiva-blocks-1`, or unlabelled marker text ([SPEC §13.4](SPEC.md)) |
+| `milestones:<id>` | — | OPTIONAL, one per milestone: `true` while the milestone is on the project's list, `false` once removed. Below |
+| `milestone-name:<id>` | — | the milestone's name |
+| `milestone-note:<id>` | — | a short note on the milestone, plain text by [SPEC §6.12](SPEC.md)'s rules for a summary; written only when there is one |
+| `milestone-order:<id>` | — | the milestone's place, a [SPEC §6.14](SPEC.md) key; written only when it is moved |
+
+**Its milestones** are the plan its issues are grouped by (record
+[a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md),
+Miky, 2026-12-07). A milestone is not a file: it has no first record, page,
+link, conversation or status of its own, and what is said about it is said on
+the project or an issue. "Being built" and "finished" are worked out from its
+issues; nobody sets them.
+
+- **Each milestone is its own fields**, never one list, so two people adding,
+  renaming or moving different milestones at once both keep their change, and
+  each act is one signed change in History. `<id>` is everything after the
+  field's first `:`, compared byte for byte; a reader takes any id that is not
+  empty, and a writer makes one of 12 characters `0-9a-z`. It is not a file's
+  id, so these changes carry no `o` ([SPEC §6.2](SPEC.md)).
+- **Adding one is one change** of several fields ([SPEC §6.2](SPEC.md)): its
+  `milestones:<id>` = `true`, its name, its note when it has one, and its place
+  when it does not go last. Each field's first change follows the project's
+  first record. A rename, a note, a move, a removal and a restore are one
+  change each.
+- **Its order is [SPEC §6.14](SPEC.md)'s**, as for a topic's files: milestones
+  with a place first, by key byte for byte, equal keys by the lower `<id>`;
+  then the rest, oldest listed first by their newest `milestones:<id>` =
+  `true`, equal times by the lower `<id>`. A place older than that listing
+  is ignored, so a milestone removed and listed again comes back last unless
+  the same change places it again, as an Undo does. A move among milestones
+  with no place places those above it in the same change (§6.14, "Writing a
+  place"). A milestone's **number** is its position from 1, so a rename or a
+  move rewrites no issue.
+- **Removing one** is its `milestones:<id>` = `false`, and rewrites no issue:
+  its issues read as having none. Restoring it brings back those not placed
+  elsewhere since.
+- Its changes carry the project's team as `h`, so only readers of that team
+  see its milestones.
 
 **Search** finds a project by the words of its current title, summary, key
 and text, title first, through the list read
@@ -99,6 +136,17 @@ under at most one project, and it can move.
 | `archived` | — | `true` while it is archived; empty otherwise ([SPEC §6.5](SPEC.md)) |
 | `deleted` | — | `true` while it is deleted; empty otherwise ([SPEC §6.5](SPEC.md)). A deleted issue keeps its `ref`. An issue deleted by a `kind:5` before issues were kept in order stays removed |
 | `description` | — (`content`, on issues written before the issues switch only) | the issue's text ([SPEC §6.10](SPEC.md)), as a project's. A new issue's text is its first change, never in its first record ([SPEC §6.1](SPEC.md)) |
+| `milestone` | — | OPTIONAL: the `<id>` of the milestone of its project it is in (above); empty when it is in none |
+
+**Its milestone counts only while its current project lists it**: an issue
+whose `milestone` is not a `milestones:<id>` = `true` of the project its
+`project` names reads as in no milestone. This is an exception to
+[SPEC §6.3](SPEC.md)'s rule that a value a reader does not know is shown: an
+app that does not know milestones may move an issue and leave the old id on
+it, and a removed milestone rewrites no issue. An app that knows them empties
+`milestone` in the same change as a move to another project. An issue in no
+milestone is an ordinary issue; "No milestone" is Ship's name for the group it
+lists such issues in, not a milestone or a status.
 
 **Search** finds an issue by its title and its ref ([SPEC §5.2](SPEC.md))
 until the relay lists `osnova.issue` in NIP-11 `file_search`
@@ -281,6 +329,7 @@ converts it; an agent's note names who asked. It sets the issue's values from th
 | `project` | the project its `about` names, when that is a project; when it is an issue, that issue's current project (Miky, 2026-12-01); with `["A", <its address>]` as on any move ([SPEC §7.3](SPEC.md)); empty otherwise |
 | `assignee` | whoever the person asking names, with its `p`; empty when nobody is named |
 | `ref` | its project's `key` and the next number ([SPEC §6.15](SPEC.md): a ref stays taken); empty when it has no project |
+| `milestone` | empty, when the file has held one: a To-do made an issue lands in no milestone, so a milestone from an earlier time as an issue does not come back |
 
 Its `description` is one line across both forms, so the issue shows the To-do's
 text as it was. Its `word`, `about` and `decider` stay on the file, unseen

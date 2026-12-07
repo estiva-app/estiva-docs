@@ -1509,7 +1509,10 @@ with a `ts` in milliseconds (*added 2026-11-04*, ONE-2).
   member and for a guest who cannot read the company's statuses.
 - A value outside the declared vocabulary MUST be displayed rather than
   swallowed. Another app may have written it, and the manifest's schema is an
-  honour system, not an enforcement point.
+  honour system, not an enforcement point. Two exceptions say so where they
+  are defined: a look that is not `row` or `card` (§6.14), and an issue's
+  `milestone` that its current project does not list, which reads as none
+  ([TYPES.md](TYPES.md), *added 2026-12-07*).
 
 ### 6.4 Conversations
 
@@ -3385,6 +3388,10 @@ file must pass files that have none, theirs (Writing a place, below).
   order. Every app that lists a topic's files MUST keep this order, and one
   that groups them, by kind say, keeps it inside each group. A reader that
   knows neither field shows the files in the order listed.
+- **A project's milestones keep this order too** (*added 2026-12-07*), by
+  their `milestone-order:<id>` and `milestones:<id>` fields, with their own
+  `<id>` where a file's `<d>` stands and no `o` ([TYPES.md](TYPES.md)); equal
+  listing times among milestones with no place go by the lower `<id>`.
 - **The look is a hint.** An app draws it where it shows files as widgets
   (§7.5) and may keep its own rows, as Ship's topic page does. A file with no
   look, or a value other than `row` or `card`, draws its manifest's widget:
