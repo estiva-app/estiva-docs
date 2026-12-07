@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship, Peek and Leaf wait, round 2 — architecture</title>
+<!--
+  Template for a project's architecture page (process/ARCHITECTURE.md).
+  Copy to architecture/<project-slug>.html, then redraw every example below:
+  the drawings here show the visual language, not any real project.
+  Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
+  · .f untouched (faint) · .a arrow · .an new arrow · .aq undecided arrow
+  · .m muted second line · .h bold label · .tag milestone tag.
+-->
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>Ship, Peek and Leaf wait, round 2</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-07</span> · <a href="https://ship.estiva.app/project/ship-peek-and-leaf-wait-round-2-83a6e382-7046-49ac-8eb9-eba7c7f66637">Ship project</a> · Goal: a save in Leaf or Peek, and a page in Ship or Peek, that meets the per-minute limit or a busy server waits and goes through, instead of failing or stopping at an error.</p>
+
+<p>Nothing new is stored and nothing changes on the relay. Each app changes what it does with two answers the relay already gives: "you went too fast, wait N seconds" and "I am busy". Look first at the Flow: it is the one place where a person's work is left unsaved today.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lgone">goes away</span></div>
+
+<h2>Map</h2>
+<figure>
+<svg viewBox="0 0 720 420" role="img">
+<title>Peek, Ship and Leaf each read and write the relay through shared packages. Milestone 1 changes how Peek and Leaf save; milestone 2 how Ship's and Peek's pages load when the relay is busy; milestone 3 the shared refresh timer; milestone 4 the words all three show</title>
+<rect class="ok" x="20" y="20" width="210" height="112" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="62" class="m">chat · keeps a copy</text>
+<text x="36" y="84" class="tag">M1</text><text x="62" y="84" class="m">a send or change waits</text>
+<text x="36" y="102" class="tag">M2</text><text x="62" y="102" class="m">a file page waits</text>
+<text x="36" y="120" class="tag">M4</text><text x="62" y="120" class="m">plain words</text>
+<rect class="ok" x="255" y="20" width="210" height="112" rx="8"/><text x="271" y="44" class="h">Ship</text><text x="271" y="62" class="m">projects · keeps a copy</text>
+<text x="271" y="84" class="tag">M2</text><text x="297" y="84" class="m">team page, link, Initiatives</text>
+<text x="271" y="102" class="tag" style="fill:var(--warn)">M3</text><text x="297" y="102" class="m" style="fill:var(--warn)">timer patches go away</text>
+<text x="271" y="120" class="tag">M4</text><text x="297" y="120" class="m">plain words</text>
+<rect class="ok" x="490" y="20" width="210" height="112" rx="8"/><text x="506" y="44" class="h">Leaf</text><text x="506" y="62" class="m">documents</text>
+<text x="506" y="84" class="tag">M1</text><text x="532" y="84" class="m">a save or comment waits</text>
+<text x="506" y="102" class="tag">M4</text><text x="532" y="102" class="m">plain words</text>
+
+<g transform="translate(0,20)">
+<rect class="w" x="20" y="150" width="680" height="110" rx="10"/><text x="36" y="173" class="h">Shared packages</text>
+<rect class="b" x="36" y="188" width="204" height="56" rx="8"/><text x="50" y="211" class="h">Events and relay calls</text><text x="50" y="230" class="m">protocol · holds a refused save</text>
+<rect class="ok" x="258" y="188" width="204" height="56" rx="8"/><text x="272" y="211" class="h">Refresh timer</text><text x="272" y="230" class="tag">M3</text><text x="298" y="230" class="m">reads as a wait ends</text>
+<rect class="ok" x="480" y="188" width="204" height="56" rx="8"/><text x="494" y="211" class="h">What a refusal says</text><text x="494" y="230" class="tag">M4</text><text x="520" y="230" class="m">same plain words</text>
+
+<path class="an" d="M125,112 L125,146"/>
+<path class="an" d="M360,112 L360,146"/>
+<path class="an" d="M595,112 L595,146"/>
+<path class="a" d="M360,260 L360,306"/><text x="370" y="288" class="m">save, read · the relay may answer "wait N s" or "busy"</text>
+<rect class="b" x="20" y="310" width="680" height="70" rx="8"/><text x="36" y="336" class="h">The relay</text>
+<text x="110" y="336" class="m">unchanged by this project</text>
+<text x="36" y="356" class="m">300 reads and saves a minute per person, one count for both · past it says "wait N seconds"</text>
+<text x="36" y="372" class="m">says "busy" when it cannot answer</text>
+</g>
+</svg>
+<figcaption>Ship's saves already wait (round 1). Milestone 3 does not reach Leaf, which uses its own timers; in Ship it removes three per-page patches (red). A waiting Peek message looks sent, and closing the tab then asks "Leave site?", as in Ship and Leaf. Peek signs its own saves and does not use the shared package's wait, so its wait is built in Peek. Estiva ID and the agent are left out: neither changes.</figcaption>
+</figure>
+
+<h2>Flow: a save past the per-minute limit, in Leaf</h2>
+
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 230" role="img">
+<title>Today: a person saves a Leaf page after many reads in the same minute; the relay says wait; Leaf says Could not save</title>
+<rect class="b" x="20" y="14" width="170" height="40" rx="8"/><text x="34" y="39" class="h">A person · Leaf</text>
+<rect class="b" x="490" y="14" width="150" height="40" rx="8"/><text x="536" y="39" class="h">Relay</text>
+<line class="life" x1="105" y1="54" x2="105" y2="220"/><line class="life" x1="565" y1="54" x2="565" y2="220"/>
+<text x="120" y="84">1  types in a page; Leaf saves it</text>
+<path class="a" d="M105,112 L561,112"/><text x="120" y="106">2  Leaf sends the change</text>
+<path class="a" d="M565,152 L109,152"/><text x="120" y="146">3  "you went too fast, wait N seconds"</text>
+<rect class="bad" x="120" y="170" width="330" height="40" rx="6"/><text x="130" y="195">4  "Could not save. Your text is still here."</text>
+</svg>
+<figcaption>The text stays in the editor, unsaved. In Peek the same answer takes a sent message back out of the thread and puts its text back in the box (a message in a file's conversation is retried up to three times first; a DM, a move, a star or a reaction is not).</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 290" role="img">
+<title>After: the relay says wait; Leaf keeps the change, shows its usual saving state, sends the same change again when the wait is over, and the relay stores it</title>
+<rect class="b" x="20" y="14" width="170" height="40" rx="8"/><text x="34" y="39" class="h">A person · Leaf</text>
+<rect class="b" x="490" y="14" width="150" height="40" rx="8"/><text x="536" y="39" class="h">Relay</text>
+<line class="life" x1="105" y1="54" x2="105" y2="280"/><line class="life" x1="565" y1="54" x2="565" y2="280"/>
+<text x="120" y="84">1  types in a page; Leaf saves it</text>
+<path class="a" d="M105,112 L561,112"/><text x="120" y="106">2  Leaf sends the change</text>
+<path class="a" d="M565,152 L109,152"/><text x="120" y="146">3  "you went too fast, wait N seconds"</text>
+<rect class="ok" x="120" y="166" width="360" height="44" rx="6"/><text x="130" y="184">4  keeps its usual saving state, holds the change</text><text x="130" y="201" class="m">closing the tab asks "Leave site?" · at most about 70 s</text>
+<path class="an" d="M105,240 L561,240"/><text x="120" y="234">5  sends the same change again, in order</text>
+<text x="420" y="268">6  stores it</text>
+</svg>
+<figcaption>The same picture holds for a Leaf comment. In Peek a message, edit, reaction, star or move stays where it was put, looking sent, while it waits. A save still refused after the wait is the only one that gives up, and it then says the new plain sentence (M4). Read in code and forced on a test account in round 1 for Ship; no person has met this in Leaf or Peek.</figcaption>
+</figure>
+
+<h2>Checked</h2>
+<ul>
+<li>Ship's saves wait, with the leave warning: estiva-ship <code>src/api/writeWait.ts</code>, <code>src/api/store.ts</code> on main; on production in round 1 (SHI-69).</li>
+<li>The wait is off unless an app asks for it, and is at most 70 s: estiva-foundation <code>packages/protocol/src/bridge.ts</code>.</li>
+<li>Leaf does not ask for it and says "Could not save. Your text is still here.": leaf <code>src/relay/bridge.ts</code>, <code>src/document/save.ts</code>.</li>
+<li>Peek sends its own saves; a file conversation's messages retry up to three times, other saves once: peek-app <code>src/nostr/bridge.ts</code>, <code>fileConversation.ts</code>.</li>
+<li>One count of 300 a minute for reads and saves; "wait N seconds" past it; "busy" with a 5 s hint: buzz <code>crates/buzz-auth/src/rate_limit.rs</code>, <code>crates/buzz-relay/src/api/bridge.rs</code> on the deployed branch.</li>
+<li>The refresh timer skips its turns during a wait and reads only on the next one: estiva-foundation <code>packages/platform/src/refresh.ts</code>.</li>
+<li>Ship's team page and a handoff link stop at an error when the relay is busy: estiva-ship <code>src/pages/FolderPage.tsx</code>, <code>HandoffPage.tsx</code>.</li>
+<li>Ship's Initiatives says "Couldn't load your initiatives. Reload to try again." and then loads by itself: forced as QA-1 on production, 7 Dec (round 1's kickoff of its topics-screen issue).</li>
+<li>A Peek file page said "the relay said wait": a test account on production, 4 Dec (Sentry PEEK-D).</li>
+<li>Ship shows the relay's own words on a page that never drew: estiva-ship <code>src/App.tsx</code>. Peek says "Could not reach the relay" for a busy server: peek-app <code>src/nostr/relayRead.ts</code>. One cause for both cases in the shared refusal words: estiva-foundation <code>packages/conversation/src/refusals.ts</code>.</li>
+<li>Not verified on production in this shaping: the Peek and Leaf rows were read in code, not reproduced as QA-1. Each issue reproduces its own before it is fixed.</li>
+</ul>
+
+</main>
+</body>
+</html>

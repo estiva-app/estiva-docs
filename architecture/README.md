@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Ship, Peek and Leaf wait, round 2](ship-peek-and-leaf-wait-round-2.html)
+  — Shaped, 2026-12-07. A save in Leaf or Peek past the per-minute limit waits
+  and goes through, and a page that met a busy moment loads by itself; nothing
+  changes on the relay.
 - [Private teams](private-teams.html)
   — Shaped, 2026-12-07. A private team is one team with a front everyone in
   the company reads and an inside only its members read; the relay starts
