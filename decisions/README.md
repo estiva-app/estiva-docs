@@ -130,7 +130,7 @@ heading here.
 - [Every workspace must have a Company team; on a server without one anyway, a topic made outside any team goes to the first team its author lists it in](every-server-has-a-company-team-and-without-one-the-first-team-to-list-a-topic-keeps-it.md) — Accepted, 2026-11-03
 - [A team's last owner may leave it, and a team with no owner is looked after by the Company team's owners](a-teams-last-owner-may-leave-and-the-company-teams-owners-look-after-it.md) — Accepted, 2026-11-04; its part on who looks after a team with no owner superseded by the one below, 2026-11-10
 - [A team with no owner is looked after by the workspace's owners and admins, the same people who may delete a team](a-team-with-no-owner-is-looked-after-by-the-workspaces-admins.md) — Accepted, 2026-11-10
-- [A private team has two rooms: a front the whole company reads and an inside only its members read](a-private-team-has-a-front-room-and-an-inside-room.md) — Proposed, 2026-12-07
+- [A private team has two rooms: a front the whole company reads and an inside only its members read](a-private-team-has-a-front-room-and-an-inside-room.md) — Accepted, 2026-12-07
 
 ## Read state
 

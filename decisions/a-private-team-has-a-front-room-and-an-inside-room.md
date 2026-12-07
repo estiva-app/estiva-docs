@@ -1,7 +1,8 @@
 # A private team has two rooms: a front the whole company reads and an inside only its members read
 
 - Date: 2026-12-07
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in the session shaping "Private teams" (2026-12-07), on the brief "How does a private team's front belong to it?" ([page](briefs/what-a-teams-front-is.html)): B, as recommended
 - Area: Folders
 
 ## Who it affects
@@ -55,7 +56,11 @@ team's files when it turns private.
 
 ## Rejected alternatives
 
-Proposed, so none is rejected yet. The options as the brief puts them:
+Miky described what a person gets ("you create a private team and in Peek you
+get private team chat… You can create additional dedicated topic and you decide
+if it's public facing or not. Same thing with files… it should be clear to
+member what's private and what's public"). B and C give those same screens;
+they differ in the rule a relay follows.
 
 - **A · The front is stored in the Company team and the private team lists
   it.** Nothing new on the relay. The front is then a Company file: anyone in
