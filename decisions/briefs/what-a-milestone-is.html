@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a milestone is</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1f2328;--mute:#5f6670;--line:#c9ccd1;--box:#ffffff;--soft:#f0eee8;--a:#2f6f4f;--abg:#e3f1e8;--w:#9a5b00;--wbg:#fbefd6;--x:#a23b3b;--xbg:#f8e3e3}
+@media (prefers-color-scheme: dark){:root{--bg:#16181b;--ink:#e6e8eb;--mute:#9aa1ab;--line:#3a3f46;--box:#1f2226;--soft:#24282d;--a:#7cc79d;--abg:#1d3327;--w:#e2b25c;--wbg:#3a2e14;--x:#e08c8c;--xbg:#3b2020}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 4px}
+h2{font-size:21px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:24px 0 6px}
+p,li{margin:8px 0}
+.sub{color:var(--mute)}
+.rec{background:var(--abg);border-left:4px solid var(--a);padding:10px 14px;border-radius:6px;margin:14px 0}
+.warn{background:var(--wbg);border-left:4px solid var(--w);padding:10px 14px;border-radius:6px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+svg{width:100%;height:auto;display:block;margin:12px 0}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+svg .m{fill:var(--mute);font-size:12px}
+svg .b{fill:var(--box);stroke:var(--ink);stroke-width:1.2}
+svg .g{fill:var(--abg);stroke:var(--a);stroke-width:1.4}
+svg .d{fill:var(--soft);stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 3}
+svg .l{stroke:var(--ink);stroke-width:1.3;fill:none}
+svg .h{font-weight:600}
+svg .x{fill:var(--x);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">Decision brief · 7 December 2026 · for Miky · shaping "Issues grouped by milestone in Ship"</p>
+<h1>What is a milestone?</h1>
+<p>You chose the two jobs this project does: <b>read the plan</b> (a project's issues grouped by milestone) and <b>place new work</b> (accept a To-do or a filed issue into a milestone; what has none waits in Scope to decide). Both need Ship to know what a milestone is. One call:</p>
+<p><b>Is a milestone text that Ship reads, a property of the project and its issues, or a file of its own?</b></p>
+
+<h2>Today</h2>
+<p>A milestone is text in two places. The project's description has a Milestones section: a heading per milestone, named for what a person can do when it lands, with issue titles under it. Each issue's description has a Milestone section that names the heading. Nothing reads either. Ship's Issues tab is a flat table, or a board by status.</p>
+<p>It has never been decided. The record of 3 December says "a milestone as a property of an issue stays undecided". Your words on it so far: an issue "can be a issue without milestones" (1 Dec), and a To-do is turned into an issue and put "either to milestone of this project or different project" (3 Dec).</p>
+
+<h2>Why this reaches beyond Ship's Issues tab</h2>
+<p>It sets how any app, any agent and an outside company's tracker read "what is the plan of this project, and how far is it?". Claude's kickoff and close-out read it. A tracker an outside company connects must map its own milestones onto it. It is a <b>door that opens one way more easily than the other</b>: a property can later grow into a file without losing anything; a file with its own conversations cannot be folded back into a property without losing them.</p>
+
+<h2>Taken as given in every option</h2>
+<ul>
+<li><b>A milestone belongs to one project</b>, has a name and a place in the order.</li>
+<li><b>An issue with no milestone is an ordinary issue</b>: To do, In progress or Done, as you said on 1 December. "Scope to decide" is Ship's name for where it lists them, as "Later" is Ship's name for a kept To-do. It is not a status.</li>
+<li><b>"Building now" and "finished" are worked out from a milestone's issues.</b> Nobody sets them by hand in A or B.</li>
+</ul>
+<p class="sub">If one of these is wrong, say so; it changes the options.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 640" role="img"><title>What a milestone is: today two pieces of text; A text that Ship reads; B a property of the project and the issue; C a file of its own</title>
+<text x="8" y="18" class="h">Today. Two pieces of text</text>
+<rect x="8" y="28" width="250" height="56" rx="6" class="b"/><text x="20" y="48">Project</text><text x="20" y="66" class="m">description: "2. Claude records…"</text><text x="20" y="79" class="m">  - an issue's title</text>
+<rect x="8" y="92" width="250" height="40" rx="6" class="b"/><text x="20" y="110">Issue</text><text x="20" y="125" class="m">description: "Milestone: 2. Claude…"</text>
+<text x="280" y="50">Each names the other by its title.</text>
+<text x="280" y="68" class="m">People and Claude keep both in step by hand.</text>
+<text x="280" y="86" class="m">Ship reads neither; its list is flat.</text>
+
+<text x="8" y="172" class="h">A. Text that Ship reads (the least)</text>
+<rect x="8" y="182" width="250" height="70" rx="6" class="b"/><text x="20" y="200">Project</text>
+<rect x="18" y="208" width="230" height="36" rx="4" class="g"/><text x="26" y="224">description: 2. Claude records…</text><text x="26" y="238" class="m">  - link to the issue</text>
+<rect x="8" y="260" width="250" height="30" rx="6" class="b"/><text x="20" y="280">Issue</text>
+<text x="280" y="200">The plan is the project's description.</text>
+<text x="280" y="218" class="m">Ship reads its headings and the issue links under</text><text x="280" y="234" class="m">them, and draws the groups. Accepting into a</text><text x="280" y="250" class="m">milestone adds a line to the description.</text>
+<text x="280" y="272" class="x">No other app or agent sees a plan, only prose.</text>
+
+<text x="8" y="330" class="h">B. A property of the project and the issue (recommended)</text>
+<rect x="8" y="340" width="250" height="76" rx="6" class="b"/><text x="20" y="358">Project</text>
+<rect x="18" y="366" width="230" height="42" rx="4" class="g"/><text x="26" y="382">milestones: 1 Prototype</text><text x="26" y="398">2 Claude records… · 3 … · 4 …</text>
+<rect x="8" y="430" width="250" height="52" rx="6" class="b"/><text x="20" y="448">Issue</text>
+<rect x="18" y="454" width="230" height="22" rx="4" class="g"/><text x="26" y="470">milestone: 2</text>
+<path d="M133 416 V430" class="l"/>
+<text x="280" y="358">The project carries its list of milestones:</text><text x="280" y="374">each a name, a place in the order, a short note.</text>
+<text x="280" y="396" class="m">An issue says which one it is in, as it says its</text><text x="280" y="412" class="m">status. Accepting into a milestone sets that.</text>
+<text x="280" y="436" class="m">Any app can group by it. An app that has not</text><text x="280" y="452" class="m">learned it shows the issues flat, never wrong.</text>
+<text x="280" y="474" class="x">A milestone has no page, link or conversation.</text>
+
+<text x="8" y="522" class="h">C. A file of its own</text>
+<rect x="8" y="532" width="250" height="26" rx="6" class="b"/><text x="20" y="550">Project</text>
+<rect x="28" y="566" width="230" height="38" rx="6" class="g"/><text x="38" y="582">Milestone 2: Claude records…</text><text x="38" y="597" class="m">its page, conversation, status, History</text>
+<rect x="8" y="612" width="250" height="24" rx="6" class="b"/><text x="20" y="629">Issue  ·  milestone: that file</text>
+<path d="M18 558 V585 H28" class="l"/>
+<text x="280" y="550">A milestone is a file under the project, like</text><text x="280" y="566">an issue: it opens, links, and is talked in.</text>
+<text x="280" y="588" class="m">Journal entries and To-dos can be about it.</text>
+<text x="280" y="604" class="m">Its outcome, risk and probe are its description.</text>
+<text x="280" y="626" class="x">One more thing in every list, search and picker.</text>
+</svg>
+
+<h2>Options</h2>
+<h3>A. Text that Ship reads (the least)</h3>
+<p><b>What you see:</b> the Issues tab grouped as the description's Milestones section says. Accepting a To-do "into milestone 2" makes it an issue and adds its link under that heading. Renaming a milestone is editing the heading. <b>Outside company:</b> nothing to adopt; the plan is a writing habit of ours that only Ship understands. <b>Locks in:</b> little.</p>
+<p><b>What goes wrong:</b> someone tidying the description deletes a line or rewords a heading, and an issue silently drops out of the plan into Scope to decide. Two people editing the description at once now change the plan. Claude, Peek and any other app still see prose. It is the shape you turned down for Claude's pick on 4 December: something only Ship reads.</p>
+
+<h3>B. A property of the project and the issue</h3>
+<p><b>What you see:</b> the Issues tab grouped by milestone, each bar with its name, how far it is, and "+" for a new issue in it. Accepting into a milestone, moving an issue to another one, renaming or reordering milestones are each one small change, signed by whoever did it and shown in History. An agent asked "where is this project?" reads the milestones and their issues without parsing text. <b>Outside company:</b> a tracker with milestones maps onto it directly; one that has none ignores it. <b>Locks in:</b> a milestone is a way to order a project's issues, not a place.</p>
+<p><b>What goes wrong:</b> you cannot link a milestone from Peek, comment on it, or record a Journal entry about it; those go about the project or an issue. Today's milestone prose (what a person can do, the risk, the probe) must fit a short note, or stay in the description as a second place to keep in step. Moving an issue to another project drops its milestone, so it waits in that project's Scope to decide. Removing a milestone sends its issues back to Scope to decide.</p>
+
+<h3>C. A file of its own</h3>
+<p><b>What you see:</b> a milestone opens like an issue, with its own description (outcome, risk, probe), conversation, History and a status. It can be linked from Peek, listed on an Initiative's page, and a Journal entry or a To-do can be about it. The project's description loses its Milestones section altogether. <b>Outside company:</b> a new type to learn before it can show a plan; an app that has not learned it shows issues pointing at something it cannot name. <b>Locks in:</b> a third level between a project and an issue, in every app.</p>
+<p><b>What goes wrong:</b> our projects are already small. "Scope to decide in Ship" had four milestones for eight issues; a file with its own conversation for one to four issues splits the project's one conversation into five. A status set by hand can say Done while an issue under it is open. Milestones appear in search, ⌘K and every link picker beside the issues. And it invites the question "why is this not just a project?", with a convert between the two to design.</p>
+
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build</th></tr>
+<tr><td>A. Text Ship reads</td><td>None: a convention in prose</td><td>Groups in Ship only; an edit to the description changes the plan</td><td>Nothing to adopt, nothing to read</td><td>None</td><td>Least</td></tr>
+<tr><td><b>B. A property</b></td><td>The project lists its milestones; an issue names one</td><td>Groups in any app that learns it; each move is in History; no page for a milestone</td><td>Maps onto a tracker's milestones; unknown means flat, never wrong</td><td>Low: can grow into C, nothing lost</td><td>Middle</td></tr>
+<tr><td>C. Its own file</td><td>A new type between project and issue</td><td>A milestone opens, links and is talked in; one more thing everywhere</td><td>A type to learn before the plan shows</td><td>High: its conversations have nowhere to go</td><td>Most</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><b>Linear:</b> a milestone is part of its project (a name, a description, a target date) and an issue names one. It has no conversation of its own. Closest to B, and it is what you compared the prototype to on 17 November.</li>
+<li><b>GitHub:</b> a milestone is its own object in a repository, with a page, a description, a due date and open or closed. Closest to C; but it stands in for a project there.</li>
+<li><b>Jira:</b> an epic is an issue that other issues sit under (C, and the source of "is it an issue or a container?"); a version is a property of the project (B).</li>
+<li><b>Notion:</b> a select property on a database. B without an order.</li>
+</ul>
+
+<div class="rec"><b>Recommendation: B.</b> A milestone, as you and Katerina use it, is the order of a project's work and the name of what each step gives a person. It is not a place where work is discussed: the project is, and its Journal. So it belongs with the project as its plan, and on the issue as "which step am I in", readable by every app and agent, each move signed. A leaves the plan as prose that only Ship understands. C adds a level to every app for groups of one to four issues, when the project itself is already the two-week unit. B also keeps the door open: if milestones later need a page or a conversation, each can become a file and the issues keep pointing at the same thing.
+<br><br><b>What would tip it to C:</b> you want to talk inside a milestone, link one from Peek, record Journal entries about one, or set its status or a date by hand.</div>
+
+<h2>What follows once you answer (not asked now)</h2>
+<ul>
+<li>What "no milestone" means in a project that has no milestones at all, such as Feedback &amp; Bugs.</li>
+<li>Whether the description's Milestones section is still written, or Ship's list replaces it.</li>
+<li>The order of issues inside a milestone.</li>
+</ul>
+
+<h2>Checked</h2>
+<ul>
+<li>Ship has no milestone in its code: the Issues tab is a flat table or a board by status, and its only grouping is Scope to decide's To-dos (Ship, main, 7 Dec).</li>
+<li>The public spec and kinds list have no milestone; the type directory's issue has title, status, assignee, project, ref, summary, description. The project template says "Milestones sequence issues; they are not objects" (estiva-docs, main, 7 Dec).</li>
+<li>Claude's command line knows no milestone (estiva-agent, main).</li>
+<li>An issue sits under a project only, and moving it is one change of that field; a topic's list of files is the precedent for a file carrying a list (spec, a file's parent and a file's list).</li>
+<li>"Scope to decide in Ship" had 4 milestones and 8 issues (its description, read 7 Dec).</li>
+<li>The November prototype drew a milestone as a number, an outcome title, a progress ring and "+": no date, no status of its own, no page.</li>
+<li><b>Not verified:</b> that the server accepts a property it has not seen before on an issue and a project without a server change. Its checks name only a few fields today; probed on the QA team before anything is built under B.</li>
+<li><b>Not verified:</b> load cost. Under A and B the milestones arrive with the project and issues Ship already reads; under C one more read per project. Measured when built.</li>
+<li><b>No real moment since 18 November</b> of a filed issue sitting unsorted in a project. Asked of you separately.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="sub">Shaping session, 7 Dec 2026; stage 2b of the scope series after project c0ef7a4d. Records: a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting, a-to-do-stays-a-simple-to-do-… ("a milestone as a property of an issue stays undecided"), every-app-relies-on-an-items-stage-and-core-fields-…, a-suggestion-is-a-signed-statement-beside-the-item-…. A: Ship parses the block description. B: keyed fields on kind 30850 written by kind 1851 changes (as §6.14's <code>lists:</code>), and a <code>milestone</code> field on kind 30851; TYPES osnova.issue and the project's type; a suggestion's answer may name a milestone. C: a new named type under the project, an issue field holding its address; "about" gains a fourth target. SPEC §6.2, §6.3, §6.14, §6.15; TYPES. Prototype ideas: estiva-ship concept/insights-journal-risks, BuildPlan.tsx.</p>
+</main>
+</body>
+</html>
