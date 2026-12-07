@@ -299,6 +299,7 @@ offer one accept. The answers a To-do's suggestion may propose:
 | answer | the suggestion carries | accepting writes |
 | --- | --- | --- |
 | Make it an issue in a project | `["form", "osnova.issue", <based on>]`, `["A", <the project's address>]` | the convert below, into that project, whatever the To-do is about by then. The project is in the To-do's team: a convert never changes the team |
+| Make it an issue in a project's milestone (*added 2026-12-07*) | as the row above, and `["set", "milestone", <the milestone's id>, <based on>]` | the same convert, with its `milestone` = that id |
 | Make it the first issue of a new project | `["form", "osnova.issue", <based on>]`, `["new", "osnova.project", <title>]` | a project with that title in the To-do's team, then the convert into it |
 | Keep it | `["set", "status", "open", <based on>]`, `["stage", "status", "accepted"]` | that status |
 | Turn it down | `["set", "status", "rejected", <based on>]`, `["stage", "status", "dropped"]` | that status |
@@ -309,6 +310,19 @@ on>]` beside a `set`): a To-do's place rests on both, so a To-do answered
 another way no longer offers the suggestion, whichever app wrote the answer. A
 suggestion whose project is not in the To-do's team, or is deleted or
 archived, is not offered for accept.
+
+**A suggestion may name a milestone** (*added 2026-12-07*; record
+[a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md),
+Miky). Its `set` of `milestone` goes only beside a `form` and an `A`: never
+with `new`, since a new project has no milestones yet, and never alone. Its
+`based on` is the To-do's current `milestone` change, or `""` when it has never
+held one (a To-do that was an issue once keeps the field). Its writer names a
+milestone the project lists when it writes it; the id means something only in
+that project. **It lapses while the project its `A` names has no
+`milestones:<id>` = `true` for it** ([SPEC §6.16](SPEC.md)): a removed
+milestone takes away its accept, and restoring the milestone brings it back.
+Accepting it is the convert with that `milestone`, so a reader that knows only
+the row above offers no accept for it.
 
 A person who gives a different answer declines the suggestion in that same
 change. Our own rule is that only a person answers one, by accepting it or by
