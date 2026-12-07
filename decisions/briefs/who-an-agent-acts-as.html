@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who an agent acts as</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--muted:#5f5d57;--box:#ffffff;--line:#c9c5bb;--accent:#2f6fdb;--good:#2e8b57;--bad:#c0392b;--soft:#eef2fb;}
+@media (prefers-color-scheme: dark){:root{--bg:#18181a;--ink:#ecebe7;--muted:#a6a39b;--box:#232327;--line:#4a4944;--accent:#7aa7ff;--good:#5fc48a;--bad:#ff7b6b;--soft:#22293a;}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;margin:.2em 0 .6em}
+h2{font-size:1.1rem;margin:2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+h3{font-size:1rem;margin:1.6em 0 .3em}
+.muted{color:var(--muted);font-size:.92rem}
+.q{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:6px;font-size:1.05rem}
+.rec{border-left:4px solid var(--good);padding:10px 14px;background:var(--box);border-radius:6px}
+svg{width:100%;height:auto;display:block;margin:10px 0}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .m{fill:var(--muted);font-size:12px}
+svg .b{font-weight:600}
+svg .bx{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+svg .hl{fill:var(--soft);stroke:var(--accent);stroke-width:2}
+svg .ar{stroke:var(--ink);stroke-width:1.5;fill:none;marker-end:url(#a)}
+svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .no{stroke:var(--bad);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+svg .red{fill:var(--bad);font-size:12px}
+svg .grn{fill:var(--good);font-size:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:600px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Who an agent acts as</h1>
+
+<p class="q"><strong>The question:</strong> when your own Claude does something in a team that only you may do there (add Katerina, mark a space, rename the team), does it act <strong>with you, as your twin</strong>, or <strong>beside you, as one more member</strong> the team has to add?</p>
+
+<p class="muted">Asked of Miky in the shaping session of 7 December 2026. His answers are under “Answered”.</p>
+
+<h2>Today</h2>
+<p>Everything Claude writes is signed by Claude and reads “Claude (steered by Miky)”. On 27 Oct Miky decided that an agent reaches every place its owner is in, with its owner's role. The relay built that for reading and writing. For changing a team it still looks for Claude's own name on the team's list. So on 9 Nov, setting up the roster of Estiva HQ, Claude could not mark a space there or add anyone to it, and Miky did it by hand.</p>
+<p>An agent can also be added to a team as a member in its own right, and removed from one while its owner stays in. An issue Claude works on is assigned to Claude.</p>
+
+<svg viewBox="0 0 720 110" role="img"><title>Today: the relay asks two different questions about one agent</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect class="bx" x="10" y="20" width="150" height="64" rx="8"/><text class="b" x="20" y="44">Claude</text><text class="m" x="20" y="64">signs as itself</text>
+<rect class="bx" x="200" y="20" width="230" height="64" rx="8"/><text x="212" y="42">read or write: is Miky in?</text><text class="red" x="212" y="60">change the team: is Claude</text><text class="red" x="212" y="76">itself on the list? No.</text>
+<rect class="bx" x="470" y="20" width="240" height="64" rx="8"/><text x="482" y="44">Team's list: Miky, Katerina</text><text class="m" x="482" y="64">and Claude, only if someone adds it</text>
+<path class="ar" d="M160 52H195"/><path class="ar" d="M430 52H465"/>
+</svg>
+
+<h2>Why it reaches beyond us</h2>
+<p>This sets what “my agent” means for every company on the protocol: <strong>one rule or two</strong> for what a person's agent may do, <strong>whose name is on the record</strong> when an agent changes who is in a team, and whether a member list is a list of people. Accepted records already lean on the answer: nothing an agent does is hidden, an agent's change says who made it and why, and what your agent writes is yours to answer for.</p>
+<p><strong>Door:</strong> two-way for the rule. Changes an agent signed stay true history under the agent's name, and the rule can be narrowed later. One part is hard to take back: once agents stop being listed as members, anything that counted them as members has to be rebuilt to bring them back.</p>
+
+<h2>Options</h2>
+
+<h3>A · Twins: your agent is with you wherever you are <span class="muted">(chosen)</span></h3>
+<p>Your Claude is never on a list beside you. Where you are, it is: every team, a private team's inside, every file, your direct messages. What you may do there, it may do, and what it signs says it was your Claude. Apps draw it as you, with a clear agent mark. Nobody adds it and nobody removes it; it leaves a place when you do. Running the workspace stays your own.</p>
+<svg viewBox="0 0 720 250" role="img"><title>Option A: the agent sits under its person and goes where the person goes</title>
+<rect class="hl" x="10" y="30" width="200" height="110" rx="10"/><text class="b" x="24" y="56">Miky</text><path class="ln" d="M34 66V96H52"/><rect class="bx" x="56" y="80" width="140" height="34" rx="8"/><text x="68" y="102">his Claude</text><text class="m" x="24" y="132">one place in every list</text>
+<rect class="bx" x="300" y="14" width="410" height="42" rx="8"/><text x="312" y="40">Teams, and a private team's inside</text>
+<rect class="bx" x="300" y="64" width="410" height="42" rx="8"/><text x="312" y="90">Files: projects, issues, pages, topics</text>
+<rect class="bx" x="300" y="114" width="410" height="42" rx="8"/><text x="312" y="140">Direct messages</text>
+<path class="ar" d="M210 70H250V35H295"/><path class="ar" d="M210 85H295"/><path class="ar" d="M210 100H250V135H295"/>
+<text class="grn" x="300" y="176">Miky may do it here, so his Claude may. Signed “Claude, for Miky”.</text>
+<rect class="bx" x="300" y="196" width="410" height="42" rx="8"/><text x="312" y="222">Running the workspace: people, apps, company settings</text>
+<path class="no" d="M110 140V217H295"/><text class="red" x="124" y="236">Miky's own hand only</text>
+</svg>
+<ul>
+<li><strong>Miky and Katerina see:</strong> “set up the roster for the new team” just happens in the session. The team's history shows Miky's picture with the agent mark: his Claude added Katerina, and why. A team's member list shows people. An issue reads “Miky, with Claude on it”, as Linear draws a person and the agent they handed an issue to.</li>
+<li><strong>Outside company:</strong> one rule to learn (“a person's agent stands where the person stands, and signs its own name”) and one check the relay already makes for reading and writing.</li>
+<li><strong>Could go wrong:</strong> text Claude reads could talk it into adding someone to a team you own. The change is signed, shown and undoable, an admin still lists what an agent may sign at all, and you can cut your Claude off at once. Katerina cannot write to you anywhere your Claude cannot read. A team that wants no agents inside has no way to say so.</li>
+</ul>
+
+<h3>B · Beside you: Claude changes a team only where the team added Claude</h3>
+<p>Reading and writing follow you. Changing a team needs Claude's own name on that team's list, so you add it to each team where it should manage things.</p>
+<svg viewBox="0 0 720 110" role="img"><title>Option B: the agent is one more member of each team</title>
+<rect class="bx" x="10" y="20" width="150" height="64" rx="8"/><text class="b" x="20" y="44">Claude</text><text class="m" x="20" y="64">signs as itself</text>
+<rect class="hl" x="200" y="20" width="230" height="64" rx="8"/><text x="212" y="44">is Claude itself on the list?</text><text class="m" x="212" y="64">asked team by team</text>
+<rect class="bx" x="470" y="20" width="240" height="64" rx="8"/><text x="482" y="44">Team's list: Miky, Katerina,</text><text x="482" y="62">Miky's Claude, Katerina's Claude</text>
+<path class="ar" d="M160 52H195"/><path class="ar" d="M430 52H465"/>
+</svg>
+<ul>
+<li><strong>Miky and Katerina see:</strong> Claude in the member list of each team it manages. In a new team it can do nothing to the roster until Miky adds it.</li>
+<li><strong>Outside company:</strong> familiar from Slack and GitHub, but two rules in all: an agent reads and writes through its owner, and changes a team only through itself.</li>
+<li><strong>Could go wrong:</strong> lists fill with agents. A team can keep a person and shut their agent out, and the person then copies things across by hand.</li>
+</ul>
+
+<h3>C · As you: Claude signs with your key</h3>
+<p>Claude holds your sign-in and what it does reads “Miky”. As a rule it loses the record: a change signed as you can never be told from one you made, unless every app shows a marker the relay cannot check.</p>
+
+<h2>Trade-offs</h2>
+<div class="tw"><table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><strong>A</strong></td><td>One rule: an agent stands where its person stands, signs its own name, is never a member</td><td>Your picture with an agent mark. Lists of people.</td><td>One check, already made for reading and writing</td><td>Low for the rule; bringing agents back as members is a rebuild</td><td>Relay rules, how an author and an assignee are drawn in three apps, moving agents off today's lists</td></tr>
+<tr><td><strong>B</strong></td><td>Two rules: owner's standing to read and write, own membership to change</td><td>Claude in member lists. You add it to each team first.</td><td>Familiar</td><td>Low</td><td>One permission and a few commands</td></tr>
+<tr><td><strong>C</strong></td><td>The agent borrows the person's key</td><td>“Miky added Katerina”</td><td>Every app must show a marker</td><td>High: past changes cannot be re-attributed</td><td>The marker in three apps</td></tr>
+</table></div>
+
+<h2>How others do it</h2>
+<ul>
+<li><strong>Linear:</strong> an issue stays assigned to a person, who hands it to an agent; the agent is drawn under the person. The agent there belongs to the workspace. Ours belongs to the person, so the nesting holds everywhere, not issue by issue.</li>
+<li><strong>Slack, GitHub Apps:</strong> a bot is added to each channel or repository and acts under its own name (B). It suits a bot that belongs to the company.</li>
+<li><strong>Personal tokens:</strong> the tool acts as you and the record says you did it (C). The common source of “who actually did this?”.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p class="rec"><strong>A.</strong> The principle was already decided on 27 Oct, and the accepted memory record says it outright: an agent working for you is you, and what it writes is yours to answer for. A finishes that rule and keeps the record truthful: it says Claude did it, for Miky.</p>
+
+<h2>Answered</h2>
+<p>Miky, 7 December 2026, in the shaping session:</p>
+<ul>
+<li><strong>A, as twins.</strong> “I don't like adding my Claude beside me. It should exist with me.”</li>
+<li><strong>The record still says which twin acted.</strong> The agent signs as itself; apps show the person's picture with a clear mark that it was their agent.</li>
+<li><strong>A team cannot keep your agent out while you are in.</strong> “if team forbid me, I would be just copying things to Claude. That doesn't make sense. Keep it simple. Where I am, my agent is.” This replaces the 27 Oct call that removing an agent from a team keeps it out.</li>
+<li><strong>It covers direct messages and a private team's inside.</strong></li>
+<li><strong>It stops short of running the workspace:</strong> admitting or removing people, which apps are installed, company-wide settings.</li>
+<li><strong>An issue is assigned to the person and handed to their agent.</strong></li>
+<li><strong>What your agent creates is yours.</strong> An agent that belongs to no person, such as the relay's own, still stands alone.</li>
+<li>Estiva's own development tooling is outside this rule.</li>
+</ul>
+
+<h2>Checked</h2>
+<ul>
+<li>The relay lets an agent read and write with its owner's standing, and checks the signer's own membership for marking a space: the relay's deployed branch, read 7 Dec. Direct messages are left out of that on purpose today (an agent does not reach its owner's); the answer below changes that line.</li>
+<li>An agent's list of what it may sign has no add, rename or remove today, and an admin can list any of them: Estiva ID's code, and the list read from Claude's token on 7 Dec.</li>
+<li>Before this brief no record decided whether an agent changes a team. The 27 Oct call is cited in “Removing an agent from a Folder keeps it out” and has no record of its own.</li>
+<li><strong>Not verified:</strong> Linear's model is described from memory, not from its documentation.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">Team changes: kind 9000 (add), 9001 (remove), 9002 (rename), 1852 marking commands; workspace roles, kind 9030. SPEC §3.2–3.4 (“Agents are members like anyone”, operations, the company), §6.1 (“an agent signing for its owner does not borrow the owner's role”, for workspace-admin files, which stays), §6.5 (the owner on an agent's profile). Records touched: removing-an-agent-from-a-folder-keeps-it-out (superseded), a-service-key-is-let-in-but-is-not-in-the-company (agents on a roster), an-agents-owner-ends-its-access-at-once (“any Folder it was added to directly”), an-agents-owner-is-a-member-of-the-files-their-agent-writes, a-loop-reads-only-shared-memory-and-your-own-agent-writes-as-you. Earlier brief: “Whose agent is it?”.</p>
+</main>
+</body>
+</html>

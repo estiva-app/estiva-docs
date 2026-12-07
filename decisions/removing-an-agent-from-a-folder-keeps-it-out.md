@@ -1,7 +1,7 @@
 # Removing an agent from a Folder keeps it out, even while the person it works for is in
 
 - Date: 2026-10-27
-- Status: Accepted
+- Status: Superseded by a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them.md
 - Decided by: Miky, in the session landing Ship issue fd9fd483 on 2026-10-27, on the brief "Agents, Folders, deletes"
 - Area: Apps & agents
 
