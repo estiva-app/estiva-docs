@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Private teams</title>
 <!--
-  Template for a project's architecture page (process/ARCHITECTURE.md).
-  Copy to architecture/<project-slug>.html, then redraw every example below:
-  the drawings here show the visual language, not any real project.
-  Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
+  Architecture page (process/ARCHITECTURE.md). Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
   · .f untouched (faint) · .a arrow · .an new arrow · .aq undecided arrow
   · .m muted second line · .h bold label · .tag milestone tag.
 -->
@@ -75,13 +72,13 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <body>
 <main>
 <h1>Private teams</h1>
-<p class="sub">Architecture of the project as shaped, 7 December 2026 · <span class="state">draft, not built</span></p>
+<p class="sub"><span class="state">Shaped, 2026-12-07</span> · <a href="https://ship.estiva.app/project/private-teams-1a9bc238-7b15-42b9-81c8-509e0083ca8a">Ship project</a> · Goal: a team can be private: everyone in the company sees it and reads what it chose to make public, and only its members read the rest, the same in Peek, Ship and Leaf.</p>
 <p>A team can be private: everyone sees it and reads what it made public, only members read the rest. This page shows where that lives and what checks it. Milestones: <b>M1</b> prototype · <b>M2</b> the server holds a private team: nothing private shows outside, and the front takes "add, never change" · <b>M3</b> the apps create one and add people · <b>M4</b> the apps show and make public things · <b>M5</b> Leadership on production.</p>
 <div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
 
 <h2>Map</h2>
 <figure>
-<svg viewBox="0 0 720 400" role="img"><title>Map: the three apps, the server, and what the project changes in each</title>
+<svg viewBox="0 0 720 462" role="img"><title>Map: the three apps, the server, and what the project changes in each</title>
 <defs>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
 <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
@@ -89,22 +86,23 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect x="10" y="14" width="200" height="74" rx="6" class="ok"/><text x="22" y="34" class="h">Peek</text><text x="22" y="52" class="m">lock, members, who-reads</text><text x="22" y="68" class="m">in the message box</text><text x="150" y="82" class="tag">M3 M4</text>
 <rect x="10" y="104" width="200" height="74" rx="6" class="ok"/><text x="22" y="124" class="h">Ship</text><text x="22" y="142" class="m">lock, who-reads on a project,</text><text x="22" y="158" class="m">private projects stay hidden</text><text x="134" y="172" class="tag">M2 M3 M4</text>
 <rect x="10" y="194" width="200" height="74" rx="6" class="ok"/><text x="22" y="214" class="h">Leaf</text><text x="22" y="232" class="m">lock, who-reads on a page</text><text x="150" y="262" class="tag">M3 M4</text>
-<rect x="10" y="284" width="200" height="56" rx="6" class="ok"/><text x="22" y="304" class="h">Shared kit and team dialogs</text><text x="22" y="322" class="m">new team: open or private</text><text x="170" y="334" class="tag">M3</text>
+<rect x="10" y="284" width="200" height="56" rx="6" class="ok"/><text x="22" y="304" class="h">Shared kit, team dialogs</text><text x="22" y="322" class="m">new team: open or private</text><text x="170" y="334" class="tag">M3</text>
+<rect x="10" y="356" width="200" height="56" rx="6" class="q"/><text x="22" y="376" class="h">A member's agent</text><text x="22" y="394" class="m">reads the inside?</text><text x="176" y="404" class="tag">M5</text>
 
 <path class="a" d="M210,50 L288,120"/><path class="a" d="M210,140 L288,160"/><path class="a" d="M210,230 L288,200"/>
 <text x="222" y="100" class="m">read</text><text x="222" y="114" class="m">write</text>
 
 <rect x="290" y="14" width="420" height="326" rx="8" class="w"/><text x="304" y="36" class="h">The server (relay)</text>
-<rect x="304" y="50" width="392" height="130" rx="6" class="q"/><text x="316" y="70" class="h">🔒 Leadership: one team, one member list</text>
+<rect x="304" y="50" width="392" height="130" rx="6" class="w"/><text x="316" y="70" class="h">🔒 Leadership: one team, one member list</text>
 <rect x="316" y="82" width="180" height="84" rx="6" class="b"/><text x="328" y="102" class="h">Inside</text><text x="328" y="120" class="m">team chat, private topics,</text><text x="328" y="136" class="m">pages, projects</text><text x="328" y="156" class="m">members read and write</text>
-<rect x="506" y="82" width="180" height="84" rx="6" class="ok"/><text x="518" y="102" class="h">Front</text><text x="518" y="120" class="m">public topics, pages, projects</text><text x="518" y="136" class="m">all read and add;</text><text x="518" y="152" class="m">members change</text><text x="656" y="102" class="tag">M4</text>
+<rect x="506" y="82" width="180" height="84" rx="6" class="ok"/><text x="518" y="102" class="h">Front</text><text x="518" y="120" class="m">public topics, pages,</text><text x="518" y="136" class="m">projects: all read, add;</text><text x="518" y="152" class="m">members change</text><text x="636" y="102" class="tag">M2 M4</text>
 <rect x="304" y="194" width="190" height="62" rx="6" class="ok"/><text x="316" y="214" class="h">Two lists of files</text><text x="316" y="232" class="m">the front's: everyone reads</text><text x="316" y="248" class="m">the inside's: members only</text><text x="464" y="214" class="tag">M2</text>
-<rect x="506" y="194" width="190" height="62" rx="6" class="ok"/><text x="518" y="214" class="h">A Ship project's record</text><text x="518" y="232" class="m">stored inside: members only</text><text x="666" y="214" class="tag">M2</text>
-<rect x="304" y="270" width="392" height="56" rx="6" class="b"/><text x="316" y="290" class="h">The check on every read and write</text><text x="316" y="308" class="m">"which room is this stored in, and are you allowed there?" The same</text><text x="316" y="322" class="m">check as today; the front adds "add, never change" for non-members.</text>
-<text x="10" y="372" class="m">Left out: Estiva ID, the agent, search and Activity boxes. They read through the same check;</text>
-<text x="10" y="388" class="m">M2's probe covers each of them.</text>
+<rect x="506" y="194" width="190" height="62" rx="6" class="ok"/><text x="518" y="214" class="h">A Ship project's record</text><text x="518" y="232" class="m">stored inside: members only</text><text x="666" y="250" class="tag">M2</text>
+<rect x="304" y="270" width="392" height="56" rx="6" class="b"/><text x="316" y="290" class="h">The check on every read and write</text><text x="316" y="308" class="m">"Which room is this stored in, and may you be there?"</text><text x="316" y="322" class="m">As today; on the front, outsiders add, never change.</text>
+<text x="10" y="432" class="m">Left out: Estiva ID, search and Activity. They should read through the same check;</text>
+<text x="10" y="448" class="m">M2's two-account probe proves each.</text>
 </svg>
-<figcaption>What to notice: the server's check does not change shape. The team gains a second room, and two things that today ignore the room (the list of files, a project's record) start to respect it.</figcaption>
+<figcaption>What to notice: the server's read check keeps its shape. The team gains a second room, two things that today ignore the room (the list of files, a project's record) start to respect it, and the front gains one write rule: someone outside adds, never changes. The one dashed box is the open question.</figcaption>
 </figure>
 
 <h2>Objects</h2>
@@ -113,14 +111,14 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="10" y="18" class="h">Today</text>
 <rect x="10" y="28" width="300" height="96" rx="6" class="b"/><text x="22" y="48" class="h">Team</text><text x="22" y="66" class="m">one group: its members, its chat</text><text x="22" y="82" class="m">its list of files, public to the company</text><text x="22" y="98" class="m">everything stored in it: everyone reads</text><text x="22" y="114" class="m">anyone may join</text>
 <text x="370" y="18" class="h">After: a private team</text>
-<rect x="370" y="28" width="340" height="206" rx="8" class="q"/><text x="382" y="48" class="h">Team: name, lock, one member list</text><text x="382" y="64" class="m">only a member adds someone</text>
-<rect x="382" y="76" width="152" height="92" rx="6" class="b"/><text x="392" y="96" class="h">Inside</text><text x="392" y="114" class="m">the group it is today,</text><text x="392" y="130" class="m">now closed</text><text x="392" y="150" class="m">team chat lives here</text>
+<rect x="370" y="28" width="340" height="206" rx="8" class="w"/><text x="382" y="48" class="h">Team: name, lock, one member list</text><text x="382" y="64" class="m">only a member adds someone</text>
+<rect x="382" y="76" width="152" height="92" rx="6" class="b"/><text x="392" y="96" class="h">Inside</text><text x="392" y="114" class="m">a closed group:</text><text x="392" y="130" class="m">members read, write</text><text x="392" y="150" class="m">team chat lives here</text>
 <rect x="546" y="76" width="152" height="92" rx="6" class="ok"/><text x="556" y="96" class="h">Front</text><text x="556" y="114" class="m">a second group, open,</text><text x="556" y="130" class="m">no member list of</text><text x="556" y="146" class="m">its own</text>
 <text x="382" y="190" class="m">A topic, page or project is stored in one room.</text>
 <text x="382" y="206" class="m">It is made there and stays there in this project.</text>
 <text x="382" y="224" class="m">An open team stays one group, as today.</text>
 </svg>
-<figcaption>The dashed outline is the pairing the server must hold: the front takes its owners from the team's members, so members are not kept twice.</figcaption>
+<figcaption>The outer box is the pairing the server must hold: the front takes its owners from the team's members, so members are not kept twice.</figcaption>
 </figure>
 
 <h2>Access</h2>
@@ -131,13 +129,15 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tr class="new"><td>Team chat, private topics, pages, projects</td><td>Everyone reads and writes</td><td>Members only</td><td>Server (already refuses the read)</td><td>M2</td></tr>
 <tr class="new"><td>The list of what the team holds</td><td>Everyone</td><td>Two lists: the inside's for members only, the front's for everyone. An inside file cannot be listed anywhere everyone reads</td><td>Server</td><td>M2</td></tr>
 <tr class="new"><td>A Ship project's title and description</td><td>Everyone</td><td>Stored inside: members only</td><td>Server</td><td>M2</td></tr>
-<tr class="new"><td>Reading a public topic, page or project</td><td>—</td><td>Everyone</td><td>Server</td><td>M4</td></tr>
-<tr class="new"><td>Adding to it: a message, a comment, a new issue</td><td>—</td><td>Everyone</td><td>Server</td><td>M4</td></tr>
-<tr class="new"><td>Changing it: text, name, fields, archive</td><td>—</td><td>Members only. Someone outside edits or deletes only their own words</td><td>Server</td><td>M4</td></tr>
-<tr><td>Who is in the team</td><td>Everyone</td><td>Everyone, so a person who wants in knows whom to ask</td><td>Server</td><td>M2</td></tr>
+<tr class="new"><td>Reading a public topic, page or project</td><td>—</td><td>Everyone</td><td>Server</td><td>M2 M4</td></tr>
+<tr class="new"><td>Adding to it: a message, a comment, a new issue</td><td>—</td><td>Everyone</td><td>Server</td><td>M2 M4</td></tr>
+<tr class="new"><td>Changing it: text, name, fields, archive</td><td>—</td><td>Members only. Someone outside edits or deletes only their own words</td><td>Server</td><td>M2 M4</td></tr>
+<tr class="new"><td>A Decision, Insight or Risk marked from an inside message, on a project the company reads</td><td>—</td><td>Whoever reads that message</td><td>Server</td><td>M2 M4</td></tr>
+<tr class="new"><td>Who is in the team</td><td>Everyone</td><td>Everyone, so a person who wants in knows whom to ask. The server shows a closed group's members to members only today, so this is a change</td><td>Server</td><td>M2</td></tr>
 <tr><td>A company admin who is not a member</td><td>—</td><td>Sees it as anyone outside does; adds an owner only when the team has none</td><td>Server</td><td>M3</td></tr>
+<tr><td>A member's agent reading the inside</td><td>Reads what its owner reads</td><td>Waits on Miky, as its own brief</td><td>Server</td><td>M5</td></tr>
 </table></div>
-<p class="sub">Private teams are not offered until M2 holds, so no row here is open on production today.</p>
+<p class="sub">No app offers a private team until M2 holds.</p>
 
 <h2>Checked</h2>
 <ul>

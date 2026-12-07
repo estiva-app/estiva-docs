@@ -17,6 +17,10 @@ every project's "today" starts from it.
 Project pages, newest first:
 
 - [Private teams](private-teams.html)
+  — Shaped, 2026-12-07. A private team is one team with a front everyone in
+  the company reads and an inside only its members read; the relay starts
+  keeping the inside's list of files and its projects to members, and on the
+  front someone outside adds and never changes.
 - [Ship opens instantly](ship-opens-instantly.html)
   — As built, 2026-12-06. Ship keeps its own copy on the device and a saved
   picture of each screen: a reopen shows the picture at once, then the live
