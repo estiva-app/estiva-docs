@@ -13,7 +13,8 @@
 
 Miky opens a project in Ship and reads its plan: the issues under their
 milestones, the one being built first. He accepts a To-do into a milestone, and
-an issue someone filed with no milestone waits for him in Scope to decide.
+an issue someone filed with no milestone is listed under No milestone, after
+the milestones, until he places it.
 Claude files an issue into a milestone and reads the plan without parsing a
 description. An outside company's tracker that has milestones maps them onto a
 project's; an app that has not learned them shows the same issues ungrouped,
@@ -46,8 +47,10 @@ and nothing wrong.
   date of its own. What is said about it is said about the project or an
   issue.
 - **An issue with no milestone is an ordinary issue**, To do, In progress or
-  Done. "Scope to decide" is Ship's name for where it lists such issues in a
-  project that has milestones; it is not a status.
+  Done. "No milestone" is Ship's name for the group it lists such issues in,
+  last, in a project that has milestones; it is not a milestone or a status
+  (Miky, 7 December 2026, on the prototype: this replaced listing them in
+  Scope to decide, which keeps only To-dos).
 - **"Being built" and "finished" are worked out from a milestone's issues.**
   Nobody sets them.
 - *Claude's:* **each milestone is kept on its own**, never as one list, so two
