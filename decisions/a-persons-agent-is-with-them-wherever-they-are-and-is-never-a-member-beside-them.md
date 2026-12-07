@@ -17,8 +17,8 @@ and nobody adds or removes one.
 Katerina can assume that anywhere Miky reads, his Claude can read: a team, a
 private team's inside, a file, her direct messages with him.
 
-It came up on 9 November, the day teams shipped: Claude could not add anyone to
-Estiva HQ or mark a space there, and Miky did the roster by hand.
+It came up on 9 November, setting up the roster of Estiva HQ: Claude could not
+add anyone to it or mark a space there, and Miky did it by hand.
 
 An outside company gets one rule for a person's agent, and member lists that
 are lists of people.
@@ -61,7 +61,7 @@ A person and their own agent are twins.
 - **What the agent creates is its person's.** The person owns it.
 - **Running the workspace stays the person's own.** Admitting or removing
   people, which apps are installed and company-wide settings are not the
-  agent's, as SPEC §6.2 already says of an owner's role.
+  agent's, as SPEC §6.1 already says of an owner's role.
 - **An admin's grant still bounds it.** What an agent may sign at all never
   grows by itself.
 - **An agent that belongs to no person stands alone,** such as the relay's
@@ -80,7 +80,7 @@ Estiva's own development tooling and no part of this rule.
   team. Miky: "I don't like adding my Claude beside me. It should exist with
   me."
 - **A team may keep a person's agent out while the person is in** (the 27
-  October call). Turned down: "If a team forbids it, I would be just copying
+  October call). Turned down: "if team forbid me, I would be just copying
   things to Claude. That doesn't make sense. Keep it simple. Where I am, my
   agent is."
 - **As you: the agent signs with its person's key.** Turned down: a change

@@ -27,8 +27,7 @@ on it. When Claude stops for a question, the issue is still Miky's.
 
 An issue's assignee is a person. A person may hand an issue assigned to them to
 their own agent. The issue then says both: the person, and their agent under
-them. The person stays the one answerable for it and is told about it as any
-assignee is.
+them. The person stays the one answerable for it.
 
 Whether the same holds for other files that name who is doing them is decided
 when one needs it.
@@ -49,5 +48,4 @@ when one needs it.
   becomes "handed to the agent".
 - Issues assigned to an agent today are moved to its person, handed to the
   agent.
-- A person hands work only to their own agent. Handing an issue to a
-  colleague's agent is not decided here.
+- Handing an issue to a colleague's agent is not decided here.
