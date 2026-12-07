@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which room is the team</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1d1c1a; --soft:#6b675f; --box:#ffffff; --line:#c9c4ba; --in:#efe7ff; --inline:#7a5cc4; --front:#e4f3ea; --frontline:#3f8f5f; --pick:#fff4d6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17161a; --ink:#ecebe8; --soft:#a8a49c; --box:#222127; --line:#4a4750; --in:#2e2645; --inline:#b49cf0; --front:#1e3328; --frontline:#76c79a; --pick:#3a3220; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.5rem; margin:0 0 4px; } h2 { font-size:1.1rem; margin:32px 0 8px; }
+.sub { color:var(--soft); margin:0 0 20px; }
+.q { background:var(--pick); border-radius:8px; padding:12px 14px; font-weight:600; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; } th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+th { background:var(--box); }
+svg { width:100%; height:auto; display:block; margin:8px 0; }
+svg text { fill:var(--ink); font:13px system-ui, sans-serif; } svg .s { fill:var(--soft); font-size:12px; }
+.rec { border-left:4px solid var(--frontline); padding:4px 12px; }
+small, .soft { color:var(--soft); }
+code { font-size:.88em; }
+</style>
+</head>
+<body><main>
+<h1>Which room is the team</h1>
+<p class="sub">Private teams · a protocol question for Miky · 7 December 2026</p>
+
+<p class="q">When Leadership is private, is "Leadership" — its link, its team chat and what people follow — the members-only room with a public front added beside it, or the public front with a members-only room attached behind it?</p>
+
+<h2>Today</h2>
+<p>A team is one room. Its link, its chat, what people follow and everything filed in it all carry the team's one id, and the server decides who reads a thing by the room it is stored in. You decided on 7 December that a private team is one team with one name, one lock and one member list, and two rooms: an inside only members read, and a front the whole company reads. That record left open which of the two rooms <em>is</em> the team, and what happens to an open team's things if it ever turns private.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>Every app, and any outside company, will treat whichever room holds the team's id as "the team": the link people paste, the chat that opens first, what Follow follows. Everything ever written in a room keeps that room for good, so the choice also fixes what "make this team private" can ever mean later. <strong>One-way door:</strong> once Leadership exists, its link, its chat and every file in it carry the id; changing sides means a new team and moving everything.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 250" role="img"><title>Option A: the team is the inside room</title>
+<text x="0" y="16" font-weight="600">A · The team is the inside room; the front is added beside it</text>
+<rect x="10" y="32" width="330" height="200" rx="10" fill="var(--in)" stroke="var(--inline)"/>
+<text x="24" y="56" font-weight="600">🔒 Leadership — the team's link and id</text>
+<text x="24" y="80">Name, lock, members: everyone sees</text>
+<text x="24" y="102">Team chat, private topics, pages, projects:</text>
+<text x="24" y="122">members only</text>
+<text x="24" y="150" class="s">Only a member adds someone</text>
+<text x="24" y="172" class="s">A standard Nostr group app already shows it as</text>
+<text x="24" y="190" class="s">"Leadership, private, these members"</text>
+<rect x="400" y="62" width="300" height="140" rx="10" fill="var(--front)" stroke="var(--frontline)"/>
+<text x="414" y="86" font-weight="600">Leadership's front</text>
+<text x="414" y="110">Ask Leadership, guidelines page,</text>
+<text x="414" y="130">a public project: everyone reads</text>
+<text x="414" y="160" class="s">No member list of its own: its owners</text>
+<text x="414" y="178" class="s">are Leadership's members</text>
+<line x1="340" y1="132" x2="400" y2="132" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="346" y="124" class="s">paired</text>
+</svg>
+
+<svg viewBox="0 0 720 250" role="img"><title>Option B: the team is the front room</title>
+<text x="0" y="16" font-weight="600">B · The team is the front; the inside hangs behind it</text>
+<rect x="10" y="32" width="330" height="200" rx="10" fill="var(--front)" stroke="var(--frontline)"/>
+<text x="24" y="56" font-weight="600">Leadership — the team's link and id</text>
+<text x="24" y="80">Name, an Estiva-only lock mark,</text>
+<text x="24" y="100">a copy of the member list: everyone sees</text>
+<text x="24" y="124">Team chat and public things: everyone reads</text>
+<text x="24" y="160" class="s">A standard Nostr group app shows an open group</text>
+<text x="24" y="178" class="s">whose listed members are not its real ones</text>
+<rect x="400" y="62" width="300" height="140" rx="10" fill="var(--in)" stroke="var(--inline)"/>
+<text x="414" y="86" font-weight="600">🔒 Leadership's inside</text>
+<text x="414" y="110">Private chat, private topics,</text>
+<text x="414" y="130">pages, projects: members only</text>
+<text x="414" y="160" class="s">The real member list; a second id</text>
+<text x="414" y="178" class="s">and a second chat</text>
+<line x1="340" y1="132" x2="400" y2="132" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="346" y="124" class="s">paired</text>
+</svg>
+
+<h2>Options</h2>
+<p><strong>A · The team is the inside room (recommended).</strong> Miky creates Leadership and gets a private team chat, as you described in the meeting ("you get private team chat"). Katerina, outside a team, opens its link and sees the name, the lock, who is in it and its front. Later, turning an open team private would make its existing chat and files members-only, the way Slack's "convert to private" does. An outside company gets plain Nostr group rules: a private group whose name and members are public. <em>What could go wrong:</em> the server must now show a private team's name and members to everyone, while other private rooms (direct messages, huddles) stay fully hidden; that is the standard Nostr "hidden" flag, so it is a rule, not a guess. A team link pasted outside opens on the lock and the front, never on the private chat.</p>
+<p><strong>B · The team is the front.</strong> Leadership's link and first chat are public; the private chat is a second room with its own link. Turning a team private later leaves everything it had public and starts an empty inside: a padlock over content everyone still reads. An outside company needs an Estiva-only lock mark and a member list copied onto an open room. <em>What could go wrong:</em> two member lists that can drift, and "Leadership chat" means the public one, so a member writing there by habit writes to the whole company.</p>
+<p><strong>Do less is not open here:</strong> one room with single files marked public, or the front kept in the Company team, were turned down in the 7 December record.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A · team = inside</td><td>Standard Nostr group flags mean exactly this; a secret team later is the same room, fully hidden</td><td>Team chat is private; the front is the extra room; turning private later narrows readers</td><td>Works in any Nostr group client</td><td>One-way after the first private team</td><td>Server shows a private team's name and members to all</td></tr>
+<tr><td>B · team = front</td><td>An Estiva-only lock mark and a copied member list</td><td>Team chat is public; private chat is a second link; turning private later leaves old things public</td><td>Shows an open group with the wrong members</td><td>One-way after the first private team</td><td>Server copies the member list and adds a mark</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><strong>Slack:</strong> a private channel is the channel; converting a public one makes its history private. Matches A.</li>
+<li><strong>Nostr groups (NIP-29):</strong> "private" means only members read, "hidden" means even its name is hidden. A is these two flags as written.</li>
+<li><strong>Google Groups:</strong> the group's page can be visible while posts are members-only, one group with two visibilities. Matches A.</li>
+</ul>
+
+<h2 class="rec">Recommendation: A</h2>
+<p>The team's identity, member list and lock stay on the room the server already checks every read against, an outside company needs nothing Estiva-specific, and turning a team private later does what people expect.</p>
+
+<h2>Checked</h2>
+<ul class="soft">
+<li>The server refuses a non-member's read, join and write on a private room, and today hides even its name and members: relay code on the branch production runs.</li>
+<li>Direct messages and huddles are private rooms too; only direct messages carry the "hidden" flag today, so huddles get it as part of this change.</li>
+<li>Production has five private QA teams with no front (one made by this kickoff's probe); they are paired or archived by the change.</li>
+<li>Nostr group flags read as quoted: NIP-29.</li>
+<li>Not verified: how an outside Nostr client draws a private group's public members (no client tested).</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="soft">PRI-2, project Private teams. Record a-private-team-has-a-front-room-and-an-inside-room (Accepted). A: the inside's <code>39000</code> is the team's address, served to everyone with <code>39001</code>/<code>39002</code>; it carries <code>["front", F]</code>, the front's <code>39000</code> carries <code>["front-of", T]</code>, open, NIP-29 <code>closed</code>; non-team private groups carry <code>hidden</code>. SPEC §3, §3.1–3.3, §7.3, §7.7; KINDS 39000, 30890, 9007, 9002, 9000/9001, 9021/9022, 1852. Relay: buzz <code>nfb-demo-kinds</code>.</p>
+</main></body></html>
