@@ -180,7 +180,9 @@ state naming what the team holds.
     has no members of its own, takes the team's name, and is archived and
     deleted with the team. **A front is never a team**: a consumer MUST NOT
     draw a `39000` carrying `front-of` as a team of its own, in any list,
-    picker or move target, and draws its list on the team it names.
+    picker or move target, and draws its list on the team it names. To
+    somebody outside, who reads no listing of the team itself, the front's
+    `kind:30890` is the one that makes it a team.
 
   The pairing is set once, by the relay, both ways, and never changes: a team
   is private exactly when its `kind:39000` carries `front`. A private group that
