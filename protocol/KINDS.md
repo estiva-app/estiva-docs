@@ -233,7 +233,13 @@ also holds `30852`** (`EVERY_INSTALLED_APP` in `seed.ts`, ALO-11; record
 so Peek, Ship and Leaf may each start a named file, a highlight included
 (checked on origin/main and, for a highlight, signed as QA-1, 2026-11-28). The agents'
 credentials are not seeded: `claude-agent`, `pc-0a4935` and `vscode-604525`
-were granted `45010` on 2026-10-30, which signs nothing an app writes now. No
+are rows an admin grants kind by kind (record
+[an-agent-signs-for-an-app-only-by-an-admin-grant](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agent-signs-for-an-app-only-by-an-admin-grant.md)).
+`claude-agent` holds `5, 9, 1111, 1851, 1852, 1853, 9007, 9008, 9101, 24242,
+27235, 30078, 30840, 30842, 30850, 30851, 30852, 40003, 41010` (read from its
+token, 2026-12-07). All three hold `9101` since 2026-12-07, so Claude resolves
+and reopens a thread (SPEC §6.4); the same kind lets it decline or withdraw a
+suggestion (§6.16), which Miky granted knowing that. No
 credential holds `9005`, so no app or agent removes a change for good (SPEC
 §6.5).
 
