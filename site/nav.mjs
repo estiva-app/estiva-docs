@@ -140,6 +140,7 @@ export const isInternal = (file) => INTERNAL.has(file) || INTERNAL_DIRS.some((di
  * page, from architecture/README.md).
  */
 export const DRAWINGS = [
+  'architecture/ship-peek-and-leaf-wait-round-2.html',
   'architecture/private-teams.html',
   'architecture/ship-opens-instantly.html',
   'architecture/scope-to-decide-in-ship.html',
