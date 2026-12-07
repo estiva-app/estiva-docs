@@ -16,6 +16,7 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Private teams](private-teams.html)
 - [Ship opens instantly](ship-opens-instantly.html)
   — As built, 2026-12-06. Ship keeps its own copy on the device and a saved
   picture of each screen: a reopen shows the picture at once, then the live
