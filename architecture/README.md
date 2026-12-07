@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Issues grouped by milestone in Ship](issues-grouped-by-milestone-in-ship.html)
+  — Shaped, 2026-12-07. A project carries its milestones and an issue names
+  the one it is in; Ship lists a project's issues by milestone, puts new work
+  into one, and lists an issue with none under Scope to decide.
 - [Ship opens instantly](ship-opens-instantly.html)
   — As built, 2026-12-06. Ship keeps its own copy on the device and a saved
   picture of each screen: a reopen shows the picture at once, then the live
