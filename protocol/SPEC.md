@@ -3717,7 +3717,9 @@ converted. A reader treats the id of the file's first record the same as
 suggestion names at least one `set` or one `form`, and at most one
 `form`. TYPES.md lists the answers a type's suggestion may propose; a reader
 shows an answer it does not know as the suggestion's reason alone and offers no
-accept for it.
+accept for it. An answer is known only as a whole (*added 2026-12-07*): a
+reader that knows some of its tags and not others does not know it, so it never
+accepts part of what was suggested.
 
 **Accepting is one change that names the suggestion.** The accepting app works
 out the real change from the answer at that moment (the mapped values, each
@@ -3768,7 +3770,7 @@ names what was suggested, and why.
 | *declined* | a stored change to the same file carries the `declines` marker for it, or a `9101` with `action` = `declined` names it, filed in the file's team. Declined by its signer |
 | *withdrawn* | its own signer's `9101` with `action` = `withdrawn` names it, filed in the file's team. It is not shown |
 | *replaced* | the same signer wrote a newer suggestion about the same file, in §6.3's order. It is not shown |
-| *lapsed* | a field it would set, or one it is `based` on, is no longer at the change it was based on, or the file's `form` is no longer at its `form`'s. A change to any other field, a comment, or an edit to the file's text does not lapse it. So does a suggestion whose `A` names a file that is deleted, archived, or not in the suggested file's team (a convert never changes the team) |
+| *lapsed* | a field it would set, or one it is `based` on, is no longer at the change it was based on, or the file's `form` is no longer at its `form`'s. A change to any other field, a comment, or an edit to the file's text does not lapse it. So does a suggestion whose `A` names a file that is deleted, archived, or not in the suggested file's team (a convert never changes the team); and, for a `set` whose value its type defines by that parent (TYPES.md names which), one while that parent does not offer the value (*added 2026-12-07*). A lapse never reads any file but the suggested one and the one its `A` names, and one that rests on the parent holds only while it does: the parent restored or the value offered again, the suggestion waits again |
 | *waiting* | otherwise |
 
 An answer counts only from a signer its company lets answer (**Who**, below):
