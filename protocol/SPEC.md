@@ -160,6 +160,33 @@ state naming what the team holds.
   team: a `kind:30890` names files, never a `39000:` address. A writer MUST
   NOT send a `kind:1852` naming one, and a reader that finds one ignores that
   row and draws the named team at the top, as every team is.
+- **A team is open or private** (*added 2026-12-07*, PRI-2; record
+  [a-private-teams-id-is-its-inside-room](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-private-teams-id-is-its-inside-room.md)).
+  An open team is one room: anyone in the workspace reads it and may join it.
+  A **private team is two rooms**:
+  - **the team itself**, its *inside*: the group created with
+    `["visibility", "private"]`. It keeps the team's id, address, link, chat,
+    members and list, and only its members read anything filed in it. Its
+    `kind:39000` (its name, its `private` lock, its `about`), its `kind:39001`
+    and its `kind:39002` stay readable by everyone in the workspace, so
+    somebody outside sees that the team exists, who is in it, and that it is
+    closed to them; the relay stores them globally, not under the team's `h`.
+    Its `kind:39000` carries `["front", <front id>]` and never NIP-29's
+    `hidden`.
+  - **its front**: an open group the relay creates beside it, the first time
+    the team is listed (§3.3 create), whose `kind:39000` carries
+    `["front-of", <team id>]` and NIP-29's `closed`. It is what the rest of the
+    company reads of the team: it has its own `kind:30890`, read by everyone. It
+    has no members of its own, takes the team's name, and is archived and
+    deleted with the team. **A front is never a team**: a consumer MUST NOT
+    draw a `39000` carrying `front-of` as a team of its own, in any list,
+    picker or move target, and draws its list on the team it names.
+
+  The pairing is set once, by the relay, both ways, and never changes: a team
+  is private exactly when its `kind:39000` carries `front`. A private group that
+  is not a team (a conversation space, a huddle) has no front, and its
+  `kind:39000` carries `hidden`: nobody outside it reads its name or members.
+  A team does not change between open and private (§3.3, `visibility-kept`).
 
 ### 3.1 A listing is not access
 
@@ -171,15 +198,23 @@ A, and by nobody else, wherever it is drawn: A's members when A is private,
 and everyone in the workspace when A is open, since anyone may join it (§3.3;
 *corrected 2026-11-29*, it said "A's members" for an open team too). A root placed with `buzz-channel` instead
 of `h` (§7.3, a Ship project record) is stored globally and readable by every
-member of the workspace, whichever team lists it.
+member of the workspace, whichever team lists it; only an open team may be
+named so (below).
 
-**The listing itself is public.** The relay publishes every `kind:30890`
-globally, not under the team's `h`, so any member of the workspace can read
-what any team lists — the kind, author and `d` of each file, though not the
-file. That is why a team command never carries a name (§3.3). Hiding a
-private team's listing from non-members is a relay change and a prerequisite
-of private teams (FOL-10); until it ships, a team is not offered as private
-(Miky, 2026-10-03).
+**An open team's listing is public.** The relay publishes an open team's
+`kind:30890`, and a front's, globally, not under the team's `h`, so any member
+of the workspace can read what they list — the kind, author and `d` of each
+file, though not the file. That is why a team command never carries a name
+(§3.3). **A private team's own listing is inside** (*since 2026-12-07*,
+PRI-2): the relay stores it under the team's `h`, so only its members read it,
+by `#d` as any listing or by `#h`. A private team lists only files whose
+home is the team itself, and its front only files whose home is the front;
+an open team lists no file whose home is a private team (§3.3, `other-room`),
+so nothing inside is ever named outside.
+
+A root placed with `buzz-channel` is stored globally, so the relay refuses one
+whose `buzz-channel` names a team that is not open (`other-room`): a private
+team's project carries `h` (§7.3).
 
 So **filing is not an operation, and neither is pairing.** An app that wants its
 object to live beside another app's object creates it in that team and lists
@@ -199,11 +234,11 @@ consulted. **A consumer MUST NOT let a `kind:31990` claim `39000`.**
 | `title` | the `name` of its `kind:39000`, and only that. The relay lets only the channel's owners and admins change it (`kind:9002`; on a team with no owner, the workspace's owners and admins too, §3.3), while any member may send a `kind:1852`; so a `name` in the state is never shown (Miky, 2026-10-03) |
 | `subtitle` | the `about` of its `kind:39000` (NIP-29), changed as the name is, by owners and admins (and on a team with no owner, the workspace's, §3.3) with `kind:9002`. It is the team's one-liner, a file's summary (§6.12) is not: a reader ignores a `summary` change aimed at a `39000`. A consumer cuts it at 120 characters, as `@estiva-app/interop` does. *Added 2026-10-15* |
 | `noun` | `team` (§7.9), the protocol's own word as a comment's is (§7.8), so a consumer labels one "team" and never by the app that opens it. *Added 2026-10-16*, as `folder`; `team` since the rename (§3), made on the same day in every app and in `@estiva-app/interop` 0.82.0 |
-| members | the people its `kind:39002` roster names, with the roles its `kind:39001` gives the owners and admins among them. Anyone who can read the team can read who is in it. Agents are members like anyone. *Added 2026-11-02* |
+| members | the people its `kind:39002` roster names, with the roles its `kind:39001` gives the owners and admins among them. Anyone in the workspace can read who is in a team, a private one included (§3). Agents are members like anyone. *Added 2026-11-02* |
 | followers | not on the relay as a list: each person keeps the teams they follow in their own private list (§11.8), so a consumer never shows who follows a team. *Added 2026-11-02* |
-| spaces | the list's entries carrying the `space` role (§3.3), in the list's order. Every other topic the list names is one the team leads. Until private teams exist, every space is public. *Added 2026-11-02* |
-| list | the addresses its `kind:30890` names, and the files it names by id in `o` tags (§3.3), in the order it names them, folded with each file's own projection; an address the reader cannot resolve is not drawn, because the count is the disclosure. Never `kind:9` messages: they are the conversation, below. With no `kind:30890` the group has no list, not an empty one. A team referenced in a sentence draws its name only, with no list, and its consumer does not read the list for it: reading it costs a team page's read (Miky, 2026-10-16) |
-| conversation | `kind:9` messages carrying the team's `h` — the team's own conversation, its **chat**, §6.4's chat, §11.1's general stream. An `a` on one is a mention (§6.4) and does not take it out of the team's conversation. Threads and replies follow §6.4. A team's members follow its chat at Important by default; everyone else is told only of a message that names them (§11.8). Until private teams exist, anyone in the company may read and write it, as every team's conversation now; only members are told about it |
+| spaces | the list's entries carrying the `space` role (§3.3), in the list's order. Every other topic the list names is one the team leads. A private team's spaces are inside it, read by its members only. *Added 2026-11-02* |
+| list | the addresses its `kind:30890` names, and the files it names by id in `o` tags (§3.3), in the order it names them, folded with each file's own projection; an address the reader cannot resolve is not drawn, because the count is the disclosure. Never `kind:9` messages: they are the conversation, below. With no `kind:30890` the group has no list, not an empty one. A team referenced in a sentence draws its name only, with no list, and its consumer does not read the list for it: reading it costs a team page's read (Miky, 2026-10-16). A private team has two lists, its own (inside, read by its members) and its front's (the `kind:30890` whose `d` is the front's id, read by everyone); a consumer draws both on the team for a member, and the front's alone for anyone else (§3) |
+| conversation | `kind:9` messages carrying the team's `h` — the team's own conversation, its **chat**, §6.4's chat, §11.1's general stream. An `a` on one is a mention (§6.4) and does not take it out of the team's conversation. Threads and replies follow §6.4. A team's members follow its chat at Important by default; everyone else is told only of a message that names them (§11.8). Anyone in the company may read and write an open team's conversation; only members are told about it. A private team's conversation is inside: only its members read and write it, and its front has none of its own |
 | `archived` | the `archived` field of `kind:1851` changes on its address (§6.2), counting only a change carrying the team's own `h` whose author the relay lists as the team's owner or admin (`kind:39001`) or, on a team with no owner (§3.3), is an owner or admin of the workspace on the relay's roster (`kind:13534`, relay-signed) — the same people who may rename it (Miky, 2026-10-03). While a team is archived, nobody is in any of its places by any way, a level someone chose included (§11.8; Miky, 2026-11-02) |
 | open in | the `naddr` `web` template of the generic app declaring the `conversation` aspect (§7.8), as for a bare file; with no such app the team still draws, with nowhere to open |
 | actions | built in, declared by this section and by no manifest: `create-file` — §3.3's **place** for a bare file: a `kind:30840` with a `title`, an optional `summary` (§6.12) and this team's `h` (§6.7, never `buzz-channel`), then the `kind:1852` `add` (`emits.listed`, §7.3). Its `declaredBy` is `spec:3.2`; another app's manifest declaring a `30840` creation on a team is not offered beside it (and no manifest may claim `39000` to offer one as its owner). A consumer offers it only on a `39000` whose relay-signed `kind:30890` it has read — one without state is a conversation space, not a team (§7.3) — and only if it may sign `30840` and `1852`, and calls it by the opener's `fileNoun` (§7.8) — Peek's "Create topic" (INT-12, 2026-10-12). It makes a bare file and never a document: an app owning documents (§6.11) leaves it out of its own interface and offers its own creation instead (Miky, 2026-10-14). `start-a-conversation` — §3.3's **start a conversation**: a `kind:9` whose `content` is the message, carrying this team's `h` and no `a` naming the `39000` (an `a` is a mention, §6.4). Same `declaredBy`, same gate — a relay-signed `kind:30890` read, and only if the consumer may sign `kind:9` — and a manifest's own creation of a `kind:9` on a team is not offered beside it. A team holds a conversation; a DM or another conversation space is written to by its app's own composer, not through this action. *Added 2026-10-16; until then Peek's manifest declared it* |
@@ -225,17 +260,17 @@ produce the same events in the same order.
 
 | operation | events, in order | refused when |
 | --- | --- | --- |
-| **create** | `kind:9007` with a new id and its `name`; then `kind:1852` `add` with no addresses and no `name`, so the team has state from birth | — |
+| **create** | `kind:9007` with a new id and its `name`, and `["visibility", "private"]` for a private team; then `kind:1852` `add` with no addresses and no `name`, so the team has state from birth. On a private team that first command is also when the relay creates its front (§3), so a consumer reads the team's `kind:39000` again for its `front` after it | — |
 | **rename** | `kind:9002` with the new `name`. Nothing else: a `kind:1852` never carries a name | by the relay, to anybody but the channel's owners and admins and, on a team with no owner, the workspace's owners and admins (below) |
 | **archive** / **restore** | `kind:1851` on the team's address, `field` `archived`, `value` `true` (or empty to restore), `h` the team itself; `content` MAY carry what the person said about it | by the consumer, to anybody but the team's owners and admins and, on a team with no owner, the workspace's owners and admins (below); a reader ignores one from anybody else (§3.2). By the relay, an archive of the Company team, for good (§3.4) |
 | **delete** | `kind:9008` with the team's `h` | by the relay, once the team ever held a file — a first record (`30840`, `30842`, `30850`, `30851` or `30852`) under its `h`, deleted ones included (§6.5), or anything its listing names; such a team is archived instead (below) — and for good on the Company team (§3.4), and to anybody but the channel's owner, the person who owns an owner-role agent in the channel, or an owner or admin of the workspace on the relay's roster |
 | **place** a new file | the file's root, with this team's `h` (or the tag its owner's `placement` names, §7.3) — under a parent, the parent's own team instead (§6.7); then `kind:1852` `add` naming its address | — |
-| **move** a file to another team | one `kind:1852` `move` for each team that lists the file: `h` the target, `["from", <source>]`, and an entry for the file and for each file nested beneath it (§6.7 Nesting), deleted ones included (found by the times read, §6.5), so a subtree moves whole and a restore lands where the rest went; never the files a topic lists (§6.14). The file's `h` does not change. A topic's `space` role does not travel: the target's entry carries it only when the person ticks "Keep it a space in <team>", which a consumer offers ticked when the topic was a space and the person may mark the target's spaces. Moving a space out of a team takes its mark off, so a consumer offers it only to a member of the source team | by the consumer, when the target is private and the file's `h` names any other channel (§3.1: the move would look private and not be), and a space's move by somebody who is not a member of its team. By the relay, the whole command, changing neither list: when either team holds no listing, the source is the target, the source does not list a topic the command names or lists none of its entries, the mover may not write in the source, the mover takes a space out of the source or marks one in the target without being a member of that team, or the command moves a topic into or out of an archived team (§6.5) |
+| **move** a file to another team | one `kind:1852` `move` for each team that lists the file: `h` the target, `["from", <source>]`, and an entry for the file and for each file nested beneath it (§6.7 Nesting), deleted ones included (found by the times read, §6.5), so a subtree moves whole and a restore lands where the rest went; never the files a topic lists (§6.14). The file's `h` does not change. A topic's `space` role does not travel: the target's entry carries it only when the person ticks "Keep it a space in <team>", which a consumer offers ticked when the topic was a space and the person may mark the target's spaces. Moving a space out of a team takes its mark off, so a consumer offers it only to a member of the source team | by the consumer, when the target is private and the file's `h` names any other channel (§3.1: the move would look private and not be), and a space's move by somebody who is not a member of its team. By the relay, the whole command, changing neither list: when either team holds no listing, the source is the target, the source does not list a topic the command names or lists none of its entries, the mover may not write in the source, the mover takes a space out of the source or marks one in the target without being a member of that team, or the command moves a topic into or out of an archived team (§6.5), and a move into or out of a private team or a front (`other-room`: a file stays in the room it was filed in) |
 | **start a conversation** | `kind:9` with the team's `h` (§6.4) | — |
-| **join** a team | `kind:9021` with the team's `h`, signed by the person joining | by the relay, on a team that is not open (private teams are a later stage); by a service key (`service-key`), and on the Company team by a key not in the company (`not-in-company`), as for an add (§3.4) |
-| **leave** a team | `kind:9022` with the team's `h`, signed by the person leaving | by the relay, on the Company team (§3.4), and from the last owner of a group that is not a team; each keeps its last owner. A team's last owner may leave it (below) |
-| **add** someone to a team | `kind:9000` with the team's `h` and `["p", <pubkey>]` | by the relay, adding someone else, to anybody who is not a member of the team, except on a team with no owner the workspace's owners and admins (below) (a person naming only themselves joins, as with `kind:9021`); a `kind:9000` granting or changing a role (owner, admin) to anybody but the team's owners and admins and, on a team with no owner, the workspace's owners and admins (below); and any `kind:9000` into a DM or any other group that is not a team — one holding no relay-signed `kind:30890` (Miky, 2026-11-02). Several people in one `kind:9000` are decided one by one, in tag order: a person refused does not refuse the others, the event is answered accepted while anyone in it is added (refused only when nobody is), and the sender learns who was added from the team's `kind:39002` (Miky, 2026-11-03) |
-| **remove** someone from a team | `kind:9001` with the team's `h` and `["p", <pubkey>]` | by the relay, to anybody but the team's owners and admins (`kind:39001`), on a team with no owner the workspace's owners and admins (below), and, for an agent, the person who owns it when they are a member of the team; to anybody but themselves, when it would remove the team's last owner; and on the Company team, for anyone still in the company (§3.4) |
+| **join** a team | `kind:9021` with the team's `h`, signed by the person joining | by the relay, on a team that is not open, and on a front (`front-of-team`: its people are its team's members); by a service key (`service-key`), and on the Company team by a key not in the company (`not-in-company`), as for an add (§3.4) |
+| **leave** a team | `kind:9022` with the team's `h`, signed by the person leaving | by the relay, on the Company team (§3.4), and from the last owner of a group that is not a team; each keeps its last owner; and on a front (`front-of-team`). A team's last owner may leave it (below) |
+| **add** someone to a team | `kind:9000` with the team's `h` and `["p", <pubkey>]` | by the relay, on a front (`front-of-team`: add them to its team); adding someone else, to anybody who is not a member of the team, except on a team with no owner the workspace's owners and admins (below) (a person naming only themselves joins, as with `kind:9021`); a `kind:9000` granting or changing a role (owner, admin) to anybody but the team's owners and admins and, on a team with no owner, the workspace's owners and admins (below); and any `kind:9000` into a DM or any other group that is not a team — one holding no relay-signed `kind:30890` (Miky, 2026-11-02). Several people in one `kind:9000` are decided one by one, in tag order: a person refused does not refuse the others, the event is answered accepted while anyone in it is added (refused only when nobody is), and the sender learns who was added from the team's `kind:39002` (Miky, 2026-11-03) |
+| **remove** someone from a team | `kind:9001` with the team's `h` and `["p", <pubkey>]` | by the relay, on a front (`front-of-team`); to anybody but the team's owners and admins (`kind:39001`), on a team with no owner the workspace's owners and admins (below), and, for an agent, the person who owns it when they are a member of the team; to anybody but themselves, when it would remove the team's last owner; and on the Company team, for anyone still in the company (§3.4) |
 | **mark** a space, or **unmark** it | `kind:1852` `add` naming the topic with the `space` role (below), or naming it without the role | by the relay, to anybody who is not a member of the team: any `kind:1852` — `add`, `remove` or `set`, a move's included — that gives an entry a role, or changes or removes an entry carrying one |
 | **follow** a team, or stop | no public event: the person's own `estiva:teams:v1` list (§11.8) | — |
 
@@ -410,6 +445,18 @@ last owner. No new refusal code. Record
     the file's team; anyone else is refused as "One id, one file" says, so
     the code tells nothing about a file they cannot read. The app writes the
     form as §6.15 says; a convert to another team is never possible.
+  - `other-room` (`invalid:`): the change would name a file outside the room
+    it lives in (§3, *added 2026-12-07*): a `kind:1852` on a private team or a
+    front listing a file whose home is another group, one on an open team
+    listing a file whose home is a private team, a `move` into or out of a
+    private team or a front, or a root whose `buzz-channel` names a team that
+    is not open (§7.3). The app places the file in the room it lists it in.
+  - `front-of-team` (`invalid:`): a join, leave, add or remove
+    (`kind:9021`, `9022`, `9000`, `9001`) on a private team's front, which has
+    no members of its own (§3). The app adds the person to the team.
+  - `visibility-kept` (`invalid:`): a `kind:9002` changing the `visibility` of
+    a team, or of a private team's front: an open team stays open and a
+    private team private (§3).
 
   A `kind:9000` naming several people is refused with a code only when
   everyone in it is refused for that same code; otherwise it is refused
@@ -4175,7 +4222,11 @@ indexes for a team's containment read and the two a consumer reads an
 object's team from (`h` first), and a consumer MUST refuse any other value: a
 root naming its team in a tag nothing reads belongs to no team. `buzz-channel` changes where the *record* lives and nothing else: the
 changes, comments and children of that object still carry `h`, naming the
-team the root's `buzz-channel` names.
+team the root's `buzz-channel` names. **`buzz-channel` is only for an open
+team** (*added 2026-12-07*, PRI-2): a record stored globally would show
+outside a private team, so the relay refuses one naming a team that is not
+open (`other-room`, §3.3), and a consumer placing in a private team writes
+`h`, whatever `placement` says.
 
 **`listed: true`** says objects of this action's kind are named in their
 team's state, so writing one is followed by a team command (RFC 0.4 §4):
@@ -4550,6 +4601,12 @@ site's URL as this app's object, which is a way of rendering an attacker's
 chosen content inside someone's conversation. A link matching no published
 shape MUST render as an ordinary link — it is one, and nothing should claim
 otherwise.
+
+**A link to a file inside a private team carries no slug** (*added
+2026-12-07*, PRI-2): a link is pasted where people outside the team read it,
+and a slug made from the title would tell them what is inside. A consumer
+writes the bare `/<type>/<d>` (or the `naddr`) for any file whose `h` names a
+private team, and somebody who cannot read the file opens it as no access.
 
 **The host is one some app declares, and the path is the same on every one of
 them** (added 2026-10-20, LTX-6; record
