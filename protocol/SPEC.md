@@ -167,8 +167,10 @@ state naming what the team holds.
   - **the team itself**, its *inside*: the group created with
     `["visibility", "private"]`. It keeps the team's id, address, link, chat,
     members and list, and only its members read anything filed in it. Its
-    `kind:39000` (its name, its `private` lock, its `about`), its `kind:39001`
-    and its `kind:39002` stay readable by everyone in the workspace, so
+    `kind:39000` (its name, its `private` lock, its `about`, and every other
+    setting a `kind:9002` writes there, so an app writes nothing inside-only
+    in it), its `kind:39001` and its `kind:39002` stay readable by everyone
+    in the workspace, so
     somebody outside sees that the team exists, who is in it, and that it is
     closed to them; the relay stores them globally, not under the team's `h`.
     Its `kind:39000` carries `["front", <front id>]` and never NIP-29's
@@ -177,8 +179,10 @@ state naming what the team holds.
     the team is listed (§3.3 create), whose `kind:39000` carries
     `["front-of", <team id>]` and NIP-29's `closed`. It is what the rest of the
     company reads of the team: it has its own `kind:30890`, read by everyone. It
-    has no members of its own, takes the team's name, and is archived and
-    deleted with the team. **A front is never a team**: a consumer MUST NOT
+    has no members of its own: its owners are the team's members, who write on
+    it and mark what it lists, and nobody else writes on it. It takes the
+    team's name, and is archived and deleted with the team; nothing renames,
+    archives or deletes it on its own. **A front is never a team**: a consumer MUST NOT
     draw a `39000` carrying `front-of` as a team of its own, in any list,
     picker or move target, and draws its list on the team it names. To
     somebody outside, who reads no listing of the team itself, the front's
@@ -215,8 +219,9 @@ an open team lists no file whose home is a private team (§3.3, `other-room`),
 so nothing inside is ever named outside.
 
 A root placed with `buzz-channel` is stored globally, so the relay refuses one
-whose `buzz-channel` names a team that is not open (`other-room`): a private
-team's project carries `h` (§7.3).
+any of whose `buzz-channel` tags names a group that is not open, other than
+the one its `h` names (`other-room`): a private team's project carries `h`
+(§7.3).
 
 So **filing is not an operation, and neither is pairing.** An app that wants its
 object to live beside another app's object creates it in that team and lists
@@ -449,13 +454,15 @@ last owner. No new refusal code. Record
     form as §6.15 says; a convert to another team is never possible.
   - `other-room` (`invalid:`): the change would name a file outside the room
     it lives in (§3, *added 2026-12-07*): a `kind:1852` on a private team or a
-    front listing a file whose home is another group, one on an open team
+    front putting on its list a file whose home is another group (taking one
+    off is never refused), one on an open team
     listing a file whose home is a private team, a `move` into or out of a
     private team or a front, or a root whose `buzz-channel` names a team that
     is not open (§7.3). The app places the file in the room it lists it in.
   - `front-of-team` (`invalid:`): a join, leave, add or remove
     (`kind:9021`, `9022`, `9000`, `9001`) on a private team's front, which has
-    no members of its own (§3). The app adds the person to the team.
+    no members of its own, or a `kind:9002` or `9008` sent to the front, which
+    follows its team (§3). The app adds the person to, or changes, the team.
   - `visibility-kept` (`invalid:`): a `kind:9002` changing the `visibility` of
     a team, or of a private team's front: an open team stays open and a
     private team private (§3).
@@ -4604,11 +4611,12 @@ chosen content inside someone's conversation. A link matching no published
 shape MUST render as an ordinary link — it is one, and nothing should claim
 otherwise.
 
-**A link to a file inside a private team carries no slug** (*added
+**A link to a file only some people read carries no slug** (*added
 2026-12-07*, PRI-2): a link is pasted where people outside the team read it,
 and a slug made from the title would tell them what is inside. A consumer
 writes the bare `/<type>/<d>` (or the `naddr`) for any file whose `h` names a
-private team, and somebody who cannot read the file opens it as no access.
+group not everyone in the workspace reads (a private team, a private
+conversation), and somebody who cannot read the file opens it as no access.
 
 **The host is one some app declares, and the path is the same on every one of
 them** (added 2026-10-20, LTX-6; record
