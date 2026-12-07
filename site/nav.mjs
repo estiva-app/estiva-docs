@@ -143,6 +143,7 @@ export const DRAWINGS = [
   'architecture/claude-changes-a-team-wherever-you-may.html',
   'architecture/ship-peek-and-leaf-wait-round-2.html',
   'architecture/private-teams.html',
+  'architecture/issues-grouped-by-milestone-in-ship.html',
   'architecture/ship-opens-instantly.html',
   'architecture/scope-to-decide-in-ship.html',
   'architecture/a-to-do-becomes-an-issue.html',
