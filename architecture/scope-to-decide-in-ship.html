@@ -76,31 +76,31 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <main>
 
 <h1>Scope to decide in Ship</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-03</span> · <a href="https://ship.estiva.app/project/scope-to-decide-in-ship-c0ef7a4d-7c21-402d-9d4d-6f6889bdb515">Ship project</a> · Goal: a project's To-dos are listed in Ship's Issues tab, and a person decides each one there: make it an issue, keep it for Later, or mark it Not doing. · Builds on <a href="https://docs.estiva.app/architecture/a-to-do-becomes-an-issue.html">A To-do becomes an issue</a></p>
+<p class="sub"><span class="state">As built, 2026-12-07</span> · shaped 2026-12-03 ·<a href="https://ship.estiva.app/project/scope-to-decide-in-ship-c0ef7a4d-7c21-402d-9d4d-6f6889bdb515">Ship project</a> · Goal: a project's To-dos are listed in Ship's Issues tab, and a person decides each one there: make it an issue, keep it for Later, or mark it Not doing. · Builds on <a href="https://docs.estiva.app/architecture/a-to-do-becomes-an-issue.html">A To-do becomes an issue</a></p>
 
-<p>No new kind of thing is stored and no new read is made. Ship starts showing the To-dos its Journal read already brings, and writes a person's answer to one. A To-do gains the kept and done states other highlights have. Claude writes To-dos where it wrote Later bullets. Look at Objects first: it is the one place the protocol changes.</p>
+<p>As built, one new kind of thing is stored: a <em>suggestion</em>, Claude's signed statement beside a To-do of where it should go, which any app can show and a person accepts in one press (Miky, 4 Dec, at the prototype; it was a sentence in the To-do's note when this page was shaped). Ship shows the To-dos its Journal read already brings, plus one read for their suggestions when a project has To-dos (Miky, 5 Dec), and writes a person's answer. A To-do gains the kept and done states other highlights have. Claude writes To-dos where it wrote Later bullets, and kickoff reads them. Look at Objects first: it is where the protocol changed.</p>
 
 <div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
 
 <h2>Map</h2>
 <figure>
 <svg viewBox="0 0 720 310" role="img">
-<title>After: Claude records what it parks as To-dos (milestone 2); Ship lists a project's To-dos and writes a person's answer (milestone 4); the shared package knows the word To-do and writes the convert (milestones 3 and 4); the type directory names a To-do's statuses (milestone 3); the relay is unchanged</title>
-<rect class="ok" x="20" y="20" width="176" height="58" rx="8"/><text x="34" y="44" class="h">Claude</text><text x="34" y="62" class="m">parks a To-do, not a bullet</text>
-<rect class="ok" x="210" y="20" width="170" height="58" rx="8"/><text x="224" y="44" class="h">Ship</text><text x="224" y="62" class="m">lists To-dos · writes answers</text>
+<title>As built: Claude records what it parks as To-dos, each with a suggestion of where it goes, and kickoff reads them (milestone 2); Ship lists a project's To-dos grouped by suggestion and writes a person's answer or Accept (milestone 4); the shared package knows the word To-do and reads and writes suggestions (milestones 2 to 4); the type directory names a To-do's statuses and the answers a suggestion may propose (milestones 2 and 3); the relay stores the new suggestion kind and checks who may write it</title>
+<rect class="ok" x="20" y="20" width="176" height="58" rx="8"/><text x="34" y="44" class="h">Claude</text><text x="34" y="62" class="m">parks To-dos, reads them</text>
+<rect class="ok" x="210" y="20" width="170" height="58" rx="8"/><text x="224" y="44" class="h">Ship</text><text x="224" y="62" class="m">lists To-dos · Accept</text>
 <rect class="ok" x="410" y="20" width="140" height="58" rx="8"/><text x="424" y="44" class="h">Peek</text><text x="424" y="62" class="m">Desk says "To-do"</text>
 <g class="f"><rect class="b" x="580" y="20" width="120" height="58" rx="8"/><text x="594" y="44" class="h">Leaf</text><text x="594" y="62" class="m">opens a To-do's link</text></g>
-<rect class="ok" x="210" y="130" width="340" height="54" rx="8"/><text x="224" y="153" class="h">Shared package</text><text x="224" y="171" class="m">knows the word To-do · writes the convert</text>
-<rect class="ok" x="566" y="130" width="140" height="54" rx="8"/><text x="578" y="153" class="h">Type directory</text><text x="578" y="171" class="m">a To-do's statuses</text>
-<rect class="b" x="210" y="236" width="340" height="54" rx="8"/><text x="224" y="259" class="h">Relay</text><text x="224" y="277" class="m">stores the To-do · checks who may edit it</text>
-<path class="an" d="M100,78 L100,263 L206,263"/><text x="110" y="216" class="tag">M2</text>
+<rect class="ok" x="210" y="130" width="340" height="54" rx="8"/><text x="224" y="153" class="h">Shared package</text><text x="224" y="171" class="m">knows the word To-do · reads and writes suggestions</text>
+<rect class="ok" x="566" y="130" width="140" height="54" rx="8"/><text x="578" y="153" class="h">Type directory</text><text x="578" y="171" class="m">a To-do's answers</text>
+<rect class="ok" x="210" y="236" width="340" height="54" rx="8"/><text x="224" y="259" class="h">Relay</text><text x="224" y="277" class="m">stores To-dos, suggestions · checks who may write</text>
+<path class="an" d="M100,78 L100,263 L206,263"/><text x="110" y="216" class="tag">M2</text><text x="110" y="232" class="m">To-do + suggestion</text>
 <path class="an" d="M295,78 L295,126"/><text x="303" y="108" class="tag">M4</text>
 <path class="a" d="M480,78 L480,126"/><text x="488" y="108" class="tag">M3</text>
 <path class="a" d="M380,184 L380,232"/>
 <text x="562" y="204" class="tag">M3</text>
 <text x="446" y="204" class="tag">M3 · M4</text>
 </svg>
-<figcaption>Three places change what they do; the relay does not. Ship's arrow is green because Ship, for the first time, writes a To-do's status and its convert. The read stays the Journal's own. Milestone 1, the prototype, touches no box here: it is stories in Ship's Storybook.</figcaption>
+<figcaption>As built, the relay changed too: it accepts the suggestion, a new kind, from whoever may change the file it is about, and Claude's three sign-ins were allowed to sign it (Miky, 4 Dec). Ship's arrow is green because Ship, for the first time, writes a To-do's status, its convert and an accept, each signed as the person. The To-dos come with the Journal's read; their suggestions take one more read, only when the project has To-dos. Peek shows no suggestion yet; Leaf is untouched. Milestone 1, the prototype, touches no box here: it is stories in Ship's Storybook.</figcaption>
 </figure>
 
 <h2>Objects</h2>
@@ -120,7 +120,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h3>After</h3>
 <figure>
 <svg viewBox="0 0 720 300" role="img">
-<title>After: a Proposed To-do waits under Scope to decide; a person keeps it (Open, shown as Later), turns it down (Rejected, shown as Not doing) or makes it an issue; a kept one can be done (Resolved) or made an issue</title>
+<title>After: a Proposed To-do waits under Scope to decide; a person keeps it (Open, shown as Later), turns it down (Rejected, shown as Not doing) or makes it an issue; a kept one can be done (Resolved) or made an issue; beside it, Claude's suggestion of which of these it should be</title>
 <rect class="b" x="20" y="110" width="170" height="56" rx="8"/><text x="34" y="133" class="h">To-do · Proposed</text><text x="34" y="151" class="m">Scope to decide</text>
 <rect class="ok" x="280" y="24" width="170" height="56" rx="8"/><text x="294" y="47" class="h">Open</text><text x="294" y="65" class="m">Ship says: Later</text>
 <rect class="b" x="280" y="204" width="170" height="56" rx="8"/><text x="294" y="227" class="h">Rejected</text><text x="294" y="245" class="m">Ship says: Not doing</text>
@@ -130,43 +130,57 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="a" d="M190,152 L276,222"/>
 <path class="an" d="M450,52 L526,52"/><text x="474" y="44" class="tag">M3</text>
 <path class="an" d="M190,140 L526,156"/><text x="300" y="138" class="tag">M4 · Ship signs as the person</text>
-<path class="an" d="M450,72 L526,138"/></svg>
-<figcaption>Open and Resolved are the statuses a Concern, a Question and a Blocker already have; a To-do joins them, so no new meaning is added. Every arrow can be walked back: a kept or turned-down To-do can be put back, and an issue turned back into its To-do. The item stays a simple To-do: Later and Not doing are the names of Ship's lists, and another app shows a kept one as a To-do that is Open. Claude's pick is a sentence in the To-do's note, not a button.</figcaption>
+<path class="an" d="M450,72 L526,138"/>
+<rect class="ok" x="20" y="226" width="200" height="56" rx="8"/><text x="34" y="249" class="h">Suggestion · beside it</text><text x="34" y="267" class="m">where it goes, and why</text>
+<path class="an" d="M105,226 L105,170"/><text x="112" y="204" class="tag">M2 · about</text>
+</svg>
+<figcaption>Open and Resolved are the statuses a Concern, a Question and a Blocker already have; a To-do joins them, so no new meaning is added. Every arrow can be walked back: a kept or turned-down To-do can be put back, and an issue turned back into its To-do. The item stays a simple To-do: Later and Not doing are the names of Ship's lists, and another app shows a kept one as a To-do that is Open. As built, Claude's pick is a <em>suggestion</em>: a signed statement about the To-do, never folded into it, proposing one of its answers (this project, another, a new follow-up project, Later or Not doing) with the reason. Accept writes that answer and a change naming the suggestion, signed as the person; any other answer, from any app, retires it, and a person can decline it (SPEC §6.16; records <a href="https://github.com/estiva-app/estiva-docs/blob/main/decisions/where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts.md">where Claude would put a To-do…</a> and <a href="https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-suggestion-is-a-signed-statement-beside-the-item-and-an-accept-is-one-change-that-names-it.md">a suggestion is a signed statement beside the item…</a>).</figcaption>
 </figure>
 
 <h2>Flow</h2>
 <figure>
 <svg viewBox="0 0 720 360" role="img">
-<title>Claude, landing a ticket, records a To-do about the project; the relay checks and stores it as Proposed; Miky opens the project's Issues tab and sees it under Scope to decide; he presses Make it an issue; Ship signs the convert as Miky; the relay checks he may edit and stores it; the line is now an issue in the list and its old link opens the issue</title>
+<title>Claude, landing a ticket, records a To-do about the project and a suggestion beside it; the relay checks and stores both, the To-do as Proposed; Miky opens the project's Issues tab and sees it under Scope to decide, in the group of its suggestion; he presses Accept; Ship signs the convert and the accept as Miky; the relay checks he may edit and stores it; the line is now an issue in the list and its old link opens the issue</title>
 <rect class="b" x="20" y="14" width="170" height="40" rx="8"/><text x="34" y="39" class="h">Claude · a ticket</text>
 <rect class="b" x="285" y="14" width="150" height="40" rx="8"/><text x="335" y="39" class="h">Relay</text>
 <rect class="b" x="530" y="14" width="170" height="40" rx="8"/><text x="544" y="39" class="h">Ship · Miky</text>
 <line class="life" x1="105" y1="54" x2="105" y2="350"/><line class="life" x1="360" y1="54" x2="360" y2="350"/><line class="life" x1="615" y1="54" x2="615" y2="350"/>
-<path class="an" d="M105,96 L356,96"/><text x="116" y="88">1  parks it as a To-do</text><text x="252" y="88" class="tag">M2</text>
+<path class="an" d="M105,96 L356,96"/><text x="116" y="88">1  a To-do + suggestion</text><text x="270" y="88" class="tag">M2</text>
 <rect class="b" x="370" y="108" width="200" height="40" rx="6"/><text x="380" y="126">2  checks Claude may write</text><text x="380" y="142" class="m">here, stores it Proposed</text>
-<path class="a" d="M360,182 L611,182"/><text x="372" y="174">3  arrives with the Journal's read</text>
-<text x="452" y="208">4  under Scope to decide</text><text x="452" y="224" class="tag">M4</text>
-<path class="an" d="M615,258 L364,258"/><text x="372" y="250">5  "Make it an issue", signed as Miky</text>
+<path class="a" d="M360,182 L611,182"/><text x="372" y="174">3  Journal's read + suggestions</text>
+<text x="452" y="208">4  in its group</text><text x="452" y="224" class="tag">M4</text>
+<path class="an" d="M615,258 L364,258"/><text x="372" y="250">5  "Accept", signed as Miky</text>
 <rect class="b" x="150" y="270" width="200" height="40" rx="6"/><text x="160" y="288">6  checks Miky may edit it,</text><text x="160" y="304" class="m">stores the convert</text>
 <text x="452" y="322">7  an issue in the list;</text><text x="452" y="338" class="m">the To-do's link opens it</text>
 </svg>
-<figcaption>From Miky's 3 Dec triage, as it would run. Step 5 is Later or Not doing just as well: then Ship writes a status change, and the line moves to that list. Steps 2 and 6 are the checks the relay makes today; nothing is added to them.</figcaption>
+<figcaption>As built, checked on production as QA-1 and by Miky on this project (6 Dec). Step 5 is Accept on a line or Accept all on a group, which writes the suggested answer (here a convert) and a change naming the suggestion; Make it an issue, Later or Not doing in the opened line work just as well, and then the suggestion lapses. Step 2 now also covers the suggestion, checked against the file it is about; step 6 is the check the relay already made.</figcaption>
 </figure>
 
 <h2>Access</h2>
-<p>Unchanged. Who can read a To-do and who can change it stay as they are; this project adds no check and removes none.</p>
+<p>Who can read a To-do and who can change it stay as they are. As built, one row is new: the suggestion, which the relay checks as it checks a change to the file it is about.</p>
 <div class="tw">
 <table>
 <thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
 <tbody>
 <tr><td>A To-do and its status</td><td>The people of the team it is filed in</td><td>Whoever may edit the file</td><td>The relay</td></tr>
 <tr><td>Making a To-do an issue, or turning it back</td><td>The same people</td><td>Whoever may edit the file; the team and its readers never change</td><td>The relay</td></tr>
-<tr><td>Our rule that only a person answers</td><td>—</td><td>Claude never moves a To-do to Later, Not doing or the issues by itself, and a highlight it re-words into a To-do stays Proposed</td><td>Ship and Claude's CLI. It is our team's rule, not the protocol's: each company sets its own, and every change says who signed it</td></tr>
+<tr><td>A suggestion about a To-do, and its accept or decline</td><td>The people of the To-do's team</td><td>Whoever may change the To-do writes one; an accept or decline is signed by whoever answers, and nothing deletes a suggestion</td><td>The relay, for who may write; who may accept is each company's own rule</td></tr>
+<tr><td>Our rule that only a person answers</td><td>—</td><td>Claude never moves a To-do to Later, Not doing or the issues by itself, nor accepts or declines a suggestion; it may only suggest</td><td>Ship and Claude's CLI. It is our team's rule, not the protocol's: each company sets its own, and every change says who signed it</td></tr>
 </tbody>
 </table>
 </div>
 
 <h2>Checked</h2>
+<p>As built, 2026-12-07, against <code>origin/main</code> and production:</p>
+<ul>
+<li>A To-do has <code>proposed</code>, <code>rejected</code>, <code>open</code> and <code>resolved</code>, and a kept highlight re-worded into a To-do stays kept: TYPES <code>osnova.highlight</code>, lines 187 to 240. The answers a suggestion may propose are its table below that.</li>
+<li>The suggestion is <code>kind:1853</code>, regular and never folded into the file, accepted by the relay since 4 Dec and checked against the file it is about: KINDS.md, SPEC §6.16.</li>
+<li>Ship reads suggestions through the shared package's <code>suggestionsFor</code>, one read when the project has To-dos: estiva-ship <code>src/api/useScope.ts</code>; the speed kit on <a href="https://github.com/estiva-app/ship/pull/511">ship#511</a> read 77 → 82 relay reads and no more bytes (the added reads are that one, repeated on each refresh). Accept and Accept all: <code>src/api/acceptTodos.ts</code>; the convert is written with the shared package's <code>writeChanges</code> (<code>src/api/journalWrites.ts</code>, <code>makeTodoAnIssue</code>).</li>
+<li>Scope to decide on a QA project reads the same groups, each with Accept, as QA-1 and QA-2 on ship.estiva.app (7 Dec).</li>
+<li>Peek's Desk names a To-do row "To-do": foundation <code>packages/interop/src/projection.ts</code> 1885, <code>HIGHLIGHT_WORDS</code>; Peek takes interop 0.130.3.</li>
+<li>Claude's kickoff lists a project's To-dos, waiting or kept, with their suggestions: <code>.claude/skills/kickoff</code>, its sketch's <code>To-dos:</code> line.</li>
+</ul>
+<p>As shaped, 2026-12-03 (kept for the record):</p>
 <ul>
 <li>A To-do is <code>proposed</code> or <code>rejected</code> only; <code>open</code> and <code>resolved</code> exist for concern, question and blocker; a re-sort into a To-do sends any status but rejected to proposed: TYPES <code>osnova.highlight</code> on <code>origin/main</code>, lines 181 to 222.</li>
 <li>Ship's project page has Overview, Issues (Table, Board) and Journal: estiva-ship <code>src/router.ts</code> 132 to 158. No milestone exists in Ship's code.</li>
