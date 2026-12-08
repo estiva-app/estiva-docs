@@ -5,6 +5,8 @@
 - Decided by: Miky, in the brainstorm session of 13 November 2026 and in his comments that day on the Leaf page "Highlights and the intelligence layer": "each item is its own file type"; shared types Estiva curates, like Issue, with companies adding properties and statuses on top; Peek's highlight types fold into the three (his comment "This is correct." on the block of that page that maps them); statuses "shared start, own end"; the name Journal, not Log; written up as the brief "What a project knows" ([page](briefs/highlights-and-what-a-project-knows.html)), and his merge of this record accepts the fields it lists
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): its statuses (Proposed, Accepted, Rejected and each type's end) are no longer the highlight's own when it is made in a Leaf document or marked on a Peek message; each app that uses it keeps them for itself.
+
 > Superseded in part, 2026-11-16: the last two lines of its Consequences.
 > Whether a person's own mark starts at Proposed is each app's, company's or
 > team's rule, in

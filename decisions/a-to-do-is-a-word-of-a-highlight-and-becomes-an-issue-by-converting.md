@@ -5,6 +5,8 @@
 - Decided by: Miky, in the shaping session of 1 December 2026 for the project "A To-do becomes an issue": "Sounds good (B). Just want to emphasize that we have general concept of Todo Highlight which is exactly the Later stuff that then can be turned into a proper issue"; "Issue doesn't have proposed status. It can be a issue without milestones, but issue is either Todo, In Progress or Done/Cancelled"; and, asked, "Only when a person says so", "By link only, for now", "Whoever is named, else nobody"
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a To-do made in a Leaf document or marked on a Peek message names no project, and adding it to a project in Ship does not convert it in place, which would change it for every app; how such a To-do becomes an issue is not decided.
+
 > Supersedes in part
 > [a-highlight-is-a-mark-not-sorted-yet-and-a-to-do-is-a-light-task](a-highlight-is-a-mark-not-sorted-yet-and-a-to-do-is-a-light-task.md)
 > (Proposed): its To-do, "a fourth type", is a seventh word of the one

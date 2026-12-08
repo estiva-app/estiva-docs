@@ -5,6 +5,8 @@
 - Decided by: Miky, in the shaping session of 8 December 2026 for the project "Highlights marked in a Leaf document", on the brief "A highlight's words" ([page](briefs/a-highlights-words.html)): "B, as a comment". The brief said B's risk was "the same as a comment today", which was only half true; the two differences below were put to him in the same session and he answered that B holds. In that session he also chose that a highlight's source is fixed when it is made, and, against Claude's recommendation, that a passage cut from the page counts as the source being gone: "Generally Highlights, represent signal. So it's better to cut more noise... Rather than keep it if we are not sure". Lines marked as Claude's are the pre-review's reading, not his words; his merge of this record accepts them
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made from a document is never accepted where it is made and names no project, so "one nobody accepted" now reads "one no person marked and no app added", and "an accepted highlight" reads "one a person marked or an app added".
+
 > Supersedes in part
 > [an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read](an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md):
 > its "keeps none of its words" and "an item points, never copies". A

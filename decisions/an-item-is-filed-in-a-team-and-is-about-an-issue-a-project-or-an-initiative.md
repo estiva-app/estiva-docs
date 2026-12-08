@@ -5,6 +5,8 @@
 - Decided by: Miky, in the shaping session of 16 November 2026 for the project "Insights, Journal and Risks" ("I think that's right… I think you write it"): "Highlight is type of file -> the root home is one team. E.g. there is Engineering insights (the home is engineering team), it's customer insights (the home is product design,...)"; "Highlight ideally reference something specific (a issue, a project,..) worst case scenario it's just team highlight"; "if you're not able to reference e.g. specific issue or project, you can reference a Initiative"; and, asked whether this made more sense than the Accepted rule: "You learn e.g. some insights regarding process. Sure it happened on that project and you learned it there, but it's Engineering insights primarily and will be used by the whole team." Two parts are Claude's, marked below; his merge of this record accepts them
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made in a Leaf document or marked on a Peek message names no issue, project or Initiative when it is marked, so "marking names two things" now names only the team; where it is used is each using app's own record, such as Ship's "added to this project".
+
 > Superseded in part, 2026-11-16: its "about an issue, else a project, else an
 > Initiative". An item can be about any file of any app, Ship's three levels
 > being Ship's own case, and each app says how its files roll up, in
