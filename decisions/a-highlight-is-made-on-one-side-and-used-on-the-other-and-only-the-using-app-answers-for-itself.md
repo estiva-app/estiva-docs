@@ -1,0 +1,42 @@
+# A highlight is made by one app and used by others: where it is made, people steer it by editing, commenting or deleting, and each app that uses it answers only for itself
+
+- Date: 2026-12-08
+- Status: Accepted
+- Decided by: Miky, in the session of 8 December 2026 judging the prototype of the project "Highlights marked in a Leaf document", on the brief "Accepting, per place" ([page](briefs/highlights-two-sides.html)): "There is basically two sides. The supply side that is creating the Highlight and demand side(s) that is consuming it… each app decide the way how it consumes and treat Highlights in their app and the workflow around it."
+- Area: Files
+
+## Who it affects
+
+Miky reads the notes of a call in Leaf, which Claude marked: a Decision, a Concern, a To-do. On the Navigation project in Ship he sees the Concern suggested and says it is not for this project. It is about search, so the Search project, or a CRM another company builds, can still take it. Katerina, reading the same Leaf page, sees a mark she thinks is wrong and deletes it, edits its title or comments on it. She does not accept or turn it down there.
+
+An outside company that builds an app on the protocol reads the same highlights and decides for itself what to do with them. Its answers never change ours, and ours never change its.
+
+## Context
+
+Until now a highlight carried one status, from Proposed to accepted or turned down. Whoever answered, in whichever app, answered for every app ([who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status](who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status.md)). The prototype drew that: Accept and ✕ in Leaf, and the same pair on a project's Journal in Ship. Judging it, Miky said earlier the same day that Leaf never names a project, because fifty apps that read a document each structure their data their own way. A single status runs into the same problem: the first app to say no would decide for all of them.
+
+The goals are the same on both sides:
+
+- less noise and a clearer signal;
+- people see how what they do affects other things, such as an insight written in a document being used by a project later;
+- people can steer the context, which is now the main way to steer AI.
+
+## Decision
+
+- **The making side** (Leaf, and Peek when a message is marked): a highlight a person marks counts as soon as it is made. A highlight an app or an AI marks, such as the skill marking a meeting page or Peek's loop marking a conversation, is steered by the people who read it. They edit it, comment on it or delete it ([anyone-can-delete-a-highlight-and-only-activity-keeps-a-trace](anyone-can-delete-a-highlight-and-only-activity-keeps-a-trace.md)). There is no Accept or turn-down on the making side, and it names no project.
+- **The using side** (Ship, and any other app): each app decides how it takes in highlights and the workflow around them, and its answers are its own. Ship is the reference. On a project, a suggested highlight can be **Added** to the project's Insights or Risks, or dismissed with ✕ as not for this project. The highlight itself stays, for any other project or app.
+
+## Rejected alternatives
+
+- **One answer on the highlight, as before.** It is simple, but the first app or project to say no hides the highlight from every other one, and an outside company's answer would overrule ours.
+- **Two answers: the highlight accepted where it is made, then each place's own.** The same sentence would be asked about twice, once in Leaf and once on the project. That is more noise for no better signal, because a wrong mark is already handled by deleting or editing it.
+
+## Consequences
+
+- Records it changes in part, each to be marked so when this one is merged:
+  - [who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status](who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status.md): a highlight made in a document carries no status of its own. A status such as Proposed or accepted belongs to the app that uses it.
+  - [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md): a To-do is kept or turned down in the app that uses it, such as Ship's Later, not on the highlight.
+  - [an-item-goes-with-its-last-source-unless-a-person-accepted-it](an-item-goes-with-its-last-source-unless-a-person-accepted-it.md): "a person accepted it" now reads "a person marked it, or an app added it".
+- Leaf's highlight panel shows the title (editable), who marked it, its words, where it is used, comments and Delete.
+- Ship needs its own record of "added to this project" and "not for this project", signed by the person who answered. How it goes on the wire is for the build to shape, as a protocol question.
+- Undo cost is low today: no highlight made in Leaf is on the relay yet. Ship's Insights, Journal entries and Risks already carry one status, so Ship's lists change how they read it.

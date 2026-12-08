@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accepting, per place</title>
+<style>
+:root { --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6b6b70; --box:#ffffff; --line:#d6d3cc; --yes:#2f7d4f; --no:#b4473b; --wait:#a07a1c; --hl:#f3e6b8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --ink:#ececf0; --muted:#9a9aa2; --box:#222227; --line:#3a3a42; --yes:#5cc28a; --no:#e0786b; --wait:#d6b04f; --hl:#4a3f1c; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:26px; margin:0 0 8px; } h2 { font-size:19px; margin:32px 0 8px; }
+p, li { margin:6px 0; } .muted { color:var(--muted); font-size:14px; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin-top:8px; }
+th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:var(--box); }
+.opt { background:var(--box); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:12px 0; }
+svg { width:100%; height:auto; display:block; margin:8px 0; }
+svg text { fill:var(--ink); font:13px system-ui, sans-serif; }
+svg .b { fill:var(--box); stroke:var(--line); }
+svg .hl { fill:var(--hl); stroke:var(--wait); }
+svg .yes { stroke:var(--yes); fill:none; stroke-width:2; } svg .no { stroke:var(--no); fill:none; stroke-width:2; stroke-dasharray:5 4; }
+svg .ty { fill:var(--yes); } svg .tn { fill:var(--no); } svg .tm { fill:var(--muted); }
+</style>
+</head>
+<body><main>
+<h1>When Ship says "not for this project", what happens to the highlight?</h1>
+<p class="muted">Brainstorm, 8 Dec, from Miky judging the highlights prototype. Nothing to decide yet: the options and what each does.</p>
+
+<h2>Where we are</h2>
+<p>Today a highlight has <b>one</b> answer: waiting, then accepted or turned down. Whoever answers, wherever they answer, answers it for every app. In the prototype, ✕ on a project's Journal in Ship turns the highlight down everywhere.</p>
+<p>Miky's point: there are two roles. <b>Leaf makes the highlight</b>: "these words are a Decision". <b>Ship uses it</b>: "this Decision matters to this project". Saying no in Ship means "not here". It doesn't mean the highlight is wrong. Another project, or another app, may want it. That is the same reason Leaf names no project (Decision recorded today).</p>
+
+<svg viewBox="0 0 720 210" role="img"><title>One highlight in a Leaf page, read by two Ship projects and another app, each answering for itself</title>
+<rect class="b" x="10" y="70" width="190" height="70" rx="8"/><text x="22" y="95">Leaf page</text>
+<rect class="hl" x="22" y="105" width="166" height="24" rx="4"/><text x="30" y="122">Decision: one search…</text>
+<rect class="b" x="480" y="10" width="230" height="50" rx="8"/><text x="494" y="40">Ship · Navigation project</text>
+<rect class="b" x="480" y="80" width="230" height="50" rx="8"/><text x="494" y="110">Ship · Search project</text>
+<rect class="b" x="480" y="150" width="230" height="50" rx="8"/><text x="494" y="180">Another app (CRM, wiki…)</text>
+<path class="no" d="M200 110 C330 110 340 35 480 35"/><text x="300" y="52" class="tn">✕ not for us</text>
+<path class="yes" d="M200 117 C330 117 340 105 480 105"/><text x="330" y="100" class="ty">✓ ours</text>
+<path class="yes" d="M200 124 C330 124 340 175 480 175"/><text x="330" y="168" class="ty">✓ ours too</text>
+</svg>
+<p class="muted">Each line is one place's answer. The highlight in the middle stays as it is.</p>
+
+<h2>Three ways to hold the answer</h2>
+
+<div class="opt"><b>A. One answer on the highlight, as today.</b> ✕ anywhere turns it down everywhere. The Search project never sees a Decision that Navigation turned down. Simple, but the first app to answer decides for all fifty.</div>
+
+<div class="opt"><b>B. Two answers: the highlight's own, and each place's.</b> In Leaf, someone accepts Claude's mark as a fair reading of the words, or turns it down. Then each project or app takes it or leaves it, for itself only. Two places to answer. Katerina could be asked twice about the same sentence: once in Leaf and once on the project.</div>
+
+<div class="opt"><b>C. Only places answer.</b> A highlight is just "these words are a Decision". Nobody accepts it as such. Each project or app takes it or says not here. A highlight that no place takes fades, as a waiting one does today. A wrong mark is deleted, which anyone can do already. Leaf then offers no Accept or ✕ at all: it shows Claude's marks faintly until some place takes them.</div>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>A. One answer</th><th>B. Highlight + each place</th><th>C. Only places</th></tr>
+<tr><td>Shape for every app</td><td>The highlight's status is shared and fought over</td><td>Status on the highlight, plus a "taken / not here" answer per place</td><td>The highlight has no status. Each place keeps its own answer, signed by the person who gave it</td></tr>
+<tr><td>What Miky and Katerina see</td><td>One ✕, but a no hides it from other projects</td><td>Leaf asks, then Ship asks again</td><td>Asked only where it matters: on the project. Leaf stays quiet</td></tr>
+<tr><td>An outside company</td><td>Its "no" breaks our "yes"</td><td>Must learn two answers</td><td>Reads highlights, answers for itself, touches nobody else</td></tr>
+<tr><td>Decided calls it changes</td><td>None</td><td>"Turned down" is about places, not the highlight</td><td>The same, plus: "goes with its last source unless a person accepted it" becomes "…unless some place took it"; a To-do's kept / turned down moves to the place</td></tr>
+<tr><td>Undo cost</td><td colspan="3">Two-way today: no highlight is on the relay from Leaf yet. Ship's Insights, Journal entries and Risks already carry the one answer, so B or C changes how Ship reads them. That gets harder once Leaf writes highlights.</td></tr>
+<tr><td>Build cost</td><td>As planned</td><td>One more answer to store and show</td><td>Removes Leaf's buttons, and adds a per-place answer in Ship</td></tr>
+</table>
+
+<h2>Leaning</h2>
+<p><b>C.</b> A highlight is a fact about words. Whether it matters is a fact about a place. Keeping the two apart is what lets fifty apps read the same page without stepping on each other. It also answers the open look about Leaf: Leaf offers no Accept or ✕.</p>
+<p>What C leaves open:</p>
+<ul>
+<li>Is a Decision written straight into Ship's Journal "taken by this project" the moment it is written? I'd say yes.</li>
+<li>Who sees a mark that no place took: everyone who reads the page, faintly, until it fades.</li>
+</ul>
+
+<h2>Checked</h2>
+<p class="muted">The single status is stated in the Accepted records "A To-do stays a simple To-do, kept or turned down on the statuses a highlight already has" and "An item goes with its last source unless a person accepted it", and in the project's Decision "Drop is a kept no". Leaf naming no project is a Decision recorded today, after Miky's call. Ship's prototype shows ✕ on the project's Journal and Risks tab. No Leaf highlight is on the relay: the work is still a prototype.</p>
+</main></body>
+</html>

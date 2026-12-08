@@ -260,6 +260,7 @@ properties and its history.
 - [A milestone is a property of its project, and an issue names the one it is in; it is not a file](a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md) — Accepted, 2026-12-07
 - [A file converts into another type in place, keeps every form it has had, and can be turned back; the relay checks only what holds for every type](a-file-converts-in-place-keeps-every-form-it-has-had-and-can-be-turned-back.md) — Accepted, 2026-12-01; which converts are allowed between all types is not decided
 - [A highlight is one shared type, and whether it is a Decision, an Update, an Insight, a Concern, a Question or a Blocker is its word, a field that can change](a-highlight-is-one-type-and-its-word-is-a-field.md) — Accepted, 2026-11-28
+- [A highlight is made by one app and used by others: where it is made, people steer it by editing, commenting or deleting, and each app that uses it answers only for itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md) — Accepted, 2026-12-08
 - [Every app shows a highlight itself, as it shows a conversation: no app claims the type, and an app made for highlights says so as Peek says it is made for conversations](every-app-shows-a-highlight-as-it-shows-a-conversation.md) — Accepted, 2026-11-30
 - [A decision marked Superseded names the one that replaced it, in the same change, so the old one says "Replaced by" and the new one "Replaces"](a-replaced-decision-names-the-one-that-replaced-it.md) — Accepted, 2026-11-30
 
