@@ -82,12 +82,12 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 
 <p>As built, the shape is the one drawn here, with three differences. An issue with no milestone is listed under <em>No milestone</em>, the plan's last group, and no longer waits in Scope to decide, which keeps only To-dos (Miky, 7 Dec, on the prototype). The milestones are added, renamed, moved and removed in a Milestones section beside the page, and a removed one comes back where it was with the toast's Undo, because removing one now also writes its place (TYPES, 8 Dec). And the drag that reorders milestones is the UI kit's sortable rows, which Peek's list of a topic's files now uses too, so Peek changed after all.</p>
 
-<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lq">not verified yet</span><span class="lf">untouched, for orientation</span></div>
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
 
 <h2>Map</h2>
 <figure>
 <svg viewBox="0 0 720 310" role="img">
-<title>As built: Claude files issues into a milestone and reads a project's plan (milestones 2 and 5); Ship lists issues by milestone, manages the milestones and places new work (milestones 3 and 4); Peek draws issues as before and reorders a topic's files with the UI kit's sortable rows, as Ship reorders milestones; the shared package reads and writes milestones and lets a suggestion name one (milestone 2); the type directory says what a milestone is (milestone 2); the relay stores the new properties as it was; Leaf is untouched</title>
+<title>As built: Claude files issues into a milestone and reads a project's plan (milestones 2 and 5); Ship lists issues by milestone, manages the milestones and places new work (milestones 3 and 4); Peek draws issues as before and reorders a topic's files with the UI kit's sortable rows, as Ship reorders milestones; the shared package reads and writes milestones (milestone 2) and lets a suggestion name one (milestone 4); the type directory says what a milestone is (milestone 2) and that a suggestion may name one (milestone 4); the relay stores the new properties as it was; Leaf is untouched</title>
 <rect class="ok" x="20" y="20" width="176" height="58" rx="8"/><text x="34" y="44" class="h">Claude</text><text x="34" y="62" class="m">files into, reads the plan</text>
 <rect class="ok" x="210" y="20" width="170" height="58" rx="8"/><text x="224" y="44" class="h">Ship</text><text x="224" y="62" class="m">the plan · new work</text><text x="290" y="44" class="tag">M1 · M3 · M4</text>
 <rect class="ok" x="410" y="20" width="140" height="58" rx="8"/><text x="424" y="44" class="h">Peek</text><text x="424" y="62" class="m">kit's drag for files</text>
@@ -98,8 +98,8 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="an" d="M100,78 L100,263 L202,263"/><text x="110" y="200" class="tag">M2 · M5</text><text x="110" y="216" class="m">an issue in</text><text x="110" y="230" class="m">a milestone</text>
 <path class="an" d="M295,78 L295,126"/><text x="303" y="108" class="tag">M3 · M4</text>
 <path class="a" d="M380,184 L380,228"/>
-<text x="676" y="171" class="tag">M2</text>
-<text x="520" y="153" class="tag">M2</text>
+<text x="676" y="171" class="tag">M2 · M4</text>
+<text x="520" y="153" class="tag">M2 · M4</text>
 </svg>
 <figcaption>As built, the relay took every milestone change with no change of its own (probed on the QA team on 7 Dec, and every check since wrote through it), so it is no longer dashed. Peek is drawn changed: it still shows a project's issues ungrouped, as an app that has not learned milestones does, but the drag that orders a topic's files is now the UI kit's sortable rows, the same part Ship's Milestones section uses (estiva-ui 0.135.0). Leaf changes nothing: its card of a project with milestones reads as before. Milestone 1, the prototype, is stories in Ship's Storybook and changes nothing that runs.</figcaption>
 </figure>
@@ -143,14 +143,14 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <title>Flow: Claude parks a To-do and suggests a milestone; Ship lists it under Scope to decide; Miky presses Accept; Ship signs, as Miky, the change that makes it an issue in that milestone and names the suggestion; the issue shows under the milestone; Claude's next kickoff reads the plan</title>
 <text x="60" y="24" class="h">Claude</text><text x="250" y="24" class="h">Relay</text><text x="430" y="24" class="h">Ship</text><text x="620" y="24" class="h">Miky</text>
 <path class="life" d="M80,32 L80,240"/><path class="life" d="M268,32 L268,240"/><path class="life" d="M446,32 L446,240"/><path class="life" d="M636,32 L636,240"/>
-<path class="a" d="M80,60 L264,60"/><text x="90" y="52" class="m">a To-do, "milestone 3" suggested</text><text x="90" y="76" class="tag">M2</text>
+<path class="a" d="M80,60 L264,60"/><text x="90" y="52" class="m">a To-do, "milestone 3" suggested</text><text x="90" y="76" class="tag">M4</text>
 <path class="a" d="M268,96 L442,96"/><text x="278" y="88" class="m">read with the Journal</text>
 <path class="a" d="M446,128 L632,128"/><text x="456" y="120" class="m">waits in Scope to decide</text>
 <path class="an" d="M636,160 L450,160"/><text x="560" y="152" class="tag">Accept · M4</text>
 <path class="an" d="M446,190 L272,190"/><text x="278" y="182" class="tag">an issue, in milestone 3, signed as Miky</text>
 <path class="an" d="M268,224 L84,224"/><text x="90" y="216" class="tag">kickoff reads the plan · M5</text>
 </svg>
-<figcaption>One Accept makes the issue and puts it in the milestone, in the change that names the suggestion, so nothing reads accepted while the issue sits outside the plan. If the suggested milestone was removed meanwhile, the suggestion is no longer offered and the To-do waits for a new answer. As built, checked on production as QA-1 and QA-2, and by Miky on this project on 8 Dec: his Accept put a To-do into milestone 4. Make it an issue asks which milestone; picking one in the project Claude suggested counts as accepting a suggestion that named none (Miky, 8 Dec).</figcaption>
+<figcaption>One Accept makes the issue and puts it in the milestone, in the change that names the suggestion, so Ship's Accept never leaves an accepted suggestion with the issue outside the plan. A convert into another project than the one suggested still reads the suggestion accepted, since the accept check does not compare the two; Miky kept that for later (a To-do on this project, 8 Dec). If the suggested milestone was removed meanwhile, the suggestion is no longer offered and the To-do waits for a new answer. As built, checked on production as QA-1 and QA-2, and by Miky on this project on 8 Dec: his Accept put a To-do into milestone 4. Make it an issue asks which milestone; picking one in the project Claude suggested counts as accepting a suggestion that named none (Miky, 8 Dec).</figcaption>
 </figure>
 
 <h2>Access</h2>
@@ -170,9 +170,11 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <p>As built, 2026-12-08, against <code>origin/main</code> and production:</p>
 <ul>
 <li>The type directory says what a project's milestones and an issue's milestone are, how they are ordered, removed and restored, and that a suggestion for a To-do may name one (estiva-docs <code>protocol/TYPES.md</code>, 8 Dec).</li>
-<li>As Miky, this project's Issues tab lists its five milestones in order, each finished and folded with its count, and No milestone last; as QA-1, a QA project's plan marks its first unfinished milestone "Building now" (ship.estiva.app, 8 Dec).</li>
-<li>Claude filed an issue into a milestone from the command line and printed the plan (QA team, 8 Dec). Its printed plan lists issues made from To-dos too, as Ship and <code>ship issues</code> do, since agent 0.57.2 (AGE-23, estiva-agent#158): checked on production 8 Dec, ISSU-8 and ISSU-9 under No milestone here, THEJO-13 and THEJO-14 under their milestone in the QA project.</li>
+<li>As Miky, this project's Issues tab lists its five milestones in order, each finished and folded with its count, and No milestone last (ship.estiva.app, 8 Dec). The plan marks the first unfinished milestone "Building now" (estiva-ship <code>IssuesPlan.tsx</code>; Miky judged it on the prototype's story 1, ISSU-3).</li>
+<li>Claude filed an issue into a milestone from the command line and printed the plan (THE-29 Journal probe, as Claude and QA-1, 7 Dec). Its printed plan lists issues made from To-dos too, as Ship and <code>ship issues</code> do, since agent 0.57.2 (AGE-23, estiva-agent#158): checked on production 8 Dec, ISSU-8 and ISSU-9 under No milestone here, THEJO-13 and THEJO-14 under their milestone in the QA project.</li>
 <li>Peek's list of a topic's files and Ship's Milestones section both drag through the UI kit's sortable rows (peek and estiva-ship <code>origin/main</code>; estiva-ui 0.135.0).</li>
+<li>The relay took every milestone change with no change of its own (probed on the QA team, 7 Dec). As QA-2, Leaf's card of the project and Peek's issue page draw as before (ISSU-1, 7 Dec). The shared package ignoring an unknown property was not checked on its own.</li>
+<li>Load cost, as Miky on this project's page: 2.1 s and 99 relay reads before, 2.1 s and 90 after (ISSU-3, 7 Dec).</li>
 <li>Each build issue's own check on production, as QA-1 and QA-2 and by Miky, is on its Journal Update in Ship (7–8 Dec).</li>
 </ul>
 <p>As shaped, 2026-12-07:</p>
@@ -182,10 +184,10 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <li>The project template says milestones are text: "Ship has no milestone field" (<code>process/PROJECT.md</code>).</li>
 <li>Claude's command line knows no milestone (estiva-agent <code>origin/main</code>).</li>
 <li>A To-do made an issue has no milestone ("Scope to decide in Ship", Not in scope).</li>
-<li>The relay's check of a change names only the member, follow, deleted and description properties and lists no allowed names (buzz <code>origin/nfb-demo-kinds</code>, <code>buzz-core/src/fields.rs</code>). <b>Read in code, not probed on production.</b></li>
+<li>The relay's check of a change names only the member, follow, deleted and description properties and lists no allowed names (buzz <code>origin/nfb-demo-kinds</code>, <code>buzz-core/src/fields.rs</code>). <b>Read in code, not probed on production</b> (since probed: see As built).</li>
 <li>The relay checks that whoever signs a change may edit the file it changes, whatever the property, which is what the two new Access rows rest on ("Scope to decide in Ship", Technical notes, checked 3 Dec on buzz <code>origin/nfb-demo-kinds</code>).</li>
-<li><b>Not verified:</b> that Peek, Leaf and the shared package ignore an unknown property on a project or an issue without drawing anything wrong. Milestone 2's probe reads both back.</li>
-<li><b>Not verified:</b> load cost. None is expected, as the properties arrive on files Ship already reads; measured with the speed kit.</li>
+<li><b>Not verified:</b> that Peek, Leaf and the shared package ignore an unknown property on a project or an issue without drawing anything wrong. Milestone 2's probe reads both back (since checked for Peek and Leaf: see As built).</li>
+<li><b>Not verified:</b> load cost. None is expected, as the properties arrive on files Ship already reads; measured with the speed kit (since measured: see As built).</li>
 </ul>
 
 </main>
