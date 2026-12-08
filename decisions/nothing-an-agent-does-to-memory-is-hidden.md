@@ -5,6 +5,8 @@
 - Decided by: Miky, in the prototype session of 19 November 2026 for issue 009bc509, turning down a loop that types items with no picker: "open the black box of AI memory"
 - Area: Apps & agents
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": "every item says where it was used" now reads, for a highlight made in a Leaf document, that Leaf names the project it was added to only to people who can read that project. A highlight Claude made is kept true by the person who started the run; thumbs on it in Leaf are feedback to the run, and only Delete removes it.
+
 ## Who it affects
 
 A loop marks Miky's message as a Concern. The item says

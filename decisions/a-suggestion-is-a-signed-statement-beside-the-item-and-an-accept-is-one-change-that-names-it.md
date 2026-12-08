@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): this record covers suggestions about items Ship itself makes; for a highlight made in Leaf or Peek, an accept or a no is the using app's own record, so it changes nothing on the highlight and hides nothing from other apps.
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": for a highlight made in a Leaf document, "anyone who can change the item may suggest" no longer covers where it is used. Ship finds the highlights that bear on a project and suggests them as its own, and the run that marks a page writes no suggestion for Ship. A suggestion on a Ship project nobody answers leaves that project's suggestions after 30 days.
+
 > Fills in what
 > [where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts](where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts.md)
 > left open: "The wire shape is not decided here".
