@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Claude changes a team wherever you may](claude-changes-a-team-wherever-you-may.html)
+  — Shaped, 2026-12-08. When a person's own agent changes a team, the relay
+  asks only whether its person may make that change there; no agent is newly
+  listed in a team, and Claude's key gives up its own workspace role.
 - [Ship, Peek and Leaf wait, round 2](ship-peek-and-leaf-wait-round-2.html)
   — Shaped, 2026-12-07. A save in Leaf or Peek past the per-minute limit waits
   and goes through, and a page that met a busy moment loads by itself; nothing

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude changes a team</title>
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+<h1>Claude changes a team wherever you may</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-08</span> · <a href="https://ship.estiva.app/#/project/42bb720d-582a-416b-915a-ef6c67cdd7e4">Ship project</a> · Goal: Claude adds people to a team, marks its spaces and renames it wherever the person it works for may, under its own name.</p>
+
+<p>One check in the relay changes. When a person's own agent changes a team, the relay stops looking for the agent on the team's list and asks whether its person may make that change. Estiva ID lets Claude sign two more things, Claude's commands gain them, and Claude's key gives up its own workspace role. No screen changes.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lgone">goes away</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 268" role="img">
+<title>Today: Claude signs through Estiva ID and writes to the relay, which checks Claude's own place in a team before a team change</title>
+<g class="f"><rect class="b" x="20" y="20" width="150" height="54" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="62" class="m">team screens</text></g>
+<g class="f"><rect class="b" x="200" y="20" width="150" height="54" rx="8"/><text x="216" y="44" class="h">Ship</text><text x="216" y="62" class="m">projects and issues</text></g>
+<g class="f"><rect class="b" x="380" y="20" width="150" height="54" rx="8"/><text x="396" y="44" class="h">Leaf</text><text x="396" y="62" class="m">documents</text></g>
+<rect class="b" x="20" y="150" width="150" height="76" rx="8"/><text x="36" y="176" class="h">Claude</text><text x="36" y="194" class="m">peek, ship, file</text><text x="36" y="212" class="m">commands</text>
+<rect class="b" x="200" y="150" width="190" height="76" rx="8"/><text x="216" y="176" class="h">Estiva ID</text><text x="216" y="194" class="m">signs what an admin listed</text><text x="216" y="212" class="m">Claude: no add, no rename</text>
+<rect class="b" x="420" y="150" width="280" height="94" rx="8"/><text x="436" y="176" class="h">Relay</text><text x="436" y="194" class="m">read, write: is Claude's person in?</text><text x="436" y="212" class="m">change a team: is Claude itself listed?</text><text x="436" y="230" class="m">workspace roles: people, an agent too</text>
+<path class="a" d="M170,188 L196,188"/><path class="a" d="M390,188 L416,188"/>
+<path class="a f" d="M95,74 L95,110 L480,110 L480,146"/><path class="a f" d="M275,74 L275,110"/><path class="a f" d="M455,74 L455,110"/>
+</svg>
+<figcaption>Claude has no key on the machine: every change it makes is signed by Estiva ID, within a list an admin set. The relay then applies two different checks to the same agent. The apps are not touched by this project.</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 268" role="img">
+<title>After: the relay asks whether Claude's person may make the team change, Estiva ID lets Claude sign add and rename, and Claude's commands gain them</title>
+<g class="f"><rect class="b" x="20" y="20" width="150" height="54" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="62" class="m">team screens</text></g>
+<g class="f"><rect class="b" x="200" y="20" width="150" height="54" rx="8"/><text x="216" y="44" class="h">Ship</text><text x="216" y="62" class="m">projects and issues</text></g>
+<g class="f"><rect class="b" x="380" y="20" width="150" height="54" rx="8"/><text x="396" y="44" class="h">Leaf</text><text x="396" y="62" class="m">documents</text></g>
+<rect class="ok" x="20" y="150" width="150" height="76" rx="8"/><text x="36" y="176" class="h">Claude</text><text x="36" y="194" class="m">+ add someone,</text><text x="36" y="212" class="m">rename a team</text><text x="132" y="176" class="tag">M1</text>
+<rect class="ok" x="200" y="150" width="190" height="76" rx="8"/><text x="216" y="176" class="h">Estiva ID</text><text x="216" y="194" class="m">Claude's list gains</text><text x="216" y="212" class="m">add and rename</text><text x="352" y="176" class="tag">M1</text>
+<rect class="ok" x="420" y="150" width="280" height="94" rx="8"/><text x="436" y="176" class="h">Relay</text><text x="436" y="194" class="m">read, write, change a team:</text><text x="436" y="212" class="m">may Claude's person do this here?</text><text x="662" y="176" class="tag">M1</text><text x="436" y="230" class="m">workspace roles: people only</text><text x="662" y="230" class="tag">M2</text>
+<path class="an" d="M170,188 L196,188"/><path class="an" d="M390,188 L416,188"/>
+<path class="a f" d="M95,74 L95,110 L480,110 L480,146"/><path class="a f" d="M275,74 L275,110"/><path class="a f" d="M455,74 L455,110"/>
+</svg>
+<figcaption>One question for an agent everywhere inside a team, and no agent is added to a team from then on. Milestone 2 keeps running the workspace to people: Claude's key gives up its workspace role, and the relay refuses an agent admitting or removing people.</figcaption>
+</figure>
+
+<h2>Flow</h2>
+<figure>
+<svg viewBox="0 0 720 230" role="img">
+<title>Flow after: Miky asks Claude to add Katerina to a team; Estiva ID signs as Claude; the relay checks Miky's place in the team; everyone sees Claude added her</title>
+<text x="60" y="24" class="h">Miky</text><text x="210" y="24" class="h">Claude</text><text x="370" y="24" class="h">Estiva ID</text><text x="520" y="24" class="h">Relay</text><text x="640" y="24" class="h">Katerina</text>
+<path class="life" d="M75,32 L75,215"/><path class="life" d="M232,32 L232,215"/><path class="life" d="M400,32 L400,215"/><path class="life" d="M540,32 L540,215"/><path class="life" d="M670,32 L670,215"/>
+<path class="a" d="M75,60 L228,60"/><text x="84" y="54" class="m">"add Katerina to Launch"</text>
+<path class="an" d="M232,100 L396,100"/><text x="240" y="94" class="m">sign "add", as Claude</text><text x="352" y="118" class="tag">M1</text>
+<path class="an" d="M232,145 L536,145"/><text x="408" y="139" class="m">the signed change</text>
+<rect class="ok" x="450" y="156" width="200" height="40" rx="6"/><text x="460" y="172" class="m">may Miky add here? Yes.</text><text x="460" y="188" class="m">signed by his own agent? Yes.</text>
+<path class="a" d="M630,206 L666,206"/><text x="548" y="212" class="m">"Claude added you"</text>
+</svg>
+<figcaption>The 9 November roster, as it would go. Miky's key signs nothing: the record says Claude added Katerina, for Miky. If Miky were not in Launch, the relay would refuse.</figcaption>
+</figure>
+
+<h2>Access</h2>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th>Who can change it today</th><th>Who can change it after</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr class="new"><td>Who is in a team (adding someone)</td><td>The team's members. An agent only if it is itself listed in the team.</td><td>The team's members, and the own agent of each. <strong>M1</strong></td><td>The relay; Estiva ID for what an agent may sign</td></tr>
+<tr class="new"><td>Which spaces a team has (marking)</td><td>The team's members. An agent only if it is itself listed.</td><td>The team's members, and the own agent of each. <strong>M1</strong></td><td>The relay</td></tr>
+<tr class="new"><td>A team's name</td><td>Its owners and admins. An agent only if it holds that role itself.</td><td>Its owners and admins, and the own agent of each. <strong>M1</strong></td><td>The relay; Estiva ID</td></tr>
+<tr class="new"><td>Who can be on a team's list</td><td>People and agents: an agent can be added in its own right.</td><td>People only. Adding a person's own agent is refused, and a team Claude creates is its person's. Agents already listed stay until the next stage takes them off. <strong>M1</strong></td><td>The relay</td></tr>
+<tr class="new"><td>Keeping a person's agent out of a team</td><td>A team that removed an agent keeps it out.</td><td>It cannot, while its person is in. <strong>M1</strong></td><td>The relay</td></tr>
+<tr><td>Removing someone from a team</td><td>Its owners and admins. No app may sign it.</td><td>Unchanged</td><td>The relay; Estiva ID</td></tr>
+<tr class="new"><td>Who is in the company, and workspace roles</td><td>The workspace's owners and admins, by their own key. A record of 10 November lists Claude's key among them.</td><td>People only. Claude's key holds no workspace role. <strong>M2</strong></td><td>The relay</td></tr>
+<tr class="new"><td>Deleting a team, and looking after a team with no owner</td><td>The team's owners and the workspace's admins, by their own key.</td><td>The same people. Never through their agent: Miky, 8 Dec. <strong>M2</strong></td><td>The relay</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">Rows that change are green. What you may do as a team's member or owner passes to your own agent; what you may do only as a workspace admin does not (Miky, 8 Dec).</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Claude signs through Estiva ID with no key of its own, within a list an admin sets: estiva-agent <code>lib/agent/credentials.ts</code>, estiva-id <code>src/domain/policy.ts</code>, read 7 Dec.</li>
+<li>Claude's list has marking but no add or rename: what Estiva ID lets Claude sign, read from its token on 7 Dec; <code>protocol/KINDS.md</code> lists the same.</li>
+<li>The relay gives an agent its owner's standing for reading and writing, and checks the signer's own place for adding, marking and renaming: buzz <code>nfb-demo-kinds</code>, <code>ingest.rs</code> and <code>side_effects.rs</code>, read 7 Dec.</li>
+<li>Removing someone is granted to no app: estiva-id <code>src/db/seed.ts</code>.</li>
+<li><strong>Not verified:</strong> that Claude's key is among the workspace's admins today. A record of 10 November says so; milestone 2 reads it first.</li>
+</ul>
+
+</main>
+</body>
+</html>
