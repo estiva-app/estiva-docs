@@ -125,6 +125,8 @@ one `["member", <pubkey>, <role>]` per key, the role `owner`, `admin` or
   a member);
 - giving and taking the admin role (`kind:9032`, the owner only);
 - company-wide settings, such as the workspace icon (`kind:9033`);
+- moderation: the relay's ban, timeout and report commands and its moderation
+  reads, and archiving another person's identity (`9035`/`9036`, §6.5);
 - what §3.3 and §6 give them: looking after a team with no owner, deleting a
   team, the files only they write.
 
@@ -139,6 +141,8 @@ entry of its own on the list, and leaves with its person. A relay:
 - MUST refuse `9030`–`9033` and an invite mint signed by a person's own agent,
   and a `9030` naming one, or a `9032` making one admin, with
   `restricted: agent-not-admin: …` (adding one: `invalid: agent-not-member: …`);
+- MUST refuse an invite claim by a person's own agent (`agent-not-member`): it
+  joins through its person, never by an invite;
 - MUST NOT let a person's admin role pass to their agent: every role check reads
   the signer's own place, never its owner's (§6.1).
 
@@ -334,7 +338,7 @@ says which twin acted. Three consequences:
   that row as granting nothing.
 - What only a workspace owner or admin may do — looking after a team with no
   owner, deleting any team — is judged on the signer alone: an owner's
-  workspace role does not pass to their agent (§6.1).
+  workspace role does not pass to their agent (§2.1, §6.1).
 
 The archive (`kind:1851` `archived`) is the exception until readers resolve an
 agent's person: readers still count it only from the owners and admins the
@@ -798,8 +802,9 @@ Tokens are JWTs where:
 - `act`, when present, says a bot holds the token on the person's behalf, and
   `sid` names the sign-in it came from (both in the discovery document's
   `claims_supported`). The identity service MUST NOT sign for such a token what
-  runs the workspace (§2.1): `9030`–`9033`, or a NIP-98 to the relay's
-  `/api/invites` or `/api/members`.
+  runs the workspace (§2.1): `9008`, `9030`–`9033`, `9035`/`9036`, the
+  relay's moderation commands, or a NIP-98 that creates an invite link
+  (`POST /api/invites`) or reads `/api/members` or the moderation routes.
 
 Who reads a token, and how:
 
@@ -1224,7 +1229,7 @@ A file of any type may be **marked**: its first record carries
 `["writers", "workspace-admins"]`, and then only a key that is itself an owner
 or admin on the relay's roster (`kind:13534`) writes it. The role is the
 signing key's own: an agent signing for its owner (§4) does not borrow the
-owner's role, and an app's key is no exception.
+owner's role, and an app's key is no exception (§2.1).
 
 - **Where it may stand.** Only on a first record, and only where that record is
   written once (§6.13): on every file kind, `30852` included. The
@@ -5188,6 +5193,7 @@ writing files for it.
 | R8 | refuses a `kind:9008` once the team ever held a file, deleted ones and ones removed for good before their type was kept in order included, and always on the Company team (§3.3, §3.4) |
 | R9 | refuses a `remove` that takes a topic its author has not archived (a deleted one included) off the only team that lists it (`leaves-by-moving`) |
 | R10 | refuses a file's event whose `d` is not exactly one random (version 4) lowercase uuid, and a change or move aimed at a file by any other id (`bad-file-id`, §6.1, §6.13; *added 2026-11-24*) |
+| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*) |
 
 `file_search` (§6.13) is optional; an app without it searches by title
 (§5.2). So is catching up with NIP-77 (§5.3); an app on a relay without it
