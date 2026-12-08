@@ -112,6 +112,39 @@ words after it are the relay's, not a token to read.
 A catch-up (§5.3) is refused with the same prefixes in a `NEG-ERR` on its own
 id, never a `CLOSED`; §5.3 lists them with what a client does on each.
 
+### 2.1 Who runs the workspace
+
+The relay keeps one list of who is in the company, `kind:13534`, which it signs:
+one `["member", <pubkey>, <role>]` per key, the role `owner`, `admin` or
+`member`, and a fourth element `"service"` on a key that only does a job
+(§3.4). The workspace's **owners and admins** are the keys listed `owner` or
+`admin`, and they run it:
+
+- admitting a person (`kind:9030`) and removing one (`kind:9031`), and the
+  relay's invite links (`POST /api/invites`, each claim admitting its holder as
+  a member);
+- giving and taking the admin role (`kind:9032`, the owner only);
+- company-wide settings, such as the workspace icon (`kind:9033`);
+- what §3.3 and §6 give them: looking after a team with no owner, deleting a
+  team, the files only they write.
+
+**A person's own agent runs no part of it**
+([a-persons-agent-is-in-the-company-through-its-person-and-holds-no-workspace-role](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-agent-is-in-the-company-through-its-person-and-holds-no-workspace-role.md)).
+An agent is in the company because its person is (§4's NIP-OA proof), with no
+entry of its own on the list, and leaves with its person. A relay:
+
+- MUST judge "owner or admin" when the act happens, and MUST NOT count a key it
+  knows to be a person's own agent among them, whatever row it holds: a row
+  written before the relay learned the key is an agent grants nothing;
+- MUST refuse `9030`–`9033` and an invite mint signed by a person's own agent,
+  and a `9030` naming one, or a `9032` making one admin, with
+  `restricted: agent-not-admin: …` (adding one: `invalid: agent-not-member: …`);
+- MUST NOT let a person's admin role pass to their agent: every role check reads
+  the signer's own place, never its owner's (§6.1).
+
+An invite an agent minted before this rule still admits its holder; a relay
+SHOULD revoke such invites when it adopts it.
+
 ---
 
 ## 3. The team
@@ -706,7 +739,8 @@ last owner. No new refusal code. Record
   person. "Everyone in the company" is every admitted key that is not a
   service; an agent admitted through its owner (§4) counts while its owner
   does, and is kept on the Company team once someone adds it, though the relay
-  does not add it. Admitting an existing member again with `["service"]`
+  does not add it. A person's own agent has no entry on the list of its own and
+  cannot be given one (§2.1). Admitting an existing member again with `["service"]`
   marks it a service (an admin may mark a member; the owner, anyone), and
   the relay takes it off the Company team. A relay upgraded to this marks its
   existing services once, as it names its Company team.
@@ -763,7 +797,9 @@ Tokens are JWTs where:
   `/.well-known/jwks.json` is discoverable in the standard way;
 - `act`, when present, says a bot holds the token on the person's behalf, and
   `sid` names the sign-in it came from (both in the discovery document's
-  `claims_supported`).
+  `claims_supported`). The identity service MUST NOT sign for such a token what
+  runs the workspace (§2.1): `9030`–`9033`, or a NIP-98 to the relay's
+  `/api/invites` or `/api/members`.
 
 Who reads a token, and how:
 
