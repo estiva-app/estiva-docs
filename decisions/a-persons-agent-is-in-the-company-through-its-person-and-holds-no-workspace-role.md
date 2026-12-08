@@ -45,8 +45,14 @@ keeps an entry of its own on the list at all.
   is refused.
 - A key that belongs to no person (a service, the relay's own) is untouched:
   it keeps its entry and any role.
+- **People can still mention it.** Every app's `@` offers a person's own agent
+  beside its person, while its person is on the list, read from the agent's
+  profile, whose NIP-OA tag its person signed (Miky, 8 Dec, same session, at
+  the review of CLAU-4: "@ beside its person"). Turned down there: an agent
+  nobody can mention, and a separate "agent of" line on the list.
 - Carried out by CLAU-4: relay rule, Estiva ID's signer, SPEC "Who runs the
-  workspace", and agents' entries removed from production's list.
+  workspace", `@` in every app, and agents' entries removed from production's
+  list.
 
 ## Rejected alternatives
 
