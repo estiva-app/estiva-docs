@@ -88,7 +88,10 @@ issues; nobody sets them.
   move rewrites no issue.
 - **Removing one** is its `milestones:<id>` = `false`, and rewrites no issue:
   its issues read as having none. Restoring it brings back those not placed
-  elsewhere since.
+  elsewhere since. A writer SHOULD write the removed milestone's place in the
+  same change when it has none, with the places of the unplaced milestones
+  above it, as a move does, so a restore that places it again puts it back
+  where it was rather than last.
 - Its changes carry the project's team as `h`, so only readers of that team
   see its milestones.
 
