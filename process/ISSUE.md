@@ -20,9 +20,6 @@ issue from Peek and it stayed unread." Link where it happened.>
 <The action that person can take on production, and as whom it is checked —
 QA-1/QA-2 by probe, or Miky/Katerina by hand. Not the mechanism.>
 
-## Milestone
-<The project milestone it belongs to; omit the section if the project has none.>
-
 ---
 
 ## Engineering
@@ -46,6 +43,13 @@ SPEC sections and related issues.>
 - **Engineering-only work** (a refactor, a migration, a CI change) names the
   person it protects or the issue it unblocks: "No direct user — unblocks <issue
   title>". Do not invent a story for it.
+- **Its milestone is on the issue, not in its text** (since 2026-12-08,
+  ISSU-7): it is filed into one of its project's milestones (`ship create-issue
+  --milestone`, `ship edit-issue --milestone`, or the Milestone picker on its
+  page in Ship), and the project's Issues tab is the plan
+  ([PROJECT.md](PROJECT.md)). An issue in no milestone is an ordinary issue,
+  listed under No milestone. Issues written before then keep their
+  `## Milestone` section.
 - If the work shows the done-when to be wrong, **change the done-when in the
   description and record why as a Decision on the Journal** (below). Do not
   quietly satisfy a different one.
