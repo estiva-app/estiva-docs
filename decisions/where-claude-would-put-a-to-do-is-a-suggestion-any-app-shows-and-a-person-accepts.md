@@ -5,6 +5,8 @@
 - Decided by: Miky, in the ticket session of the prototype "Scope to decide on today's Issues tab", 3–4 December 2026: "I think that was just temporary decision as Journal was the first piece. At the end Journal should have 0 actions, only log of what happened. Scope should be decided on Issues, Open Questions on Risk & Open"; asked whether Claude's pick should be a field only Ship reads or a suggestion any app can show and accept, "C makes sense"; and "It's also about suggesting where it goes … often we recommend to do follow-up project or add it to existing one". That accepting a new follow-up project makes it in the same team with the To-do as its first issue, and that Outdated suggestions and the Journal's answers are expected to use the same shape, are Claude's reading; his merge of this record accepts it
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): this record covers suggestions about items Ship itself makes, such as our skills' To-dos; a suggestion about a highlight made in Leaf or Peek, with its accept or no, is the using app's own record and never changes the highlight for other apps.
+
 > Supersedes in part
 > [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md):
 > its "Where Claude would put a To-do is a sentence in its note". Everything

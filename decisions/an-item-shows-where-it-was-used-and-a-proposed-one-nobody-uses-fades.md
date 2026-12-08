@@ -5,6 +5,8 @@
 - Decided by: Miky, in the prototype session of 19 November 2026 for issue 009bc509: receipts on every item, unused items fade as Linear archives issues, "only proposed highlights"
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): fading by status ("only Proposed items fade", "Accepted items never fade") does not apply to a highlight made in a Leaf document or marked on a Peek message, which has no status; whether such a highlight fades, and what becomes of a using app's suggestion nobody answers, is not decided.
+
 ## Who it affects
 
 Miky opens an Insight and sees "Used · 2: the Friday summary, Ship's triage

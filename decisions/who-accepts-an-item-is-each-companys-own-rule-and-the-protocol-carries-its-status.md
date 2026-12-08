@@ -5,7 +5,7 @@
 - Decided by: Miky, in the session of 16 November 2026 after the review of estiva-docs#442: "Let's go deeper. We should probably have status like proposed decision or decision open. Then it shouldn't be that much prescriptive who can do the final decision. That's not for the protocol. each app, probably each org or even team should have their own rules. We should start loose."; and, the same day, that unmarking is a status change gated by the same rule; his merge of this record accepts its wording
 - Area: Messages
 
-> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made in a document carries no status of its own; Proposed, accepted and turned down belong to the app that uses it, each answering only for itself.
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made in a Leaf document or marked on a Peek message carries no status of its own; Proposed, accepted and turned down belong to the app that uses it, each answering only for itself.
 
 > Superseded in part, 2026-11-19: "unmarking is a status change, never a
 > delete", and, for a highlight, "the relay lets only an event's author delete

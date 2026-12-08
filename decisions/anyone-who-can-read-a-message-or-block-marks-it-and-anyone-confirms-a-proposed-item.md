@@ -5,6 +5,8 @@
 - Decided by: Miky, in the brainstorm session of 13 November 2026: anyone can mark or unmark any message, other people's included ("Katerina is shy to mark it, I will do it for her"), and anyone can confirm, a "flexible system"; and, by merging this record, that an agent never confirms its own suggestion, which was Claude's addition on the Leaf page "Highlights and the intelligence layer" that he did not object to; written up as the brief "What a project knows" ([page](briefs/highlights-and-what-a-project-knows.html)), where its Checked names that addition
 - Area: Messages
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): "once one person has confirmed an item, it is confirmed for everyone" no longer holds for a highlight made in a Leaf document or marked on a Peek message: nobody confirms it where it is made, and each app that uses it answers only for itself.
+
 > Superseded in part, 2026-11-16: who confirms (accepts) or rejects a Proposed
 > item, "an agent never confirms its own suggestion", and who may unmark. The
 > protocol carries the item's status and who signed each change; who may move

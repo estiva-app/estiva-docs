@@ -5,6 +5,8 @@
 - Decided by: Miky, in the kickoff session of "Claude's suggestion for a To-do is one any app can show and a person accepts", 4 December 2026, on the brief "[What is a suggestion?](briefs/what-a-suggestion-is.html)", choosing "B. Beside the item", "Yes, a signed no" and "Anyone who can change it". That a suggestion says the answer and never a ready change, that a project is named as that exact project, and when a suggestion lapses, were stated in the brief as true of every option; his merge of this record accepts them
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): this record covers suggestions about items Ship itself makes; for a highlight made in Leaf or Peek, an accept or a no is the using app's own record, so it changes nothing on the highlight and hides nothing from other apps.
+
 > Fills in what
 > [where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts](where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts.md)
 > left open: "The wire shape is not decided here".

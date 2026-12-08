@@ -25,6 +25,7 @@ The goals are the same on both sides:
 
 - **The making side** (Leaf, and Peek when a message is marked): a highlight a person marks counts as soon as it is made. A highlight an app or an AI marks, such as the skill marking a meeting page or Peek's loop marking a conversation, is steered by the people who read it. They edit it, comment on it or delete it ([anyone-can-delete-a-highlight-and-only-activity-keeps-a-trace](anyone-can-delete-a-highlight-and-only-activity-keeps-a-trace.md)). There is no Accept or turn-down on the making side, and it names no project.
 - **The using side** (Ship, and any other app): each app decides how it takes in highlights and the workflow around them, and its answers are its own. Ship is the reference. On a project, a suggested highlight can be **Added** to the project's Insights or Risks, or dismissed with ✕ as not for this project. The highlight itself stays, for any other project or app.
+- **In Ship, an added highlight goes to the tab of its word** (Miky, the same session: "It depends what it is. If it's todo it goes to Issue tab, if it's update or decision it goes to journal, if it's insight it goes to insights, if it's concern, blocker or open question it goes to risk and open"). A To-do goes to Issues, under Scope to decide; an Update or a Decision to the Journal; an Insight to Insights; a Concern, a Blocker or a Question to Risks & questions.
 
 ## Rejected alternatives
 

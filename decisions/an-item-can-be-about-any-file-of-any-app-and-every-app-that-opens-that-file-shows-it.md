@@ -5,6 +5,8 @@
 - Decided by: Miky, in the shaping session of 16 November 2026 for the project "Insights, Journal and Risks". Asked about the items' statuses, he widened the question: "This is definitely not just about Ship. If somebody build a HR app and there is two file types: open position and candidate. Those highlights can be related to that. Insights about position, update on position, risk about certain position… I want to make sure that we are treating this as basic stone of Osnova protocol and broader Intelligence layer (the memory layer)". Shown the brief "Osnova's memory layer" ([page](briefs/highlights-are-osnovas-memory-layer.html)), he took its recommendations: "Yes, all five". Lines marked as Claude's are not his words; his merge of this record accepts them
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): for a highlight made in a Leaf document or marked on a Peek message, the app that makes it sets no "about"; which project or file it shows on is the answer of the app that uses it, kept by that app and never changed on the highlight for other apps.
+
 ## Who it affects
 
 Katerina's 18 August "one search, an All topics switch" and Miky's 8 September

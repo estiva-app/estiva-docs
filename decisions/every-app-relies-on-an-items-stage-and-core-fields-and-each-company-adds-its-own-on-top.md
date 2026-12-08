@@ -5,6 +5,8 @@
 - Decided by: Miky, in the shaping session of 16 November 2026 for the project "Insights, Journal and Risks". Asked whether the items' 13 November statuses still hold: "I think that's where the discussion about Notion like simple dbs should happen. Basically, I think the protocol should define high level Highlights: Insights, Journal logs, and Risks, but there probably should be some flexibility." Shown the brief "Osnova's memory layer" ([page](briefs/highlights-are-osnovas-memory-layer.html)), he took its recommendations: "Yes, all five". The stage words, a Risk's Open at the accepted stage and the item with no source are Claude's proposals on that page, accepted by that answer; lines marked as Claude's below are not on it; his merge of this record accepts them
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made in a Leaf document or marked on a Peek message has no status or stage of its own, so "every item starts at Proposed" holds only for an item an app writes for its own use, such as a Journal entry or To-do written in Ship; for a highlight, Proposed, accepted and the rest belong to each app that uses it.
+
 ## Who it affects
 
 An agent asked "what do we currently believe about this project?", or about
