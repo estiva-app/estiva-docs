@@ -259,7 +259,7 @@ consulted. **A consumer MUST NOT let a `kind:31990` claim `39000`.**
 | `title` | the `name` of its `kind:39000`, and only that. The relay lets only the channel's owners and admins change it (`kind:9002`; on a team with no owner, the workspace's owners and admins too, §3.3), while any member may send a `kind:1852`; so a `name` in the state is never shown (Miky, 2026-10-03) |
 | `subtitle` | the `about` of its `kind:39000` (NIP-29), changed as the name is, by owners and admins (and on a team with no owner, the workspace's, §3.3) with `kind:9002`. It is the team's one-liner, a file's summary (§6.12) is not: a reader ignores a `summary` change aimed at a `39000`. A consumer cuts it at 120 characters, as `@estiva-app/interop` does. *Added 2026-10-15* |
 | `noun` | `team` (§7.9), the protocol's own word as a comment's is (§7.8), so a consumer labels one "team" and never by the app that opens it. *Added 2026-10-16*, as `folder`; `team` since the rename (§3), made on the same day in every app and in `@estiva-app/interop` 0.82.0 |
-| members | the people its `kind:39002` roster names, with the roles its `kind:39001` gives the owners and admins among them. Anyone in the workspace can read who is in a team, a private one included (§3). Agents are members like anyone. *Added 2026-11-02* |
+| members | the people its `kind:39002` roster names, with the roles its `kind:39001` gives the owners and admins among them. Anyone in the workspace can read who is in a team, a private one included (§3). A person's own agent is never a member beside its person: it stands where its person stands (§3.3); agents listed before 2026-12-08 stay listed, granting nothing. *Added 2026-11-02; agents 2026-12-08* |
 | followers | not on the relay as a list: each person keeps the teams they follow in their own private list (§11.8), so a consumer never shows who follows a team. *Added 2026-11-02* |
 | spaces | the list's entries carrying the `space` role (§3.3), in the list's order. Every other topic the list names is one the team leads. A private team's spaces are inside it, read by its members only. *Added 2026-11-02* |
 | list | the addresses its `kind:30890` names, and the files it names by id in `o` tags (§3.3), in the order it names them, folded with each file's own projection; an address the reader cannot resolve is not drawn, because the count is the disclosure. Never `kind:9` messages: they are the conversation, below. With no `kind:30890` the group has no list, not an empty one. A team referenced in a sentence draws its name only, with no list, and its consumer does not read the list for it: reading it costs a team page's read (Miky, 2026-10-16). A private team has two lists, its own (inside, read by its members) and its front's (the `kind:30890` whose `d` is the front's id, read by everyone); a consumer draws both on the team for a member, and the front's alone for anyone else (§3) |
@@ -283,12 +283,40 @@ a person what state they are in. `@estiva-app/interop`'s `plan*` functions are
 the reference implementation; an implementer that does not use them MUST
 produce the same events in the same order.
 
+**A person's own agent stands where its person stands.** *Added 2026-12-08.*
+In a team (a stream or forum, never a DM), a key whose owner the relay knows
+from its NIP-OA attestation (§6.1) is judged by its person's place in the team
+alone, for reading, writing and every operation below: "the team's members",
+"its owners and admins" and "a member" read the person's row. The agent's own
+row counts for nothing: a listed agent is not let in by it, and a removed one
+is not kept out. The agent still signs with its own key, so the team's history
+says which twin acted. Three consequences:
+
+- An agent's `kind:9021`, `kind:9022`, and `kind:9000` or `kind:9001` naming
+  its person, are its person's own join, leave or role change.
+- A `kind:9000`, or a `kind:9007` `p`, that puts a person's own agent on a team
+  is refused (`agent-not-member`). A team an agent creates lists its person as
+  its owner, and the create is refused while its person is not on the relay's
+  roster. A relay that learns a key is an agent only after it was listed treats
+  that row as granting nothing.
+- What only a workspace owner or admin may do — looking after a team with no
+  owner, deleting any team — is judged on the signer alone: an owner's
+  workspace role does not pass to their agent (§6.1).
+
+The archive (`kind:1851` `archived`) is the exception until readers resolve an
+agent's person: readers still count it only from the owners and admins the
+team's `kind:39001` lists. An agent whose person has left the company stands
+nowhere: its changes are refused with `not-in-company`. A team whose only
+listed owner is a person's own agent has no owner, and the workspace's owners
+and admins look after it. Record
+[a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them.md).
+
 | operation | events, in order | refused when |
 | --- | --- | --- |
 | **create** | `kind:9007` with a new id and its `name`, and `["visibility", "private"]` for a private team; then `kind:1852` `add` with no addresses and no `name`, so the team has state from birth. On a private team that first command is also when the relay creates its front (§3), so a consumer reads the team's `kind:39000` again for its `front` after it | — |
 | **rename** | `kind:9002` with the new `name`. Nothing else: a `kind:1852` never carries a name | by the relay, to anybody but the channel's owners and admins and, on a team with no owner, the workspace's owners and admins (below) |
 | **archive** / **restore** | `kind:1851` on the team's address, `field` `archived`, `value` `true` (or empty to restore), `h` the team itself; `content` MAY carry what the person said about it | by the consumer, to anybody but the team's owners and admins and, on a team with no owner, the workspace's owners and admins (below); a reader ignores one from anybody else (§3.2). By the relay, an archive of the Company team, for good (§3.4) |
-| **delete** | `kind:9008` with the team's `h` | by the relay, once the team ever held a file — a first record (`30840`, `30842`, `30850`, `30851` or `30852`) under its `h`, deleted ones included (§6.5), or anything its listing names; such a team is archived instead (below) — and for good on the Company team (§3.4), and to anybody but the channel's owner, the person who owns an owner-role agent in the channel, or an owner or admin of the workspace on the relay's roster |
+| **delete** | `kind:9008` with the team's `h` | by the relay, once the team ever held a file — a first record (`30840`, `30842`, `30850`, `30851` or `30852`) under its `h`, deleted ones included (§6.5), or anything its listing names; such a team is archived instead (below) — and for good on the Company team (§3.4), and to anybody but the channel's owner or an owner or admin of the workspace on the relay's roster |
 | **place** a new file | the file's root, with this team's `h` (or the tag its owner's `placement` names, §7.3) — under a parent, the parent's own team instead (§6.7); then `kind:1852` `add` naming its address | — |
 | **move** a file to another team | one `kind:1852` `move` for each team that lists the file: `h` the target, `["from", <source>]`, and an entry for the file and for each file nested beneath it (§6.7 Nesting), deleted ones included (found by the times read, §6.5), so a subtree moves whole and a restore lands where the rest went; never the files a topic lists (§6.14). The file's `h` does not change. A topic's `space` role does not travel: the target's entry carries it only when the person ticks "Keep it a space in <team>", which a consumer offers ticked when the topic was a space and the person may mark the target's spaces. Moving a space out of a team takes its mark off, so a consumer offers it only to a member of the source team | by the consumer, when the target is private and the file's `h` names any other channel (§3.1: the move would look private and not be), and a space's move by somebody who is not a member of its team. By the relay, the whole command, changing neither list: when either team holds no listing, the source is the target, the source does not list a topic the command names or lists none of its entries, the mover may not write in the source, the mover takes a space out of the source or marks one in the target without being a member of that team, or the command moves a topic into or out of an archived team (§6.5), and a move into or out of a private team or a front (`other-room`: a file stays in the room it was filed in) |
 | **start a conversation** | `kind:9` with the team's `h` (§6.4) | — |
@@ -305,8 +333,7 @@ NIP-29's sole-owner rule to a team. A `kind:9001` by someone else that would
 remove a team's last owner is still refused. The Company team is the exception:
 it refuses a leave by anyone in the company and keeps its last owner (§3.4). A
 team has no owner when its relay-signed `kind:39001` lists no `p` with the role
-`owner`; admins on it do not change that, and an owner-role agent counts as an
-owner. On such a team the workspace's owners and admins on the relay's roster
+`owner`; admins on it do not change that. On such a team the workspace's owners and admins on the relay's roster
 (`kind:13534`) act as its owners, without being added to it: they rename it and
 change its subtitle (`kind:9002`), archive and restore it (`kind:1851`
 `archived`), give and change roles (`kind:9000`, themselves included, which is
@@ -420,6 +447,8 @@ last owner. No new refusal code. Record
   - `service-key` (`invalid:`): a `kind:9000` puts a service key on any team,
     or a service key joins one by `kind:9021` (§3.4). Where both apply,
     `service-key` is the one sent.
+  - `agent-not-member` (`invalid:`): a `kind:9000`, or a `kind:9007` `p`, puts
+    a person's own agent on a team (§3.3). *Added 2026-12-08.*
   - `person-not-named` (`invalid:`): a `kind:1851` sets `member:<P>` or
     `follow:<P>` where `P` is not a lowercase hex key, or without `["p", P]`
     (§11.8, *added 2026-11-10*).
@@ -575,9 +604,9 @@ last owner. No new refusal code. Record
   [anyone-may-join-an-open-team-and-only-its-members-add-or-mark](https://github.com/estiva-app/estiva-docs/blob/main/decisions/anyone-may-join-an-open-team-and-only-its-members-add-or-mark.md)):
   anyone in the company may join an open team, and **any member** of a team
   may add someone to it, where upstream lets only admins; removing someone else
-  stays with the team's owners and admins, as upstream, plus the person who
-  owns an agent removing that agent when they are a member of the team. A
-  member is a person on the roster, and
+  stays with the team's owners and admins, as upstream. A person's own agent
+  does all of these as its person, and is never itself added (§3.3, *changed
+  2026-12-08*). A member is a person on the roster, and
   nothing else makes one (§11.8). A membership change on a file (§11.8) is
   never a team's membership. Which apps offer which is each app's call.
 - **Where the relay stands (2026-11-03).** The member-only checks on `add` and
