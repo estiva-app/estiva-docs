@@ -43,7 +43,8 @@ On a private team's front, whoever may write in an open team of the company:
   suggestion, and an issue with its title and text;
 - **changes their own words**: an edit or delete of their own message or
   comment, and their own issue's title, text, summary, number, or taking it
-  back. Their own is what they, their agent, or (for an agent) its person
+  back. Naming someone in their own issue's text adds that person to it, as
+  everywhere. Their own is what they, their agent, or (for an agent) its person
   signed ([a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them](a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them.md));
 - sets their own place on a file (following it, leaving it).
 
