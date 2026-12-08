@@ -5,6 +5,12 @@
 - Decided by: Miky, in the agent-memory research session of 27 November 2026 (page "How others give AI agents memory", `decision-briefs/agent-memory-research.html`), answering the inline question "Which rule should the new record give an item whose source is deleted?" with "Accepted ones stay"
 - Area: Files
 
+> Superseded in part, 2026-12-08: its consequence "an accepted item stays, but
+> it keeps none of the source's words"; and for a passage of a page, a cut
+> passage counts as the source being gone, in
+> [a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes](a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes.md).
+> The rule itself stands.
+
 > Supersedes in part
 > [an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read](an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md):
 > its line "If the source is deleted, or that version of a page is deleted,

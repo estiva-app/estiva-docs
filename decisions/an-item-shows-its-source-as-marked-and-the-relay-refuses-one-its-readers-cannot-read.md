@@ -5,6 +5,12 @@
 - Decided by: Miky, in the shaping session of 16 November 2026 for the project "Insights, Journal and Risks", on the brief "What an item keeps" ([page](briefs/what-an-item-keeps-of-its-source.html)): "Yes, pinned + relay", taking the brief's recommendation, option D checked by the relay (R). The title starting filled, with a hint that it is kept, was part of that recommendation and came with it. Lines marked as Claude's are the brief's reading, not his words; his merge of this record accepts them
 - Area: Files
 
+> Superseded in part, 2026-12-08: its "keeps none of its words" and "an item
+> points, never copies". A highlight made from a document keeps the words it
+> quotes, as a comment does, in
+> [a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes](a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes.md).
+> Its pin, "edited since marked" and the relay's readers check stand.
+
 > Superseded in part, 2026-11-27: its line "If the source is deleted, or that
 > version of a page is deleted, the item shows that it was deleted". That holds
 > while the item has other sources left, and for an item a person accepted;

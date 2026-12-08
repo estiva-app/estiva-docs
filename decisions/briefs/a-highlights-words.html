@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A highlight's words</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #1f2328; --soft: #5b6470; --line: #d5d2c9; --box: #ffffff;
+    --mark: #fff1b8; --edge: #c99700; --pick: #e7f3ec; --pick-ink: #1d6b45; --warn: #9a3b2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17191c; --ink: #e6e3dc; --soft: #a2a8b0; --line: #3a3f46; --box: #20242a;
+      --mark: #4d4215; --edge: #e0b93a; --pick: #1d3328; --pick-ink: #8fd3ae; --warn: #f0a092;
+    }
+  }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  h3 { font-size: 16px; margin: 22px 0 4px; }
+  p, li { margin: 6px 0; }
+  .sub { color: var(--soft); margin: 0 0 20px; }
+  .pick { background: var(--pick); color: var(--pick-ink); border-radius: 6px; padding: 1px 7px; font-size: 13px; font-weight: 600; }
+  .note { border-left: 3px solid var(--edge); padding: 2px 12px; margin: 14px 0; color: var(--soft); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--box); }
+  svg { width: 100%; height: auto; display: block; margin: 10px 0 4px; }
+  svg text { fill: var(--ink); font: 13px system-ui, sans-serif; }
+  svg .s { fill: var(--soft); font-size: 12px; }
+  svg .b { fill: var(--box); stroke: var(--line); }
+  svg .m { fill: var(--mark); stroke: none; }
+  svg .e { stroke: var(--edge); stroke-width: 3; }
+  svg .a { stroke: var(--ink); fill: none; stroke-width: 1.3; }
+  svg .w { fill: var(--warn); font-size: 12px; }
+  code { font-size: 13px; }
+  small { color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>When a highlight is made from a document, does it point at the whole block, or at the exact words inside it?</h1>
+<p class="sub">Decision brief for Miky · 8 December 2026 · shaping "Highlights marked in a Leaf document"</p>
+
+<h2>Today</h2>
+<p>No highlight has a source yet. Claude's Journal entries carry a "why" line and nothing they can open back to. Marking in Leaf is not built.</p>
+<p>On 16 November you decided what a highlight keeps of its source: it <strong>points at it as it read when it was marked, and keeps none of its words</strong>; only the title is kept. For a document, that record says the source is a run of blocks, pinned to the save of the page it was marked on. Nobody asked then whether "a run of blocks" is precise enough, because the examples were short messages and paragraphs.</p>
+<p>A transcript is different. In your 7 December call page, the turns run from a few words to 2,730 characters. Katerina's concern about private notes in Peek is one sentence inside a 254-character turn:</p>
+<p class="note">"…it's a bit hard for me to understand the private notes in Peak because <strong>they're kind of lost in the conversation as it moves on</strong>. Or maybe it's just because I'm too used to Slack…"</p>
+
+<h2>Why it reaches beyond this project</h2>
+<p>This sets how every app's highlight points into any document: Leaf pages, Ship descriptions, an outside company's own files. A comment and a shared selection already point at "blocks, narrowed by the words quoted at their ends". The question is whether a highlight is the third thing with that same pointer, or something of its own.</p>
+<p><strong>Mostly a two-way door.</strong> Pointing at whole blocks first and adding words later only adds to the shape: old highlights stay whole-block. Going the other way is harder: once highlights carry words, every reader must keep resolving them, and the words that were copied stay on the relay.</p>
+
+<h2>The picture</h2>
+
+<h3>The same in every option</h3>
+<svg viewBox="0 0 720 190" role="img">
+  <title>Who writes a highlight and who reads it</title>
+  <rect class="b" x="10" y="30" width="200" height="130" rx="8"/>
+  <text x="22" y="52">Leaf page (the transcript)</text>
+  <rect class="m" x="26" y="78" width="168" height="22"/><line class="e" x1="22" y1="76" x2="22" y2="102"/>
+  <text class="s" x="30" y="94">marked passage</text>
+  <text class="s" x="22" y="130">draws every highlight</text>
+  <text class="s" x="22" y="146">that points into it</text>
+
+  <rect class="b" x="270" y="30" width="190" height="130" rx="8"/>
+  <text x="282" y="52">Highlight (its own file)</text>
+  <text class="s" x="282" y="76">word: Concern · waiting</text>
+  <text class="s" x="282" y="94">title (kept)</text>
+  <text class="s" x="282" y="112">source → page, version, where</text>
+  <text class="s" x="282" y="130">about → a project, or nothing</text>
+
+  <rect class="b" x="520" y="30" width="190" height="130" rx="8"/>
+  <text x="532" y="52">Ship project</text>
+  <text class="s" x="532" y="76">lists highlights about it</text>
+  <text class="s" x="532" y="94">opens back to the passage</text>
+
+  <path class="a" d="M270 96 L214 90" marker-end="url(#h)"/>
+  <path class="a" d="M460 126 L516 100" marker-end="url(#h)"/>
+  <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--ink)"/></marker></defs>
+  <text class="s" x="216" y="182">Claude or a person writes the highlight · the server refuses one whose readers cannot read the page</text>
+</svg>
+<p><small>Decided already and unchanged here: the highlight is pinned to the page's save; "edited since marked"; the server's readers check; a waiting highlight is deleted with its last source, an accepted one stays.</small></p>
+
+<h3>What "where" means in each option</h3>
+<svg viewBox="0 0 720 250" role="img">
+  <title>The three options drawn on Katerina's turn</title>
+  <text x="10" y="18">A. The whole block</text>
+  <rect class="b" x="10" y="26" width="220" height="92" rx="6"/>
+  <rect class="m" x="18" y="34" width="204" height="76"/><line class="e" x1="14" y1="32" x2="14" y2="112"/>
+  <text class="s" x="24" y="52">Them: …hard for me to</text>
+  <text class="s" x="24" y="68">understand the private notes…</text>
+  <text class="s" x="24" y="84">lost in the conversation…</text>
+  <text class="s" x="24" y="100">too used to Slack…</text>
+  <text class="s" x="10" y="138">highlight stores: the block</text>
+  <text class="s" x="10" y="154">a long turn is marked whole</text>
+
+  <text x="250" y="18">B. The words, as a comment does</text>
+  <rect class="b" x="250" y="26" width="220" height="92" rx="6"/>
+  <line class="e" x1="254" y1="32" x2="254" y2="112"/>
+  <text class="s" x="264" y="52">Them: …hard for me to</text>
+  <text class="s" x="264" y="68">understand the private notes…</text>
+  <rect class="m" x="260" y="73" width="170" height="16"/>
+  <text class="s" x="264" y="85">lost in the conversation…</text>
+  <text class="s" x="264" y="100">too used to Slack…</text>
+  <text class="s" x="250" y="138">stores: the block + the quoted</text>
+  <text class="s" x="250" y="154">words (a copy, up to 1,000 chars)</text>
+  <text class="w" x="250" y="172">changes "keeps none of its words"</text>
+
+  <text x="490" y="18">C. The words, by position</text>
+  <rect class="b" x="490" y="26" width="220" height="92" rx="6"/>
+  <line class="e" x1="494" y1="32" x2="494" y2="112"/>
+  <text class="s" x="504" y="52">Them: …hard for me to</text>
+  <text class="s" x="504" y="68">understand the private notes…</text>
+  <rect class="m" x="500" y="73" width="170" height="16"/>
+  <text class="s" x="504" y="85">lost in the conversation…</text>
+  <text class="s" x="504" y="100">too used to Slack…</text>
+  <text class="s" x="490" y="138">stores: the block + "from letter</text>
+  <text class="s" x="490" y="154">73 to 129 of that save"</text>
+  <text class="w" x="490" y="172">a second pointer beside a comment's</text>
+
+  <text class="s" x="10" y="210">After someone edits the turn:</text>
+  <text class="s" x="10" y="228">A still marks the block.</text>
+  <text class="s" x="250" y="228">B finds the words again, or says "reworded".</text>
+  <text class="s" x="490" y="228">C falls back to the whole block.</text>
+</svg>
+
+<h2>Options</h2>
+
+<h3>A. The whole block <small>(do less; what the 16 November record reads as)</small></h3>
+<ul>
+  <li><strong>You see:</strong> the whole turn drawn as marked. In Ship, the Concern opens on Katerina's full turn. For her 254 characters that is fine; for a 2,730-character turn of yours, the highlight's title is the only thing saying which sentence mattered.</li>
+  <li><strong>An outside company:</strong> the least to build. Their app points at a block id.</li>
+  <li><strong>Locks in:</strong> nothing. Words can be added later.</li>
+  <li><strong>Could go wrong:</strong> two highlights from one long turn (a Concern and a To-do) draw on the same block and cannot be told apart on the page. Claude may then split its judgement by what the blocks happen to be, not by what was said.</li>
+</ul>
+
+<h3>B. The exact words, with the same pointer a comment has <span class="pick">recommended</span></h3>
+<ul>
+  <li><strong>You see:</strong> the sentence drawn as marked, the way a comment's selection is drawn today. In Ship, the Concern opens on the turn with those words lit. Marking by hand works on a selection as well as on a block.</li>
+  <li><strong>An outside company:</strong> one pointer for sharing, commenting and highlighting. An app that already reads a comment's anchor reads a highlight's source.</li>
+  <li><strong>Locks in:</strong> the highlight carries a copy of the quoted words (up to 1,000 characters inside one block; about 150 at each end across blocks). That narrows your 16 November "keeps none of its words" to "keeps the words it quotes, as a comment does, and nothing else". It is a change to an Accepted record, and I would write it as "superseded in part".</li>
+  <li><strong>Could go wrong:</strong> someone pastes a secret into a page, a highlight quotes it, the page is cleaned: the words stay in the highlight until it is deleted too. The same is true of a comment today, and of a highlight's title.</li>
+</ul>
+
+<h3>C. The exact words, by their position in the saved version</h3>
+<ul>
+  <li><strong>You see:</strong> the same as B while the turn is unedited. After any edit to that block, the page can no longer place the words and marks the whole block; the highlight itself still opens on the exact words in the old save.</li>
+  <li><strong>An outside company:</strong> a second way to point into a document, beside the comment's. Two resolvers to build and keep right.</li>
+  <li><strong>Locks in:</strong> "points, never copies" holds exactly as you decided it.</li>
+  <li><strong>Could go wrong:</strong> a transcript page that gets tidied (speaker names fixed, typos) loses the precise marks on the live page, silently, one block at a time.</li>
+</ul>
+
+<h2>Trade-offs</h2>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+  <tr><td><strong>A. Whole block</strong></td><td>Source = blocks + version</td><td>Whole turns marked; long ones say little</td><td>Simplest</td><td>None; words add later</td><td>Lowest</td></tr>
+  <tr><td><strong>B. Words, as a comment</strong></td><td>Source = the comment's anchor + version. One pointer for three things</td><td>The sentence marked; survives edits around it</td><td>Reuses what they built for comments</td><td>Copied words stay on the relay; readers must keep resolving</td><td>Middle; the resolver and the drawing exist</td></tr>
+  <tr><td><strong>C. Words, by position</strong></td><td>Source = blocks + version + positions. Nothing copied</td><td>The sentence marked until the block is edited</td><td>A second resolver</td><td>Low</td><td>Highest; new resolver and fallback</td></tr>
+</table>
+</div>
+
+<h2>How others do it</h2>
+<ul>
+  <li><strong>Upstream Nostr highlights:</strong> a fixed copy of the quoted text plus a pointer to the source. The copy is the whole object; ours keeps a status, a team and a word that changes.</li>
+  <li><strong>Hypothesis and the W3C annotation model:</strong> quote the words with a little text before and after, and optionally a position; readers try the position first and fall back to the quote. That is B, with C as a hint.</li>
+  <li><strong>Notion, Google Docs comments:</strong> anchor inside their own document model; nothing another app can read.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p><strong>B.</strong> A highlight made from a document should point the way a comment does. A transcript is the case where whole blocks stop being precise enough, and an outside builder should meet one pointer into a document, not two. The price is real and it is yours to accept: the highlight then keeps the quoted words, which changes part of what you decided on 16 November. I think that record's reason (a highlight is a pointer, not a second copy of the content) still holds for everything except the short quote, exactly as it holds for a comment.</p>
+<p>Cost does not tip this: A is cheaper and I am not recommending it.</p>
+
+<h2>Checked</h2>
+<ul>
+  <li>The highlight type's page says its sources "are specified with marking": no source shape exists yet (protocol/TYPES.md, origin/main, 8 Dec).</li>
+  <li>The 16 November record's words, "keeps none of its words", "a block is pinned to the page's text save", and the server's readers check: read today on origin/main.</li>
+  <li>A comment's quote "is a copy, on purpose", with the limits quoted above: SPEC, the comment-anchor section, read today.</li>
+  <li>The 7 December page: 402 blocks; largest turn 2,730 characters, median 73; Katerina's sentence is in one 254-character turn. Measured on the page as the agent reads it.</li>
+  <li>Leaf has no marking on production, and Ship shows no source for a Journal entry: searched on origin/main of both repos today.</li>
+  <li><strong>Not verified:</strong> what it costs a Leaf page to find the highlights that point into it, on your workspace; and the server's readers check for a source, which is decided but not built. Both are the same in every option and go to the project's first probe.</li>
+</ul>
+
+<h2>For the record</h2>
+<p><small>The type is <code>osnova.highlight</code> (kind 30852). A comment's anchor is SPEC §13.6: a <code>block</code> run and a <code>quote</code> tag. The pin to a version is the record's suggested <code>["v", &lt;change id&gt;]</code>. Records touched: <code>an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read</code> (Accepted, 16 Nov; B supersedes its "keeps none of its words" in part), <code>a-comment-points-at-blocks-and-the-words-quoted</code> (Accepted, 13 Oct). The new record would be "a highlight points into a document as a comment does".</small></p>
+
+</main>
+</body>
+</html>
