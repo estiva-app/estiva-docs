@@ -5,6 +5,8 @@
 - Decided by: Miky, in the shaping session of 3 December 2026 for the project "Scope to decide in Ship": "Agree: A" to reusing a highlight's kept state; asked what other apps call a kept To-do, "I almost feel we call it Later in Ship, but the item itself it's simple TODO item and we then just decide what to do with it: 1. Turn into issue and put it either to milestone of this project or different project 2. Keep it as todo, which means it's in backlog, but no clear assignment"; on fading, "the item is never deleted, so you can always access it and pick it up. So it's fine if it's fading"; on Claude's suggested place, "A sentence, for now"; and "Yes, new ones" to Claude recording what it parks as To-dos from this project on. That another app shows a kept To-do as Open is Claude's reading of his second answer; his merge of this record accepts it
 - Area: Files
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a To-do is kept or turned down in the app that uses it (Ship's Later), not on the highlight itself.
+
 > Supersedes in part
 > [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md):
 > its "Not decided here: a To-do's statuses" is decided below, and its
