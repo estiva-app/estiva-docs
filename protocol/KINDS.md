@@ -21,9 +21,11 @@ nobody held the whole list.
 | Kind | Name | Notes |
 | --- | --- | --- |
 | `0` | Profile | **Estiva ID is the sole publisher.** `/sign` refuses kind:0 for every app, checked *before* the per-app allowlist so it cannot be granted by editing a database row |
-| `9030` | Add member (admission) | NIP-43 relay admin command. Enrolment admits a pubkey. A bare `["service"]` admits a key that only does a job, such as an app's listing key or an operator's: it may write, and is on no team (SPEC §3.4) |
+| `9030` | Add member (admission) | NIP-43 relay admin command. Enrolment admits a pubkey. A bare `["service"]` admits a key that only does a job, such as an app's listing key or an operator's: it may write, and is on no team (SPEC §3.4). A person's own agent neither signs one nor is named by one (`agent-not-admin`, `agent-not-member`; SPEC §2.1) |
 | `13534` | Workspace roster | NIP-43 list the relay signs: one `["member", <pubkey>, <role>]` per admitted key, with a fourth element `"service"` on a service key (SPEC §3.4). Read-only to apps |
 | `9031` | Remove member | Offboarding revokes admission. This is the door, and it is separate from the key |
+| `9032` | Change role | Buzz relay admin command, the owner only: `["p", <key>]`, `["role", "admin"]` or `["role", "member"]`. Never makes a person's own agent admin (SPEC §2.1) |
+| `9033` | Workspace icon | Buzz relay admin command, owners and admins: a company-wide setting, never signed by a person's own agent (SPEC §2.1) |
 | `24242` | Blossom auth | BUD-11. Signs avatar uploads to the relay's media store |
 | `27235` | NIP-98 HTTP auth | Authenticates every write to the relay's HTTP bridge. Constrained by URL prefix |
 
@@ -150,7 +152,7 @@ of the three.
 | `UsersWrite` | User-owned global state | `0`, `31989`, `31990` |
 | `MessagesWrite` | A write into a channel | `5`, `7`, `9`, `1111`, `1851`, `1853`, `30840`, `30842`, `30850`, `30851`, `40003` |
 | `AdminChannels` | Channel administration | `9007` |
-| `AdminUsers` | Membership administration | `9030`, `9031` |
+| `AdminUsers` | Membership administration | `9030`, `9031`, `9032`, `9033` |
 
 `45010` takes NIP-AR's own path (`handlers/artifact.rs`), for Buzz's own uses
 only. A client's `45011` is refused: only the relay writes one. `30852` is
