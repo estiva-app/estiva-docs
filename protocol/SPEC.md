@@ -305,8 +305,10 @@ says which twin acted. Three consequences:
 
 The archive (`kind:1851` `archived`) is the exception until readers resolve an
 agent's person: readers still count it only from the owners and admins the
-team's `kind:39001` lists. An agent whose person has left the workspace stands
-nowhere. Record
+team's `kind:39001` lists. An agent whose person has left the company stands
+nowhere: its changes are refused with `not-in-company`. A team whose only
+listed owner is a person's own agent has no owner, and the workspace's owners
+and admins look after it. Record
 [a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them.md).
 
 | operation | events, in order | refused when |
