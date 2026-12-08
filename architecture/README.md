@@ -16,6 +16,13 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Every open says where its time went](every-open-says-where-its-time-went.html)
+  — Shaped, 2026-12-08. The shared page-open timer keeps a tally for the open
+  in progress: each app tells it about its requests to Estiva ID and the relay
+  where they already pass, and a timing, a move inside the app included,
+  carries six steps that add up to the wait, two counts and whether anything
+  was kept; Estiva ID's list grows by those numbers. Nothing on the relay
+  changes.
 - [Highlights marked in a Leaf document](highlights-marked-in-a-leaf-document.html)
   — Shaped, 2026-12-08. Leaf writes a highlight whose source points into a
   page, the page reads the highlights pointing into it, and Ship reads the
