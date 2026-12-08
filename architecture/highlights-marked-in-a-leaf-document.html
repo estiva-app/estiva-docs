@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlights in Leaf</title>
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>Highlights marked in a Leaf document</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-08</span> · Goal: a passage in a Leaf document can be marked as a highlight, by hand or by Claude going through a meeting transcript, and a highlight about a project shows on that project in Ship, opening back to the words.</p>
+
+<p>Leaf starts making highlights, and a highlight learns to say where it came from: a passage of a page. Ship reads the ones about a project and opens them back to that passage. Look first at Objects: the source is the one new thing on the wire.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 230" role="img">
+<title>Today: only the agent writes highlights, as Journal entries with no source; Ship lists a project's Decisions, Updates and To-dos; Leaf neither writes nor reads highlights</title>
+<g class="f"><rect class="b" x="20" y="20" width="150" height="56" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="63" class="m">opens a highlight</text></g>
+<rect class="b" x="190" y="20" width="150" height="56" rx="8"/><text x="206" y="44" class="h">Ship</text><text x="206" y="63" class="m">Journal: 3 words</text>
+<rect class="b" x="360" y="20" width="150" height="56" rx="8"/><text x="376" y="44" class="h">Leaf</text><text x="376" y="63" class="m">documents · no marks</text>
+<rect class="b" x="530" y="20" width="170" height="56" rx="8"/><text x="546" y="44" class="h">Agent</text><text x="546" y="63" class="m">ship journal</text>
+<rect class="b" x="20" y="150" width="680" height="60" rx="8"/><text x="36" y="174" class="h">The relay</text><text x="36" y="194" class="m">stores pages and highlights · a highlight has no source</text>
+<path class="a" d="M265,146 L265,80"/><text x="273" y="118" class="m">highlights about a project</text>
+<path class="a" d="M435,76 L435,146"/><text x="443" y="118" class="m">pages</text>
+<path class="a" d="M615,76 L615,146"/><text x="623" y="118" class="m">entries</text>
+</svg>
+<figcaption>A highlight today has a "why" line and no source. Marking in Peek and Ship's comments is left out: it stays with "Insights, Journal and Risks".</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 260" role="img">
+<title>After: Leaf writes highlights with a source and draws those pointing into a page; the relay checks the highlight's readers can read the page; the agent marks a page; Ship lists every word and opens the source</title>
+<g class="f"><rect class="b" x="20" y="20" width="150" height="70" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="63" class="m">draws no marks</text></g>
+<rect class="ok" x="190" y="20" width="150" height="70" rx="8"/><text x="206" y="44" class="h">Ship</text><text x="206" y="63" class="m">every word on a project</text><text x="206" y="80" class="m">opens the words</text><text x="304" y="44" class="tag">M5</text>
+<rect class="ok" x="360" y="20" width="150" height="70" rx="8"/><text x="376" y="44" class="h">Leaf</text><text x="376" y="63" class="m">Mark as… · marks</text><text x="376" y="80" class="m">Keep / Drop</text><text x="474" y="44" class="tag">M3</text>
+<rect class="ok" x="530" y="20" width="170" height="70" rx="8"/><text x="546" y="44" class="h">Agent</text><text x="546" y="63" class="m">the skill: marks</text><text x="546" y="80" class="m">a page you name</text><text x="664" y="44" class="tag">M4</text>
+<rect class="ok" x="20" y="180" width="680" height="64" rx="8"/><text x="36" y="204" class="h">The relay</text><text x="36" y="224" class="m">refuses a highlight whose readers cannot read its page</text><text x="664" y="204" class="tag">M2</text>
+<path class="an" d="M265,176 L265,94"/><text x="200" y="120" class="m">about a project,</text><text x="200" y="136" class="m">and each one's page</text>
+<path class="an" d="M400,90 L400,176"/><text x="352" y="160" class="m">highlight + source</text>
+<path class="an" d="M470,176 L470,94"/><text x="478" y="120" class="m">highlights pointing</text><text x="478" y="136" class="m">into the page</text>
+<path class="an" d="M615,90 L615,176"/><text x="623" y="160" class="m">+ source</text>
+</svg>
+<figcaption>M1 is the prototype and touches no box. M2 carries the wire: the source, the readers check and the page's new read. Peek draws nothing new.</figcaption>
+</figure>
+
+<h2>Objects</h2>
+<figure>
+<svg viewBox="0 0 720 250" role="img">
+<title>A highlight is a file of its own in the page's team; its source points at a run of blocks of a page, the words quoted and the page's save; it may be about a project</title>
+<rect class="w" x="20" y="20" width="250" height="210" rx="10"/><text x="36" y="44" class="h">Leaf page</text><text x="36" y="62" class="m">signed by its author</text>
+<rect class="b" x="36" y="80" width="218" height="34" rx="6"/><text x="48" y="102" class="m">block</text>
+<rect class="b" x="36" y="122" width="218" height="46" rx="6"/><text x="48" y="142" class="m">block · "…the words that</text><text x="48" y="158" class="m">were marked…"</text>
+<rect class="b" x="36" y="176" width="218" height="34" rx="6"/><text x="48" y="198" class="m">save (a version of the page)</text>
+<rect class="ok" x="330" y="60" width="210" height="150" rx="8"/><text x="344" y="82" class="h">Highlight</text><text x="344" y="100" class="m">a file in the page's team</text><text x="344" y="118" class="m">word · status · title</text>
+<text x="344" y="142" class="h">source</text><text x="344" y="160" class="m">blocks + words quoted (kept)</text><text x="344" y="176" class="m">+ the save it was marked on</text><text x="344" y="194" class="m">fixed when it is made</text>
+<rect class="b" x="590" y="100" width="110" height="52" rx="8"/><text x="604" y="122" class="h">Project</text><text x="604" y="140" class="m">in Ship</text>
+<path class="an" d="M330,148 L258,146"/><path class="an" d="M330,172 L258,192"/>
+<path class="a" d="M540,126 L586,126"/><text x="544" y="118" class="m">about</text><text x="544" y="170" class="m">optional</text>
+</svg>
+<figcaption>The highlight is not stored with the page and is not a comment. It keeps its title and the words it quotes, nothing else of the page. One nobody kept reads as gone when the page, that save, or the passage is gone, and comes back if the cut is undone; a reworded passage keeps its highlight. One a person kept stays, with its quoted words, and says its passage is no longer in the page.</figcaption>
+</figure>
+
+<h2>Flow</h2>
+<figure>
+<svg viewBox="0 0 720 330" role="img">
+<title>Miky runs the skill on a meeting page; the agent writes waiting highlights; the relay checks readers; Leaf draws them; Miky keeps one about a project; Ship lists it and opens the passage</title>
+<rect class="b" x="20" y="14" width="150" height="40" rx="8"/><text x="34" y="39" class="h">Miky · Claude</text>
+<rect class="b" x="285" y="14" width="150" height="40" rx="8"/><text x="331" y="39" class="h">Relay</text>
+<rect class="b" x="550" y="14" width="150" height="40" rx="8"/><text x="564" y="39" class="h">Leaf · Ship</text>
+<line class="life" x1="95" y1="54" x2="95" y2="320"/><line class="life" x1="360" y1="54" x2="360" y2="320"/><line class="life" x1="625" y1="54" x2="625" y2="320"/>
+<text x="110" y="80">1  "go through this meeting page"</text>
+<path class="an" d="M95,112 L356,112"/><text x="110" y="106">2  a Concern, waiting, with its passage</text>
+<rect class="ok" x="370" y="124" width="200" height="40" rx="6"/><text x="380" y="142">3  can its readers read</text><text x="380" y="158" class="m">the page? then stores it</text>
+<path class="an" d="M360,192 L621,192"/><text x="375" y="186">4  Leaf draws it on the sentence</text>
+<path class="an" d="M621,228 L364,228"/><text x="380" y="222">5  Claude named a project; Miky keeps it</text>
+<path class="an" d="M360,264 L621,264"/><text x="375" y="258">6  Ship lists it on that project</text>
+<text x="420" y="296">7  opening it shows</text><text x="420" y="312" class="m">the sentence as marked</text>
+</svg>
+<figcaption>A highlight about no project stops at step 4. Drop at step 5 is a kept "no": it leaves the page and Ship, and no later run marks that passage again. A run you started tells you nothing in Activity, since the page shows it; when your Claude marks a page someone else wrote, they are told.</figcaption>
+</figure>
+
+<h2>Access</h2>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr><td>A Leaf page</td><td>Its team's readers</td><td>Its team's members</td><td>The relay</td></tr>
+<tr class="new"><td>A highlight made from a page</td><td>Its team's readers, who can all read the page when it is written. Someone who later cannot read the page sees "not available to you" for the source, and still the title and the quoted words (what a team turning private does to its files is still open)</td><td>Anyone who can read it marks, keeps or drops, changes what it is about, or adds a further source; its source is never re-pointed. In our workspace only a person keeps; each company sets its own rule</td><td>The relay, when the highlight is written (M2)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">No highlight with a source exists before M2, so there is nothing to check today.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>A highlight has no source on the wire: TYPES.md, "sources … are specified with marking" (origin/main, 8 Dec).</li>
+<li>Ship's Journal reads decision, update and to-do, by what they are about, and shows no source: estiva-ship <code>src/api/useJournal.ts</code>, <code>JournalEntryColumn.tsx</code> (origin/main, 8 Dec).</li>
+<li>Leaf has no marking and reads no highlights: searched leaf <code>src/</code> on origin/main, 8 Dec.</li>
+<li>The agent writes those three words with no source: estiva-agent <code>lib/agent/apps/journal.ts</code>.</li>
+<li>Peek opens a highlight and draws no mark: peek-app <code>src/extensions/highlight.tsx</code>.</li>
+<li>Not verified: what the page's new read and Ship's read of each source page cost on Miky's workspace; whether cut-and-paste in Leaf gives blocks new ids. M2's probe measures both.</li>
+<li>The Map's boxes are cut from the base page <code>estiva.html</code> (Estiva ID left out), and each was checked again in code.</li>
+</ul>
+
+</main>
+</body>
+</html>
