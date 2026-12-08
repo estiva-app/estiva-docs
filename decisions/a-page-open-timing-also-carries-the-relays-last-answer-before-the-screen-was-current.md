@@ -14,6 +14,11 @@ It came up on 8 Dec 2026, from the first of Miky's own opens carrying steps: a S
 
 An outside company: nothing on the wire changes.
 
+## Context
+
+- Since 8 Dec a page load sends when the copy was read, the first relay ask and the relay's first answer. A catch-up asks the relay several times, and only the first round was timed.
+- Read on Miky's reload that day: the relay's first round took 0.2 s, and the screen was current 2.5 s after it.
+
 ## Decision
 
 A page-load timing may also carry **the last answer**: when the relay's last answer that arrived before the screen was current came in, a whole number of milliseconds from the same start as the wait, and never past the moment the screen was current. Built and sent like the other steps: optional, page loads only, from the server's own list. Everything else in the amended record stands.
