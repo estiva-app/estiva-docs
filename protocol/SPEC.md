@@ -798,13 +798,14 @@ Tokens are JWTs where:
 - `sub` is the user's **pubkey**;
 - `aud` is the app's `client_id`, which selects the signing policy;
 - `iss` is the identity service origin, from which
-  `/.well-known/jwks.json` is discoverable in the standard way;
-- `act`, when present, says a bot holds the token on the person's behalf, and
-  `sid` names the sign-in it came from (both in the discovery document's
-  `claims_supported`). The identity service MUST NOT sign for such a token what
-  runs the workspace (§2.1): `9008`, `9030`–`9033`, `9035`/`9036`, the
-  relay's moderation commands, or a NIP-98 that creates an invite link
-  (`POST /api/invites`) or reads `/api/members` or the moderation routes.
+  `/.well-known/jwks.json` is discoverable in the standard way.
+
+A token is the person's, whoever presents it (*changed 2026-12-08*; record
+[a-sign-in-held-by-an-agent-as-its-person-is-a-developers-test-tool](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-sign-in-held-by-an-agent-as-its-person-is-a-developers-test-tool.md)).
+The protocol does not offer a bot holding a person's token; the `act` and `sid`
+claims this section described from 2026-10-16 are no longer part of it, and an
+app ignores any claim it does not know. A person's agent acts under its own key
+(§2.1).
 
 Who reads a token, and how:
 
@@ -815,7 +816,7 @@ Who reads a token, and how:
 - **A service that verifies the token** (a resource server) takes the algorithm
   from the JWKS key matched by the token's `kid`, never from the token's own
   header (RFC 8725 §3.1). It checks `iss`, `exp`, and that `aud` is its own
-  `client_id`, and reads `act` as "a bot holds this". The reference deployment
+  `client_id`. The reference deployment
   signs with RS256 today; a verifier that follows the JWKS needs no change when
   that does.
 
@@ -880,8 +881,11 @@ to Estiva.
 *Informative.* The reference deployment's numbers: a sign-in ends after 7 days
 unused or 14 days after the passkey tap, whichever comes first; a spent refresh
 token can be retried for 30 seconds; and an access token is not ended before
-its `exp` today. A bot's sign-in, granted by its owner, keeps a fixed 24 hours
-with no idle end.
+its `exp` today. It also lets a developer's own test bot, named in the
+deployment's settings, hold a sign-in as its person for a fixed 24 hours,
+approved with that person's passkey tap. That is a test tool and not part of
+this protocol, and what the bot signs through it is the person's in every
+respect.
 
 ---
 
