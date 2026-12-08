@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Highlights marked in a Leaf document](highlights-marked-in-a-leaf-document.html)
+  — Shaped, 2026-12-08. Leaf writes a highlight whose source points into a
+  page, the page reads the highlights pointing into it, and Ship reads the
+  ones about a project and opens the source.
 - [Claude changes a team wherever you may](claude-changes-a-team-wherever-you-may.html)
   — Shaped, 2026-12-08. When a person's own agent changes a team, the relay
   asks only whether its person may make that change there; no agent is newly
