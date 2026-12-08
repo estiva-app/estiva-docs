@@ -179,8 +179,26 @@ state naming what the team holds.
     the team is listed (§3.3 create), whose `kind:39000` carries
     `["front-of", <team id>]` and NIP-29's `closed`. It is what the rest of the
     company reads of the team: it has its own `kind:30890`, read by everyone. It
-    has no members of its own: its owners are the team's members, who write on
-    it and mark what it lists, and nobody else writes on it. It takes the
+    has no members of its own: its owners are the team's members, who write
+    anything on it and mark what it lists. **Anyone else adds and changes only
+    their own words** (*added 2026-12-08*, PRI-3; record
+    [on-a-private-teams-front-anyone-adds-and-only-its-members-change](https://github.com/estiva-app/estiva-docs/blob/main/decisions/on-a-private-teams-front-anyone-adds-and-only-its-members-change.md)):
+    whoever may write in an open team writes on the front a comment or reply
+    (`kind:1111`), a reaction (`kind:7`), a resolve or reopen (`kind:9101`
+    whose only `t` is `resolution`), a suggestion (`kind:1853`, §6.16), an
+    edit or delete of their own (`kind:40003`, `kind:5`), an issue
+    (`kind:30851` with a `title`, carrying only `d`, `h`, `title`, `a`,
+    `ref`, `summary`, `alt`, `client`; a new form of someone else's file
+    carries no title, §6.15, so this never claims one), a `kind:1851`
+    naming one file (one `a`, at most one `O`) on their own issue setting
+    only `title`, `description`, `summary`, `ref`, `deleted` or a
+    `member:<P>`, and their own `follow:<self>` or `member:<self>` on any
+    file there. "Their own" is the
+    file whose first record they signed, their agent signed, or, for an
+    agent, its person signed. Every other write of theirs is refused with
+    `members-only` (§3.3), a `kind:1851` setting several fields whole. A
+    front has **no chat**: a `kind:9` or `40002` there is refused for
+    everyone (`front-of-team`), since the team's chat is its inside. It takes the
     team's name, and is archived and deleted with the team; nothing renames,
     archives or deletes it on its own. **A front is never a team**: a consumer MUST NOT
     draw a `39000` carrying `front-of` as a team of its own, in any list,
@@ -463,6 +481,15 @@ last owner. No new refusal code. Record
     (`kind:9021`, `9022`, `9000`, `9001`) on a private team's front, which has
     no members of its own, or a `kind:9002` or `9008` sent to the front, which
     follows its team (§3). The app adds the person to, or changes, the team.
+    Also a chat message (`kind:9`, `40002`) on a front, from anyone: the
+    team's chat is its inside (*added 2026-12-08*, PRI-3).
+  - `members-only` (`restricted:`): a write on a private team's front, by
+    somebody who is not one of its team's members, that does not add or
+    touch only their own words (§3, *added 2026-12-08*, PRI-3): starting a
+    topic, page or project there, listing on it, a change to somebody
+    else's file, or a change to their own issue's status, owner, milestone,
+    project or archived. Unlike `not-member`, they may write there; the app
+    offers them only what §3 lists.
   - `visibility-kept` (`invalid:`): a `kind:9002` changing the `visibility` of
     a team, or of a private team's front: an open team stays open and a
     private team private (§3).
@@ -3782,7 +3809,8 @@ accepted. A marker on a change to another file, and a `9101` filed in another
 team, change nothing. Suggestions on a deleted file are not shown.
 
 **Who.** Anyone who may change the file may suggest a change to it, person or
-agent. **Who may answer one, by accepting it or by saying no, is each
+agent. On a private team's front, so may anyone who may comment there, though
+only the team's members change the file (§3; *added 2026-12-08*, PRI-3). **Who may answer one, by accepting it or by saying no, is each
 company's own rule**, as for a highlight's status (TYPES.md): the protocol
 carries who signed the answer, and a reader weighs it by that, so a no from a
 signer the rule does not let answer hides nothing from anyone. An app MUST NOT
