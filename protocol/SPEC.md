@@ -506,6 +506,10 @@ last owner. No new refusal code. Record
     listing a file whose home is a private team, a `move` into or out of a
     private team or a front, or a root whose `buzz-channel` names a team that
     is not open (§7.3). The app places the file in the room it lists it in.
+    The code is said only to someone who may read the file. Anyone else is
+    first refused `not-member`, as for a file the relay does not hold. So it
+    never tells them that a file exists inside a private team (*since
+    2026-12-08*).
   - `front-of-team` (`invalid:`): a join, leave, add or remove
     (`kind:9021`, `9022`, `9000`, `9001`) on a private team's front, which has
     no members of its own, or a `kind:9002` or `9008` sent to the front, which
@@ -578,7 +582,9 @@ last owner. No new refusal code. Record
   first. An `add` or `set` naming a topic address, or an id, the relay holds
   nothing at gets the same answer, so it never tells a private topic from a
   missing one; a `remove` or `move` touches only topics the list already
-  shows.
+  shows. An `add`, `set` or `move` that newly lists a project, an issue or a page the
+  relay holds, by address or by id, gets the same answer when the signer
+  cannot read the group its `h` names (*since 2026-12-08*).
   A `remove` of a topic the list does not hold changes nothing and is
   accepted, private or missing, and one the list holds at an address that now
   holds nothing is taken off, so a list can still be cleaned up. A deleted
