@@ -15,7 +15,7 @@ Milestones).
 to the smallest version worth building, or split into stages, each its own
 project. When the Done when holds, the project is marked Completed and archived
 with a one-line resolution, and each of its issues is archived with it —
-whatever is left in Later stays there. ("Design projects so that they can be
+whatever is left in an older project's Later list stays there. ("Design projects so that they can be
 completed in 1–3 weeks", Linear Method, *Scope projects down*.)
 
 **The one rule that is not negotiable:** a usage scenario is a real person at a
@@ -75,11 +75,6 @@ project (Notes, "The plan is the Issues tab").*
 ## Blank — to find
 *Use when there is no real moment yet: whom to watch doing what.*
 
-
-# Later
-*Empty at shaping. One line per nice-to-have found while building — polish, an
-edge case nobody has hit, parity on another surface, an idea. Not issues.*
-
 # Technical notes
 *Optional. Architecture, protocol, repos, links to SPEC sections and RFCs. Everything
 engineering-only goes here, below the parts everyone reads.*
@@ -101,12 +96,17 @@ engineering-only goes here, below the parts everyone reads.*
   keep their `# Progress` section; nothing is migrated.
 - **The issue list is fixed when the project is shaped.** An issue is added only
   for a blocker — it stops the Done when, or it is a production bug a person hits
-  now — or on Miky's call. Everything else found on the way is a line in Later.
-  `/sweep` prunes Later lines nobody has raised again in a month.
+  now — or on Miky's call. Everything else found on the way is parked as a
+  To-do about the issue or the project, which a person answers (since
+  2026-12-03). A project shaped before then keeps its `# Later` list as it is,
+  with no new lines, until it is triaged when the project closes.
 - **The plan is the Issues tab** (since 2026-12-08, ISSU-7;
   [record](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md)).
   A project carries its milestones as properties: each a name for what a
-  person can do when it lands, a place in the order and a one-line note. Each
+  person can do when it lands, a place in the order (riskiest first) and a
+  one-line note on what the name does not say: what is shown when it lands,
+  or who makes its prototype. Its risk and probe go under Solution's
+  `## Risks and probes`. Each
   issue is filed into the milestone it is in; Ship lists the issues under
   their milestones, marks the one being built, and lists issues in none under
   No milestone, last. This description has no Milestones section and its

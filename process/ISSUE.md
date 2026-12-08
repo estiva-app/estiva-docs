@@ -48,8 +48,9 @@ SPEC sections and related issues.>
   --milestone`, `ship edit-issue --milestone`, or the Milestone picker on its
   page in Ship), and the project's Issues tab is the plan
   ([PROJECT.md](PROJECT.md)). An issue in no milestone is an ordinary issue,
-  listed under No milestone. Issues written before then keep their
-  `## Milestone` section.
+  listed under No milestone. In a project shaped before then, whose plan is
+  still Milestones text in its description, an issue keeps naming its
+  milestone in a `## Milestone` section, new ones included.
 - If the work shows the done-when to be wrong, **change the done-when in the
   description and record why as a Decision on the Journal** (below). Do not
   quietly satisfy a different one.
