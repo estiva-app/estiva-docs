@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An agent signed in as you</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--muted:#5f5d57;--box:#ffffff;--line:#c9c5bb;--accent:#2f6fdb;--good:#2e8b57;--bad:#c0392b;--soft:#eef2fb;}
+@media (prefers-color-scheme: dark){:root{--bg:#18181a;--ink:#ecebe7;--muted:#a6a39b;--box:#232327;--line:#4a4944;--accent:#7aa7ff;--good:#5fc48a;--bad:#ff7b6b;--soft:#22293a;}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;margin:.2em 0 .6em}
+h2{font-size:1.1rem;margin:2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+h3{font-size:1rem;margin:1.6em 0 .3em}
+.muted{color:var(--muted);font-size:.92rem}
+.q{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:6px;font-size:1.05rem}
+.rec{border-left:4px solid var(--good);padding:10px 14px;background:var(--box);border-radius:6px}
+svg{width:100%;height:auto;display:block;margin:10px 0;color:var(--ink)}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .m{fill:var(--muted);font-size:12px}
+svg .b{font-weight:600}
+svg .bx{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+svg .hl{fill:var(--soft);stroke:var(--accent);stroke-width:2}
+svg .ar{stroke:var(--ink);stroke-width:1.5;fill:none;marker-end:url(#a)}
+svg .no{stroke:var(--bad);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+svg .red{fill:var(--bad);font-size:12px}
+svg .grn{fill:var(--good);font-size:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>An agent signed in as you</h1>
+
+<p class="q"><strong>The question:</strong> may your own Claude ever be signed in to the apps <strong>as you</strong>, and if so, may it only <strong>look</strong> at what you see, or also <strong>write</strong> under your name?</p>
+
+<p class="muted">For Miky, 8 December 2026. About five minutes.</p>
+
+<h2>Today</h2>
+<p>Claude has two ways to act. The first is the one you decided on 7 December: Claude as your twin, signing its own name wherever you are. The second is older and was never part of that decision. Since 25 September, Claude can ask Estiva ID for a sign-in <strong>as you</strong>. You approve a link with your passkey, and for 24 hours Claude can open Peek or Ship exactly as you would. Whatever it does there is signed with <strong>your</strong> key and reads “Miky”.</p>
+<p>You agreed to this on 24 September so Claude could check its own work on your screens: “I'm fine you having write access if it helps with debugging and speeding things up.” The twin did not exist then.</p>
+<p>What it is used for, counted over 8 November to 8 December: 600 commands in 95 of 421 sessions. 331 were the speed kit timing your workspace. 244 were Claude looking at one of your screens, and 56 of those also clicked something. I found no case since Claude became your twin where it needed to <em>write</em> as you. The roster changes that used to need it are now Claude's own.</p>
+<p>Three limits exist today: only you can approve it, it reaches the apps and not your account settings, and since this morning it cannot run the workspace (admit or remove people, delete a team). Your account page lists it as “Bots signed in as you”, with Revoke.</p>
+<p>Three things about it were never decided. Each change it makes carries a small stamp saying “Claude, as Miky”, but <strong>no app shows that stamp</strong> and the relay has no rule about it. It is not only yours: anyone with an account can make a personal bot and give it a sign-in as themselves the same way. And the protocol text already describes it (“a bot holds the token on the person's behalf”), written in on 16 October with the sign-in rework, so today an outside company following the protocol is told to support it. No decision record ever said it should exist.</p>
+
+<svg viewBox="0 0 720 150" role="img"><title>Today: two ways Claude acts, and the second one writes under Miky's name</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect class="bx" x="10" y="12" width="170" height="52" rx="8"/><text class="b" x="20" y="34">Claude, as your twin</text><text class="m" x="20" y="52">its own sign-in</text>
+<rect class="bx" x="10" y="86" width="170" height="52" rx="8"/><text class="b" x="20" y="108">Claude, signed in as you</text><text class="m" x="20" y="126">your passkey tap, 24 hours</text>
+<rect class="bx" x="250" y="48" width="170" height="54" rx="8"/><text class="b" x="262" y="70">Estiva ID</text><text class="m" x="262" y="88">holds both keys</text>
+<rect class="bx" x="490" y="12" width="220" height="52" rx="8"/><text x="502" y="34">History: “Claude did this”</text><text class="grn" x="502" y="52">anyone can check who acted</text>
+<rect class="bx" x="490" y="86" width="220" height="52" rx="8"/><text x="502" y="108">History: “Miky did this”</text><text class="red" x="502" y="126">a stamp says Claude; nobody sees it</text>
+<path class="ar" d="M180 38L248 62"/><path class="ar" d="M180 112L248 90"/>
+<path class="ar" d="M420 62L488 38"/><path class="ar" d="M420 90L488 112"/>
+</svg>
+
+<h2>Why it reaches beyond us</h2>
+<p>The twin record says “the record says which twin acted”, and turned down Claude signing with your key because “a change signed as the person can never be told from one they made”. The sign-in as you is that turned-down shape, live, and the record steps around it with one line: “Estiva's own development tooling is outside this rule.” But it is not tooling on a test system. It is a feature of Estiva ID, on production, open to every person's bot, writing real history under real names.</p>
+<p>So the rule being set is: <strong>can a company trust that something signed by a person was done by that person?</strong> Katerina reading “Miky renamed this” or “Miky wrote this” assumes yes. An outside company building an audit trail on the protocol assumes yes.</p>
+<p><strong>Door:</strong> narrowing it later is easy, because a sign-in lasts a day. What cannot be undone is anything already written under your name by an agent: it stays in history as yours for good, and nothing can re-label it. Every day it stays open for writing adds to that.</p>
+
+<h2>Options</h2>
+
+<h3>A · Never: an agent only ever acts under its own name</h3>
+<p>Estiva ID stops handing any agent a sign-in as a person. One rule, no exception: your Claude is your twin and nothing else.</p>
+<p><strong>What you see:</strong> “Bots signed in as you” disappears. Nothing in any history was ever an agent under your name. But Claude can no longer see your screens. It reads the same places you do as your twin, yet your unread dots, your Activity, your sidebar and how fast <em>your</em> workspace opens are yours alone. The speed kit would measure a test person instead, and when you report “my Peek shows X”, you are back to looking and pasting, the thing you wanted gone on 24 September.</p>
+<p><strong>What could go wrong:</strong> speed work passes on a small test workspace and is slow on yours. That happened once already, before the kit ran as you.</p>
+
+<h3>B · Look only: it sees what you see and writes nothing as you</h3>
+<p>The sign-in stays, with your passkey tap and the 24 hours. Through it Claude can open the apps and read everything as you. Estiva ID refuses to put your signature on anything that is kept: no message, no change, no mark. Anything Claude needs to change, it changes as your twin, under its own name.</p>
+<p><strong>What you see:</strong> the card reads “Bots looking as you”. Claude still times your workspace and still looks at your screens. A click that would write is refused. And your unread dots stop moving when Claude looks: today, when Claude opens a topic as you, it is marked read for you.</p>
+<p><strong>What Katerina and an outside company get:</strong> a signature by a person always means that person. The protocol text changes from “a bot may hold a person's sign-in” to “a held sign-in proves who it is only to read”. An outside company's sign-in service that offers it must refuse the writes; its relay and apps change nothing. It is the “view as user” every support tool has.</p>
+<p><strong>What could go wrong:</strong> “writes nothing” has to cover more than messages and changes: moving your read markers, uploading a file under your name and accepting an invite are also refused, or the promise leaks. Claude cannot test a write on your own screens (posting from your composer, say); those tests go to the test people, as most already do. Inside that session a conversation Claude opened looks read, and unread again after a reload, because the mark was never saved. And it still reads everything you read, including your private state, so the passkey tap and Revoke stay.</p>
+
+<svg viewBox="0 0 720 130" role="img"><title>Option B: the sign-in as you can read, and every write is refused</title>
+<rect class="bx" x="10" y="38" width="180" height="54" rx="8"/><text class="b" x="20" y="60">Claude, looking as you</text><text class="m" x="20" y="78">your passkey tap, 24 hours</text>
+<rect class="hl" x="260" y="38" width="170" height="54" rx="8"/><text class="b" x="272" y="60">Estiva ID</text><text class="m" x="272" y="78">signs you in, signs nothing kept</text>
+<rect class="bx" x="500" y="8" width="210" height="46" rx="8"/><text x="512" y="28">Your screens, your dots, your speed</text><text class="grn" x="512" y="44">read</text>
+<rect class="bx" x="500" y="78" width="210" height="46" rx="8"/><text x="512" y="98">History under “Miky”</text><text class="red" x="512" y="114">never written by an agent</text>
+<path class="ar" d="M190 65H256"/><path class="ar" d="M430 56L498 34"/><path class="no" d="M430 76L498 100"/>
+</svg>
+
+<h3>C · As you, in the open: it may write under your name, and every app says so</h3>
+<p>Keep what exists and make it honest. The stamp becomes a rule of the protocol, and every app draws it: “Miky, through Claude”.</p>
+<p><strong>What you see:</strong> Claude can do anything in the apps you can, short of running the workspace, including things its own permissions do not cover. History shows which of your changes came through Claude, in apps that follow the rule.</p>
+<p><strong>What could go wrong:</strong> this is the option you turned down on 7 December, and the reason still holds: the relay cannot check the stamp, so an app that forgets to draw it, or a sign-in service that leaves it off, shows an agent's act as a person's. It also gives every company two kinds of “my agent did it” to explain: the twin with its own name, and you-through-your-agent. And it walks around the admin's say over what an agent may sign, because the session takes the app's permissions, not the agent's.</p>
+<p class="muted">The only new fact since 7 December is that the stamp already exists and is applied by Estiva ID, not by the agent. That makes a stamp trustworthy when it is there and proves nothing when it is missing, so I do not think it changes the answer. It is here so you see the whole range.</p>
+
+<h3>Do nothing</h3>
+<p>Leave it as it is: Claude may write as you, the stamp is invisible, the record's “development tooling” line covers it. It costs nothing, and it leaves the one hole in “the record says which twin acted”, in a feature the protocol text offers to everyone.</p>
+
+<h2>And for whom</h2>
+<p>B has a second half that goes with it: <strong>whose</strong> agent may look as its person.</p>
+<ul>
+<li><strong>B1 · Every person's own agent.</strong> It is a feature of the protocol, said plainly: a person may let their own agent look as them, with their passkey, for a day. Katerina's agent could look as Katerina. An outside company knows it exists and what it can never do.</li>
+<li><strong>B2 · Only Estiva's own test tooling.</strong> The protocol text drops it. Other people's bots can no longer ask. Our test scripts keep a look-only sign-in as you, as a private arrangement of our own Estiva ID. An outside company builds nothing and is told nothing.</li>
+</ul>
+<p>B2 is quieter, but it keeps a way into people's accounts that the protocol does not describe, which is what an outside company would least want to discover. And a person's agent seeing exactly what its person sees (what is unread, what is waiting for them) is something the intelligence work will want for everyone, not only for our tests.</p>
+
+<h2>Trade-offs</h2>
+<div class="tw"><table>
+<tr><th></th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><strong>A · Never</strong></td><td>One rule, nothing to say</td><td>Clean history; Claude blind to your own screens and speed</td><td>Nothing to build</td><td>Low: bring the sign-in back</td><td>Small, plus a Miky-sized test person for the speed kit</td></tr>
+<tr><td><strong>B · Look only</strong></td><td>One rule: a person's signature is the person's. Looking is outside the shared record</td><td>Clean history; Claude still sees your screens; your dots stop moving</td><td>Nothing to build; may offer the same or not</td><td>Low: allow writes again</td><td>Small: Estiva ID refuses kept writes; the card's words</td></tr>
+<tr><td><strong>C · In the open</strong></td><td>Two ways an agent acts; a mark the relay cannot check</td><td>“Miky, through Claude” wherever apps draw it</td><td>Must draw the mark everywhere, or mislead</td><td>High: what was written as you stays yours</td><td>Larger: SPEC, every app</td></tr>
+<tr><td><strong>Do nothing</strong></td><td>An unwritten exception to an Accepted record</td><td>Agent writes read “Miky”, unmarked</td><td>Sees a rule we do not keep ourselves</td><td>Grows daily</td><td>None</td></tr>
+</table></div>
+
+<h2>How others do it</h2>
+<ul>
+<li><strong>Google Workspace, Okta, Intercom (“view as user”, impersonation):</strong> an admin or support person may see as a user; the better ones make it read-only and log it. That is B.</li>
+<li><strong>GitHub personal tokens:</strong> a script acts as you and history cannot tell. GitHub moved to Apps with their own name for exactly that reason. That is “do nothing”.</li>
+<li><strong>Slack “on behalf of” / Google domain-wide delegation:</strong> an app acts as a user with a shown label. It works there because one company owns every screen. On an open protocol no one can make every app draw the label. That is C.</li>
+<li><strong>Nostr remote signing (NIP-46):</strong> hands a signer to another program with no marker at all; fine for one person's own devices, not for telling an agent from its person.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p class="rec"><strong>B1: look only, for every person's own agent, written into the protocol.</strong> It keeps the twin rule whole, “the record says which twin acted”, with no exception left to explain to Katerina or to an outside company: if it says Miky, it was Miky. And it keeps the thing the sign-in is actually used for, which the count shows is seeing your screens and timing your workspace, not writing. A gives up that sight for no gain in trust over B. C reopens what you turned down a day ago without a fact that changes it.</p>
+<p>One thing B changes for you in practice: if Claude ever does need to do something only you may do, the answer becomes “widen what Claude may sign under its own name” or “you do it”, never “Claude does it as you”.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>How the sign-in is asked for, approved (fresh passkey tap, owner only), lasts 24 hours and is revoked: read in Estiva ID's code on its main branch.</li>
+<li>It signs with the person's key, with the permissions of the app it opened, minus running the workspace: read in code; the last part was checked on production this morning.</li>
+<li>Any person's own bot can ask for one: read in code. Which bots on production have used it: <strong>not checked</strong> (the earlier note says Claude had one live session on 8 December).</li>
+<li>No app reads the stamp: searched Peek, the shared packages and the kit, no match. The relay has no rule about it and cannot see that a sign-in is held by a bot: searched. The protocol text describes the held sign-in but not the stamp: read.</li>
+<li>The relay will not store a message or change under your name from anyone but your own sign-in; but it moves read markers, takes uploads and accepts invites on a signed request alone, which is why B must refuse those in Estiva ID: read in the relay's code by the protocol pre-reviewer.</li>
+<li>The usage count: every command Claude sessions ran as you, 8 Nov to 8 Dec, from the session logs.</li>
+<li>Claude's own commands (ship, peek, file) never use this sign-in: read in code. Only the two test scripts in Peek's repository do.</li>
+<li><strong>Not checked:</strong> that every screen in Peek and Ship opens cleanly when writes are refused. That is the first thing a build of B would prove.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">CLAU-5. Estiva ID: device grant (PER-22, estiva-id#69), <code>sessions.delegate_client_id</code>, <code>evaluateDelegatedSignPolicy</code> (estiva-id#120, <code>delegate_runs_no_workspace</code>), client tag <code>&lt;bot&gt;-as-&lt;owner&gt;</code>, card <code>DelegationsCard</code>. SPEC §4.3 (<code>act</code>, <code>sid</code>, the MUST NOT list) and §4.4's bot line, added in estiva-docs#295. Under B the session signs only relay sign-in (kind 22242) and request proofs (27235) for read URLs, decrypts self-encrypted data, and is refused everything else: read state (30078 and <code>POST /buzz/v1/me/read-state</code>), uploads (24242), other POSTs; the refusal gets its own reason code and §11.2 says an app keeps drawing and does not retry. Under C the mark would need its own tag: today's reuses NIP-89's <code>client</code>. Records: a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them (its Rejected alternative “As you”, and its line on development tooling), a-persons-agent-is-in-the-company-through-its-person-and-holds-no-workspace-role, nothing-an-agent-does-to-memory-is-hidden, an-agent-signs-for-an-app-only-by-an-admin-grant. Test scripts: peek-app <code>scripts/probe.mjs</code>, <code>scripts/app-speed.mjs</code>.</p>
+</main>
+</body>
+</html>
