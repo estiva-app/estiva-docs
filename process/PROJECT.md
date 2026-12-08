@@ -6,14 +6,16 @@ the product reviewer in `/land` checks the work against it, and `/sweep` flags
 projects that do not have it.
 
 **Order:** highest level first, widest audience first, and what is least likely to
-change first. Context is stable ground truth; Milestones are the living part.
-Adapted from Linear's PRD guidelines (Context → Usage scenarios → Milestones).
+change first. Context is stable ground truth; the milestones are the living
+part, and they live on the project, not in this text: Ship's Issues tab is the
+plan. Adapted from Linear's PRD guidelines (Context → Usage scenarios →
+Milestones).
 
 **Small, and it finishes.** About 1–2 weeks and at most ~8 issues. Bigger is cut
 to the smallest version worth building, or split into stages, each its own
 project. When the Done when holds, the project is marked Completed and archived
 with a one-line resolution, and each of its issues is archived with it —
-whatever is left in Later stays there. ("Design projects so that they can be
+whatever is left in an older project's Later list stays there. ("Design projects so that they can be
 completed in 1–3 weeks", Linear Method, *Scope projects down*.)
 
 **The one rule that is not negotiable:** a usage scenario is a real person at a
@@ -50,6 +52,11 @@ filled; leave it only on a section that is still empty.
 *A link to the project's architecture page (`architecture/<slug>.html`,
 [ARCHITECTURE.md](ARCHITECTURE.md)) and one sentence on what it shows changing.*
 
+## Risks and probes
+*Per milestone, the riskiest first: what could make it fail, and the probe
+that shows early whether it can work. The milestones themselves are on the
+project (Notes, "The plan is the Issues tab").*
+
 ## Not in scope
 *What this deliberately does not do.*
 
@@ -67,21 +74,6 @@ filled; leave it only on a section that is still empty.
 
 ## Blank — to find
 *Use when there is no real moment yet: whom to watch doing what.*
-
-# Milestones
-*How the issues are sequenced, riskiest first. Each is named for what a person
-can do when it lands.*
-
-## 1. <what someone can do when this lands>
-- <issue title>
-- <issue title>
-
-## 2. <…>
-- <issue title>
-
-# Later
-*Empty at shaping. One line per nice-to-have found while building — polish, an
-edge case nobody has hit, parity on another surface, an idea. Not issues.*
 
 # Technical notes
 *Optional. Architecture, protocol, repos, links to SPEC sections and RFCs. Everything
@@ -104,12 +96,25 @@ engineering-only goes here, below the parts everyone reads.*
   keep their `# Progress` section; nothing is migrated.
 - **The issue list is fixed when the project is shaped.** An issue is added only
   for a blocker — it stops the Done when, or it is a production bug a person hits
-  now — or on Miky's call. Everything else found on the way is a line in Later.
-  `/sweep` prunes Later lines nobody has raised again in a month.
-- **Milestones sequence issues; they are not objects.** Ship has no milestone
-  field. Each issue names its milestone in its `## Milestone` section
-  ([ISSUE.md](ISSUE.md)), and the project lists its issues under each milestone
-  by title. Refs collide across projects, so a list of refs alone is ambiguous.
+  now — or on Miky's call. Everything else found on the way is parked as a
+  To-do about the issue or the project, which a person answers (since
+  2026-12-03). A project shaped before then keeps its `# Later` list as it is,
+  with no new lines, until it is triaged when the project closes.
+- **The plan is the Issues tab** (since 2026-12-08, ISSU-7;
+  [record](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md)).
+  A project carries its milestones as properties: each a name for what a
+  person can do when it lands, a place in the order (riskiest first) and a
+  one-line note on what the name does not say: what is shown when it lands,
+  or who makes its prototype. Its risk and probe go under Solution's
+  `## Risks and probes`. Each
+  issue is filed into the milestone it is in; Ship lists the issues under
+  their milestones, marks the one being built, and lists issues in none under
+  No milestone, last. This description has no Milestones section and its
+  issues no Milestone section. `/shape-project` writes the plan with
+  `ship add-milestone` and `ship create-issue --milestone`; a person changes
+  it in the project's Milestones section in Ship. **Projects shaped before
+  then keep their Milestones text**, and the skills still read it there;
+  nothing is migrated.
 - **Usage scenarios cite their source**: a Peek conversation, a Ship issue, a
   session or a call. The test for every sentence in Context and Usage scenarios
   is that you can point to where someone said it or clearly meant it.
@@ -117,6 +122,6 @@ engineering-only goes here, below the parts everyone reads.*
   scenario is a real moment it would have changed, if there is one; otherwise
   it says `No direct user — enables <project>`.
 - A **Feedback & Bugs** project is an inbox, not a plan: it has Context and no
-  Usage scenarios, Milestones or Done when, and its issues have no Milestone. A
+  Usage scenarios, milestones or Done when. A
   blocker is fixed from there; other work is pulled into a small project. It is
   never the project a run of tickets is worked in.
