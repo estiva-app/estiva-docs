@@ -235,9 +235,13 @@ so Peek, Ship and Leaf may each start a named file, a highlight included
 credentials are not seeded: `claude-agent`, `pc-0a4935` and `vscode-604525`
 are rows an admin grants kind by kind (record
 [an-agent-signs-for-an-app-only-by-an-admin-grant](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agent-signs-for-an-app-only-by-an-admin-grant.md)).
-`claude-agent` holds `5, 9, 1111, 1851, 1852, 1853, 9007, 9008, 9101, 24242,
-27235, 30078, 30840, 30842, 30850, 30851, 30852, 40003, 41010` (read from its
-token, 2026-12-07). All three hold `9101` since 2026-12-07, so Claude resolves
+`claude-agent` holds `5, 9, 1111, 1851, 1852, 1853, 9000, 9002, 9007, 9022,
+9101, 24242, 27235, 30078, 30840, 30842, 30850, 30851, 30852, 40003, 41010`
+(read from its token, 2026-12-08). Since 2026-12-08 (CLAU-2) it adds someone to
+a team and changes a team's settings (`9000`, `9002`) wherever its person
+may, and takes its person out of a team (`9022`) (CLAU-1); it no longer
+deletes a team (`9008` taken away), and holds no `9001`, so it removes nobody
+else from a team. All three hold `9101` since 2026-12-07, so Claude resolves
 and reopens a thread (SPEC §6.4); the same kind lets it decline or withdraw a
 suggestion (§6.16), which Miky granted knowing that. No
 credential holds `9005`, so no app or agent removes a change for good (SPEC
