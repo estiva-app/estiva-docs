@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issues grouped by milestone in Ship</title>
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>Issues grouped by milestone in Ship</h1>
+<p class="sub"><span class="state">As built, 2026-12-08</span> · shaped 2026-12-07 · <a href="https://ship.estiva.app/project/issues-grouped-by-milestone-in-ship-a4c53b1d-6a00-4520-9d5b-1bb2851c529f">Ship project</a> · Goal: a project's issues are listed under its milestones in Ship, and new work is put into a milestone with one press, or sits under No milestone until someone places it. · Builds on <a href="https://docs.estiva.app/architecture/scope-to-decide-in-ship.html">Scope to decide in Ship</a></p>
+
+<p>One thing changes what the protocol holds: a milestone becomes a property. A project carries its list of milestones, and an issue says which one it is in (Miky, 7 Dec). Until now both were text in descriptions that nothing read. Ship groups a project's issues by it and writes it; a suggestion may name a milestone; Claude reads and writes the plan where it wrote text. Look at Objects first.</p>
+
+<p>As built, the shape is the one drawn here, with three differences. An issue with no milestone is listed under <em>No milestone</em>, the plan's last group, and no longer waits in Scope to decide, which keeps only To-dos (Miky, 7 Dec, on the prototype). The milestones are added, renamed, moved and removed in a Milestones section beside the page, and a removed one comes back where it was with the toast's Undo, because removing one now also writes its place (TYPES, 8 Dec). And the drag that reorders milestones is the UI kit's sortable rows, which Peek's list of a topic's files now uses too, so Peek changed after all.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+<figure>
+<svg viewBox="0 0 720 310" role="img">
+<title>As built: Claude files issues into a milestone and reads a project's plan (milestones 2 and 5); Ship lists issues by milestone, manages the milestones and places new work (milestones 3 and 4); Peek draws issues as before and reorders a topic's files with the UI kit's sortable rows, as Ship reorders milestones; the shared package reads and writes milestones (milestone 2) and lets a suggestion name one (milestone 4); the type directory says what a milestone is (milestone 2) and that a suggestion may name one (milestone 4); the relay stores the new properties as it was; Leaf is untouched</title>
+<rect class="ok" x="20" y="20" width="176" height="58" rx="8"/><text x="34" y="44" class="h">Claude</text><text x="34" y="62" class="m">files into, reads the plan</text>
+<rect class="ok" x="210" y="20" width="170" height="58" rx="8"/><text x="224" y="44" class="h">Ship</text><text x="224" y="62" class="m">the plan · new work</text><text x="290" y="44" class="tag">M1 · M3 · M4</text>
+<rect class="ok" x="410" y="20" width="140" height="58" rx="8"/><text x="424" y="44" class="h">Peek</text><text x="424" y="62" class="m">kit's drag for files</text>
+<g class="f"><rect class="b" x="580" y="20" width="120" height="58" rx="8"/><text x="594" y="44" class="h">Leaf</text><text x="594" y="62" class="m">links a project</text></g>
+<rect class="ok" x="210" y="130" width="340" height="54" rx="8"/><text x="224" y="153" class="h">Shared package</text><text x="224" y="171" class="m">reads and writes milestones and suggestions</text>
+<rect class="ok" x="566" y="130" width="140" height="54" rx="8"/><text x="578" y="153" class="h">Type directory</text><text x="578" y="171" class="m">a milestone</text>
+<rect class="b" x="210" y="236" width="340" height="54" rx="8"/><text x="224" y="259" class="h">Relay</text><text x="224" y="277" class="m">stores the new properties as it was</text>
+<path class="an" d="M100,78 L100,263 L202,263"/><text x="110" y="200" class="tag">M2 · M5</text><text x="110" y="216" class="m">an issue in</text><text x="110" y="230" class="m">a milestone</text>
+<path class="an" d="M295,78 L295,126"/><text x="303" y="108" class="tag">M3 · M4</text>
+<path class="a" d="M380,184 L380,228"/>
+<text x="676" y="171" class="tag">M2 · M4</text>
+<text x="520" y="153" class="tag">M2 · M4</text>
+</svg>
+<figcaption>As built, the relay took every milestone change with no change of its own (probed on the QA team on 7 Dec, and every check since wrote through it), so it is no longer dashed. Peek is drawn changed: it still shows a project's issues ungrouped, as an app that has not learned milestones does, but the drag that orders a topic's files is now the UI kit's sortable rows, the same part Ship's Milestones section uses (estiva-ui 0.135.0). Leaf changes nothing: its card of a project with milestones reads as before. Milestone 1, the prototype, is stories in Ship's Storybook and changes nothing that runs.</figcaption>
+</figure>
+
+<h2>Objects</h2>
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 170" role="img">
+<title>Today: the project's description lists issue titles under milestone headings, each issue's description names its milestone, and a To-do made an issue has no milestone; nothing reads the text</title>
+<rect class="b" x="20" y="20" width="240" height="60" rx="8"/><text x="34" y="43" class="h">Project</text><text x="34" y="61" class="m">description: "2. Claude records…"</text>
+<rect class="b" x="20" y="100" width="240" height="56" rx="8"/><text x="34" y="123" class="h">Issue</text><text x="34" y="141" class="m">description: "Milestone: 2. Claude…"</text>
+<path class="a" d="M140,100 L140,84"/><text x="150" y="96" class="m">in this project</text>
+<rect class="b" x="460" y="100" width="240" height="56" rx="8"/><text x="474" y="123" class="h">To-do made an issue</text><text x="474" y="141" class="m">in the project, in no milestone</text>
+<text x="290" y="46" class="m">Two pieces of text name each other by title.</text>
+<text x="290" y="64" class="m">People and Claude keep them in step by hand.</text>
+</svg>
+<figcaption>Ship reads neither text: its Issues tab is one flat list, or a board by status.</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 300" role="img">
+<title>After: the project carries its milestones, each a name, a place in the order and a short note; an issue names one of them or none; Ship lists an issue with none under No milestone, after the milestones; a suggestion may name a milestone; each milestone is kept on its own</title>
+<rect class="b" x="20" y="20" width="280" height="96" rx="8"/><text x="34" y="43" class="h">Project</text>
+<rect class="ok" x="32" y="52" width="256" height="54" rx="6"/><text x="44" y="72" class="h">its milestones</text><text x="44" y="92" class="m">each: a name · its place · a short note</text><text x="236" y="72" class="tag">M2</text>
+<rect class="b" x="20" y="160" width="280" height="60" rx="8"/><text x="34" y="183" class="h">Issue</text>
+<rect class="ok" x="130" y="170" width="158" height="40" rx="6"/><text x="142" y="195">in milestone 2</text><text x="252" y="195" class="tag">M2</text>
+<path class="an" d="M210,170 L210,110"/>
+<rect class="b" x="20" y="232" width="280" height="56" rx="8"/><text x="34" y="255" class="h">Issue · in no milestone</text><text x="34" y="273" class="m">Ship lists it under: No milestone</text><text x="262" y="255" class="tag">M3</text>
+<rect class="ok" x="440" y="160" width="260" height="60" rx="8"/><text x="454" y="183" class="h">Suggestion · beside the item</text><text x="454" y="201" class="m">a To-do: "milestone 2"</text>
+<path class="an" d="M440,190 L304,190"/><text x="330" y="182" class="tag">M2 · M4</text>
+<rect class="ok" x="440" y="30" width="260" height="76" rx="8"/><text x="454" y="52" class="h">Each milestone on its own</text><text x="454" y="70" class="m">adding, renaming or moving one never</text><text x="454" y="86" class="m">touches another, nor any issue</text>
+<path class="an" d="M440,72 L292,78"/>
+</svg>
+<figcaption>A milestone is not a file: it has no page, link or conversation, and it cannot be talked in. Renaming one moves no issue, because an issue names it by a fixed id, not by its title. "Being built" and "finished" are worked out from a milestone's issues. Claude may suggest a milestone for a To-do, which Accept makes an issue in it; as built, it suggests none for an issue that has none (parked as a To-do, kept for Later by Miky on 8 Dec). An issue with no milestone is listed last, under No milestone; New issue has no milestone field, so a new issue starts there, and "+" on a milestone files into it (Miky, 7 December 2026, on the prototype: this replaced waiting in Scope to decide, which keeps only To-dos). An issue moved to another project drops its milestone and, if that project has milestones, is listed under its No milestone; a project with no milestones lists its issues flat, as today. Removing a milestone moves its issues to No milestone too, and restoring it brings back those not placed elsewhere since; as built, the removal also writes the milestone's place, so the toast's Undo, or Claude's <code>ship remove-milestone --restore</code>, puts it back where it was rather than last. Each milestone is kept on its own, so two people adding milestones at the same moment both succeed. An app that has not learned milestones may move an issue and leave its old milestone on it; a reader counts a milestone only if the issue's current project has it, so that issue reads as having none. That each milestone is kept on its own, the reader's rule, and that removing one rewrites no issue are in the record this page rests on, <a href="https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md">a milestone is a property of its project…</a>, which Miky accepted on 7 Dec.</figcaption>
+</figure>
+
+<h2>Flow</h2>
+<figure>
+<svg viewBox="0 0 720 250" role="img">
+<title>Flow: Claude parks a To-do and suggests a milestone; Ship lists it under Scope to decide; Miky presses Accept; Ship signs, as Miky, the change that makes it an issue in that milestone and names the suggestion; the issue shows under the milestone; Claude's next kickoff reads the plan</title>
+<text x="60" y="24" class="h">Claude</text><text x="250" y="24" class="h">Relay</text><text x="430" y="24" class="h">Ship</text><text x="620" y="24" class="h">Miky</text>
+<path class="life" d="M80,32 L80,240"/><path class="life" d="M268,32 L268,240"/><path class="life" d="M446,32 L446,240"/><path class="life" d="M636,32 L636,240"/>
+<path class="a" d="M80,60 L264,60"/><text x="90" y="52" class="m">a To-do, "milestone 3" suggested</text><text x="90" y="76" class="tag">M4</text>
+<path class="a" d="M268,96 L442,96"/><text x="278" y="88" class="m">read with the Journal</text>
+<path class="a" d="M446,128 L632,128"/><text x="456" y="120" class="m">waits in Scope to decide</text>
+<path class="an" d="M636,160 L450,160"/><text x="560" y="152" class="tag">Accept · M4</text>
+<path class="an" d="M446,190 L272,190"/><text x="278" y="182" class="tag">an issue, in milestone 3, signed as Miky</text>
+<path class="an" d="M268,224 L84,224"/><text x="90" y="216" class="tag">kickoff reads the plan · M5</text>
+</svg>
+<figcaption>One Accept makes the issue and puts it in the milestone, in the change that names the suggestion, so Ship's Accept never leaves an accepted suggestion with the issue outside the plan. A convert into another project than the one suggested still reads the suggestion accepted, since the accept check does not compare the two; Miky kept that for later (a To-do on this project, 8 Dec). If the suggested milestone was removed meanwhile, the suggestion is no longer offered and the To-do waits for a new answer. As built, checked on production as QA-1 and QA-2, and by Miky on this project on 8 Dec: his Accept put a To-do into milestone 4. Make it an issue asks which milestone; picking one in the project Claude suggested counts as accepting a suggestion that named none (Miky, 8 Dec).</figcaption>
+</figure>
+
+<h2>Access</h2>
+<p>Nobody gains or loses sight of anything. The two new properties follow the files they are on.</p>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr class="new"><td>A project's milestones</td><td>Whoever can read the project</td><td>Whoever may edit the project</td><td>The relay, as for any property of the project</td></tr>
+<tr class="new"><td>The milestone an issue is in</td><td>Whoever can read the issue</td><td>Whoever may edit the issue</td><td>The relay, as for its status</td></tr>
+<tr><td>Our rule that only a person accepts a suggestion</td><td>—</td><td>Claude suggests a milestone; a person accepts</td><td>Ship and Claude's CLI; our team's rule, not the protocol's</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Checked</h2>
+<p>As built, 2026-12-08, against <code>origin/main</code> and production:</p>
+<ul>
+<li>The type directory says what a project's milestones and an issue's milestone are, how they are ordered, removed and restored, and that a suggestion for a To-do may name one (estiva-docs <code>protocol/TYPES.md</code>, 8 Dec).</li>
+<li>As Miky, this project's Issues tab lists its five milestones in order, each finished and folded with its count, and No milestone last (ship.estiva.app, 8 Dec). The plan marks the first unfinished milestone "Building now" (estiva-ship <code>IssuesPlan.tsx</code>; Miky judged it on the prototype's story 1, ISSU-3).</li>
+<li>Claude filed an issue into a milestone from the command line and printed the plan (THE-29 Journal probe, as Claude and QA-1, 7 Dec). Its printed plan lists issues made from To-dos too, as Ship and <code>ship issues</code> do, since agent 0.57.2 (AGE-23, estiva-agent#158): checked on production 8 Dec, ISSU-8 and ISSU-9 under No milestone here, THEJO-13 and THEJO-14 under their milestone in the QA project.</li>
+<li>Peek's list of a topic's files and Ship's Milestones section both drag through the UI kit's sortable rows (peek and estiva-ship <code>origin/main</code>; estiva-ui 0.135.0).</li>
+<li>The relay took every milestone change with no change of its own (probed on the QA team, 7 Dec). As QA-2, Leaf's card of the project and Peek's issue page draw as before (ISSU-1, 7 Dec). The shared package ignoring an unknown property was not checked on its own.</li>
+<li>Load cost, as Miky on this project's page: 2.1 s and 99 relay reads before, 2.1 s and 90 after (ISSU-3, 7 Dec).</li>
+<li>Each build issue's own check on production, as QA-1 and QA-2 and by Miky, is on its Journal Update in Ship (7–8 Dec).</li>
+</ul>
+<p>As shaped, 2026-12-07:</p>
+<ul>
+<li>Ship has no milestone in its code; a project's issues are selected by their project with no order, the table is flat, and Scope to decide sits under both views (estiva-ship <code>origin/main</code>, 7 Dec: <code>ProjectPage.tsx</code>, <code>IssuesTable.tsx</code>, <code>ScopeToDecide.tsx</code>).</li>
+<li>The type directory's issue has title, status, assignee, project, ref, summary, archived, deleted and description; SPEC and KINDS have no milestone (estiva-docs <code>origin/main</code>, 7 Dec).</li>
+<li>The project template says milestones are text: "Ship has no milestone field" (<code>process/PROJECT.md</code>).</li>
+<li>Claude's command line knows no milestone (estiva-agent <code>origin/main</code>).</li>
+<li>A To-do made an issue has no milestone ("Scope to decide in Ship", Not in scope).</li>
+<li>The relay's check of a change names only the member, follow, deleted and description properties and lists no allowed names (buzz <code>origin/nfb-demo-kinds</code>, <code>buzz-core/src/fields.rs</code>). <b>Read in code, not probed on production</b> (since probed: see As built).</li>
+<li>The relay checks that whoever signs a change may edit the file it changes, whatever the property, which is what the two new Access rows rest on ("Scope to decide in Ship", Technical notes, checked 3 Dec on buzz <code>origin/nfb-demo-kinds</code>).</li>
+<li><b>Not verified:</b> that Peek, Leaf and the shared package ignore an unknown property on a project or an issue without drawing anything wrong. Milestone 2's probe reads both back (since checked for Peek and Leaf: see As built).</li>
+<li><b>Not verified:</b> load cost. None is expected, as the properties arrive on files Ship already reads; measured with the speed kit (since measured: see As built).</li>
+</ul>
+
+</main>
+</body>
+</html>

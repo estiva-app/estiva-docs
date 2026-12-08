@@ -29,6 +29,11 @@ Project pages, newest first:
   the company reads and an inside only its members read; the relay starts
   keeping the inside's list of files and its projects to members, and on the
   front someone outside adds and never changes.
+- [Issues grouped by milestone in Ship](issues-grouped-by-milestone-in-ship.html)
+  — As built, 2026-12-08. A project carries its milestones and an issue names
+  the one it is in; Ship lists a project's issues by milestone with No
+  milestone last, manages the milestones beside the page, and puts an accepted
+  To-do into the milestone Claude suggested.
 - [Ship opens instantly](ship-opens-instantly.html)
   — As built, 2026-12-06. Ship keeps its own copy on the device and a saved
   picture of each screen: a reopen shows the picture at once, then the live
