@@ -185,12 +185,15 @@ state naming what the team holds.
     [on-a-private-teams-front-anyone-adds-and-only-its-members-change](https://github.com/estiva-app/estiva-docs/blob/main/decisions/on-a-private-teams-front-anyone-adds-and-only-its-members-change.md)):
     whoever may write in an open team writes on the front a comment or reply
     (`kind:1111`), a reaction (`kind:7`), a resolve or reopen (`kind:9101`
-    `t=resolution`), a suggestion (`kind:1853`, §6.16), an edit or delete of
-    their own (`kind:40003`, `kind:5`), an issue (`kind:30851` carrying only
-    `d`, `h`, `title`, `a`, `ref`, `summary`, `alt`, `client`), a
-    `kind:1851` on their own issue setting only `title`, `description`,
-    `summary`, `ref`, `deleted` or a `member:<P>`, and their own
-    `follow:<self>` or `member:<self>` on any file there. "Their own" is the
+    whose only `t` is `resolution`), a suggestion (`kind:1853`, §6.16), an
+    edit or delete of their own (`kind:40003`, `kind:5`), an issue
+    (`kind:30851` with a `title`, carrying only `d`, `h`, `title`, `a`,
+    `ref`, `summary`, `alt`, `client`; a new form of someone else's file
+    carries no title, §6.15, so this never claims one), a `kind:1851`
+    naming one file (one `a`, at most one `O`) on their own issue setting
+    only `title`, `description`, `summary`, `ref`, `deleted` or a
+    `member:<P>`, and their own `follow:<self>` or `member:<self>` on any
+    file there. "Their own" is the
     file whose first record they signed, their agent signed, or, for an
     agent, its person signed. Every other write of theirs is refused with
     `members-only` (§3.3), a `kind:1851` setting several fields whole. A
