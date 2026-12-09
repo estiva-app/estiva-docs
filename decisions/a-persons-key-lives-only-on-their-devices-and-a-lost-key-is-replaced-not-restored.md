@@ -1,7 +1,8 @@
 # A person's key is made and kept on their own devices, only they hold spares, and a key lost for good is replaced by a signed statement, never restored by someone else
 
 - Date: 2026-12-09
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in a Claude session shaping the project "Your key lives on your devices" (2026-12-09), on the brief "Keys on devices": B, as recommended. The brief is published by the project's last issue.
 - Area: Protocol
 
 ## Who it affects
@@ -21,11 +22,9 @@ It came up on 9 Dec 2026, while Miky prepared a security presentation: "We don't
 - A person's agent has a key of its own, and its owner's signed line says whose it is ([an-agents-profile-says-whose-it-is](an-agents-profile-says-whose-it-is.md)).
 - Upstream Buzz specifies three parts this can follow: pairing a second device by a scanned code, a passphrase-locked backup of a key, and a signed "replaced by" statement that links a person's new key to their old one. Its apps are native. It has no signer for a browser.
 - A passkey can lock a key as well as sign a person in, but browsers and devices support that unevenly.
-- That an identity service must not hold people's keys is decided (Miky, 9 Dec 2026). What is open is who can bring a person back after they lose their key.
+- That an identity service must not hold people's keys was decided first (Miky, 9 Dec 2026). The brief asked who can bring a person back after they lose their key.
 
 ## Decision
-
-Proposed, waiting on Miky's answer to the brief "Keys on devices".
 
 - **A person's key is made on their device** and locked with their passkey. The identity service stores only that locked copy, which it cannot open, so that the person's next browser can fetch it.
 - **One signer on the device holds the unlocked key.** Every app asks it to sign and none receives the key. What an app may sign is checked there. It stays unlocked on that device until the person signs out.
@@ -34,11 +33,12 @@ Proposed, waiting on Miky's answer to the brief "Keys on devices".
 - **Nobody signs for a person who is not there.** What a company says about a person, such as their role or that they left, is the company's own signed statement. Someone who leaves is stopped by the relay refusing their key.
 - **An agent's key lives where the agent runs**, and its owner vouches for it on their own device. A key that is nobody's, such as a relay's own, stays with whoever runs that service.
 
-It is built in stages, each its own project: keys on devices first, then replacement, then agents' keys.
+- **Every app asks a signer in Nostr's remote-signer words** (who are you, sign this, encrypt, decrypt), so a desktop signer, a hardware key or another company's identity service can answer the same requests (Miky, same session).
+- **The relay stays upstream's.** Where this needs the relay to do something, we take upstream Buzz's spec and code as they are, and propose a gap upstream (Miky, same session).
+
+It is built in stages, each its own project: the apps sign on the device first, then the identity service gives up its copies, then replacement, then agents' keys.
 
 ## Rejected alternatives
-
-None is rejected yet. The brief sets two other shapes beside the one above:
 
 - **A. The company keeps a spare of every key.** Admins acting together, or a company vault, can open a copy and return the same key. A person stays one key for life and apps change nothing. But every key has a second holder from its first day, admins who act together can sign as anyone without a trace, and a stolen key has no remedy.
 - **C. A key for each device, vouched for by an identity key kept offline.** A lost or infected device is cut off and the identity never changes. But no event is signed by the person any more, so every app and every outside builder must work out whose device a key is before showing an author, a member or a mention, and plain Nostr tools see several strangers.
@@ -54,6 +54,7 @@ None is rejected yet. The brief sets two other shapes beside the one above:
 **Harder:**
 - A person who keeps no spare and loses their device gets a new key, and their read marks and mutes start fresh.
 - Every app follows a person's chain of keys when it asks who wrote something or who is a member. The shared library and the relay do it; a builder who reads raw events must too.
+- Upstream's "replaced by" statement does not carry authorship over to the new key. Counting a person's chain of keys as one author goes beyond it, and is shaped with the replacement stage.
 - An admin can put a wrong key in a person's place, though only in the open, on the record.
 - Where a passkey cannot lock a key, the person needs a passphrase.
 

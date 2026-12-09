@@ -350,7 +350,7 @@ properties and its history.
 - [A relay too busy to answer says it is busy, at every door; a host it does not know still gets the same answer as before](a-busy-relay-says-it-is-busy.md) — Accepted, 2026-10-27
 - [When the server refuses a change, it says why with a short code every app reads, before its sentence](a-refusal-starts-with-a-reason-code-every-app-reads.md) — Accepted, 2026-11-03
 - [A request kept open hears every new event that asking again would return](a-request-kept-open-hears-what-asking-again-would-return.md) — Accepted, 2026-11-06
-- [A person's key is made and kept on their own devices, only they hold spares, and a key lost for good is replaced by a signed statement, never restored by someone else](a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored.md) — Proposed, 2026-12-09
+- [A person's key is made and kept on their own devices, only they hold spares, and a key lost for good is replaced by a signed statement, never restored by someone else](a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored.md) — Accepted, 2026-12-09
 
 # Research
 
