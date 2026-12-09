@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): this record covers suggestions about items Ship itself makes, such as our skills' To-dos; a suggestion about a highlight made in Leaf or Peek, with its accept or no, is the using app's own record and never changes the highlight for other apps.
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": for a highlight made in a Leaf document, "Claude's pick is a suggestion … any app that shows the To-do can show the suggestion" now reads: Ship finds the highlights that bear on a project and suggests them, and the suggestion is Ship's. Claude may do that finding for Ship, but the run that marks a page writes no note for Ship, and Leaf never names who uses a highlight. A suggestion nobody answers leaves that project's suggestions after 30 days.
+
 > Supersedes in part
 > [a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name](a-to-do-stays-a-simple-to-do-kept-or-turned-down-on-a-highlights-statuses-and-later-is-ships-name.md):
 > its "Where Claude would put a To-do is a sentence in its note". Everything

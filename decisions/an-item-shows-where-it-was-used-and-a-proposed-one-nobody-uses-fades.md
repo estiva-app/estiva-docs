@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): fading by status ("only Proposed items fade", "Accepted items never fade") does not apply to a highlight made in a Leaf document or marked on a Peek message, which has no status; whether such a highlight fades, and what becomes of a using app's suggestion nobody answers, is not decided.
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": for a highlight made in a Leaf document, "a Proposed item that nobody uses, accepts or adds to for a set time fades and is archived" now reads: one Claude made fades for agents when nobody edits it, comments on it or adds it in 30 days, and stays on the page; one a person marked never fades. A suggestion on a Ship project that nobody answers leaves that project's suggestions after 30 days. "Every item lists where it was used" now reads, for such a highlight: Leaf names the project it was added to ("Added to Navigation in Ship") only to people who can read that project, and whoever marked it gets an Activity row when it is added.
+
 ## Who it affects
 
 Miky opens an Insight and sees "Used · 2: the Friday summary, Ship's triage

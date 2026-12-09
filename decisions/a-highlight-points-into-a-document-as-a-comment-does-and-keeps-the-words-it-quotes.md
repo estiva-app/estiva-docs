@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made from a document is never accepted where it is made and names no project, so "one nobody accepted" now reads "one no person marked and no app added", and "an accepted highlight" reads "one a person marked or an app added".
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": "a highlight converted into an issue is no longer drawn on the page" no longer holds. A To-do made in a Leaf document is never converted: turning it into an issue in Ship makes a new issue that links back, and the highlight stays on the page.
+
 > Supersedes in part
 > [an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read](an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md):
 > its "keeps none of its words" and "an item points, never copies". A

@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a To-do is kept or turned down in the app that uses it (Ship's Later), not on the highlight itself.
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": for a To-do made in a Leaf document, "a To-do made an issue goes to this project or a different one … turning it back restores the status the To-do last had" now reads: added in Ship, it goes to Scope to decide, and turning it into an issue makes a new issue that links back, while the To-do stays in Leaf. "An unanswered To-do fades like any Proposed highlight" now reads: one Claude made fades for agents when nobody edits it, comments on it or adds it in 30 days, and stays on the page; one a person marked never fades.
+
 > Supersedes in part
 > [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md):
 > its "Not decided here: a To-do's statuses" is decided below, and its

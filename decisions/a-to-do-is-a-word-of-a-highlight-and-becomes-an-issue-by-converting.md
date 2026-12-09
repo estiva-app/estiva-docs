@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a To-do made in a Leaf document or marked on a Peek message names no project, and adding it to a project in Ship does not convert it in place, which would change it for every app; how such a To-do becomes an issue is not decided.
 
+> Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": for a To-do made in a Leaf document, "a To-do worth building becomes an issue by converting" now reads: added in Ship, it goes to Scope to decide, and turning it into an issue makes a new issue that links back to it. The To-do stays in Leaf as it was. The rest holds for To-dos Ship itself makes, such as our skills'.
+
 > Supersedes in part
 > [a-highlight-is-a-mark-not-sorted-yet-and-a-to-do-is-a-light-task](a-highlight-is-a-mark-not-sorted-yet-and-a-to-do-is-a-light-task.md)
 > (Proposed): its To-do, "a fourth type", is a seventh word of the one
