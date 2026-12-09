@@ -564,6 +564,24 @@ last owner. No new refusal code. Record
   - `visibility-kept` (`invalid:`): a `kind:9002` changing the `visibility` of
     a team, or of a private team's front: an open team stays open and a
     private team private (§3).
+  - `source-readers` (`restricted:`): a highlight's first record carrying a
+    source (§6.1, TYPES `osnova.highlight`) that not everyone who reads the
+    highlight can read (*added 2026-12-09*; record
+    [an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md),
+    amended 2026-12-09). The relay accepts it only when it is filed in its
+    source's own team, or its source is read by the whole company (an open
+    team, a private team's front, the Company team) and the highlight's team
+    has no readers outside it. A private team marking another private team's
+    file is refused even when everyone in it reads both today: anyone in it
+    may add someone later, and this is checked once. A source the relay does
+    not hold is refused with the same words, so the code never tells anyone a
+    private file exists. The app files the highlight in its source's team.
+  - `bad-source` (`invalid:`): a highlight's source that is not one `part`
+    naming a file by id with at least one block, with one `o` of that id, at
+    most one `quote` and one `["e", <id>, "", "marked"]`; an `o`, `quote` or
+    marked `e` with no `part`; or, once its readers pass, a pin that is not
+    the source's first record or a change whose `a` is the source
+    (*added 2026-12-09*).
 
   A `kind:9000` naming several people is refused with a code only when
   everyone in it is refused for that same code; otherwise it is refused
@@ -1205,6 +1223,46 @@ manifest for it; a manifest claiming the type is not read for it. Its "Open
 in" link is the `naddr` `web` template of the newest manifest declaring the
 `highlight` aspect (§7.8), else of the one declaring `conversation`, as for a
 bare file. The file in its `about` opens in its own app.
+
+**A highlight made from a document carries its source on its first record**
+(*added 2026-12-09*; records
+[a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes.md)
+and
+[an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md)).
+One source, four tags beside its `d`, `k`, `h` and first values:
+
+```jsonc
+["o", "<file d>"],                          // the file it was marked from, by id
+["part", "<file d>", "b1", "b2"],          // the run of blocks (§13.3, §13.6.1)
+["quote", "kind of lost in the conversation"], // §13.6's quote; none for whole blocks
+["e", "<save id>", "", "marked"]          // the save the person was reading
+```
+
+- The file is named by its id, as `about` names one, so the read
+  `{"kinds": [30852], "#k": ["osnova.highlight"], "#o": [<file d>]}` finds
+  every highlight marked from it, in any team, and the name survives a
+  convert (§6.15). Any file whose text is a block document can be a source.
+  `#o` on a `30852` means "marked from"; on a `1851` it stays "about"
+  (TYPES.md).
+- The pin is the save the person selected in: the `description` change
+  (§6.10) whose text they were reading, or the first record of a file whose
+  text is still there. Not the newest save: one written since they opened
+  the page may not hold their words.
+- **Stored together or refused together.** The relay refuses the first
+  record when its readers cannot all read the source (`source-readers`) or
+  the shape or pin is wrong (`bad-source`, §3.3), so a highlight on the relay
+  always has the source it was made with. A `part`, `quote` or marked `e` on
+  a later change is not a source and a reader ignores it: a source is never
+  re-pointed.
+- A highlight with a source carries no `status` and no `about`: its status
+  and where it is used belong to the app that uses it (record
+  [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)).
+  A writer sets neither; a reader ignores either change on one and never
+  shows it as `proposed`.
+- **On a relay that does not run the check** (upstream Buzz), a reader
+  draws a highlight's source only when it can read the source itself, and
+  otherwise "not available to you", as for a shown part (§13.6.1); it does
+  not show the quote of a source it cannot read.
 
 **One id, one file** (record
 [a-files-id-is-unique-across-every-kind](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-files-id-is-unique-across-every-kind.md)).
@@ -7343,6 +7401,16 @@ tags:    ["h", <folder>], ["a", "30851:<pubkey>:<d>"],
 - A `part` gives no strength (§6.4) and no membership. The `a` beside it is the
   ordinary mention.
 - It applies to a `kind:9` and to a `kind:1111` alike.
+- **On a highlight's first record a `part` is its source, not something
+  shown** (*added 2026-12-09*, §6.1). There it names the file by id, with the
+  `o`, `quote` and marked `e` beside it, and the rules above for a message do
+  not apply: no body names it, and it is pinned, not live. A reader resolves
+  the run against the pinned save to show it as marked, and against the
+  file's current text to draw it on the page, with "edited since marked" when
+  the two differ. Its `quote` is §13.6's quote of that run, kept on purpose
+  as a comment's is. Resolving it has §13.6's states (resolved, reworded,
+  detached, unaddressable) and this section's (deleted, unreadable), each
+  told apart.
 
 #### Five states, and deleted is not not-permitted
 

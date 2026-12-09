@@ -209,8 +209,22 @@ it is filed in as its `h` (its readers are that team's, fixed when it is
 made), and its title and word as first values; a text given at creation is
 its first change ([SPEC §6.1](SPEC.md)). **`about` and `decider` are always
 changes, never first values** (*added 2026-11-29*): a first record carries no
-`o` or `p`, so a highlight set there would never be found on its file, and its
-decider never placed on it. An app may write an Update as `accepted` when it
+`p`, and no `o` but its source's (below), so a highlight set there would never
+be found on its file, and its decider never placed on it.
+
+**A highlight made from a document carries its source** on its first record
+(*added 2026-12-09*, [SPEC §6.1](SPEC.md)): `["o", <file d>]`, `["part",
+<file d>, <block>…]`, at most one `quote` and `["e", <save id>, "",
+"marked"]`. The relay stores it only when everyone who reads it can read that
+file, and with it; the source is never re-pointed. **Such a highlight has no
+`status` and no `about`** (record
+[a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)):
+a writer sets neither, a reader ignores either change on one, it is never
+read as `proposed`, and the re-sort below sets no status when its word
+changes. Highlights written with no source, such as Ship's Journal entries,
+keep their status and `about` until Ship's own record of adding one is
+shaped. Its file finds it with `{"kinds": [30852], "#k":
+["osnova.highlight"], "#o": [<file d>]}`. An app may write an Update as `accepted` when it
 is posted, as Osnova's agent does, and labels it as it likes; who accepts
 stays each company's rule (below). A change an agent signs carries its why as its note
 ([SPEC §6.2](SPEC.md)).
@@ -219,7 +233,7 @@ stays each company's rule (below). A change an agent signs carries its why as it
 | --- | --- | --- |
 | `title` | — | its name, one line |
 | `word` | — | `decision`, `update`, `insight`, `concern`, `question`, `blocker` or `todo` (*added 2026-12-01*, below). Optional: a highlight with no word, or a word the reader does not know (a company's own), is read as a plain highlight |
-| `status` | — | the company's own status, below. A change carries its `stage` ([SPEC §6.2](SPEC.md)). A highlight with no status change is `proposed`, at stage `proposed` |
+| `status` | — | the company's own status, below. A change carries its `stage` ([SPEC §6.2](SPEC.md)). A highlight with no status change is `proposed`, at stage `proposed`; one with a source has none (above) |
 | `about` | `o` | the id of the file it is about (an issue, a project, any file of any app), with `["o", <id>]` beside it; empty when it is just the team's. A reader that finds highlights by `#o` keeps one only while its current `about` is a file it asked about ([SPEC §6.2](SPEC.md)) |
 | `decider` | `p` | the pubkey of who will decide a Question and who decided a Decision, with `["p", <pubkey>]` beside it; one field, so it stays set when a Question becomes a Decision |
 | `replacement` | `o` | the id of the highlight that replaced this one, with `["o", <id>]` beside it; set in the same change that sets a status at stage `superseded`, and shown only while the status is at that stage (*added 2026-11-30*, below) |
@@ -368,8 +382,8 @@ highlight, never to the issue it became.
 
 **It is not a NIP-84 highlight.** A `kind:9802` is a fixed quote of a source,
 with no status, team or word that can change; one can later be a highlight's
-source, never a highlight. A highlight's sources (the messages or blocks it
-was marked from) are specified with marking.
+source, never a highlight. A highlight's source in a document is its first
+record's (above); a message as a source waits for Peek's marking.
 
 **Reading a file's highlights**: a writer MUST put `["K",
 "osnova.highlight"]` on every change to a highlight (the type is new, so no
