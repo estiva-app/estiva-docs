@@ -84,7 +84,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <main>
 
 <h1>Ship, Peek and Leaf wait, round 2</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-07</span> · <a href="https://ship.estiva.app/project/ship-peek-and-leaf-wait-round-2-83a6e382-7046-49ac-8eb9-eba7c7f66637">Ship project</a> · Goal: a save in Leaf or Peek, and a page in Ship or Peek, that meets the per-minute limit or a busy server waits and goes through, instead of failing or stopping at an error.</p>
+<p class="sub"><span class="state">As built, 2026-12-09</span> · shaped 2026-12-07 · <a href="https://ship.estiva.app/project/ship-peek-and-leaf-wait-round-2-83a6e382-7046-49ac-8eb9-eba7c7f66637">Ship project</a> · Goal: a save in Leaf or Peek, and a page in Ship or Peek, that meets the per-minute limit or a busy server waits and goes through, instead of failing or stopping at an error.</p>
 
 <p>Nothing new is stored and nothing changes on the relay. Each app changes what it does with two answers the relay already gives: "you went too fast, wait N seconds" and "I am busy". Look first at the Flow: it is the one place where a person's work is left unsaved today.</p>
 
@@ -100,11 +100,12 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="36" y="120" class="tag">M4</text><text x="62" y="120" class="m">plain words</text>
 <rect class="ok" x="255" y="20" width="210" height="112" rx="8"/><text x="271" y="44" class="h">Ship</text><text x="271" y="62" class="m">projects · keeps a copy</text>
 <text x="271" y="84" class="tag">M2</text><text x="297" y="84" class="m">team page, link, Initiatives</text>
-<text x="271" y="102" class="tag" style="fill:var(--warn)">M3</text><text x="297" y="102" class="m" style="fill:var(--warn)">timer patches go away</text>
+<text x="271" y="102" class="tag">M3</text><text x="297" y="102" class="m">catches up as a wait ends</text>
 <text x="271" y="120" class="tag">M4</text><text x="297" y="120" class="m">plain words</text>
 <rect class="ok" x="490" y="20" width="210" height="112" rx="8"/><text x="506" y="44" class="h">Leaf</text><text x="506" y="62" class="m">documents</text>
 <text x="506" y="84" class="tag">M1</text><text x="532" y="84" class="m">a save or comment waits</text>
-<text x="506" y="102" class="tag">M4</text><text x="532" y="102" class="m">plain words</text>
+<text x="506" y="102" class="tag">M2</text><text x="532" y="102" class="m">a page waits out a busy spell</text>
+<text x="506" y="120" class="tag">M4</text><text x="532" y="120" class="m">plain words</text>
 
 <g transform="translate(0,20)">
 <rect class="w" x="20" y="150" width="680" height="110" rx="10"/><text x="36" y="173" class="h">Shared packages</text>
@@ -122,7 +123,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="36" y="372" class="m">says "busy" when it cannot answer</text>
 </g>
 </svg>
-<figcaption>Ship's saves already wait (round 1). Milestone 3 does not reach Leaf, which uses its own timers; in Ship it removes three per-page patches (red). A waiting Peek message looks sent, and closing the tab then asks "Leave site?", as in Ship and Leaf. Peek signs its own saves and does not use the shared package's wait, so its wait is built in Peek. Estiva ID and the agent are left out: neither changes.</figcaption>
+<figcaption>As built, 9 Dec: Ship's saves already wait (round 1). Milestone 3 does not reach Leaf, which uses its own timers. The shared refresh timer reads once when the relay's wait ends (platform 0.25.0), Ship marks a refused refresh as owed, and a quoted file's card uses the shared timer instead of its own; the opened page's own wait and the waited read of a team page or a handoff link stay, because they are not the timer's reads (shaped: all three patches go). Leaf also waits out a busy spell when it opens a page, and says "Wait a moment…" meanwhile. The words, decided on 8 Dec, are "Wait a moment…" while a page waits, "Wait a moment, then try again." after going too fast and "Server busy. Try again in a moment." when the server stays busy (estiva-foundation <code>packages/conversation/src/refusals.ts</code>). A waiting Peek message looks sent, and closing the tab then asks "Leave site?", as in Ship and Leaf. Peek signs its own saves and does not use the shared package's wait, so its wait is built in Peek. Estiva ID and the agent are left out: neither changes.</figcaption>
 </figure>
 
 <h2>Flow: a save past the per-minute limit, in Leaf</h2>
@@ -160,6 +161,17 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 </figure>
 
 <h2>Checked</h2>
+<p>As built, 9 Dec 2026, on <code>main</code>:</p>
+<ul>
+<li>Leaf holds a refused save or comment and sends it again after the wait: leaf <code>src/relay/writeWait.ts</code> (the protocol's <code>writeWaitMs</code>).</li>
+<li>Peek holds a person's change until the relay answers, in order: peek-app <code>src/nostr/writeWait.ts</code>, <code>src/nostr/bridge.ts</code>.</li>
+<li>The refresh timer reads once when the wait ends: estiva-foundation <code>packages/platform/src/refresh.ts</code> (platform 0.25.0); Ship's owed read and its kept waits: estiva-ship <code>src/api/useWorkspace.ts</code>, <code>src/api/waitedRead.ts</code>, <code>src/pages/FolderPage.tsx</code>.</li>
+<li>Peek's Teams column keeps loading while the server is busy and draws the teams when a read answers, instead of saying "No teams yet.": peek-app <code>src/api/useTeams.ts</code>, <code>src/components/views/FolderTree.tsx</code> (added to the project 9 Dec).</li>
+<li>A Leaf page that stays busy for over a minute says "Server busy. Try again in a moment." with Try again, instead of "You can't open this page": leaf <code>src/pages/useFileByAddress.ts</code>, <code>src/pages/FilePage.tsx</code> (added to the project 9 Dec).</li>
+<li>The relay is unchanged by this project.</li>
+<li>On production, 9 Dec, as a test account: a Leaf edit and comment, and a Peek message, DM, reaction, star and move, each sent past the per-minute limit, waited and went through, asking "Leave site?" meanwhile; Ship's team page, a handoff link, Ship's Initiatives and a Peek file page opened while the server was busy loaded and then drew, with no error; an open Ship issue showed a comment written during the wait about 2 s after the wait ended, and an open Peek topic showed a new message during the wait; Ship and Leaf gave up in the decided words, and Peek in its own sentence form ("Not sent: server busy, try again in a moment.").</li>
+</ul>
+<p>As shaped, 7 Dec:</p>
 <ul>
 <li>Ship's saves wait, with the leave warning: estiva-ship <code>src/api/writeWait.ts</code>, <code>src/api/store.ts</code> on main; on production in round 1 (SHI-69).</li>
 <li>The wait is off unless an app asks for it, and is at most 70 s: estiva-foundation <code>packages/protocol/src/bridge.ts</code>.</li>
