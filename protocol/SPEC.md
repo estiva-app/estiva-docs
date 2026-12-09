@@ -6193,7 +6193,12 @@ latest leave (below):
 4. **a team's default reaches `P`**: `X` is a space of a team `P` is a member
    or follower of, or the chat of a team `P` is a member of, and `X` is not in
    `P`'s private `off` list (below). A topic a team leads reaches nobody by
-   default.
+   default. A private team's spaces are the ones its own list marks and the
+   ones its front's list marks (§3), its Everyone topics: the team's members
+   and followers are reached by both, from the front's mark, and its people
+   list names its members on both (*added 2026-12-09*, PRI-13; Miky: "Yes,
+   followers too"). A consumer reads the front's `kind:30890` for a place
+   listed there, and the team's roster, never the front's, which has none.
 
 **An archived team's places hold nobody.** While the team is archived (§3.2),
 no way in counts on its chat, spaces or topics, a level `P` chose included
