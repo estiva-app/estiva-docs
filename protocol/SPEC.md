@@ -332,8 +332,8 @@ says which twin acted. Three consequences:
 - An agent's `kind:9021`, `kind:9022`, and `kind:9000` or `kind:9001` naming
   its person, are its person's own join, leave or role change.
 - A `kind:9000`, or a `kind:9007` `p`, that puts a person's own agent on a team
-  is refused (`agent-not-member`), and so is a `kind:1851` adding one to a
-  file (§11.8, *added 2026-12-09*). A team an agent creates lists its person as
+  is refused (`agent-not-member`), and so is a `kind:1851` adding one as a
+  member (`member:<A>`) of a file or a place (§11.8, *added 2026-12-09*). A team an agent creates lists its person as
   its owner, and the create is refused while its person is not on the relay's
   roster. A relay that learns a key is an agent only after it was listed treats
   that row as granting nothing.
@@ -487,7 +487,7 @@ last owner. No new refusal code. Record
     `service-key` is the one sent.
   - `agent-not-member` (`invalid:`): a `kind:9000`, or a `kind:9007` `p`, puts
     a person's own agent on a team (§3.3). *Added 2026-12-08.* A `kind:1851`
-    setting `member:<A>` to `true` on a file, where `A` is a person's own agent;
+    setting `member:<A>` to `true` on a file or a place, where `A` is a person's own agent;
     `A`'s own `false` stays accepted (§11.8, *A mention in a file's text*).
     *Added 2026-12-09.*
   - `person-not-named` (`invalid:`): a `kind:1851` sets `member:<P>` or
@@ -5201,7 +5201,7 @@ writing files for it.
 | R8 | refuses a `kind:9008` once the team ever held a file, deleted ones and ones removed for good before their type was kept in order included, and always on the Company team (§3.3, §3.4) |
 | R9 | refuses a `remove` that takes a topic its author has not archived (a deleted one included) off the only team that lists it (`leaves-by-moving`) |
 | R10 | refuses a file's event whose `d` is not exactly one random (version 4) lowercase uuid, and a change or move aimed at a file by any other id (`bad-file-id`, §6.1, §6.13; *added 2026-11-24*) |
-| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*) |
+| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file or a place where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*) |
 
 `file_search` (§6.13) is optional; an app without it searches by title
 (§5.2). So is catching up with NIP-77 (§5.3); an app on a relay without it
