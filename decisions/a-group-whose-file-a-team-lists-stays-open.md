@@ -42,8 +42,9 @@ state by accident, with no way back.
 
 A group that is not a team stays open while any team's list names a file whose
 home (`h`) is that group, by address (`a`) or by id (`o`), a file deleted by
-its own field included, or while a root stored elsewhere names it as its team
-by `buzz-channel`. The relay refuses a `kind:9002` setting its `visibility` to
+its own field included, or while a file stored for the whole workspace names it
+as its team by `buzz-channel`. A git repository's `buzz-channel`, which says
+who reads the repository, does not count. The relay refuses a `kind:9002` setting its `visibility` to
 `private` with `invalid: visibility-kept:`, as it does for a team. Any list
 counts, an archived team's included.
 
