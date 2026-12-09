@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [What your Claude did shows your face](what-your-claude-did-shows-your-face.html)
+  — Shaped, 2026-12-09. The shared look gains an agent mark on a face, and
+  Peek, Ship and Leaf follow an agent's signed owner line to its person before
+  drawing a row. Nothing on the relay or in what is stored changes.
 - [Every open says where its time went](every-open-says-where-its-time-went.html)
   — Shaped, 2026-12-08. The shared page-open timer keeps a tally for the open
   in progress: each app tells it about its requests to Estiva ID and the relay
