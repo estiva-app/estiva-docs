@@ -134,6 +134,7 @@ heading here.
 - [A private team is its inside room: the team's link, chat and member list are the members-only room, and its front is added beside it](a-private-teams-id-is-its-inside-room.md) — Accepted, 2026-12-07
 - [On a private team's front, anyone in the company adds and changes only their own words, and only the team's members change the rest](on-a-private-teams-front-anyone-adds-and-only-its-members-change.md) — Accepted, 2026-12-08
 - [A team's list names only what the server holds and the person listing it could read themselves, whatever its type](a-teams-list-names-only-what-the-server-holds-and-you-could-read.md) — Accepted, 2026-12-09
+- [A group whose file a team lists stays open, and so does a group a project names as its team](a-group-whose-file-a-team-lists-stays-open.md) — Accepted, 2026-12-09
 
 ## Read state
 
