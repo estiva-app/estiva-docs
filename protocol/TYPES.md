@@ -212,11 +212,14 @@ changes, never first values** (*added 2026-11-29*): a first record carries no
 `p`, and no `o` but its source's (below), so a highlight set there would never
 be found on its file, and its decider never placed on it.
 
-**A highlight made from a document carries its source** on its first record
-(*added 2026-12-09*, [SPEC §6.1](SPEC.md)): `["o", <file d>]`, `["part",
-<file d>, <block>…]`, at most one `quote` and `["e", <save id>, "",
-"marked"]`. The relay stores it only when everyone who reads it can read that
-file, and with it; the source is never re-pointed. **Such a highlight has no
+**A highlight made from a file holds its sources**, passages of that one file
+(*added 2026-12-09*, [SPEC §6.1](SPEC.md)): its first record carries
+`["o", <file d>]` and `["set", "sources", <JSON list>]`, each passage a run of
+blocks with the save it was read in (`part`, `pin`) or a comment on the file
+(`comment`), with a comment's `quote` when only words were marked. A passage
+is added by a change writing the whole list again, longer; the list only
+grows, and the file never changes. The relay stores it only when everyone who
+reads it can read that file, and with it. **Such a highlight has no
 `status` and no `about`** (record
 [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)):
 a writer sets neither, a reader ignores either change on one, it is never
@@ -382,8 +385,8 @@ highlight, never to the issue it became.
 
 **It is not a NIP-84 highlight.** A `kind:9802` is a fixed quote of a source,
 with no status, team or word that can change; one can later be a highlight's
-source, never a highlight. A highlight's source in a document is its first
-record's (above); a message as a source waits for Peek's marking.
+source, never a highlight. A highlight's sources in a file are its `sources`
+field (above); a message as a source waits for Peek's marking.
 
 **Reading a file's highlights**: a writer MUST put `["K",
 "osnova.highlight"]` on every change to a highlight (the type is new, so no
