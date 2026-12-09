@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What your Claude did shows your face: architecture</title>
+<!--
+  Template for a project's architecture page (process/ARCHITECTURE.md).
+  Copy to architecture/<project-slug>.html, then redraw every example below:
+  the drawings here show the visual language, not any real project.
+  Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
+  · .f untouched (faint) · .a arrow · .an new arrow · .aq undecided arrow
+  · .m muted second line · .h bold label · .tag milestone tag.
+-->
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>What your Claude did shows your face</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-09</span> · <a href="https://ship.estiva.app/project/what-your-claude-did-shows-your-face-dafccd79-ff5c-4083-90db-1db274a7b4b3">Ship project</a> · Goal: everything a person's Claude wrote or changed in Peek, Ship and Leaf is drawn with that person's picture and name, with a small agent mark. Follows <a href="https://docs.estiva.app/architecture/claude-changes-a-team-wherever-you-may.html">Claude changes a team wherever you may</a>.</p>
+
+<p>This project changes how a row is drawn, not what is stored. The shared look gains an agent mark on a face, and each app learns to follow an agent to its person before it draws. Look first at the second picture: how a row finds its face.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+<figure>
+<svg viewBox="0 0 720 450" role="img">
+<title>Estiva ID publishes each agent's profile to the relay; the agent writes signed as itself; Peek, Ship and Leaf read both and draw rows with the shared look. Changed: the profile reaches the relay again (milestone 2), the shared look gains the agent mark, and each app draws the person's face (milestones 3 to 5)</title>
+<rect class="b" x="20" y="20" width="240" height="60" rx="8"/><text x="36" y="44" class="h">Estiva ID</text><text x="36" y="63" class="m">publishes each agent's profile</text>
+<g class="f"><rect class="b" x="460" y="20" width="240" height="60" rx="8"/><text x="476" y="44" class="h">Agent</text><text x="476" y="63" class="m">writes, signed as itself</text></g>
+<rect class="b" x="20" y="140" width="680" height="60" rx="8"/><text x="36" y="164" class="h">The relay</text><text x="36" y="183" class="m">stores what was written and every profile · nothing here changes</text>
+<rect class="ok" x="20" y="260" width="200" height="60" rx="8"/><text x="36" y="284" class="h">Peek</text><text x="36" y="303" class="m">draws the person's face</text>
+<rect class="ok" x="260" y="260" width="200" height="60" rx="8"/><text x="276" y="284" class="h">Ship</text><text x="276" y="303" class="m">draws the person's face</text>
+<rect class="ok" x="500" y="260" width="200" height="60" rx="8"/><text x="516" y="284" class="h">Leaf</text><text x="516" y="303" class="m">draws the person's face</text>
+<rect class="ok" x="20" y="374" width="680" height="60" rx="8"/><text x="36" y="398" class="h">Look and shared parts</text><text x="36" y="417" class="m">the face gains an agent mark, the name a ✦ · drawn in the prototype, built with Peek</text>
+<path class="an" d="M140,80 L140,136"/><text x="150" y="104" class="tag">M2</text><text x="150" y="120" class="m">a new or renamed agent's profile arrives again</text>
+<path class="a f" d="M580,80 L580,136"/>
+<path class="a" d="M120,200 L120,256"/><path class="a" d="M360,200 L360,256"/><path class="a" d="M600,200 L600,256"/>
+<text x="130" y="234" class="tag">M3</text><text x="370" y="234" class="tag">M4</text><text x="610" y="234" class="tag">M5</text>
+<path class="an" d="M120,374 L120,324"/><path class="an" d="M360,374 L360,324"/><path class="an" d="M600,374 L600,324"/>
+<text x="130" y="354" class="tag">M1 · M3</text>
+</svg>
+<figcaption>Only the apps and the shared look change. The relay stores the same events and profiles as today; the one arrow that changes above it is a fix, so a new or renamed agent is known at all. The prototype (M1) draws the mark on each app's own screens before any of it is built.</figcaption>
+</figure>
+
+<h2>Objects: how a row finds its face</h2>
+
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 200" role="img">
+<title>Today: a message signed by Claude's key leads to Claude's profile, and the row is drawn from it: a robot and the name Claude (steered by Miky). The owner's signed line on the profile is read but not used for the face</title>
+<rect class="b" x="20" y="60" width="180" height="72" rx="8"/><text x="34" y="84" class="h">A message, a comment,</text><text x="34" y="101" class="h">a change</text><text x="34" y="120" class="m">signed by Claude's key</text>
+<rect class="b" x="250" y="46" width="210" height="100" rx="8"/><text x="264" y="70" class="h">Claude's profile</text><text x="264" y="89" class="m">name: Claude (steered by Miky)</text><text x="264" y="106" class="m">says it is an agent</text><text x="264" y="123" class="m">whose: Miky, signed by Miky</text>
+<rect class="w" x="510" y="60" width="190" height="72" rx="8"/><text x="524" y="84" class="h">The row</text><text x="524" y="103" class="m">robot on lime</text><text x="524" y="120" class="m">Claude (steered by Miky)</text>
+<path class="a" d="M200,96 L246,96"/><path class="a" d="M460,96 L506,96"/>
+</svg>
+<figcaption>Every app already reads whose agent it is, and checks Miky's signature on that line. Each app's face then keeps "is an agent" and drops "whose".</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 330" role="img">
+<title>After: the same message leads to Claude's profile, then through the owner's signed line to Miky's profile, and the row is drawn with Miky's picture, an agent mark and the name Miky with a star. Pointing at the mark names the agent. An agent with no person keeps the robot</title>
+<rect class="b" x="20" y="60" width="180" height="72" rx="8"/><text x="34" y="84" class="h">A message, a comment,</text><text x="34" y="101" class="h">a change</text><text x="34" y="120" class="m">signed by Claude's key</text>
+<rect class="b" x="250" y="46" width="210" height="100" rx="8"/><text x="264" y="70" class="h">Claude's profile</text><text x="264" y="89" class="m">name: Claude (steered by Miky)</text><text x="264" y="106" class="m">says it is an agent</text><text x="264" y="123" class="m">whose: Miky, signed by Miky</text>
+<rect class="b" x="250" y="196" width="210" height="64" rx="8"/><text x="264" y="220" class="h">Miky's profile</text><text x="264" y="239" class="m">his name and picture</text>
+<rect class="ok" x="510" y="46" width="190" height="100" rx="8"/><text x="524" y="70" class="h">The row</text><text x="524" y="89" class="m">Miky's picture + agent mark</text><text x="524" y="106" class="m">Miky ✦</text><text x="524" y="123" class="m">on hover: Claude's name</text>
+<rect class="b" x="510" y="196" width="190" height="64" rx="8"/><text x="524" y="220" class="h">Agent with no person</text><text x="524" y="239" class="m">keeps the robot, as today</text>
+<path class="a" d="M200,96 L246,96"/>
+<path class="an" d="M355,146 L355,192"/><text x="345" y="166" class="tag" text-anchor="end">M3 · M4 · M5</text><text x="345" y="182" class="m" text-anchor="end">follow "whose", if the signature holds</text>
+<path class="an" d="M460,228 L485,228 L485,110 L506,110"/>
+<path class="a" d="M460,70 L506,70"/><text x="20" y="300" class="m">The agent's own name still comes from its own profile, for the hover. Its own picture is no longer shown.</text>
+</svg>
+<figcaption>What is stored does not change: Claude still signs with its own key, and the record still says which twin acted. Only the drawing follows the signed line to the person. A profile that names a person without that person's signature is not followed, so nobody's agent can wear someone else's face.</figcaption>
+</figure>
+
+<h2>Flow and Access</h2>
+<p>Unchanged. Nothing moves differently between apps, and who can read or change anything stays as it is. Taking agents off member lists is the next project.</p>
+
+<h2>Open, waiting on Miky</h2>
+<ul>
+<li>Whether this project stops at what an agent did (the draft's answer), leaving member lists, pickers, the @ list and the assignee to the next stages.</li>
+</ul>
+
+<h2>Checked</h2>
+<ul>
+<li>The kit's face draws an agent as a robot on lime and a picture wins: <code>estiva-ui src/Avatar.tsx</code> (<code>bot</code>, <code>AgentFace</code>), <code>origin/main</code>, 9 Dec 2026. No mark on a face exists in the kit.</li>
+<li>Whose agent a key is comes from the owner's signed line, with the signature checked: <code>estiva-foundation packages/protocol/src/owner.ts</code> <code>ownerOf</code>; <code>events.ts</code> <code>parseProfile</code> returns the owner only for an agent; <code>packages/conversation/src/people.ts</code> <code>ownersOf</code>.</li>
+<li>Each app's face keeps "is an agent" and drops "whose": Peek <code>src/api/people.ts</code> <code>useFaceOf</code>, Ship <code>src/api/useDirectory.ts</code>, Leaf <code>src/comments/people.tsx</code>. From a survey of the three repos at <code>origin/main</code>, 9 Dec; the lines were not each re-read by hand.</li>
+<li>Estiva ID publishes an agent's profile and the relay has refused it for a person's agent since 8 Dec: the open Ship issue "A person's agent's profile no longer reaches the relay since agents left the member list", found on production 9 Dec.</li>
+<li><strong>Not verified:</strong> whether an agent created after 8 Dec has any profile on the relay; whether the person's own profile is already loaded in every view that will need it. Both are probes in the project's Risks.</li>
+</ul>
+
+</main>
+</body>
+</html>
