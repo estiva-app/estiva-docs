@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several sources, stored</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a64; --box:#ffffff; --line:#c9c6bc; --a:#2f6f5e; --b:#8a5a1f; --c:#5a4a8a; --warn:#a33a2a; --tint:#f1efe8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --ink:#ecebe6; --muted:#a3a29b; --box:#222227; --line:#4a4a50; --a:#7cc4ae; --b:#e0b071; --c:#b3a3e6; --warn:#f08a78; --tint:#202024; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.6rem; margin:0 0 4px; } h2 { font-size:1.15rem; margin:32px 0 8px; } h3 { font-size:1rem; margin:20px 0 6px; }
+.sub { color:var(--muted); margin:0 0 20px; }
+.q { background:var(--tint); border-left:4px solid var(--a); padding:12px 14px; border-radius:6px; font-size:1.05rem; }
+.opt { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:14px 0; background:var(--box); }
+.opt h3 { margin-top:0; } .A h3 { color:var(--a); } .B h3 { color:var(--b); } .C h3 { color:var(--c); }
+.risk { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:.9rem; } th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+th { background:var(--tint); }
+svg { width:100%; height:auto; display:block; margin:8px 0; }
+svg text { fill:var(--ink); font:13px system-ui, sans-serif; } svg .m { fill:var(--muted); font-size:12px; }
+svg .bx { fill:var(--box); stroke:var(--line); stroke-width:1.5; } svg .ln { stroke:var(--ink); stroke-width:1.4; fill:none; marker-end:url(#ah); }
+svg .hl { fill:var(--tint); stroke:var(--a); stroke-width:1.5; }
+.rec { border-left:4px solid var(--a); padding:8px 14px; background:var(--tint); border-radius:6px; }
+small, .fr { color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body><main>
+<h1>Several sources, stored</h1>
+<p class="sub">A brief for Miky · 9 December 2026 · from the ticket “A highlight remembers the passage it was marked from”</p>
+
+<p class="q"><strong>The question.</strong> When a highlight has several passages, and a person adds one later, where do those passages live: <em>inside the highlight</em>, or <em>as small marks on the page, each pointing at the highlight</em>?</p>
+
+<h2>Today</h2>
+<p>This morning you decided that a highlight can have several sources, all in one file: passages of a page's text and its comments, or messages of one topic. A person can add a further source later, and Claude can pair passages when it marks a page. The highlight shows at each source as “1 of 2”, and once in a list.</p>
+<p>The code I built before that decision is open but not merged. It stores <strong>one</strong> source inside the highlight, fixed when the highlight is made. The relay refuses a highlight whose readers cannot read the page. That check and the “which save were they reading” pin work the same for several sources. Only <em>where the passages live</em> is open.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>Every app that draws highlights on a page reads them this way: Leaf now, Peek's topics next, and any outside company's app after that. It also decides what one highlight <em>is</em> on the relay: one object with its passages in it, or an object plus a cloud of marks.</p>
+<p><strong>One-way door.</strong> Once highlights with several sources are on the relay, every reader has to understand the shape forever. Changing it later means a migration of everything stored and a two-shape period for every app.</p>
+
+<h2>The options, drawn</h2>
+<svg viewBox="0 0 740 520" role="img"><title>Three ways to store several sources</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<!-- A -->
+<text x="10" y="22" style="font-weight:600;fill:var(--a)">A · Passages inside the highlight, a list that only grows</text>
+<rect class="bx" x="10" y="34" width="200" height="120" rx="6"/><text x="22" y="54">Meeting page</text>
+<rect class="hl" x="22" y="64" width="176" height="20" rx="3"/><text x="30" y="79" class="m">“kind of lost…” (transcript)</text>
+<rect class="hl" x="22" y="94" width="176" height="20" rx="3"/><text x="30" y="109" class="m">“keep notes out…” (summary)</text>
+<text x="22" y="140" class="m">comments on the page too</text>
+<rect class="bx" x="300" y="44" width="230" height="100" rx="6"/><text x="312" y="64" style="font-weight:600">Highlight “Concern”</text>
+<text x="312" y="86" class="m">from: Meeting page</text><text x="312" y="104" class="m">sources: ① transcript ② summary</text><text x="312" y="122" class="m">adding ③ = the list again, longer</text>
+<path class="ln" d="M300,80 C260,80 240,74 200,74" style="color:var(--ink)"/><path class="ln" d="M300,100 C260,100 240,104 200,104" style="color:var(--ink)"/>
+<rect class="bx" x="590" y="64" width="140" height="60" rx="6"/><text x="602" y="86">Relay</text><text x="602" y="106" class="m">checks readers, and</text><text x="602" y="120" class="m">that nothing is dropped</text>
+<path class="ln" d="M530,94 L588,94" style="color:var(--ink)"/>
+<!-- B -->
+<text x="10" y="196" style="font-weight:600;fill:var(--b)">B · Each passage is its own small mark, pointing at the highlight</text>
+<rect class="bx" x="10" y="208" width="200" height="120" rx="6"/><text x="22" y="228">Meeting page</text>
+<rect class="hl" x="22" y="238" width="176" height="20" rx="3"/><text x="30" y="253" class="m">mark ① “kind of lost…”</text>
+<rect class="hl" x="22" y="268" width="176" height="20" rx="3"/><text x="30" y="283" class="m">mark ② “keep notes out…”</text>
+<text x="22" y="314" class="m">each mark written on its own</text>
+<rect class="bx" x="300" y="228" width="230" height="80" rx="6"/><text x="312" y="248" style="font-weight:600">Highlight “Concern”</text><text x="312" y="270" class="m">title, word, text</text><text x="312" y="288" class="m">no passages of its own</text>
+<path class="ln" d="M198,248 C250,248 260,256 300,256" style="color:var(--ink)"/><path class="ln" d="M198,278 C250,278 260,280 300,280" style="color:var(--ink)"/>
+<rect class="bx" x="590" y="238" width="140" height="60" rx="6"/><text x="602" y="260">Relay</text><text x="602" y="280" class="m">checks each mark's</text><text x="602" y="294" class="m">readers on its own</text>
+<!-- C -->
+<text x="10" y="370" style="font-weight:600;fill:var(--c)">C · Do less: passages inside, rewritten freely</text>
+<rect class="bx" x="10" y="382" width="200" height="100" rx="6"/><text x="22" y="402">Meeting page</text>
+<rect class="hl" x="22" y="412" width="176" height="20" rx="3"/><text x="30" y="427" class="m">① “kind of lost…”</text>
+<rect class="hl" x="22" y="442" width="176" height="20" rx="3"/><text x="30" y="457" class="m">② “keep notes out…”</text>
+<rect class="bx" x="300" y="392" width="230" height="90" rx="6"/><text x="312" y="412" style="font-weight:600">Highlight “Concern”</text><text x="312" y="434" class="m">sources: ① ②</text><text x="312" y="452" class="m">any writer may replace the list</text><text x="312" y="470" class="m">— a passage can quietly change</text>
+<path class="ln" d="M300,428 C260,428 240,422 200,422" style="color:var(--ink)"/><path class="ln" d="M300,446 C260,446 240,452 200,452" style="color:var(--ink)"/>
+<rect class="bx" x="590" y="407" width="140" height="60" rx="6"/><text x="602" y="429">Relay</text><text x="602" y="449" class="m">checks readers only</text>
+<path class="ln" d="M530,437 L588,437" style="color:var(--ink)"/>
+</svg>
+
+<div class="opt A"><h3>A · The passages live inside the highlight, as a list that only grows (recommended)</h3>
+<p><strong>What you see.</strong> You mark “kind of lost in the conversation” in the transcript and Claude pairs it with the same point in the summary: one highlight, “1 of 2” at each. Next week you add a third passage from a comment, and it becomes “1 of 3”. Katerina, in Ship, sees one entry quoting all three.</p>
+<p><strong>An outside company</strong> reads one object: a highlight carries its passages, as it carries its title. To draw a page, it asks for the highlights marked from that page and reads their current list, the same read it already makes for any field.</p>
+<p><strong>Locks in</strong> that a highlight's passages are all in one file, which you already decided, and that a passage, once added, is never changed or dropped. Taking one away is undecided in the record. It would be a later, explicit act, not a quiet rewrite.</p>
+<p class="risk"><strong>What could go wrong:</strong> two people adding a passage at the same moment. The relay keeps the later list and refuses the earlier one as stale, and that app retries on top. This is how every other field already behaves.</p></div>
+
+<div class="opt B"><h3>B · Each passage is its own small mark on the page, pointing at the highlight</h3>
+<p><strong>What you see:</strong> the same on screen. Underneath, each passage is a separate mark, much like a comment anchored to the passage, and the highlight itself holds no passages.</p>
+<p><strong>An outside company</strong> needs a second kind of object and a join: the marks on a page, then the highlights they name. A highlight read alone, in Ship or in a list, has to go and find its marks to show its quotes.</p>
+<p class="risk"><strong>What could go wrong:</strong> a highlight with no marks, if the second write fails. Marks left behind when a highlight is deleted. A highlight Katerina can read whose marks sit in a file she cannot. Each case needs a rule, and every app has to repeat it.</p></div>
+
+<div class="opt C"><h3>C · Do less: the passages live inside, and any writer may rewrite the list</h3>
+<p><strong>What you see:</strong> the same, until someone's app replaces the list. A passage you added can then disappear or point somewhere else, with nothing on screen to say so.</p>
+<p><strong>An outside company</strong> builds the least: the relay checks only who can read.</p>
+<p class="risk"><strong>What could go wrong:</strong> it breaks “a source is never re-pointed” (record of 8 Dec), which is what lets a reader trust the quote shown beside a highlight.</p></div>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><strong>A</strong></td><td>One object; its passages are one field that only grows</td><td>“1 of n” at each passage; one entry in lists, quoting each</td><td>Reads it like any field; nothing new to join</td><td>One-way, but nothing is lost: it is a superset of what is open now</td><td>The open PRs change shape; the relay gains a “nothing dropped” check</td></tr>
+<tr><td><strong>B</strong></td><td>Two kinds of object and a join</td><td>The same, with more ways to break (orphans, a highlight with no passages)</td><td>A second object, a join, and rules for orphans</td><td>One-way; a migration of every mark</td><td>A new type of mark, two reads for every page, cleanup rules</td></tr>
+<tr><td><strong>C</strong></td><td>One object; its passages can be rewritten</td><td>Quotes that can change under you</td><td>Simplest, but cannot trust the quote</td><td>Tightening later means refusing what apps already write</td><td>Least</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><strong>Google Docs and Notion comments</strong> each hold one anchor. A “multi-anchor” idea is a separate thread per place, which is what B rebuilds.</li>
+<li><strong>Hypothesis (web annotation)</strong> puts every target inside the one annotation, as a list (the W3C model's <em>target</em> can be several). That is A.</li>
+<li><strong>Upstream Nostr highlights</strong> (NIP-84) carry one source each. Nobody upstream has several, so whatever we pick is ours to define.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p class="rec"><strong>A.</strong> A highlight is one thing a person made, and its passages are part of what it says, so they belong inside it, as its title does. Any app, Ship or an outside one, reads one object and shows every quote without a join. Letting the list only grow is what makes the quotes trustworthy: what Claude or Katerina marked stays as marked. B splits one idea into many objects that every app must reassemble. C gives up the trust that made the quote worth keeping.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>The four decisions of this morning are on the project's Journal, accepted, decided by you; the record is estiva-docs#571, waiting on your merge.</li>
+<li>The open code stores one source and is not merged or deployed; nothing with a source is on the relay yet (buzz#86, foundation#338, docs#570).</li>
+<li>The readers check (your option A of this morning) and the pin do not depend on the number of sources: all are in one file, so one team check covers them.</li>
+<li>Fields already resolve two writers by “the later one wins, the earlier one is told it is stale” (the change rules). That A's “nothing dropped” check can sit there, I have reasoned from the relay code but not built.</li>
+<li>Not verified: how a passage <em>inside a comment</em> is pointed at. A comment is its own small record, so its passage is that record plus the words. I will draw it in the build, under A or B alike.</li>
+</ul>
+
+<p class="fr"><strong>For the record.</strong> Highlight: kind 30852, type osnova.highlight; today's one-source shape puts <code>o</code>, <code>part</code>, <code>quote</code> and a <code>marked</code> <code>e</code> on the first record (SPEC §6.1, docs#570). Under A, a <code>sources</code> field: its first value on the first record, later values in a 1851 change, each value the whole list; <code>o</code> stays the one file; the relay refuses a value that drops or changes an earlier source (a new <code>bad-source</code> case) and checks readers per change. Comment passages: the 1111's id plus its quote. Records: an-item-shows-its-source-as-marked… (amended, #569), a-highlight-can-have-several-sources-all-in-one-file (#571), a-highlight-points-into-a-document-as-a-comment-does…. PRs: estiva-app/buzz#86, estiva-app/estiva-foundation#338, estiva-app/estiva-docs#570. Ship issue b93e4b3b.</p>
+</main></body></html>
