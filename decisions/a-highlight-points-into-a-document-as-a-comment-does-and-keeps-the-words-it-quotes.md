@@ -7,6 +7,8 @@
 
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md): a highlight made from a document is never accepted where it is made and names no project, so "one nobody accepted" now reads "one no person marked and no app added", and "an accepted highlight" reads "one a person marked or an app added".
 
+> Superseded in part, 2026-12-09, by [a-highlight-can-have-several-sources-all-in-one-file](a-highlight-can-have-several-sources-all-in-one-file.md): a highlight may be made with several sources at once, all in the same file, and a further source comes from that file. Each source still points as a comment does, keeps its quote and is never re-pointed.
+
 > Superseded in part, 2026-12-08, by [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md), its "What each side does next": "a highlight converted into an issue is no longer drawn on the page" no longer holds. A To-do made in a Leaf document is never converted: turning it into an issue in Ship makes a new issue that links back, and the highlight stays on the page.
 
 > Supersedes in part
