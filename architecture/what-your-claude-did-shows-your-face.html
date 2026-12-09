@@ -88,7 +88,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 
 <p>This project changes how a row is drawn, not what is stored. The shared look gains an agent mark on a face, and each app learns to follow an agent to its person before it draws. Look first at the second picture: how a row finds its face.</p>
 
-<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lf">untouched, for orientation</span></div>
 
 <h2>Map</h2>
 <figure>
@@ -145,16 +145,11 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h2>Flow and Access</h2>
 <p>Unchanged. Nothing moves differently between apps, and who can read or change anything stays as it is. Taking agents off member lists is the next project.</p>
 
-<h2>Open, waiting on Miky</h2>
-<ul>
-<li>Whether this project stops at what an agent did (the draft's answer), leaving member lists, pickers, the @ list and the assignee to the next stages.</li>
-</ul>
-
 <h2>Checked</h2>
 <ul>
 <li>The kit's face draws an agent as a robot on lime and a picture wins: <code>estiva-ui src/Avatar.tsx</code> (<code>bot</code>, <code>AgentFace</code>), <code>origin/main</code>, 9 Dec 2026. No mark on a face exists in the kit.</li>
 <li>Whose agent a key is comes from the owner's signed line, with the signature checked: <code>estiva-foundation packages/protocol/src/owner.ts</code> <code>ownerOf</code>; <code>events.ts</code> <code>parseProfile</code> returns the owner only for an agent; <code>packages/conversation/src/people.ts</code> <code>ownersOf</code>.</li>
-<li>Each app's face keeps "is an agent" and drops "whose": Peek <code>src/api/people.ts</code> <code>useFaceOf</code>, Ship <code>src/api/useDirectory.ts</code>, Leaf <code>src/comments/people.tsx</code>. From a survey of the three repos at <code>origin/main</code>, 9 Dec; the lines were not each re-read by hand.</li>
+<li>Each app's face keeps "is an agent" and drops "whose": Peek <code>src/api/people.ts</code> <code>useFaceOf</code>, Ship <code>src/api/useDirectory.ts</code>, Leaf <code>src/comments/people.tsx</code> (<code>DirectoryPerson</code>). Read at <code>origin/main</code>, 9 Dec 2026.</li>
 <li>Estiva ID publishes an agent's profile and the relay has refused it for a person's agent since 8 Dec: the open Ship issue "A person's agent's profile no longer reaches the relay since agents left the member list", found on production 9 Dec.</li>
 <li><strong>Not verified:</strong> whether an agent created after 8 Dec has any profile on the relay; whether the person's own profile is already loaded in every view that will need it. Both are probes in the project's Risks.</li>
 </ul>
