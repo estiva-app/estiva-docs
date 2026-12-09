@@ -2,7 +2,7 @@
 
 - Date: 2026-12-08
 - Status: Accepted
-- Decided by: Miky, Claude session at the kickoff of CLAU-4, on the brief "Agents on the company list"
+- Decided by: Miky, Claude session at the kickoff of CLAU-4, on the brief "Agents on the company list" ([briefs/agent-on-company-list.html](briefs/agent-on-company-list.html))
 - Area: Apps & agents
 
 ## Who it affects

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents on the company list</title>
+<style>
+:root{--bg:#fff;--ink:#1b1b1f;--muted:#5d5d66;--box:#f2f2f5;--line:#c9c9d1;--person:#e6efff;--agent:#fff1dc;--accent:#2f5bd3;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#17171a;--ink:#ececf1;--muted:#a3a3ad;--box:#232329;--line:#45454e;--person:#1f2b45;--agent:#3a2e1c;--accent:#8fb0ff;--bad:#ff8a80}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.45rem;line-height:1.3;margin:0 0 .4rem}h2{font-size:1.1rem;margin:2rem 0 .5rem}
+p,li{margin:.35rem 0}.muted{color:var(--muted);font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--box)}
+.pick{border-left:4px solid var(--accent);padding:4px 12px;background:var(--box)}
+svg{width:100%;height:auto;margin:.4rem 0}svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+.p{fill:var(--person);stroke:var(--line)}.a{fill:var(--agent);stroke:var(--line)}.frame{fill:none;stroke:var(--line)}.dash{stroke:var(--muted);stroke-dasharray:4 3;fill:none}.x{fill:var(--bad)}
+</style>
+</head>
+<body>
+<h1>Is a person's agent on the company's list of who is in, or is it in because its person is?</h1>
+<p class="muted">Kickoff of “Claude's key holds no workspace role” · 8 Dec 2026</p>
+
+<h2>Today</h2>
+<p>The company has one list of who is in. Today it holds the people, two service keys, and both Claudes as entries of their own: Miky's Claude as an <b>admin</b> (since September), Katerina's Claude as a member. Separately, the relay already lets an agent in when its person is on the list, without an entry of its own.</p>
+<p>On 7 Dec you decided an agent is with its person wherever they are and is “not listed on its own, and not removed on its own”, and on 8 Dec that running the company stays yours. That record speaks of teams and files. It does not say whether the company's own list is one of those places. This ticket has to take Claude's admin away either way. The question is what it leaves behind.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<ul>
+<li>It sets what every company's list shows. That list feeds every admin screen and every outside app.</li>
+<li>It decides whether removing a person also removes their agent from the company.</li>
+<li><b>Two-way door.</b> The list is one event the relay rewrites whole. Undoing either way means adding or deleting entries, with no history to migrate.</li>
+</ul>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 740 250" role="img"><title>Three options for the company list</title>
+<g transform="translate(0,0)">
+ <text x="10" y="18" font-weight="600">A · Its own entry, as member</text>
+ <rect class="frame" x="10" y="28" width="225" height="120" rx="8"/><text x="20" y="46">Company list</text>
+ <rect class="p" x="20" y="56" width="95" height="26" rx="5"/><text x="28" y="74">Miky · admin</text>
+ <rect class="p" x="125" y="56" width="100" height="26" rx="5"/><text x="133" y="74">Katerina</text>
+ <rect class="a" x="20" y="92" width="95" height="26" rx="5"/><text x="28" y="110">Claude · member</text>
+ <rect class="a" x="125" y="92" width="100" height="26" rx="5"/><text x="133" y="110">K's Claude</text>
+ <text x="10" y="172">Miky leaves →</text>
+ <text x="10" y="190">Claude's entry stays;</text>
+ <text x="10" y="208">someone removes it too</text>
+</g>
+<g transform="translate(250,0)">
+ <text x="10" y="18" font-weight="600">B · No entry; in through its person</text>
+ <rect class="frame" x="10" y="28" width="225" height="120" rx="8"/><text x="20" y="46">Company list</text>
+ <rect class="p" x="20" y="56" width="95" height="26" rx="5"/><text x="28" y="74">Miky · admin</text>
+ <rect class="p" x="125" y="56" width="100" height="26" rx="5"/><text x="133" y="74">Katerina</text>
+ <rect class="a" x="20" y="158" width="95" height="26" rx="5"/><text x="28" y="176">Claude</text>
+ <rect class="a" x="125" y="158" width="100" height="26" rx="5"/><text x="133" y="176">K's Claude</text>
+ <path class="dash" d="M67 158 V82"/><path class="dash" d="M175 158 V82"/>
+ <text x="10" y="208">Miky leaves → Claude is out</text>
+ <text x="10" y="226">the same moment</text>
+</g>
+<g transform="translate(500,0)">
+ <text x="10" y="18" font-weight="600">C · Own entry, marked agent</text>
+ <rect class="frame" x="10" y="28" width="225" height="120" rx="8"/><text x="20" y="46">Company list</text>
+ <rect class="p" x="20" y="56" width="95" height="26" rx="5"/><text x="28" y="74">Miky · admin</text>
+ <rect class="p" x="125" y="56" width="100" height="26" rx="5"/><text x="133" y="74">Katerina</text>
+ <rect class="a" x="20" y="92" width="205" height="26" rx="5"/><text x="28" y="110">Claude · agent of Miky</text>
+ <text x="10" y="172">Admin screens can say</text>
+ <text x="10" y="190">“Miky's Claude”; the entry</text>
+ <text x="10" y="208">still outlives Miky</text>
+</g>
+</svg>
+
+<h2>Options</h2>
+<p><b>A · Keep its own entry, demoted to member.</b> Claude stays on the list beside you, as a member. If you left the company, Claude could no longer do anything in teams, but its entry would stay until an admin removed it too. An outside company has two ways for an agent to be in, and a list that mixes people and agents. <i>Could go wrong:</i> forgotten agent entries outlive their people.</p>
+<p><b>B · No entry; it is in because you are (do less).</b> The list is people and services. Claude is never listed and never removed on its own. It leaves with you. An outside company gets one rule, the same one as for teams. Adding an agent to the company directly is refused. <i>Could go wrong:</i> if the relay ever fails to tie Claude to you, Claude is shut out rather than let in. That is the safe failure. Both Claudes' entries are removed.</p>
+<p><b>C · Own entry, marked as an agent.</b> Admin screens can show “Miky's Claude”. The entry still outlives you unless the relay also removes it, and outside apps must handle a third kind of entry. <i>Could go wrong:</i> a marker that apps read differently.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo</th><th>Build</th></tr>
+<tr><td>A</td><td>Two ways in for an agent</td><td>Claudes listed as members</td><td>Must clean up agents by hand</td><td>Cheap</td><td>A command on the server</td></tr>
+<tr><td>B</td><td>One way in: through the person</td><td>A list of people</td><td>Same rule as teams</td><td>Cheap</td><td>Remove 2 entries, refuse adding an agent, prove both Claudes still get in</td></tr>
+<tr><td>C</td><td>New marker on the list</td><td>“Miky's Claude” on the list</td><td>A third kind of entry</td><td>Cheap</td><td>Marker + spec change</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li>Slack: a bot user is installed per app, not counted as a member seat. It goes when its app is removed, not with a person.</li>
+<li>Google Workspace: a user's delegated access is not an account on the directory. It ends with the user.</li>
+</ul>
+
+<div class="pick"><p><b>Recommendation: B.</b> It is your 7 Dec rule applied to the company itself: the agent is never listed beside its person and leaves when they do. It also makes “an agent holds no workspace role” true by construction, since there is no entry to hold one. A and C each keep a second way in that a person has to clean up.</p></div>
+
+<h2>Checked</h2>
+<ul>
+<li>Production list, 8 Dec: owner and one admin are service keys (neither is an agent); admins also Miky and Miky's Claude; Katerina's Claude has a member entry.</li>
+<li>The relay lets an agent in through its person already (code read on the deployed branch). Claude's sign-in carries the proof of whose it is (agent CLI).</li>
+<li>The Company team keeps an agent through its person whether or not it has an entry (code read).</li>
+<li>Claude has created no invite links (production database).</li>
+<li><b>Proven after the decision (8 Dec):</b> with both entries removed, both Claudes' sessions still connect through their person: Claude read a Ship project and posted in a Peek topic, and the @ list in Peek, Ship and Leaf still offers both.</li>
+</ul>
+
+<p class="muted">For the record: kind:13534 member tags; 9030 naming an NIP-OA-linked key refused; relay MembershipDecision::ViaOwner; SPEC §3.4, new §2.1; record a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them; CLAU-4.</p>
+</body>
+</html>
