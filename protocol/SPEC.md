@@ -576,15 +576,17 @@ last owner. No new refusal code. Record
     may add someone later, and this is checked once. A source the relay does
     not hold is refused with the same words, so the code never tells anyone a
     private file exists. The app files the highlight in its source's team.
+    A comment passage (§6.1) passes the same test for the comment's own
+    team.
   - `bad-source` (`invalid:`): a highlight's sources (§6.1) that are not one
     `o` naming a file by id beside a `sources` value, or an `o` without one;
     a value that is not a list of 1 to 50 passages, each a `part` of valid
     block ids with a `pin`, or a `comment` id, with at most a comment's
     `quote`; once its readers pass, a pin that is not the file's first record
     or a `description` change whose `a` is the file, or a comment that is not
-    on the file; or a `sources` change that drops, changes or reorders a
-    passage, or is made to a highlight made without sources (*added
-    2026-12-09*). A file whose team was deleted is refused as one the relay
+    on the file; or a `sources` change with no value, or that drops,
+    changes or reorders a passage, or is made to a highlight made without
+    sources (*added 2026-12-09*). A file whose team was deleted is refused as one the relay
     does not hold.
 
   A `kind:9000` naming several people is refused with a code only when
@@ -1248,12 +1250,17 @@ list of passages, beside its `d`, `k`, `h` and other first values:
 ```
 
 - **A passage points as a comment does** (§13.6, §13.6.1): either a run of
-  the file's blocks (`part`, block ids as §13.6.1 writes them) with `pin`,
-  the save the person selected in, or a `comment` on the file (a
-  `kind:1111` whose root is the file), by its id. `quote` is §13.6's quote
-  as an object (`start`, and `end`, `prefix`, `suffix` when needed, each
-  within a comment's length); none when whole blocks or a whole comment are
-  marked. No other key. One to 50 passages.
+  the file's blocks (`part`: 1 to 64 distinct block ids as §13.6.1 writes
+  them) with `pin`, the save the person selected in, or a `comment` on the
+  file (a `kind:1111` whose root `A` is the file), by its id. `quote` is
+  §13.6's quote as an object (`start`, and `end`, `prefix`, `suffix` when
+  needed, each within a comment's length, counted in UTF-16 units); none
+  when whole blocks or a whole comment are marked. No other key. One to 50
+  passages, set once on the first record with `set`, never `field`.
+- A comment is filed in a team of its own: a comment passage is accepted
+  only when everyone who reads the highlight reads that comment too, as for
+  the file (`source-readers`). A save or comment deleted since stays the
+  passage it was.
 - The pin is the `description` change (§6.10) whose text the person was
   reading, or the first record of a file whose text is still there. Not the
   newest save: one written since they opened the page may not hold their
@@ -1261,14 +1268,16 @@ list of passages, beside its `d`, `k`, `h` and other first values:
 - The file is named by its id, as `about` names one, so the read
   `{"kinds": [30852], "#k": ["osnova.highlight"], "#o": [<file d>]}` finds
   every highlight marked from it, in any team, and the name survives a
-  convert (§6.15). A highlight's first record carries no other `o`, so `#o`
+  convert (§6.15): a pin or comment naming any form of the file is in it.
+  A highlight's first record carries no other `o`, so `#o`
   on a `30852` means "marked from"; on a `1851` it stays "about" (TYPES.md).
 - **A passage is added by writing the whole list again, longer.** A change
   setting `sources` (with its `prev`, §6.2) is the current list with one or
   more passages added at its end, all in the same file. The relay refuses a
   value that drops, changes or reorders a passage, or names another file,
   and a `sources` change to a highlight made without one (`bad-source`): a
-  passage is never re-pointed, and the file never changes. Two people adding
+  passage is never re-pointed, and the file never changes, through any form
+  the highlight is converted to. Two people adding
   at once: the later one is refused as stale and its app writes again on top.
 - **Stored together or refused together.** The relay refuses the first
   record when its readers cannot all read the file (`source-readers`), or
