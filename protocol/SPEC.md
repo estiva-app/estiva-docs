@@ -5534,8 +5534,8 @@ the client does not know. The key names the protocol's type and word, never
 the list an app draws.
 
 **A highlight drawn on the file it was marked from is new until opened**
-(*added 2026-12-09*, HIGH-4). A highlight with sources (§6.1) that someone
-else marked, drawn on its file, is **new** to `P` until `P`'s marker for the
+(*added 2026-12-09*, HIGH-4). A highlight with sources (§6.1) that an agent
+marked, drawn on its file, is **new** to `P` until `P`'s marker for the
 highlight (its file marker, §11.6) reaches its `created_at`. It needs no
 start: an agent's run that marks a page before `P` ever opened it leaves its
 marks new to `P` until each is opened. Opening it writes the marker, which is private
