@@ -1310,6 +1310,19 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   the shape or a passage is wrong (`bad-source`, §3.3), so a highlight on
   the relay always has the sources it was made with. A reader reads the
   `sources` field's current value, folded as any field is.
+- **A highlight goes with its last passage** (*added 2026-12-09*). A reader
+  places each passage of blocks against the file's text as it is now, as a
+  comment's anchor (§13.6.1): a detached one is gone (cut from the file), a
+  reworded one is not; a passage on a comment is gone when the comment is
+  deleted. While any passage is left, the highlight is drawn at each one left.
+  With every one gone, a highlight a person marked stays and says its passage
+  is no longer in the file; any other goes: no reader draws or lists it, and it
+  is back once a passage is (an undo). A person marked it when its first record,
+  or a change setting `sources`, is signed by a key whose profile does not say
+  `bot` (NIP-24) and that the roster does not mark `service` (§3.4). No app
+  writes a delete for one that goes. One an app uses stays as well, once this
+  section says how the using side adds a highlight. Not for a highlight
+  without sources, which keeps its own status.
 - A highlight with sources carries no `status` and no `about`: its status
   and where it is used belong to the app that uses it (record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)).
@@ -7481,6 +7494,8 @@ tags:    ["h", <folder>], ["a", "30851:<pubkey>:<d>"],
   `quote` is §13.6's quote of that run, kept on purpose as a comment's is.
   Resolving it has §13.6's states (resolved, reworded, detached,
   unaddressable) and this section's (deleted, unreadable), each told apart.
+  Against the current text, a detached run is a passage gone from the file and
+  a reworded one is not (§6.1, "goes with its last passage").
 
 #### Five states, and deleted is not not-permitted
 
