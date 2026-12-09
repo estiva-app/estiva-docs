@@ -75,7 +75,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 </svg>
 <main>
 <h1>Claude changes a team wherever you may</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-08</span> · <a href="https://ship.estiva.app/#/project/42bb720d-582a-416b-915a-ef6c67cdd7e4">Ship project</a> · Goal: Claude adds people to a team, marks its spaces and renames it wherever the person it works for may, under its own name.</p>
+<p class="sub"><span class="state">As built, 2026-12-09</span> · shaped 2026-12-08 · <a href="https://ship.estiva.app/#/project/42bb720d-582a-416b-915a-ef6c67cdd7e4">Ship project</a> · Goal: Claude adds people to a team, marks its spaces and renames it wherever the person it works for may, under its own name.</p>
 
 <p>One check in the relay changes. When a person's own agent changes a team, the relay stops looking for the agent on the team's list and asks whether its person may make that change. Estiva ID lets Claude sign two more things, Claude's commands gain them, and Claude's key gives up its own workspace role. No screen changes.</p>
 
@@ -99,20 +99,20 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <figcaption>Claude has no key on the machine: every change it makes is signed by Estiva ID, within a list an admin set. The relay then applies two different checks to the same agent. The apps are not touched by this project.</figcaption>
 </figure>
 
-<h3>After</h3>
+<h3>After, as built</h3>
 <figure>
-<svg viewBox="0 0 720 268" role="img">
-<title>After: the relay asks whether Claude's person may make the team change, Estiva ID lets Claude sign add and rename, and Claude's commands gain them</title>
-<g class="f"><rect class="b" x="20" y="20" width="150" height="54" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="62" class="m">team screens</text></g>
-<g class="f"><rect class="b" x="200" y="20" width="150" height="54" rx="8"/><text x="216" y="44" class="h">Ship</text><text x="216" y="62" class="m">projects and issues</text></g>
-<g class="f"><rect class="b" x="380" y="20" width="150" height="54" rx="8"/><text x="396" y="44" class="h">Leaf</text><text x="396" y="62" class="m">documents</text></g>
-<rect class="ok" x="20" y="150" width="150" height="76" rx="8"/><text x="36" y="176" class="h">Claude</text><text x="36" y="194" class="m">+ add someone,</text><text x="36" y="212" class="m">rename a team</text><text x="132" y="176" class="tag">M1</text>
-<rect class="ok" x="200" y="150" width="190" height="76" rx="8"/><text x="216" y="176" class="h">Estiva ID</text><text x="216" y="194" class="m">Claude's list gains</text><text x="216" y="212" class="m">add and rename</text><text x="352" y="176" class="tag">M1</text>
-<rect class="ok" x="420" y="150" width="280" height="94" rx="8"/><text x="436" y="176" class="h">Relay</text><text x="436" y="194" class="m">read, write, change a team:</text><text x="436" y="212" class="m">may Claude's person do this here?</text><text x="662" y="176" class="tag">M1</text><text x="436" y="230" class="m">workspace roles: people only</text><text x="662" y="230" class="tag">M2</text>
+<svg viewBox="0 0 720 280" role="img">
+<title>After, as built: the relay asks whether Claude's person may make the team change and learns whose agent a key is from its signed profile; Estiva ID lets Claude sign add, settings and leave, not delete; Claude's commands gain add, rename and marking; the apps add a named agent's person, never the agent</title>
+<rect class="ok" x="20" y="20" width="150" height="54" rx="8"/><text x="36" y="44" class="h">Peek</text><text x="36" y="62" class="m">file Add: people only</text>
+<rect class="ok" x="200" y="20" width="150" height="54" rx="8"/><text x="216" y="44" class="h">Ship</text><text x="216" y="62" class="m">@agent: its person</text>
+<rect class="ok" x="380" y="20" width="150" height="54" rx="8"/><text x="396" y="44" class="h">Leaf</text><text x="396" y="62" class="m">@agent: its person</text>
+<rect class="ok" x="20" y="150" width="150" height="76" rx="8"/><text x="36" y="176" class="h">Claude</text><text x="36" y="194" class="m">+ add, rename,</text><text x="36" y="212" class="m">mark a space</text><text x="132" y="176" class="tag">M1</text>
+<rect class="ok" x="200" y="150" width="190" height="94" rx="8"/><text x="216" y="176" class="h">Estiva ID</text><text x="216" y="194" class="m">Claude: + add, + settings,</text><text x="216" y="212" class="m">+ leave; − delete a team</text><text x="216" y="230" class="m">as you: developers' bots</text><text x="352" y="176" class="tag">M1</text>
+<rect class="ok" x="420" y="150" width="280" height="112" rx="8"/><text x="436" y="176" class="h">Relay</text><text x="436" y="194" class="m">read, write, change a team:</text><text x="436" y="212" class="m">may Claude's person do this here?</text><text x="662" y="176" class="tag">M1</text><text x="436" y="230" class="m">workspace roles: people only</text><text x="662" y="230" class="tag">M2</text><text x="436" y="248" class="m">whose agent: its signed profile</text>
 <path class="an" d="M170,188 L196,188"/><path class="an" d="M390,188 L416,188"/>
-<path class="a f" d="M95,74 L95,110 L480,110 L480,146"/><path class="a f" d="M275,74 L275,110"/><path class="a f" d="M455,74 L455,110"/>
+<path class="a" d="M95,74 L95,110 L480,110 L480,146"/><path class="a" d="M275,74 L275,110"/><path class="a" d="M455,74 L455,110"/>
 </svg>
-<figcaption>One question for an agent everywhere inside a team, and no agent is added to a team from then on. Milestone 2 keeps running the workspace to people: Claude's key gives up its workspace role, and the relay refuses an agent admitting or removing people.</figcaption>
+<figcaption>One question for an agent everywhere inside a team, and no agent is added to a team from then on. Milestone 2 keeps running the workspace to people: Claude's key gave up its workspace role, and the relay refuses an agent admitting or removing people. Three things were added while building. Claude's sign-in as Miky, a developers' test tool, now does everything he can and is open only to a developer's bot (Estiva ID). Naming a person's agent in a page, an issue or a description adds its person to the file, never the agent, and a file's or a space's Add list offers people only (Peek, Ship and Leaf, through the shared packages). The relay learns whose agent a key is from the signed owner line on its profile, as the apps do, so it refuses an Add of any person's agent whose signed profile it holds, not only Claude's.</figcaption>
 </figure>
 
 <h2>Flow</h2>
@@ -138,7 +138,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tr class="new"><td>Who is in a team (adding someone)</td><td>The team's members. An agent only if it is itself listed in the team.</td><td>The team's members, and the own agent of each. <strong>M1</strong></td><td>The relay; Estiva ID for what an agent may sign</td></tr>
 <tr class="new"><td>Which spaces a team has (marking)</td><td>The team's members. An agent only if it is itself listed.</td><td>The team's members, and the own agent of each. <strong>M1</strong></td><td>The relay</td></tr>
 <tr class="new"><td>A team's name</td><td>Its owners and admins. An agent only if it holds that role itself.</td><td>Its owners and admins, and the own agent of each. <strong>M1</strong></td><td>The relay; Estiva ID</td></tr>
-<tr class="new"><td>Who can be on a team's list</td><td>People and agents: an agent can be added in its own right.</td><td>People only. Adding a person's own agent is refused, and a team Claude creates is its person's. Agents already listed stay until the next stage takes them off. <strong>M1</strong></td><td>The relay</td></tr>
+<tr class="new"><td>Who can be on a team's list</td><td>People and agents: an agent can be added in its own right.</td><td>People only. Adding a person's own agent is refused, and a team Claude creates is its person's. Naming a person's agent in a file adds its person to the file. Agents already listed stay until the next stage takes them off. <strong>M1</strong></td><td>The relay</td></tr>
 <tr class="new"><td>Keeping a person's agent out of a team</td><td>A team that removed an agent keeps it out.</td><td>It cannot, while its person is in. <strong>M1</strong></td><td>The relay</td></tr>
 <tr><td>Removing someone from a team</td><td>Its owners and admins. No app may sign it.</td><td>Unchanged</td><td>The relay; Estiva ID</td></tr>
 <tr class="new"><td>Who is in the company, and workspace roles</td><td>The workspace's owners and admins, by their own key. A record of 10 November lists Claude's key among them.</td><td>People only. Claude's key holds no workspace role. <strong>M2</strong></td><td>The relay</td></tr>
@@ -154,7 +154,15 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <li>Claude's list has marking but no add or rename: what Estiva ID lets Claude sign, read from its token on 7 Dec; <code>protocol/KINDS.md</code> lists the same.</li>
 <li>The relay gives an agent its owner's standing for reading and writing, and checks the signer's own place for adding, marking and renaming: buzz <code>nfb-demo-kinds</code>, <code>ingest.rs</code> and <code>side_effects.rs</code>, read 7 Dec.</li>
 <li>Removing someone is granted to no app: estiva-id <code>src/db/seed.ts</code>.</li>
-<li><strong>Not verified:</strong> that Claude's key is among the workspace's admins today. A record of 10 November says so; milestone 2 reads it first.</li>
+<li><strong>Not verified at shaping:</strong> that Claude's key is among the workspace's admins today. A record of 10 November says so; milestone 2 reads it first.</li>
+</ul>
+
+<h3>As built, checked 2026-12-09</h3>
+<ul>
+<li>On production, as Claude, in a team Miky is in and Claude is not listed in: Claude added QA-2, marked a space, renamed the team, unmarked the space and renamed it back; the team's history shows each change signed by Claude's key. QA-2 then left the team in Peek. In a team Miky is not in, adding, marking and renaming were each refused in one line saying the person Claude works for is not in that team.</li>
+<li>Claude's token lists adding someone, a team's settings and leaving; it does not list removing someone, deleting a team, or admitting or removing people from the company. The company's list (<code>kind:13534</code>) has no row for Claude's key.</li>
+<li>Claude's <code>ship</code>, <code>peek</code> and <code>file</code> commands, archiving and restoring a project, and a <code>/land</code> run still work.</li>
+<li>Built in buzz#81, #84, #85 and #88 (on <code>nfb-demo-kinds</code>), estiva-id#120 and #122, estiva-agent#160–#163, estiva-foundation#334 and #337, peek#796 and #798, ship#548 and #553, leaf#200 and #202; Claude's grant was Miky's passkey tap in Estiva ID on 8 Dec.</li>
 </ul>
 
 </main>
