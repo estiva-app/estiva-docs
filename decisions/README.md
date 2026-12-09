@@ -133,6 +133,7 @@ heading here.
 - [A private team has two rooms: a front the whole company reads and an inside only its members read](a-private-team-has-a-front-room-and-an-inside-room.md) — Accepted, 2026-12-07; "the team's members only" read as a member and their own agent, by a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them, 2026-12-07
 - [A private team is its inside room: the team's link, chat and member list are the members-only room, and its front is added beside it](a-private-teams-id-is-its-inside-room.md) — Accepted, 2026-12-07
 - [On a private team's front, anyone in the company adds and changes only their own words, and only the team's members change the rest](on-a-private-teams-front-anyone-adds-and-only-its-members-change.md) — Accepted, 2026-12-08
+- [A team's list names only what the server holds and the person listing it could read themselves, whatever its type](a-teams-list-names-only-what-the-server-holds-and-you-could-read.md) — Proposed, 2026-12-09
 
 ## Read state
 

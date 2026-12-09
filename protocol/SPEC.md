@@ -432,7 +432,11 @@ last owner. No new refusal code. Record
   nothing and answers with a coded reason (below); a failure never leaves a file
   on neither list or on both. An entry the source does not list and that is
   not a topic (an issue, listed by being inside its project) is only added to
-  the target. A move sent again is a `duplicate:`. Only `move` takes a
+  the target, when the relay holds it and the mover could read it; otherwise
+  the move is refused `not-member` and neither list changes (*since
+  2026-12-09*, below). An entry the source lists moves off it and onto the
+  target even when the relay no longer holds it, so a page moves with
+  everything listed under it. A move sent again is a `duplicate:`. Only `move` takes a
   `from`, exactly one, and the relay refuses a `from` on any other op. A file
   listed by several teams leaves each with its own move, published in order
   and stopped at the first refusal; the consumer then names the teams that
@@ -460,7 +464,8 @@ last owner. No new refusal code. Record
     a member of a team or channel that is not open; they post as a guest, or
     as a non-member where joining would make them one; they give, change or
     remove an entry's role without a role on the team that may post (below);
-    or the command names a topic it may not list (below). Each gets the same
+    or the command names a file it may not list (below; any kind since
+    2026-12-09). Each gets the same
     answer. Membership is checked before every other code, and a team or
     channel the relay does not hold fails it.
   - `changed` (`invalid:`): the lists changed since the sender read them. The
@@ -543,11 +548,11 @@ last owner. No new refusal code. Record
     listing a file whose home is a private team, a `move` into or out of a
     private team or a front, or a root whose `buzz-channel` names a team that
     is not open (§7.3). The app places the file in the room it lists it in.
-    When an `add` or `set` puts a file on the list, the code is said only to
-    someone who may read that file; anyone else is first refused
-    `not-member` (*since 2026-12-08*). For a topic, or a file named by id,
-    that is the answer one the relay does not hold gets, so it never tells
-    them one exists inside a private team.
+    When an `add`, `set` or `move` puts a file on the list, the code is said
+    only to someone who may read that file; anyone else is first refused
+    `not-member` (*since 2026-12-08*; a `move` since 2026-12-09). That is the
+    answer a file the relay does not hold gets, by address or by id, so it
+    never tells them one exists inside a private team.
   - `front-of-team` (`invalid:`): a join, leave, add or remove
     (`kind:9021`, `9022`, `9000`, `9001`) on a private team's front, which has
     no members of its own, or a `kind:9002` or `9008` sent to the front, which
@@ -620,9 +625,25 @@ last owner. No new refusal code. Record
   first. An `add` or `set` naming a topic address, or an id, the relay holds
   nothing at gets the same answer, so it never tells a private topic from a
   missing one; a `remove` or `move` touches only topics the list already
-  shows. An `add` or `set` that newly lists a project, an issue or a page the
-  relay holds, by address or by id, gets the same answer when the signer
-  cannot read the group its `h` names (*since 2026-12-08*).
+  shows. **The same rule holds for everything else a list names, whatever
+  its kind** (*since 2026-12-09*; record
+  [a-teams-list-names-only-what-the-server-holds-and-you-could-read](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-teams-list-names-only-what-the-server-holds-and-you-could-read.md)):
+  a project, an issue, a page, a named file, or an event of a kind an app
+  defines. The relay refuses with `restricted: not-member:` one the signer
+  could not read when an `add`, `set` or `move` newly puts it on a list, or a
+  `remove`, a `set` leaving it out or a `move` takes it off; and, the same
+  answer, an address or an id it holds nothing at that an `add` or `set`
+  newly lists, or that a `move` names while the source does not list it.
+  *Holds* is a first record the relay still serves: a file deleted by its own
+  field (§6.5) is still held, and an id is held only when the address it
+  stands for is. *Could read* is the relay's own read rule for that event,
+  as a `REQ` from the signer would get it: a reader of the group it is
+  stored in, or anyone for one stored in no group, and only its author for a
+  kind the relay serves to its author alone, which therefore answers anyone
+  else as missing. A team shared by two companies has its list changes
+  judged by the host's relay alone, against what it holds; a partner's relay
+  passes a file on before any list change naming it, and applies the host's
+  signed list as it is.
   A `remove` of a topic the list does not hold changes nothing and is
   accepted, private or missing, and one the list holds at an address that now
   holds nothing is taken off, so a list can still be cleaned up. A deleted
@@ -5099,7 +5120,7 @@ staged field, or writes one, also conforms to these.
 | C52 | **The file a comment is on** (*added 2026-11-09*, §13.6.2). A `kind:1111` with `["A", V]` whose body is `Looks right.\n\nnostr:naddr1…` for `V` draws `Looks right.` and nothing for the second line; the same with an app URL that names `V` by §7.7 instead, or with `["O", <V's id>]` and an `naddr` of the same `d`, draws the same. One whose body is only `nostr:naddr1…` for `V` draws `V` as it would without the rule. A body that names `V` in a sentence draws `V`'s chip. A body whose second line is only a reference to another file `W` draws `W`'s row |
 | C53 | **A writer that did not name the change it follows** (*added 2026-11-09*, §6.13; *changed 2026-11-20*). A tab loaded before its type was kept in order sets a document's `title` with no `prev`; the relay refuses it with a reason that starts `invalid: requires-prev:` (from a relay that predates the code, `invalid: a document change names the change it follows in prev`). The app opens the document and sends the change again with `prev` its current `title` change, and it is accepted; nothing is shown to the person. Its text change sent the same way is merged onto the text saved since, with the text it read as the base, and never replaces it. The same holds for a project, an issue and a topic |
 | C54 | **What names you on a listed file** (*added 2026-11-10*, §11.8). `P` follows a topic at Important that lists a project, a document and an issue. On the issue: a comment mentioning `P` lights the topic and stays lit under two later comments naming nobody, until `P` reads the issue in any app; a reply to `P`'s comment lights it, and reading that thread clears it; a reply in a conversation `P` is not in, and a new comment naming nobody, do not light it at Important and do at All when made after `P` chose All. On an issue of the listed project, and on a page one level under a listed document, a mention lights it at both levels and a comment naming nobody at neither; on a page two levels under a listed document, nothing does. Muted, only the mention lights; not following, nothing on the files lights the topic |
-| C55 | **A refusal carries its code** (*added 2026-11-10*, §3.3, §3.4, §6.5). A move of a topic into an archived team is refused `invalid: archived: …`; one by somebody who may not write in the source `restricted: not-member: …`; one naming a topic the source no longer lists `invalid: changed: …`; an `add` of a topic no team lists, in a team that is not its home, `invalid: not-home: …`; a `remove` of a topic that is not archived, deleted or live, that no other team lists `invalid: leaves-by-moving: …`; each changes neither list. An `add` naming a topic whose team the signer cannot read, and one naming a topic address the relay holds nothing at, get the same `restricted: not-member: …`; a `remove` of either, while the list does not hold it, is accepted and changes nothing. A `remove`, a `set` leaving it out, or a `move` of a topic the list holds whose team the signer cannot read gets `restricted: not-member: …` too, but a `move` naming a topic the source does not list gets `invalid: changed: …` first. On an archived team, a `set` naming a topic it already lists is refused `invalid: archived: …`, and an `add` of a project lands. A `kind:9002` setting `archived` on a team is refused `invalid: archive-by-field: …`, and a `kind:1851` `archived` on it is accepted. An `add` on an open team that would list a topic, project, issue or page held inside a private team the signer cannot read gets `restricted: not-member: …`, never `invalid: other-room: …` (*added 2026-12-08*). Each sentence after the code is the relay's own. An app shown `invalid: some-new-code: …` says only that nothing changed; shown `invalid: the team …` with no code, it reads the sentence |
+| C55 | **A refusal carries its code** (*added 2026-11-10*, §3.3, §3.4, §6.5). A move of a topic into an archived team is refused `invalid: archived: …`; one by somebody who may not write in the source `restricted: not-member: …`; one naming a topic the source no longer lists `invalid: changed: …`; an `add` of a topic no team lists, in a team that is not its home, `invalid: not-home: …`; a `remove` of a topic that is not archived, deleted or live, that no other team lists `invalid: leaves-by-moving: …`; each changes neither list. An `add` naming a topic whose team the signer cannot read, and one naming a topic address the relay holds nothing at, get the same `restricted: not-member: …`; a `remove` of either, while the list does not hold it, is accepted and changes nothing. A `remove`, a `set` leaving it out, or a `move` of a topic the list holds whose team the signer cannot read gets `restricted: not-member: …` too, but a `move` naming a topic the source does not list gets `invalid: changed: …` first. On an archived team, a `set` naming a topic it already lists is refused `invalid: archived: …`, and an `add` of a project lands. A `kind:9002` setting `archived` on a team is refused `invalid: archive-by-field: …`, and a `kind:1851` `archived` on it is accepted. An `add` on an open team that would list a topic, project, issue or page held inside a private team the signer cannot read gets `restricted: not-member: …`, never `invalid: other-room: …` (*added 2026-12-08*). An `add` or `set` naming a project, page, named file or other address the relay holds nothing at, and one naming an author-only event of somebody else's, get the same `restricted: not-member: …` as a project inside a private team the signer cannot read; a `remove`, or a `set` leaving out, a listed project the signer cannot read gets it too; a `move` between two open teams naming a topic the source lists plus a private team's project (by address or id), or plus an address the relay holds nothing at, gets it and changes neither list, while a project the source lists that the relay no longer serves moves with the topic (*added 2026-12-09*). Each sentence after the code is the relay's own. An app shown `invalid: some-new-code: …` says only that nothing changed; shown `invalid: the team …` with no code, it reads the sentence |
 | C56 | **Why a message is unread** (*added 2026-11-10*, §11.8). `P` follows a topic. Unread there: a new comment that mentions `P` is a mention; a new comment naming nobody is a new conversation, at Important and at All alike; a reply mentioning `P` in `P`'s own conversation is a mention; a reply naming nobody in it is a reply in your conversation, held root or not when its lowercase `p` names `P`; in someone else's conversation, a reply before `P` wrote there is a message (it lights only at All) and one after is a reply in your conversation. In a DM, a first message naming nobody is a message, never a new conversation. A reaction to `P`'s message is none of the four |
 | C57 | **What lit a stream, new and seen** (*added 2026-11-11*, §11.8). `P` follows a topic at All and has read it up to a moment. Before it: a mention of `P` and a reply in `P`'s conversation are listed as seen, a comment naming nobody is not listed; after it: a comment naming nobody is listed as new. The new lines are exactly the topic's unread messages. On a DM read up to a moment, a mention before it is listed as seen and a message naming nobody is not. A mention of `P` on a file the topic lists is a new line on the topic's list until that file's conversation is read, then a seen one. A team whose space and topic both list one file gives one line for a mention there, naming where it was said. A limit never drops a new line |
 | C59 | **A reaction is seen once** (*added 2026-11-13*, §11.1–§11.3, §11.8). `P` follows two topics at Important that both list one file; a 👍 to `P`'s comment on it gives both a new reaction, and the Desk row of the file too. Resting on one topic's row writes `reactions:file:<d>` with the 👍's `created_at`, not the clock, and neither topic nor the Desk row shows it after. A reaction from before 2026-11-13T17:00:00Z, or before `P`'s start in the topic, lights nothing. Muted or not following, the topic shows none |
