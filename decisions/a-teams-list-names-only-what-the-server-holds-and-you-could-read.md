@@ -68,7 +68,10 @@ else as missing.
   listed under it. An entry the source does not list is put on the target only
   when the server holds it and the mover could read it; otherwise the move is
   refused `not-member` and neither list changes. A `move` naming a topic the
-  source does not list still answers `changed` first.
+  source does not list still answers `changed` first when the mover could
+  open that topic; one named by an id of a topic the mover could not open
+  answers `not-member`, exactly as a made-up id does (Miky, 9 Dec 2026, at
+  the review of estiva-app/buzz#87).
 - `other-room` follows, for a person who may read the file.
 - What a list already names is not checked again when a command keeps it.
 
