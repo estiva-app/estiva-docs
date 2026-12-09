@@ -5,6 +5,14 @@
 - Decided by: Miky, in the shaping session of 16 November 2026 for the project "Insights, Journal and Risks", on the brief "What an item keeps" ([page](briefs/what-an-item-keeps-of-its-source.html)): "Yes, pinned + relay", taking the brief's recommendation, option D checked by the relay (R). The title starting filled, with a hint that it is kept, was part of that recommendation and came with it. Lines marked as Claude's are the brief's reading, not his words; his merge of this record accepts them
 - Area: Files
 
+> Amended, 2026-12-09 (Miky, in the kickoff session of "A highlight
+> remembers the passage it was marked from", option A: "same team or open"):
+> "everyone who reads the item can read the source" is read as a rule that
+> stays true, not as a roster compared once. The relay accepts a highlight
+> with a source only when it is filed in its source's own team, or its source
+> is read by everyone in the workspace and the highlight's team has no readers
+> outside it. See "Who checks it" below.
+
 > Superseded in part, 2026-12-08: its "keeps none of its words" and "an item
 > points, never copies". A highlight made from a document keeps the words it
 > quotes, as a comment does, in
@@ -118,6 +126,28 @@ where not everyone who reads the item can read it.
   available to you".
 - "Readers match" is therefore a protocol rule every app and agent meets, not
   only our apps' promise.
+- **Amended 2026-12-09 (Miky, option A).** A team never turns private or
+  open (SPEC §3.3), but any member of a team may add anyone to it, and the
+  check never runs again. So a roster that matches today proves nothing
+  tomorrow. The relay accepts a highlight with a source only when:
+  - it is filed in its source's own team; or
+  - its source is read by everyone in the workspace (an open team, a private
+    team's front, the Company team), and the highlight's team has no readers
+    outside the workspace (no shared team, no guests).
+
+  Everything else is refused: an open team marking a private team's page, a
+  private team marking another private team's page even when everyone in it
+  can read that page today, a shared team or a team with guests marking an
+  open page, and a source this relay cannot find. A missing source and one
+  the writer cannot read get the same refusal, so a refusal never says that
+  a private page exists. Anyone who can read a highlight can therefore always
+  open its source; "not available to you" stays for a source deleted since.
+  *Rejected:* every current member of the highlight's team can read the
+  source when it is written (this record's literal wording). It lets a
+  private team mark another's page, and whoever later joins the first but
+  not the second reads quoted words from a page they cannot open. Option A
+  can be loosened later at no cost; the other could not be tightened once
+  quotes are out.
 
 The SPEC work is carried out by the build of the project "Insights, Journal
 and Risks".
