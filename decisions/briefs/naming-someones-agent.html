@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naming someone's agent</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --box:#ffffff; --line:#c9c6bd; --a:#e9eef8; --b:#e8f3ea; --warn:#fbeee6; --accent:#2f5fb3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --ink:#ecebe6; --muted:#a3a29b; --box:#232328; --line:#4a4a52; --a:#1f2a3d; --b:#1f3326; --warn:#3a2a20; --accent:#8fb0ee; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.5rem; margin:0 0 4px; } h2 { font-size:1.1rem; margin:28px 0 8px; }
+.q { font-size:1.15rem; background:var(--box); border-left:4px solid var(--accent); padding:12px 14px; }
+.muted { color:var(--muted); font-size:.92rem; }
+table { border-collapse:collapse; width:100%; font-size:.92rem; } th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+th { background:var(--box); }
+.rec { background:var(--b); padding:12px 14px; border-radius:6px; }
+.warn { background:var(--warn); padding:10px 14px; border-radius:6px; }
+svg { width:100%; height:auto; display:block; margin:8px 0; }
+svg text { fill:var(--ink); font:13px system-ui, sans-serif; }
+svg .box { fill:var(--box); stroke:var(--line); } svg .arrow { stroke:var(--ink); fill:none; marker-end:url(#h); }
+svg .no { stroke:#c0392b; } svg .head { fill:var(--ink); }
+</style>
+</head>
+<body><main>
+<h1>Naming someone's agent</h1>
+<p class="muted">Brief for Miky · CLAU-7 · 9 Dec 2026 · about 5 minutes</p>
+
+<p class="q">When someone writes “@Claude (steered by Miky)” in a page or a description, should that bring <b>Miky</b> into the file, as writing “@Miky” would, or should it bring in <b>nobody</b>?</p>
+
+<h2>Today</h2>
+<p>Writing a name into a page or a description adds that person to the file, the same as clicking Add in its Members (your call, 20 Oct). The apps do this for any name, an agent's included. So naming Claude puts <b>Claude</b> on the file's Members, beside you. That is exactly what the twins rule you decided on 7 Dec forbids: “never a member beside them… not added to a team or a file.”</p>
+<p>It is rare. On production it happened 5 times, all on 9–10 Nov: 4 for your Claude, 1 for Katerina's. Nothing since.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>It decides what an agent's name <i>means</i> in every app and for an outside company: either “another way to reach its person” or “a link to a key that is never on a list”. The same answer has to hold later for a name in a message, which today also makes the agent a member. That part is built in stage 2, where agents come off member lists.</p>
+<p><b>Mostly two-way.</b> Under “its person”, what gets written is an ordinary Add for you, which you can leave. Under “nobody”, saves made in the meantime write nothing, and a later switch cannot recover them. Nobody is told, after the fact either.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 300" role="img"><title>Today and the two options</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="10" y="18" font-weight="600">Today</text>
+<rect class="box" x="10" y="28" width="190" height="44" rx="6"/><text x="20" y="48">Katerina saves a page</text><text x="20" y="64">“@Claude (Miky)”</text>
+<path class="arrow" d="M200,50 H280"/>
+<rect class="box" x="280" y="28" width="200" height="44" rx="6"/><text x="290" y="48">her app also writes:</text><text x="290" y="64">Add <tspan font-weight="600">Claude</tspan> to the page</text>
+<path class="arrow" d="M480,50 H540"/>
+<rect class="box" x="540" y="28" width="170" height="44" rx="6"/><text x="550" y="48">Members:</text><text x="550" y="64">Katerina, Claude ✗</text>
+
+<text x="10" y="118" font-weight="600">A · nobody</text>
+<rect class="box" x="10" y="128" width="190" height="44" rx="6"/><text x="20" y="148">Katerina saves a page</text><text x="20" y="164">“@Claude (Miky)”</text>
+<path class="arrow" d="M200,150 H280"/>
+<rect class="box" x="280" y="128" width="200" height="44" rx="6"/><text x="290" y="148">her app writes the text</text><text x="290" y="164">and nothing else</text>
+<path class="arrow" d="M480,150 H540"/>
+<rect class="box" x="540" y="128" width="170" height="44" rx="6"/><text x="550" y="148">Members: Katerina</text><text x="550" y="164">Miky not told</text>
+
+<text x="10" y="218" font-weight="600">B · its person</text>
+<rect class="box" x="10" y="228" width="190" height="44" rx="6"/><text x="20" y="248">Katerina saves a page</text><text x="20" y="264">“@Claude (Miky)”</text>
+<path class="arrow" d="M200,250 H280"/>
+<rect class="box" x="280" y="228" width="200" height="44" rx="6"/><text x="290" y="248">Claude's profile says “Miky's”</text><text x="290" y="264">→ Add <tspan font-weight="600">Miky</tspan> to the page</text>
+<path class="arrow" d="M480,250 H540"/>
+<rect class="box" x="540" y="228" width="170" height="44" rx="6"/><text x="550" y="248">Members: Katerina, Miky</text><text x="550" y="264">Claude is where Miky is</text>
+<text x="290" y="292" class="muted">In A and B the relay refuses any Add that names an agent</text>
+</svg>
+
+<h2>Options</h2>
+<p><b>A. Naming an agent adds nobody.</b> The name is a link. Katerina writes “@Claude, can you check this?” in a Leaf page. If you are not already on the page, nobody hears it: an agent has no inbox, and no person reads its notifications. <i>What could go wrong:</i> the writer believes they reached someone and they did not. It is also the one place where naming someone does nothing, while assigning Claude (7 Dec) and Claude creating a file (1 Dec) both already bring in its person.</p>
+<p><b>B. Naming an agent adds its person.</b> Same as writing “@Miky”: the page shows up in your lists in Peek, Ship and Leaf, quietly, with no unread (as any mention-add today). Members shows you, never Claude. If you are already in, nothing changes; naming your own Claude adds nobody. <i>What could go wrong:</i> a busy company that names agents often gets people added to more files, and their mute and levels keep it quiet. A person who left a page is not pulled back just because the text now says “@Claude” instead of “@Miky”: the check is per person, not per name.</p>
+<p><b>C. Do less: leave it until stage 2.</b> Apps keep adding the agent; stage 2 then reads such an Add as its person's. Old and new alike get one fix later. <i>What could go wrong:</i> the wire keeps carrying what the twins rule says never happens, and every outside reader has to learn to translate it.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><b>A</b> nobody</td><td>An agent's name never places anyone</td><td>Name is a link; request may sit unseen</td><td>Skip any agent key</td><td>Mentions in between are lost for good</td><td>Small</td></tr>
+<tr><td><b>B</b> its person</td><td>An agent's name is another handle for its person, as in assigning and authoring</td><td>You are added, quietly; Members lists people</td><td>Look up the owner from the agent's profile, a check they already need</td><td>Low: ordinary Adds, each person can leave</td><td>Small–medium (owner lookup in 3 writers)</td></tr>
+<tr><td><b>C</b> later</td><td>Wire says “agent added”; readers translate</td><td>Claude listed beside you until stage 2</td><td>Must translate every such Add</td><td>None now, all of it later</td><td>None now</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<p class="muted">Slack: @-mentioning a bot that is not in a channel prompts to invite the bot; the bot is a member beside people. That is the “beside you” shape you turned down on 7 Dec. GitHub: @-mentioning an app does nothing unless it is installed. Neither has an agent that <i>is</i> its person.</p>
+
+<h2>Recommendation</h2>
+<div class="rec"><b>B: naming someone's agent adds that person.</b> Under twins, the agent is its person's other hand. A name that reaches nobody breaks what the writer meant. B also matches the two accepted calls that already route an agent's involvement to its person (assigning, authoring), so an outside company learns one rule. Building it in this ticket covers page and description text. A name in a message follows in stage 2, with the same rule.</div>
+
+<div class="warn" style="margin-top:12px"><b>What this ticket does not change.</b> Claude stays on hundreds of issues' Members through being assigned (707 assignments), creating files and writing comments. Those come off in stage 2, prototype first. This ticket stops the one route where a mention adds it, and has the relay refuse any new Add of an agent to a file. Your team rosters already work this way.</div>
+
+<h2>Checked</h2>
+<ul class="muted">
+<li>Every writer (Ship, Leaf, Claude's own command) adds any newly named key except the writer's, agents included: shared helper in foundation, Ship's description editor, Leaf's save, the agent's mention path. Peek's panel writes no Add.</li>
+<li>The relay refuses agents on team rosters (since CLAU-1) but not on files: buzz's membership-change rule has no agent arm. It does know each agent's owner.</li>
+<li>Apps can tell whose agent a key is from its signed profile; a shared helper already reads every agent's owner. Whether Leaf's people list keeps that tag: to verify before building.</li>
+<li>Production, read as Claude (sees what you see): 5 agent Adds ever, 9–10 Nov; 707 assignments naming Claude.</li>
+<li>File membership grants no access; it decides who is told (SPEC §11.8).</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">Records: a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them; a-mention-in-a-files-text-adds-the-person-with-no-unread; an-agents-owner-is-a-member-of-the-files-their-agent-writes; an-issue-is-assigned-to-a-person-and-handed-to-their-agent. SPEC §11.8 “A mention in a file's text”, C17, C28; §3.3 and §2.1 <code>agent-not-member</code> extended to a <code>kind:1851</code> <code>member:&lt;agent&gt;</code>=true. Under B the writer signs <code>member:&lt;owner&gt;</code>=true with <code>["p", owner]</code>, owner from the NIP-OA <code>auth</code> tag; the diff compares people, not keys. Repos: estiva-foundation (conversation), estiva-ship, leaf, estiva-agent, buzz, estiva-docs. Ticket CLAU-7, project “Claude changes a team wherever you may”.</p>
+</main></body></html>
