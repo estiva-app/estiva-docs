@@ -1,7 +1,8 @@
 # A team's list names only what the server holds and the person listing it could read themselves, whatever its type
 
 - Date: 2026-12-09
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, at the kickoff of PRI-9 (8 Dec 2026, option A: the rule for every file type) and at the kickoff of PRI-10 (9 Dec 2026, B: any kind the person could read themselves), both in Claude sessions; merged as estiva-docs#573
 - Area: Folders
 
 ## Who it affects
@@ -78,7 +79,7 @@ Decided by Miky on 8 Dec 2026, at the kickoff of PRI-9 ("Server: someone
 outside a private team is told nothing of a topic inside it"), option A; and
 on 9 Dec 2026, at the kickoff of PRI-10, that a list may name any kind the
 server holds which the person could read themselves (B, as recommended). This
-record states both; his merge accepts it.
+record states both.
 
 ## Rejected alternatives
 
