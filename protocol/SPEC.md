@@ -332,7 +332,8 @@ says which twin acted. Three consequences:
 - An agent's `kind:9021`, `kind:9022`, and `kind:9000` or `kind:9001` naming
   its person, are its person's own join, leave or role change.
 - A `kind:9000`, or a `kind:9007` `p`, that puts a person's own agent on a team
-  is refused (`agent-not-member`). A team an agent creates lists its person as
+  is refused (`agent-not-member`), and so is a `kind:1851` adding one as a
+  member (`member:<A>`) of a file or a place (§11.8, *added 2026-12-09*). A team an agent creates lists its person as
   its owner, and the create is refused while its person is not on the relay's
   roster. A relay that learns a key is an agent only after it was listed treats
   that row as granting nothing.
@@ -490,7 +491,10 @@ last owner. No new refusal code. Record
     or a service key joins one by `kind:9021` (§3.4). Where both apply,
     `service-key` is the one sent.
   - `agent-not-member` (`invalid:`): a `kind:9000`, or a `kind:9007` `p`, puts
-    a person's own agent on a team (§3.3). *Added 2026-12-08.*
+    a person's own agent on a team (§3.3). *Added 2026-12-08.* A `kind:1851`
+    setting `member:<A>` to `true` on a file or a place, where `A` is a person's own agent;
+    `A`'s own `false` stays accepted (§11.8, *A mention in a file's text*).
+    *Added 2026-12-09.*
   - `person-not-named` (`invalid:`): a `kind:1851` sets `member:<P>` or
     `follow:<P>` where `P` is not a lowercase hex key, or without `["p", P]`
     (§11.8, *added 2026-11-10*).
@@ -5083,7 +5087,7 @@ throwaway relay or a fake query.
 | C25 | **A message's URL.** A message written with an app URL that names `V` by §7.7 — pasted alone, mid-sentence or typed — has that URL in its body as written, never a `nostr:` reference, and carries `["a", V]` (for a message's URL, `["q", <id>]`); on `V`'s conversation itself it carries no second `a`. A reader draws `V` by where the URL sits (C21), and `V` lists the message as a mention (C11). A URL over chosen words is written `[words](url)`, draws as a link, and carries the `a` (or `q`) its target earns. A link to one block carries its `part`, and a URL no app claims, or whose identity two authors hold, carries no tag and stays a link (§13.1, §6.4) |
 | C26 | **The card replaces the row.** A message whose body is only `V`'s reference, with `["embed", V, "detailed"]`, draws `V`'s card under it and nothing in its body; with `compact` or an unknown layout, `V`'s row under it and nothing in its body; with a `part` for `V`, the part and nothing in its body. A body that is only a link to one block of `V`, with its `part` and no `embed`, draws the part and nothing in its body; `see <that link> here` with the same tags draws `V`'s chip in the sentence, the part, and no card. A body with `V` alone on one line and in a sentence on another, with `detailed`, draws the chip in the sentence, nothing on the lone line, and the card. An edit with `["embed", V, "none"]` and the same body draws `V`'s row in place and no card. An old message with `compact` for `V` and `W`, edited with `["embed", V, "none"], ["embed", W, "compact"]`, draws `W`'s row under it and no card for `V`. A body `the plan is [these words](U)`, where `U` names `V`, with `["a", V]` and `["embed", V, "detailed"]`, draws the words as a link and `V`'s card; `[U](https://example.com)` with an `embed` for `V` draws no card (§13.6.2) |
 | C27 | **The default card.** A writer that adds the default writes `["embed", V, "detailed"]` for a body naming one file `V`, also beside a team, a person or a message reference; none for a body naming two files, or a file and a block link (whose `part` it writes, with no `embed`); none for `V` on `V`'s own conversation, where `V` does not count, so `V` and one other file `W` there give `W` the default; never `compact` for a value it adds. An edit that adds the first file to a body adds its default and carries the whole folded set; an edit that changes a word of a body whose card was removed before sending writes no `embed`; an edit that puts `V` back into a body it was taken out of adds its default when the edit's body names no other file, also over an earlier `["embed", V, "none"]`. A link on words counts by its target: a body naming `V` only as `[words](U)` gets `V`'s default; with a second file, on words or bare, none; with a URL no app claims beside it, `V`'s (§13.6.2) |
-| C28 | **A mention in a file's text.** A save of a file's block document (a `description` change, §6.10) that names `P` with a `reference`, edited from a version that did not, is written with a separate `member:<P>`=`true` change on the file, with no `prev`, signed by the writer and carrying `["p", P]`, and the save carries no `p` for `P` and never sets `member:<P>` in a `set`; `P` is a member, and with no message in the file's stream nothing is unread for `P`. A creation naming `P` writes the same change; a save naming only the writer writes none. `P` leaves; a save that changes another word and still names `P` writes no change, and `P` stays out. A save that drops `P`, then one that names `P` again, writes the change again: `P` is a member again (§11.8, §13.1) |
+| C28 | **A mention in a file's text.** A save of a file's block document (a `description` change, §6.10) that names `P` with a `reference`, edited from a version that did not, is written with a separate `member:<P>`=`true` change on the file, with no `prev`, signed by the writer and carrying `["p", P]`, and the save carries no `p` for `P` and never sets `member:<P>` in a `set`; `P` is a member, and with no message in the file's stream nothing is unread for `P`. A creation naming `P` writes the same change; a save naming only the writer writes none. `P` leaves; a save that changes another word and still names `P` writes no change, and `P` stays out. A save that drops `P`, then one that names `P` again, writes the change again: `P` is a member again (§11.8, §13.1). A save naming `A`, an agent whose profile names `P` as its owner, writes the change for `P` and none for `A`; naming the writer's own agent, or an agent whose profile names nobody, writes none; `P` leaves, and a save that swaps `P`'s name for `A`'s writes none, so `P` stays out (*added 2026-12-09*) |
 | C29 | **A host-swapped address.** With kept shapes `https://a.example/issue/<slug>-<d>` (30851) and `https://a.example/#/issue/<d>` from a manifest on `a.example`, and only `https://b.example/document/<slug>-<d>` from one on `b.example`: a message written with `https://b.example/issue/<any>-<d of V>` keeps that URL in its body, carries `["a", V]`, draws as C21 places it, opens that URL, and `V` lists it as a mention. `https://c.example/issue/<any>-<d of V>`, with no kept shape on `c.example`; `http://b.example/issue/…` and `https://b.example:8443/issue/…`; and `https://b.example/#/issue/<d of V>` carry no tag and stay links. A manifest whose `web` is on `c.example` and that declares `urls` on `a.example` adds no shape and no origin. A manifest on `c.example` that declares `https://c.example/issue/<slug>-<d>` for kind `K`: on `b.example`, a `d` held under both `30851` and `K` names nothing and carries no tag; on `a.example`, the link is `V` (§7.7, §13.1) |
 | C30 | *Retired 2026-10-30*, with the artifact shape it tested: a list now returns signed events (§6.13), so there is no row to build a change from |
 | C31 | **A topic's list** (*added 2026-10-30*, §6.14). An entry the app writes carries `a`, `O` (the topic's `d`), `field` `lists:<d>`, `value`, `h` (the topic root's), `ts`, `["o", <d>]`, in that order, and no `p`. Of two entries for one topic and file inside one second, the later by `ts` counts; a file is listed only by `true`, and `"1"` or an empty value lists nothing. Ignored, without hiding an older good entry: one whose `o` is not the field's `<d>` (with `o` naming it second, it counts); one whose `O` is not its `a`'s `d`; one listing the topic's own `d`; one whose `h` is not the topic root's. Which topics list a file names the topic for `#o`; a file's own changes by `#O` hold no entry listing it. A listed id held by two files, or only by a team's `39000`, is not drawn and not counted. **Its arrangement** (*added 2026-11-10*): placed files come by key compared byte for byte, equal keys by the lower `<d>`, then unplaced files, oldest listed first; a place older than the file's newest `lists:<d>` = `true` is ignored, so a file taken off and put back comes back unplaced; a key that is empty, holds a character outside `0-9A-Za-z` or ends in `0` places nothing; a look other than `row` or `card` draws the manifest's widget. One change setting `order:` for two files, each `set` with its `prev` and each file with its `o`, places both. An `order:` change with a stale `prev` is refused `conflict: order:<d> follows <id>`. An `order:` change whose `o` is not `<d>` neither moves the file nor hides the place before it |
@@ -5218,7 +5222,7 @@ writing files for it.
 | R8 | refuses a `kind:9008` once the team ever held a file, deleted ones and ones removed for good before their type was kept in order included, and always on the Company team (§3.3, §3.4) |
 | R9 | refuses a `remove` that takes a topic its author has not archived (a deleted one included) off the only team that lists it (`leaves-by-moving`) |
 | R10 | refuses a file's event whose `d` is not exactly one random (version 4) lowercase uuid, and a change or move aimed at a file by any other id (`bad-file-id`, §6.1, §6.13; *added 2026-11-24*) |
-| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*) |
+| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file or a place where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*) |
 
 `file_search` (§6.13) is optional; an app without it searches by title
 (§5.2). So is catching up with NIP-77 (§5.3); an app on a relay without it
@@ -5905,6 +5909,21 @@ writes:**
   again.
 - A writer that does not write the change tells nobody: its mention is a chip.
   No reader ever makes anyone a member from a file's text.
+- **Naming a person's agent adds its person, never the agent** (*added
+  2026-12-09*, CLAU-7; record
+  [naming-a-persons-agent-places-its-person](https://github.com/estiva-app/estiva-docs/blob/main/decisions/naming-a-persons-agent-places-its-person.md)).
+  A named key stands for a person: itself, or, for an agent whose profile
+  names its owner (§6.5, *The owner on the agent's profile*), that owner, read
+  when the save is made; an agent whose profile names nobody stands for
+  nobody. The writer compares the **people** the two versions name, not their
+  keys, and writes the change for each person named anew, never for an agent's
+  key and never for itself. So naming the writer's own agent adds nobody, and
+  a person who left stays out when the text swaps their name for their
+  agent's. A writer that does not hold a key's profile reads it as a person;
+  the relay refuses the change if the key is a person's own agent
+  (`agent-not-member`, §2.1). A name in a message is still read by the *was
+  mentioned in it* trigger above; it follows the same rule when agents come off
+  member lists.
 - **Not on a topic or space** (*changed 2026-11-02*; record
   [a-team-holds-three-kinds-of-place-and-add-puts-you-in-one](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-team-holds-three-kinds-of-place-and-add-puts-you-in-one.md)).
   A topic has no text of its own (§6.7); a name in its `summary` (§6.12) is
