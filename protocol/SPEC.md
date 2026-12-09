@@ -275,9 +275,10 @@ so nothing inside is ever named outside. And a group whose file any team lists
 stays open (`visibility-kept`, *since 2026-12-09*, PRI-11), so this stays true
 after the list is written: a `kind:9002` making private a group that is not a
 team is refused while any team's `kind:30890` names a file whose home is that
-group, by `a` or by `o`, a file deleted by its own field included. An app that
-wants a private place for such files makes a new private group; a live topic
-leaves a team only by moving.
+group, by `a` or by `o`, a file deleted by its own field included. Once one of
+its topics is listed, a group stays open for good, since a topic leaves a team
+only by moving; a listed project or page can be taken off first. An app that
+wants a private place for such files makes a new private group.
 
 A root placed with `buzz-channel` is stored globally, so the relay refuses one
 any of whose `buzz-channel` tags names a group that is not open, other than

@@ -2,7 +2,7 @@
 
 - Date: 2026-12-09
 - Status: Accepted
-- Decided by: Miky, at the kickoff of PRI-9 ("Server: someone outside a private team is told nothing of a topic inside it"), 8 Dec 2026, option A, in a Claude session; recorded on the Private teams Journal as "A group whose file a team lists stays open: the server refuses turning it private"
+- Decided by: Miky, at the kickoff of PRI-9 ("Server: someone outside a private team is told nothing of a topic inside it"), 8 Dec 2026, option A, in a Claude session, for a group whose file a team lists (recorded on the Private teams Journal as "A group whose file a team lists stays open: the server refuses turning it private"). The `buzz-channel` half was added at the kickoff of PRI-11 (9 Dec 2026, from the protocol pre-review) on the same principle; Miky's merge of this record accepts it.
 - Area: Folders
 
 ## Who it affects
@@ -52,9 +52,10 @@ before its group turned private, and is applied after, is not applied: the
 apply step checks the room again. A root placed by `buzz-channel` is checked
 when it arrives.
 
-An app that wants a private place for what is listed makes a new private group;
-it does not take the files off the list first, since a live topic leaves a team
-only by moving.
+Once one of its topics is listed, a group stays open for good: a topic leaves
+a team only by moving, and a deleted one stays listed. A project or a page
+listed from it can be taken off, and then the group may turn private. An app
+that wants a private place for what is listed makes a new private group.
 
 Carried out in SPEC §3.1, the §3.3 `visibility-kept` code and conformance C55,
 KINDS.md's `kind:9002` row, and estiva-app/buzz (PRI-11).
