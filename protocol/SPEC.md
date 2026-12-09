@@ -1343,10 +1343,10 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   and where it is used belong to the app that uses it (record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)).
   A writer sets neither; a reader ignores either change on one and never
-  shows it as `proposed`. Nor a `decider`: who decided is part of answering
-  for it, so a reader ignores that change on one too and offers no action to
-  set it (*added 2026-12-09*, HIGH-4). Where it is made, people steer it by
-  editing its title or word, commenting on it, or deleting it.
+  shows it as `proposed`. Where it is made, people steer it by editing
+  its title, word or decider, commenting on it, or deleting it (*added
+  2026-12-09*, HIGH-4); its `decider` is a fact about the words marked, read by
+  every app like any other field.
 - **On a relay that does not run the check** (upstream Buzz), a reader
   draws a highlight's passages only when it can read the file itself, and
   otherwise "not available to you", as for a shown part (§13.6.1); it does
@@ -5534,11 +5534,11 @@ the client does not know. The key names the protocol's type and word, never
 the list an app draws.
 
 **A highlight drawn on the file it was marked from is new until opened**
-(*added 2026-12-09*, HIGH-4). A highlight with sources (§6.1) that an agent
-marked, drawn on its file, is **new** to `P` until `P`'s marker for the
+(*added 2026-12-09*, HIGH-4). A highlight with sources (§6.1) that someone
+else marked, drawn on its file, is **new** to `P` until `P`'s marker for the
 highlight (its file marker, §11.6) reaches its `created_at`. It needs no
-start: a run that marks a page before `P` ever opened it leaves its marks new
-to `P` until each is opened. Opening it writes the marker, which is private
+start: an agent's run that marks a page before `P` ever opened it leaves its
+marks new to `P` until each is opened. Opening it writes the marker, which is private
 (§12.4). As above, being new is a mark on that file, never an unread count, and
 it tells nobody.
 
@@ -5908,7 +5908,7 @@ and already carries what the rule needs:
 | created it | `F`'s root event, whose address names `P` as its pubkey. It joins at the earliest `created_at` of the root the reader holds. For a converted file, only its first form's root counts: converting a file makes nobody its creator (§6.15). |
 | took part in its conversation | a message in `F`'s stream (§11.1) authored by `P` |
 | was mentioned in it | a message in `F`'s stream whose content mentions `P` (§13) |
-| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a highlight, whoever marked it, or for one a run made, whoever started the run) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)) |
+| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a highlight: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a highlight of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)) |
 | was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) |
 | its author works for `P` | `F`'s root event, whose author is an agent whose current profile names `P` as its owner (§6.5, *The owner on the agent's profile*: a `bot` profile, the first valid `auth` tag). It joins as `created it` does, and only as it does (*added 2026-12-01*, THEJ-2). |
 | was added, or joined | a `kind:1851` on `F` setting `member:<P>` to `true`, by anyone, carrying `["p", P]` |
