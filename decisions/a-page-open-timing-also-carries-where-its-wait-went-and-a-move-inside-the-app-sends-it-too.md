@@ -11,8 +11,10 @@
 Miky and Katerina: each open Sentry logs for them gains a handful of
 durations and two counts, and a move inside an app is logged with them too.
 Nothing they see in the apps changes, and nothing about what they opened,
-asked or read is sent. Katerina is told what more her opens send before Peek
-sends it.
+asked or read is sent. Katerina is not told separately before Ship or Peek
+sends the new steps of her opens (Miky, 8 and 9 Dec 2026, at the kickoffs of
+EVE-1 and EVE-4: "no need to say it to her"; this replaces "Katerina is told
+what more her opens send before Peek sends it").
 
 It came up on 8 Dec 2026. Miky asked for each screen's wait "broken into what
 the time consist of", and the answer took a script and a day, because a real
