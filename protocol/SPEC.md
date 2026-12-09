@@ -580,7 +580,8 @@ last owner. No new refusal code. Record
     naming a file by id with at least one block, with one `o` of that id, at
     most one `quote` and one `["e", <id>, "", "marked"]`; an `o`, `quote` or
     marked `e` with no `part`; or, once its readers pass, a pin that is not
-    the source's first record or a change whose `a` is the source
+    the source's first record or a `description` change whose `a` is the
+    source
     (*added 2026-12-09*).
 
   A `kind:9000` naming several people is refused with a code only when
