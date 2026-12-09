@@ -5,6 +5,12 @@
 - Decided by: Miky, in the prototype session of 19 November 2026 for issue 009bc509: anyone can delete a highlight, after first asking whether a rejected mark could default to deleted
 - Area: Messages
 
+> Superseded in part, 2026-12-09, by
+> [a-delete-names-the-people-it-tells-and-places-them-on-nothing](a-delete-names-the-people-it-tells-and-places-them-on-nothing.md):
+> for a highlight marked from a page's text, "the author of the marked
+> message" is nobody beyond the person who marked it; and the people told are
+> named on the delete itself.
+
 > Supersedes in part
 > [who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status](who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status.md):
 > its "unmarking is a status change, never a delete" and, for a highlight,

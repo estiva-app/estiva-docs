@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Told about a delete</title>
+<style>
+:root { --bg:#fbfaf8; --ink:#1d1d1f; --muted:#6b6b70; --box:#ffffff; --line:#c9c7c2; --a:#2f6fd6; --b:#b7791f; --c:#6b7280; --accent:#e8f0fd; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --ink:#ececf0; --muted:#a0a0a8; --box:#232329; --line:#4a4a52; --a:#7aa7f0; --b:#e0b060; --c:#a3a9b5; --accent:#1f2a3d; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:24px; line-height:1.25; margin:0 0 8px; }
+h2 { font-size:18px; margin:32px 0 8px; }
+p, li { margin:6px 0; }
+.q { background:var(--accent); border-radius:8px; padding:12px 14px; font-weight:600; }
+.muted { color:var(--muted); font-size:14px; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin-top:8px; }
+th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:var(--box); }
+svg { width:100%; height:auto; display:block; margin:12px 0; }
+svg text { fill:var(--ink); font-size:13px; font-family:inherit; }
+svg .box { fill:var(--box); stroke:var(--line); stroke-width:1.2; }
+svg .arrow { stroke:var(--ink); stroke-width:1.4; fill:none; marker-end:url(#h); }
+svg .dash { stroke:var(--muted); stroke-dasharray:4 3; stroke-width:1.2; fill:none; marker-end:url(#h); }
+svg .lab { fill:var(--muted); font-size:12px; }
+svg .ta { fill:var(--a); font-weight:600; } svg .tb { fill:var(--b); font-weight:600; } svg .tc { fill:var(--c); font-weight:600; }
+code { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>When someone deletes a highlight, who is told, and how?</h1>
+<p class="q">Katerina deletes a Concern Miky marked on the 7 December page. How does Miky find out, in Leaf, Peek or an outside company's app, and how does he get it back if she was wrong?</p>
+
+<h2>Today</h2>
+<ul>
+<li>You decided on 19 November that anyone who can read a highlight may delete it, and that the person who marked it and the author of the marked words each get one Activity line, from which they open it, see who deleted it and why, and restore it. That was decided for marked <em>messages</em> in Peek.</li>
+<li>Nothing builds or describes that line yet. Activity today is made only of messages, mentions and reactions to you. A change to a file, a delete included, never makes a line for anyone.</li>
+<li>A delete is already on the wire: it is a change to the highlight, which anyone in its team may write. It names nobody.</li>
+<li>On a Leaf page, "the author of the words" has no meaning yet: a page is saved whole, and no block says who wrote it. In a meeting page the words are a transcript one person pasted.</li>
+</ul>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>Two more Accepted rows promise the same kind of line: "an agent marked your words" (the next ticket, Claude's run) and "Ship added your highlight to a project". Whatever shape this ticket picks, those reuse it, and an outside company building on the protocol reads it as <em>the</em> way to say "this was done to your thing". It is <strong>one-way</strong> once person-made highlights are deleted on the relay with it: changing the meaning later means old deletes read wrong or are ignored. Today no person-made highlight exists, so it costs nothing to pick now.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 740 420" role="img">
+<title>Three ways Miky is told Katerina deleted his highlight</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<!-- A -->
+<text x="10" y="20" class="ta">A · The delete names who is told</text>
+<rect class="box" x="10" y="32" width="200" height="56" rx="6"/><text x="22" y="54">Katerina deletes in Leaf</text><text x="22" y="74" class="lab">delete + "tell Miky"</text>
+<rect class="box" x="270" y="32" width="170" height="56" rx="6"/><text x="282" y="54">Relay</text><text x="282" y="74" class="lab">checks she is in the team</text>
+<rect class="box" x="500" y="32" width="230" height="56" rx="6"/><text x="512" y="54">Miky's Activity, any app</text><text x="512" y="74" class="lab">one read: "told to me"</text>
+<path class="arrow" d="M210 60 H266"/><path class="arrow" d="M440 60 H496"/>
+<text x="512" y="108" class="lab">"Katerina deleted your Concern" · Open · Restore</text>
+<!-- B -->
+<text x="10" y="150" class="tb">B · The delete also leaves a comment</text>
+<rect class="box" x="10" y="162" width="200" height="72" rx="6"/><text x="22" y="184">Katerina deletes in Leaf</text><text x="22" y="204" class="lab">delete, then a comment</text><text x="22" y="222" class="lab">on it: "Deleted: why"</text>
+<rect class="box" x="270" y="162" width="170" height="72" rx="6"/><text x="282" y="184">Relay</text><text x="282" y="204" class="lab">two events</text>
+<rect class="box" x="500" y="162" width="230" height="72" rx="6"/><text x="512" y="184">Miky's Activity</text><text x="512" y="204" class="lab">lights as a comment on</text><text x="512" y="222" class="lab">a file he marked</text>
+<path class="arrow" d="M210 198 H266"/><path class="arrow" d="M440 198 H496"/>
+<text x="512" y="252" class="lab">reads as a comment, not "deleted"</text>
+<!-- C -->
+<text x="10" y="300" class="tc">C · Do less: Undo, no line</text>
+<rect class="box" x="10" y="312" width="200" height="56" rx="6"/><text x="22" y="334">Katerina deletes in Leaf</text><text x="22" y="354" class="lab">toast: "Deleted · Undo"</text>
+<rect class="box" x="270" y="312" width="170" height="56" rx="6"/><text x="282" y="334">Relay</text><text x="282" y="354" class="lab">delete, names nobody</text>
+<rect class="box" x="500" y="312" width="230" height="56" rx="6"/><text x="512" y="334">Miky</text><text x="512" y="354" class="lab">sees the mark is gone</text>
+<path class="arrow" d="M210 340 H266"/><path class="dash" d="M440 340 H496"/>
+<text x="512" y="388" class="lab">only if he looks at the page again</text>
+</svg>
+
+<h2>Options</h2>
+<p><strong>A. The delete names the people it tells.</strong> Katerina's Leaf writes the delete with Miky named on it as "told". Miky's Activity, in Peek or any app, finds every such line with one read, shows "Katerina deleted your Concern", and opens it with Restore. The same rule later carries "an agent marked your words" and "added to a project in Ship". An outside company gets one query for "things done to me", the same shape reactions already use. <em>What could go wrong:</em> naming a person on a change already means "put them on this file", so the rule must say this naming tells and places nobody; an old app that does not know the rule shows nothing, which is today's behaviour.</p>
+<p><strong>B. The delete also writes a comment on the highlight.</strong> The comment holds the reason and mentions whoever should know; it lights as any comment does, with no new rule. <em>What could go wrong:</em> every delete is two events, a delete without a reason leaves an empty comment, the line reads as "a comment" not "deleted", and "an agent marked your words" needs its own convention. An outside company has to learn a habit, not a rule.</p>
+<p><strong>C. Do less: Undo right after, and no line.</strong> The toast after Delete offers Undo. Nobody else is told. <em>What could go wrong:</em> Miky's Concern disappears and he may never notice; it goes against your 19 November call, which would be revised for pages.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A</td><td>One rule: a change may name who is told; it places nobody</td><td>"Katerina deleted your Concern" · Open · Restore</td><td>One read for everything done to me</td><td>Low now, one-way later</td><td>A SPEC rule, Leaf writes the name, a line in Peek's Activity (drawn first)</td></tr>
+<tr><td>B</td><td>No new rule; a convention</td><td>A comment "Deleted: …" on the highlight</td><td>Must learn the habit</td><td>Low</td><td>Two writes per delete</td></tr>
+<tr><td>C</td><td>Nothing new</td><td>Undo for the deleter only</td><td>Nothing to learn</td><td>None</td><td>A toast</td></tr>
+</table>
+
+<h2>Who is "the author of the words" on a page?</h2>
+<ul>
+<li><strong>(i) Whoever first saved the block.</strong> Found once from the page's saves by the deleter's app. In a meeting page that is whoever pasted the transcript, not who spoke.</li>
+<li><strong>(ii) The page's creator.</strong> On Miky's page, Miky is told about a block Katerina wrote.</li>
+<li><strong>(iii) Nobody on a page: only whoever marked it</strong> (for Claude's mark, whoever started the run). A highlight on a comment tells the comment's author.</li>
+</ul>
+<p>Recommendation: <strong>(iii)</strong>. On the pages people actually mark, meeting pages, the saver is not the author, and telling the wrong person is noise. A comment has a real author, so it keeps one.</p>
+
+<h2>How others do it</h2>
+<ul>
+<li>Google Docs: resolving or deleting someone's comment notifies them by name. The notice is tied to the person, not derived later.</li>
+<li>Nostr (NIP-25): a reaction names the author it is for, so they find it with one read. A is that idea for changes.</li>
+<li>Slack: deleting someone's message tells nobody. That is C, and it is why people ask "where did my message go?".</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p><strong>A, with (iii)</strong>. It is the shape the protocol already uses to say "this is for you", one rule covers all three promised lines, and an outside builder finds it with one read. The build can be staged: this ticket's Delete shows a toast with Undo and writes the name; the line in Peek's Activity, with Open and Restore, is drawn and built as its own issue in this project. Staging changes when people see the line, not its shape.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Activity lines come only from messages and reactions; a change never makes one — SPEC §11.8, Peek's page list (checked in code).</li>
+<li>Naming a person on a change places them on the file — SPEC §11.8 "what makes a person a member of a file".</li>
+<li>A delete is a change anyone in the team may write; a classic Nostr delete is refused for files — SPEC §6.5 and conformance C8.</li>
+<li>No person-made highlight is on the relay yet — milestone 3 makes the first.</li>
+<li><strong>Not verified:</strong> that the relay accepts the extra name on a delete. It will be probed before the build.</li>
+</ul>
+
+<h2 class="muted">For the record</h2>
+<p class="muted">A: <code>kind:1851</code> <code>field deleted</code> plus <code>["p", marker or run starter]</code>, read with <code>{"kinds":[1851],"#p":[me]}</code>; §11.8 carve-out "a p on a deleted change places nobody"; KINDS 1851 row. Records: anyone-can-delete-a-highlight-and-only-activity-keeps-a-trace, a-loop-that-marks-your-message-tells-you-in-activity, a-run-you-started-tells-you-nothing-in-activity, a-highlight-is-made-on-one-side-and-used-on-the-other. Ticket HIGH-4 (20536e77).</p>
+</main>
+</body>
+</html>
