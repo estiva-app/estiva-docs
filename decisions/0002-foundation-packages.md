@@ -7,6 +7,9 @@
 - **Applies to:** `@estiva-app/protocol`, `@estiva-app/platform`, `@estiva-app/identity`, `@estiva-app/ui`, and every repo that consumes them — `peek`, `ship`, `estiva-agent`, and the scaffold REW-1 produces
 - **Supersedes:** nothing. This is the first decision about the shared layer
 
+> Superseded in part, 2026-12-10: the licence is Apache-2.0, not MIT, in
+> [our-code-is-apache-2-and-our-documentation-cc-by-4](our-code-is-apache-2-and-our-documentation-cc-by-4.md).
+
 ---
 
 ## 1. Context
