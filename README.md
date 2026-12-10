@@ -113,3 +113,8 @@ component reported success while the state it should have produced was never
 written. Before calling anything done, go and look at the state — the relay's
 stored event, the Postgres row, `origin/main` — not at the tool that reported
 success. See [operations/SILENT-FAILURES.md](operations/SILENT-FAILURES.md).
+
+## License
+
+- All text (the specification, design guidelines, decisions, process and every other page): [CC BY 4.0](https://github.com/estiva-app/estiva-docs/blob/main/LICENSE), © 2026 Estiva.
+- Code, scripts and code samples in the text: [Apache-2.0](https://github.com/estiva-app/estiva-docs/blob/main/LICENSE-CODE).
