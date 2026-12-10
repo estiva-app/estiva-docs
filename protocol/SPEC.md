@@ -383,8 +383,9 @@ a person: an owner row of a person's own agent, listed before 2026-12-08, is
 never counted as one, and removing that row is never refused as removing the
 last owner (*added 2026-12-10*, §3.3 twins). The Company team is the exception:
 it refuses a leave by anyone in the company and keeps its last owner (§3.4). A
-team has no owner when its relay-signed `kind:39001` lists no `p` with the role
-`owner`; admins on it do not change that. On such a team the workspace's owners and admins on the relay's roster
+team has no owner when its relay-signed `kind:39001` lists no person with the
+role `owner` (an owner `p` of a person's own agent is none); admins on it do not
+change that. On such a team the workspace's owners and admins on the relay's roster
 (`kind:13534`) act as its owners, without being added to it: they rename it and
 change its subtitle (`kind:9002`), archive and restore it (`kind:1851`
 `archived`), give and change roles (`kind:9000`, themselves included, which is
