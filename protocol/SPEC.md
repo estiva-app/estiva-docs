@@ -331,8 +331,9 @@ produce the same events in the same order.
 
 **A person's own agent stands where its person stands.** *Added 2026-12-08.*
 In a team (a stream or forum, never a DM), a key whose newest profile names its
-owner (§6.5, "The owner on the agent's profile"; the one answer the relay and
-every reader go by, *2026-12-10*) is judged by its person's place in the team
+owner (§6.5, "The owner on the agent's profile"; the one answer every reader
+and the relay's archive count go by, *2026-12-10*; the relay's other rules
+move to it under [95b5da6c](https://ship.estiva.app/issue/the-relay-reads-whose-agent-a-key-is-from-its-current-profil-95b5da6c-a247-4dd6-8465-8dd3543fec77)) is judged by its person's place in the team
 alone, for reading, writing and every operation below: "the team's members",
 "its owners and admins" and "a member" read the person's row. The agent's own
 row counts for nothing: a listed agent is not let in by it, and a removed one
