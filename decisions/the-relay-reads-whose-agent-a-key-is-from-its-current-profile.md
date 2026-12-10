@@ -44,8 +44,9 @@ relay and apps needs one public answer it can check with any Nostr library.
   from then on.
 - The owner header at sign-in, and an owner given at token minting, are checks
   that the key's profile agrees, not a second source.
-- Judged as of now: a person demoted, removed from a team or gone from the
-  workspace stops counting for their agent too, as for themselves.
+- Judged as of now: a person demoted or removed from a team stops counting
+  for their agent too, as for themselves, and a person gone from the
+  workspace stops counting for their agent.
 - Carried out by 85a28cac (the archive count and the team-has-no-owner check,
   in the apps and the relay) and by "The relay reads whose agent a key is from
   its current profile, for every rule" (the relay's other agent rules).
