@@ -4072,12 +4072,15 @@ Whoever signed a `9101` turning a suggestion down may delete it with a
 again unless something else answers it. An undone no was never a no. The
 suggestion itself stays undeletable.
 
-**An undone add is deleted too** (*added 2026-12-10*, HIGH-6; Miky at its
+**An undone add is a second change** (*added 2026-12-10*, HIGH-6; Miky at its
 `/land`). When the suggestion only lists a file (below), whoever signed the
-entry that accepted it may delete that entry with a `kind:5`; the suggestion
-reads *waiting* again, and the list reads as if the entry was never made (a
-reader leaves it out of the field's current change). An undone add was never
-an add.
+entry that accepted it may undo it with a change of their own on the same
+field: `value` `false`, `prev` the entry, and `["e", <the entry's id>, "",
+"undoes"]`. The file keeps both changes (§6.5, nothing is deleted). A reader
+reads the suggestion as *waiting* again and the list as it was before the add:
+the pair is left out of the field's current entry when a suggestion's `based`
+is compared. An undone add was never an add. Only the entry's own signer
+undoes it so.
 
 **A suggestion that a file list another** (*added 2026-12-10*, HIGH-6) is the
 way an app is offered a signal to use (§6.14). Its answer is
