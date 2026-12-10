@@ -329,7 +329,8 @@ properties and its history.
 ## Infrastructure
 
 - [Relay-canonical by default; an app database is an exception](0001-relay-canonical-by-default.md) — Accepted, 2026-08-22; its part "share the wire format, never the interpretation", as far as it covers the fold, superseded by "A file's type is a shared meaning", 2026-10-26; its §6 "Documents use relay git" superseded by "A file is its fields", 2026-10-30
-- [Foundation packages: one repo, public npm, built ESM, and a named owner for a break](0002-foundation-packages.md) — Accepted, 2026-08-26
+- [Foundation packages: one repo, public npm, built ESM, and a named owner for a break](0002-foundation-packages.md) — Accepted, 2026-08-26; its licence superseded by the one on Apache-2.0, 2026-12-10
+- [Our code is Apache-2.0 and our documentation text is CC BY 4.0](our-code-is-apache-2-and-our-documentation-cc-by-4.md) — Accepted, 2026-12-10
 - [The block editor is shared: its translation lives in @estiva-app/protocol and its editor nodes in @estiva-app/ui/editor](the-block-editor-kit-lives-in-protocol-and-ui.md) — Accepted, 2026-09-30
 - [When an app or server breaks, it sends a report built only from a fixed list of fields, through our own server, to Sentry's hosted service; Claude reads it and may change only an error's state](error-reports-go-to-hosted-sentry-built-from-an-allowed-list.md) — Accepted, 2026-11-18; its "no tracing" superseded in part, for page-open timings, by the one below, 2026-11-19
 - [When Peek, Ship or Leaf opens a page, it sends how long the person waited, built only from a fixed list of fields and naming the person, through our own server to Sentry; a company's own deployment sends timings only where it names a place for them](page-open-timings-go-to-sentry-named-by-the-person-built-from-an-allowed-list.md) — Accepted, 2026-11-19; what a timing holds amended by the next one, 2026-12-08

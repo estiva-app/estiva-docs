@@ -5415,7 +5415,7 @@ outputs side by side.
 
 So the wire format is one implementation on purpose:
 **[`@estiva-app/protocol`](https://www.npmjs.com/package/@estiva-app/protocol)**,
-public npm, MIT, installable with no auth of any kind. Event construction, the id
+public npm, Apache-2.0 (versions up to 0.80.0 were MIT), installable with no auth of any kind. Event construction, the id
 preimage, NIP-19, NIP-98, signing, and the relay clients. Peek, Ship and
 `estiva-agent` all consume it, and a third party installs exactly what they
 install. The reasoning behind packaging it — and behind the layer split that
