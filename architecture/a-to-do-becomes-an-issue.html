@@ -114,7 +114,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <figure>
 <svg viewBox="0 0 720 150" role="img">
 <title>Today: a file is made once as one type; its conversation and changes hang on it; nothing can make it another type</title>
-<rect class="b" x="20" y="24" width="220" height="100" rx="8"/><text x="36" y="48" class="h">A To-do</text><text x="36" y="66" class="m">made once, as a highlight</text><text x="36" y="84" class="m">its properties, each with its changes</text><text x="36" y="102" class="m">its conversation</text>
+<rect class="b" x="20" y="24" width="220" height="100" rx="8"/><text x="36" y="48" class="h">A To-do</text><text x="36" y="66" class="m">made once, as a signal</text><text x="36" y="84" class="m">its properties, each with its changes</text><text x="36" y="102" class="m">its conversation</text>
 <rect class="bad" x="300" y="48" width="180" height="52" rx="8"/><text x="316" y="70" class="h">"Now an issue"</text><text x="316" y="88" class="m">the relay refuses</text>
 <path class="a" d="M240,74 L296,74"/>
 <text x="500" y="70" class="m">A new issue would start with</text><text x="500" y="88" class="m">no conversation and a new link.</text>
@@ -166,7 +166,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <p class="sub">As built, on production, 2 and 3 Dec, with two test accounts and Claude.</p>
 <ul>
 <li>The relay converts a file in place, turns it back and converts it again; it refuses a convert from someone who may not edit the file, one that names another team, and a second form of a type the file already has; a comment from a tab opened before the convert still lands (estiva-app/buzz#75, its forms in <code>crates/buzz-core/src/forms.rs</code>).</li>
-<li>The public SPEC says how any file converts and turns back, and the type directory makes To-do a word of a highlight and says how its properties read as an issue's (estiva-docs#519, #520).</li>
+<li>The public SPEC says how any file converts and turns back, and the type directory makes To-do a word of a signal and says how its properties read as an issue's (estiva-docs#519, #520).</li>
 <li>The shared read follows a file by its id across its forms: Claude opens a converted To-do by its old address and its short link as the issue, with the convert in its history (estiva-foundation#305, estiva-agent#123).</li>
 <li>Peek, Ship and Leaf open the issue from a link to the To-do, with every comment made on either form; someone who had it unread sees it unread in Ship and Peek, and one open clears it (estiva-foundation#308, #309, peek#749, ship#480, leaf#171). Peek's Desk listing the To-do and keeping it as the issue was checked on 3 Dec: the first check's miss was the probe's comment, not the app.</li>
 <li>Claude records a To-do and converts it only with a person named, and the issue's History says who asked (estiva-agent#124, ship#481).</li>

@@ -187,5 +187,5 @@ Stated rather than hidden, because they are unresolved:
 ## Implementation Status
 
 Unimplemented at time of writing. Motivated by a concrete case: a call-summary
-document with a title, headings, typed highlights and assignable todos, which
+document with a title, headings, typed signals and assignable todos, which
 NIP-84 and NIP-32 together could carry the *content* of but not the *structure*.

@@ -27,9 +27,9 @@ Project pages, newest first:
   carries six steps that add up to the wait, two counts and whether anything
   was kept; Estiva ID's list grows by those numbers. Nothing on the relay
   changes.
-- [Highlights marked in a Leaf document](highlights-marked-in-a-leaf-document.html)
-  — Shaped, 2026-12-08. Leaf writes a highlight whose source points into a
-  page, the page reads the highlights pointing into it, and Ship reads the
+- [Signals marked in a Leaf document](highlights-marked-in-a-leaf-document.html)
+  — Shaped, 2026-12-08. Leaf writes a signal whose source points into a
+  page, the page reads the signals pointing into it, and Ship reads the
   ones about a project and opens the source.
 - [Claude changes a team wherever you may](claude-changes-a-team-wherever-you-may.html)
   — Shaped, 2026-12-08. When a person's own agent changes a team, the relay
@@ -58,14 +58,14 @@ Project pages, newest first:
 - [Scope to decide in Ship](scope-to-decide-in-ship.html)
   — Shaped, 2026-12-03. Ship's Issues tab lists a project's To-dos and a
   person decides each: an issue, Later or Not doing; a To-do gains the kept
-  and done statuses other highlights have; Claude parks To-dos, not bullets.
+  and done statuses other signals have; Claude parks To-dos, not bullets.
 - [A To-do becomes an issue](a-to-do-becomes-an-issue.html)
   — As built, 2026-12-03. A file changes its type in place and can be turned
   back, keeping its id, link, conversation and unread; Claude turns a To-do
   into an issue when a person says so.
 - [The Journal in Ship, with Claude recording into it](the-journal-in-ship-with-claude-recording-into-it.html)
   — Shaped, 2026-11-28. A Claude session writes a Decision or an Update as a
-  highlight, a file of its own in the project's team, and Ship lists a
+  signal, a file of its own in the project's team, and Ship lists a
   project's on a new Journal tab.
 - [Links](links.html)
   — Shaped, 2026-11-24. The relay refuses a file whose id is not a random
