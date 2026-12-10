@@ -1348,9 +1348,11 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   agent's own owner (a run you started tells you nothing), and a person's
   own mark carries none. A change adding a passage names nobody. Naming `P`
   this way tells `P` and **places `P` on nothing** (§11.8). `P` finds every
-  line that tells them with one read, `{"kinds": [30852, 1851], "#p": [P]}`:
-  such a mark, and a `deleted` change naming them (§11.8, *was placed on
-  it*). An app shows a run as one line: marks by the same agent from the
+  line that tells them with one read, `{"kinds": [30852, 1851], "#p": [P]}`,
+  keeping the `30852`s whose `k` is `osnova.highlight` and the `1851`s whose
+  field is `deleted` (the same read also returns assignments, leads and
+  adds): such a mark, and a `deleted` change naming them, which places them
+  on nothing either (§11.8, *was placed on it*, its `deleted` exception). An app shows a run as one line: marks by the same agent from the
   same file, written close together, are grouped; no mark carries a run.
 - **A highlight no person marked fades for agents** (*added 2026-12-10*,
   record
