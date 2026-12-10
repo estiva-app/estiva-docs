@@ -601,6 +601,11 @@ last owner. No new refusal code. Record
     may add someone later, and this is checked once. A source the relay does
     not hold is refused with the same words, so the code never tells anyone a
     private file exists. The app files the signal in its source's team.
+    A `1853` whose answer lists a file (§6.16, *added 2026-12-10*, HIGH-6)
+    passes the same test with that file, by its `o`, as the source and the
+    `1853`'s `h` as the signal's team: a signal is suggested to a project in
+    its own team, or in another when the signal's team is read by the whole
+    company and the project's team has no outside readers.
     A comment passage (§6.1) passes the same test for the comment's own
     team.
   - `bad-source` (`invalid:`): a signal's sources (§6.1) that are not one
@@ -1374,8 +1379,11 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   touched in 30 days: a touch is a `1851` or a `1111` on it signed by a
   person; no agent's edit counts. It stays drawn where
   it was made, and an app finding which passages are already marked still
-  reads it. A signal a person marked never fades. An app's add counts as
-  a touch once this section says how the using side adds one.
+  reads it. A signal a person marked never fades. **An app's add** is a
+  person's entry listing the signal on a file of that app (§6.14, *added
+  2026-12-10*, HIGH-6): while it stands, the signal never fades and stays
+  after its passages are cut, as one a person marked, for a reader who can
+  read the listing file, and for no one else.
 - A signal with sources carries no `status` and no `about`: its status
   and where it is used belong to the app that uses it (record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)).
@@ -3640,6 +3648,18 @@ reference: Estiva's apps read only topics' lists (Miky, 2026-10-30). Any other
 type may carry one under the same rules, an outside company's own type
 included, as any type carries a summary (§6.12).
 
+**An app that uses a signal lists it** (*added 2026-12-10*, HIGH-6; record
+[an-app-that-uses-a-signal-lists-it-on-its-own-file-and-the-add-counts-for-that-files-readers](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-that-uses-a-signal-lists-it-on-its-own-file-and-the-add-counts-for-that-files-readers.md)).
+Adding a signal (§6.1, a `30852` of type `osnova.highlight` with sources) to
+a file of its own is an entry on that file's list, never a change to the
+signal. Ship is the reference: a project (`30850`) lists the signals it
+added, each entry signed by the person who pressed Add, and its tab for the
+signal's word draws them (TYPES.md). "Where is this signal used" is the same
+read as "which topics list a file", below; a reader that wants topics only
+keeps the lists whose root is a `30840`. An add counts, for §6.1's survival
+after a cut and for the fade, only for a reader who can read the listing
+file: anyone else reads the signal as if no app had added it.
+
 **An entry** is a `kind:1851` on the file that keeps the list (§6.2), signed by
 whoever adds or removes the listed file, with its tags in this order:
 
@@ -4045,6 +4065,25 @@ reason.
   `content`. A `9101` whose `t` is `suggestion` is no thread's resolution, and
   one whose `t` is `resolution` says nothing about a suggestion.
 
+**An undone no is deleted** (*added 2026-12-10*, HIGH-6; record
+[an-app-that-uses-a-signal-lists-it-on-its-own-file-and-the-add-counts-for-that-files-readers](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-that-uses-a-signal-lists-it-on-its-own-file-and-the-add-counts-for-that-files-readers.md)).
+Whoever signed a `9101` turning a suggestion down may delete it with a
+`kind:5` (§6.5), and the suggestion reads as it would without it, *waiting*
+again unless something else answers it. An undone no was never a no. The
+suggestion itself stays undeletable.
+
+**A suggestion that a file list another** (*added 2026-12-10*, HIGH-6) is the
+way an app is offered a signal to use (§6.14). Its answer is
+`["set", "lists:<d>", "true", <based on>]`, and it carries `["o", <d>]` as the
+entry would. Accepting it is the entry itself (§6.14), with the `accepts`
+marker. Beside the states below: a suggestion whose listed file is deleted is
+not shown, and shown again if it is restored; and the relay refuses one
+(`source-readers`, §3.3) whose `o` names a file that some reader of the
+`1853`'s team could not read, so a signal is never offered where its words
+would reach people who cannot read its page. Its `content` names no more of
+the signal than its title. How long an app keeps offering one nobody answered
+is the app's (Ship: 30 days), not a state.
+
 **Its signer takes it back with a signed statement**, never a deletion: a
 `kind:9101` signed by the suggestion's own signer, with
 `["h", <the file's team>]`, `["e", <the suggestion's id>]`,
@@ -4060,7 +4099,7 @@ names what was suggested, and why.
 | *accepted* | a stored change to the same file (its `O` is the suggestion's) carries the `accepts` marker for it and makes the suggested change, as above. Accepted by that change's signer, at its time. It stays accepted if the file is later changed again, or converted back, and if its signer takes the suggestion back |
 | *declined* | a stored change to the same file carries the `declines` marker for it, or a `9101` with `action` = `declined` names it, filed in the file's team. Declined by its signer |
 | *withdrawn* | its own signer's `9101` with `action` = `withdrawn` names it, filed in the file's team. It is not shown |
-| *replaced* | the same signer wrote a newer suggestion about the same file, in §6.3's order. It is not shown |
+| *replaced* | the same signer wrote a newer suggestion about the same file that sets, or is `based` on, at least one of the same fields, or both name a `form`, in §6.3's order. It is not shown. Two suggestions about different fields of one file (a project asked to list two signals) both stand (*per field since 2026-12-10*, HIGH-6) |
 | *lapsed* | a field it would set, or one it is `based` on, is no longer at the change it was based on, or the file's `form` is no longer at its `form`'s. A change to any other field, a comment, or an edit to the file's text does not lapse it. So does a suggestion whose `A` names a file that is deleted, archived, or not in the suggested file's team (a convert never changes the team); and, for a `set` whose value its type defines by that parent (TYPES.md names which), one while that parent does not offer the value (*added 2026-12-07*). A lapse never reads any file but the suggested one and the one its `A` names, and one that rests on the parent holds only while it does: the parent restored or the value offered again, the suggestion waits again |
 | *waiting* | otherwise |
 

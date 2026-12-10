@@ -60,6 +60,15 @@ it. Its first record is a `kind:30850` ([SPEC §6.1](SPEC.md)).
 | `milestone-name:<id>` | — | the milestone's name |
 | `milestone-note:<id>` | — | a short note on the milestone, plain text by [SPEC §6.12](SPEC.md)'s rules for a summary; written only when there is one |
 | `milestone-order:<id>` | — | the milestone's place, a [SPEC §6.14](SPEC.md) key; written only when it is moved |
+| `lists:<d>` | — | `true` while the signal `<d>` is added to the project, `false` once taken off ([SPEC §6.14](SPEC.md), *added 2026-12-10*, HIGH-6). Ship draws it on the tab of the signal's word |
+
+**Its suggested signals.** A suggestion about the project (SPEC §6.16) may
+propose `["set", "lists:<d>", "true", <based on>]` with `["o", <d>]`: that the
+project add the signal `<d>`. Ship shows it under Newly suggested on the tab
+of the signal's word for 30 days, with Add (the entry, with the `accepts`
+marker) and ✕ (a `9101` turning it down; Undo deletes that `9101`). An accepted
+one stays accepted after the signal is taken off again, so it is not offered
+twice.
 
 **Its milestones** are the plan its issues are grouped by (record
 [a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md),
