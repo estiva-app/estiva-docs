@@ -209,7 +209,9 @@ it is filed in as its `h` (its readers are that team's, fixed when it is
 made), and its title and word as first values; a text given at creation is
 its first change ([SPEC §6.1](SPEC.md)). **`about` and `decider` are always
 changes, never first values** (*added 2026-11-29*): a first record carries no
-`p`, and no `o` but its source's (below), so a highlight set there would never
+`p` but the one an agent's mark writes to tell whose file it marked, which
+places that person on nothing (*added 2026-12-10*, [SPEC §6.1](SPEC.md)), and
+no `o` but its source's (below), so a highlight set there would never
 be found on its file, and its decider never placed on it.
 
 **A highlight made from a file holds its sources**, passages of that one file
