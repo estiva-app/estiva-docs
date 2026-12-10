@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding a signal to a project</title>
+<style>
+:root{--bg:#fff;--ink:#1d1d1f;--mute:#6b6b70;--box:#f3f4f6;--line:#c9ccd2;--a:#e8f1ff;--b:#fff4e5;--c:#f1f1f1;--pick:#1f6feb}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--ink:#ececf0;--mute:#a0a0a8;--box:#232327;--line:#44464d;--a:#1b2a40;--b:#3a2c17;--c:#2a2a2e;--pick:#58a6ff}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5em;margin:.2em 0 .6em}h2{font-size:1.15em;margin-top:1.8em}
+.q{font-size:1.15em;font-weight:600;border-left:4px solid var(--pick);padding-left:12px}
+.mute{color:var(--mute)}table{border-collapse:collapse;width:100%;font-size:.92em}
+td,th{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}svg .m{fill:var(--mute)}
+.pick{font-weight:600;color:var(--pick)}code{font-size:.85em}
+</style></head><body>
+<h1>When a project adds a signal, what does Ship keep?</h1>
+<p class="q">When Miky adds a signal from a meeting page to a project, what should that Add leave behind, so that Leaf, agents and other apps can tell the signal is in use?</p>
+
+<h2>Today</h2>
+<p>Nothing can add a signal yet. You decided on 8 December that Leaf makes signals and each app that uses them answers only for itself: Ship's Add or ✕ is that project's own answer and never changes the signal. You also decided three things that need to <em>find</em> an Add later: Leaf shows "Added to Private teams" to people who can read that project; a Claude signal someone added does not fade after 30 days; and a signal a project added stays when its words are cut from the page.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>This sets how <strong>any</strong> app says "I use this signal": ours, and an outside company's CRM that takes a concern onto a customer account. <strong>One-way door:</strong> once Adds are on the server, changing the shape means moving them and teaching Leaf, Ship and the agent to read both shapes.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 330" width="100%" role="img"><title>Three ways to keep an Add</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+<g><rect x="5" y="5" width="230" height="320" rx="10" fill="var(--a)" stroke="var(--line)"/>
+<text x="18" y="28" font-weight="600">A · The project lists it</text>
+<rect x="25" y="45" width="190" height="44" rx="6" fill="var(--box)" stroke="var(--line)"/><text x="40" y="72">Signal (in Leaf, unchanged)</text>
+<rect x="25" y="150" width="190" height="56" rx="6" fill="var(--box)" stroke="var(--line)"/><text x="40" y="172">Project's list</text><text x="40" y="192" class="m">"uses: that signal"</text>
+<line x1="120" y1="148" x2="120" y2="92" stroke="var(--ink)" marker-end="url(#ar)"/><text x="126" y="125" class="m">points at</text>
+<text x="18" y="240">Leaf, agents, any app:</text><text x="18" y="258" class="m">one question, "who lists</text><text x="18" y="276" class="m">this signal?"</text><text x="18" y="300" class="m">Same as a topic's list today</text></g>
+<g><rect x="245" y="5" width="230" height="320" rx="10" fill="var(--b)" stroke="var(--line)"/>
+<text x="258" y="28" font-weight="600">B · A Ship-only mark</text>
+<rect x="265" y="45" width="190" height="44" rx="6" fill="var(--box)" stroke="var(--line)"/><text x="280" y="72">Signal (unchanged)</text>
+<rect x="265" y="150" width="190" height="56" rx="6" fill="var(--box)" stroke="var(--line)"/><text x="280" y="172">Project</text><text x="280" y="192" class="m">"added signal X" (Ship's word)</text>
+<text x="258" y="240">Leaf, agents:</text><text x="258" y="258" class="m">must know Ship's word</text><text x="258" y="276" class="m">and read every project</text><text x="258" y="300" class="m">Each app invents its own</text></g>
+<g><rect x="485" y="5" width="230" height="320" rx="10" fill="var(--c)" stroke="var(--line)"/>
+<text x="498" y="28" font-weight="600">C · Ship makes a copy</text>
+<rect x="505" y="45" width="190" height="44" rx="6" fill="var(--box)" stroke="var(--line)"/><text x="520" y="72">Signal (in Leaf)</text>
+<rect x="505" y="150" width="190" height="56" rx="6" fill="var(--box)" stroke="var(--line)"/><text x="520" y="172">A new Insight/Risk</text><text x="520" y="192" class="m">copied into the project</text>
+<line x1="600" y1="148" x2="600" y2="92" stroke="var(--ink)" stroke-dasharray="4 3" marker-end="url(#ar)"/><text x="606" y="125" class="m">links back</text>
+<text x="498" y="240">Two things now:</text><text x="498" y="258" class="m">an edit in Leaf does not</text><text x="498" y="276" class="m">reach the copy</text></g>
+</svg>
+
+<h2>Options</h2>
+<p><span class="pick">A · The project keeps a list of the signals it uses</span>, the same way a topic already keeps a list of files. Miky presses Add; the project's list now names the signal, signed by him. Leaf asks "who lists this signal?" in one read and shows "Added to Private teams" to whoever can read that project. An outside CRM does the same on its own account record: no new rule to learn. <em>What could go wrong:</em> a few places that today ask "which topics hold this file?" would also see projects, and must keep only topics (a small fix in the same work).</p>
+<p><strong>B · A Ship-only mark on the project</strong> (what I first sketched). Looks the same to Miky today. But Leaf, agents and anyone else must learn Ship's private word to find an Add, and must read every project to find it; an outside app invents its own word, and nothing connects them. <em>What could go wrong:</em> "Added to…" in Leaf and the fade become Ship-specific code in every app.</p>
+<p><strong>C · Do less: Add copies the signal into the project</strong> as a new Insight or Risk that links back. Nothing new on the server. <em>What could go wrong:</em> two copies drift — Katerina fixes the title in Leaf, the project still shows the old one; and it is close to the "convert in place" you turned down.</p>
+
+<h2>Trade-offs</h2>
+<table><tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td class="pick">A</td><td>One meaning for "file X is gathered into Y"</td><td>Add, ✕; Leaf can say where it was added</td><td>Reuses a rule it already has</td><td>Low (remove from list)</td><td>Medium: reuse list code, filter topic readers</td></tr>
+<tr><td>B</td><td>A new field only Ship understands</td><td>Same today; "Added to" harder later</td><td>Invents its own; no interop</td><td>One-way once written</td><td>Lowest now, higher later</td></tr>
+<tr><td>C</td><td>A copy, no link the server knows</td><td>Edits in Leaf don't follow</td><td>Copies too</td><td>Copies stay</td><td>Low</td></tr></table>
+
+<h2>Two smaller calls that follow from it</h2>
+<p><strong>Who an Add counts for.</strong> Once a project adds a Claude signal and its words are later cut from the page, does it stay? (a) <span class="pick">For people who can read that project</span> — they still see it in Leaf as "no longer in the page · Added to Private teams"; others see it go, as if never added; nobody learns of a project they cannot read. (b) For everyone — Ship would have to write onto the signal, which you ruled out. (c) Never — an Add does not keep a signal; reverses your 8 Dec "an app added it stays". With (a), a person's Add also stops the 30-day fade for good, like a person's own mark.</p>
+<p><strong>Undo after ✕.</strong> The approved ✕ offers Undo, but today a "no" is kept forever. (a) <span class="pick">Undo deletes the "no"</span> — an undone ✕ was never really a no; every reader already shows it waiting again. (b) A new "reopened" statement keeps the history; every app must learn it. (c) Ship waits until the Undo toast closes before writing — closing the tab loses the ✕.</p>
+
+<h2>How others do it</h2>
+<p>Linear and Jira link a Slack message or doc into an issue as a reference, not a copy — that is A. Notion's backlinks are one search for "who points here" — A's read. Upstream Nostr lists (NIP-51) are a file naming the things it gathers — A's shape.</p>
+
+<h2>Recommendation</h2>
+<p><strong>A, counted for the project's readers, with Undo deleting the "no".</strong> It gives the protocol one meaning for "this file is gathered into that one", which topics already use, and it is the read Leaf's "Added to…", the fade and survival after a cut all need — without Ship ever writing on the signal.</p>
+
+<h2>Checked</h2>
+<ul><li>A topic's list of files exists and is read by "who lists this file?" — SPEC §6.14, interop's topics reader (origin/main).</li>
+<li>Ship never writes on the signal; "an app added it stays" and "an add counts as a touch" — record a-highlight-is-made-on-one-side…, SPEC §6.1 (origin/main).</li>
+<li>A "no" on a suggestion is kept and has no undo today — SPEC §6.16.</li>
+<li>Found while checking: one suggestion per project would hide all but the newest from the same writer (SPEC §6.16 "replaced"); fixed in this work so each signal is its own suggestion.</li>
+<li>Not verified: how many places read "which topics hold this file" — counted during the build.</li></ul>
+
+<h2 class="mute">For the record</h2>
+<p class="mute">A: Add = <code>1851</code> <code>lists:&lt;signal d&gt;</code>=true with <code>o</code> and <code>["e",suggestion,"","accepts"]</code>; suggestion = <code>1853</code> about the project, <code>set lists:&lt;d&gt; true</code>; ✕ = <code>9101 t=suggestion action=declined</code>; Undo = <code>kind:5</code> on that 9101. SPEC §6.1, §6.14, §6.16, KINDS 1851, TYPES osnova.project. Relay refuses a 1853 whose <code>o</code> some readers of the project's team cannot read. HIGH-6, project "Signals marked in a Leaf document".</p>
+</body></html>
