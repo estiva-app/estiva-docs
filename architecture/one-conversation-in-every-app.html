@@ -127,7 +127,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 </figure>
 
 <h2 id="objects">Objects</h2>
-<p>The same events on the wire: a comment, a reply, an edit, a delete, a reaction and a resolve (SPEC §6.4, §6.6; KINDS.md). A Signal is not one of them: it has no shape on the relay, and this project did not give it one (<em>Signals on the relay</em>). What changed is that every app reads them into one shape and draws them one way, and two rules are now written down. SPEC has its own section, "Resolving a thread": anyone who may comment on the file may resolve or reopen, the newest counts, and a resolve counts only when it is sent to its comment's team. And a reply belongs to its comment's team: the relay refuses one whose comment is missing, deleted, unreadable to its writer, or in another team.</p>
+<p>The same events on the wire: a comment, a reply, an edit, a delete, a reaction and a resolve (SPEC §6.4, §6.6; KINDS.md). A Highlight is not one of them: it has no shape on the relay, and this project did not give it one (<em>Highlights on the relay</em>). What changed is that every app reads them into one shape and draws them one way, and two rules are now written down. SPEC has its own section, "Resolving a thread": anyone who may comment on the file may resolve or reopen, the newest counts, and a resolve counts only when it is sent to its comment's team. And a reply belongs to its comment's team: the relay refuses one whose comment is missing, deleted, unreadable to its writer, or in another team.</p>
 
 <h2 id="flow">Flow: Katerina resolves a thread in Ship, Miky sees it in Peek and Leaf</h2>
 <figure>
