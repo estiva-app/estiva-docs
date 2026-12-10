@@ -18,8 +18,10 @@ of `kind:1851` changes the relay keeps in order.
 - **Every other type starts with one named first record**, a `kind:30852`
   whose `k` tag names its type ([SPEC §6.1](SPEC.md)). A type joins the base
   when the relay builds it in and this page lists it; no file moves.
-- **Shared types carry the protocol's name**: `osnova.<noun>`, singular. The
-  name is final before the first file of that type is written.
+- **Shared types carry the protocol's name**: `osnova.<noun>`, singular. A
+  name can change; this page then keeps the former one, once, under the type
+  (record
+  [a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name.md)).
 - **An app names its own types** `<company>.<noun>` (`estiva.*`, `acme.*`) and
   launches with them, asking nobody. A type several apps use can become a
   shared one.

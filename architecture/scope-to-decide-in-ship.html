@@ -186,7 +186,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <li>Ship's project page has Overview, Issues (Table, Board) and Journal: estiva-ship <code>src/router.ts</code> 132 to 158. No milestone exists in Ship's code.</li>
 <li>The Journal's read already fetches the signals about the project and its issues, the newest 300, and drops To-dos by their word, so To-dos will share that limit with Decisions and Updates: <code>src/api/useJournal.ts</code>, <code>readJournal</code> and <code>entryOf</code>.</li>
 <li>A To-do opens by its link beside the Journal and is in no list: <code>useTodo</code>, <code>src/pages/ProjectPage.tsx</code> 731.</li>
-<li>Peek's Desk falls back to "Signal": foundation <code>packages/interop/src/projection.ts</code> 1885, <code>HIGHLIGHT_WORDS</code> has no <code>todo</code>.</li>
+<li>Peek's Desk falls back to "Highlight": foundation <code>packages/interop/src/projection.ts</code> 1885, <code>HIGHLIGHT_WORDS</code> has no <code>todo</code>.</li>
 <li>Only Claude's CLI writes a convert today (<code>ship convert</code>); neither Ship nor the shared package has a writer.</li>
 <li>The relay accepts a convert from whoever may edit the file and refuses others: checked on production as QA-1 and QA-2 ("A To-do becomes an issue", Done when, the relay leg).</li>
 <li>The relay checks no signal word, status or stage, so a To-do's new statuses need no relay change: buzz <code>origin/nfb-demo-kinds</code>, <code>crates/buzz-core/src/fields.rs</code>. Making a To-do an issue always gives a To do issue, and turning it back restores the To-do's last status: TYPES convert table, SPEC §6.15.</li>
