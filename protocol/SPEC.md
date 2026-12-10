@@ -1339,6 +1339,29 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   writes a delete for one that goes. One an app uses stays as well, once this
   section says how the using side adds a highlight. Not for a highlight
   without sources, which keeps its own status.
+- **An agent's mark tells whose file it is** (*added 2026-12-10*, record
+  [an-agents-mark-on-a-page-someone-else-made-names-them-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agents-mark-on-a-page-someone-else-made-names-them-and-places-them-on-nothing.md)).
+  When an agent (a `bot` profile with an owner, §6.5) marks a file someone
+  else made, its first record carries one `["p", P]`: `P` is whoever made
+  the file, the author of its first form's root (§6.15), or the owner its
+  profile names when an agent made it. It carries none when `P` is the
+  agent's own owner (a run you started tells you nothing), and a person's
+  own mark carries none. A change adding a passage names nobody. Naming `P`
+  this way tells `P` and **places `P` on nothing** (§11.8). `P` finds every
+  line that tells them with one read, `{"kinds": [30852, 1851], "#p": [P]}`:
+  such a mark, and a `deleted` change naming them (§11.8, *was placed on
+  it*). An app shows a run as one line: marks by the same agent from the
+  same file, written close together, are grouped; no mark carries a run.
+- **A highlight no person marked fades for agents** (*added 2026-12-10*,
+  record
+  [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md),
+  "What each side does next"). An agent reading highlights as context
+  leaves out one with sources that no person marked (above) and no person
+  touched in 30 days: a touch is a `1851` on it or a `1111` on it signed by a
+  person, and the agent's own later edits do not count. It stays drawn where
+  it was made, and an app finding which passages are already marked still
+  reads it. A highlight a person marked never fades. An app's add counts as
+  a touch once this section says how the using side adds one.
 - A highlight with sources carries no `status` and no `about`: its status
   and where it is used belong to the app that uses it (record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)).
@@ -5909,7 +5932,7 @@ and already carries what the rule needs:
 | took part in its conversation | a message in `F`'s stream (§11.1) authored by `P` |
 | was mentioned in it | a message in `F`'s stream whose content mentions `P` (§13) |
 | was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a highlight: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a highlight of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)) |
-| was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) |
+| was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) Not a highlight's first record (`k` `osnova.highlight`): its `p` is an agent's mark telling whose file it marked, and places that person on nothing (§6.1, *added 2026-12-10*). |
 | its author works for `P` | `F`'s root event, whose author is an agent whose current profile names `P` as its owner (§6.5, *The owner on the agent's profile*: a `bot` profile, the first valid `auth` tag). It joins as `created it` does, and only as it does (*added 2026-12-01*, THEJ-2). |
 | was added, or joined | a `kind:1851` on `F` setting `member:<P>` to `true`, by anyone, carrying `["p", P]` |
 
