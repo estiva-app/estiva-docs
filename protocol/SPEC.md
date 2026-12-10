@@ -4091,7 +4091,8 @@ not shown, and shown again if it is restored; and the relay refuses one
 (`source-readers`, §3.3) whose `lists:<d>` names a file that some reader of the
 `1853`'s team could not read, so a signal is never offered where its words
 would reach people who cannot read its page. It refuses a project's own entry
-the same way: a `1851` on a project (`K osnova.project`) setting `lists:<d>`
+the same way: a `1851` on a project (its `a` names a `30850`, whatever its `K`
+says) setting `lists:<d>`
 to `true` whose file some reader of the project's team could not read, whoever
 signs it; one setting it to `false` is never refused, so a list can always be
 emptied. Its `content` is a short why in
