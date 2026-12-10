@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal's name underneath</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d1c1a; --soft:#5f5b54; --line:#cfc9bd; --box:#ffffff; --old:#b4541a; --new:#1f6f5c; --wash:#f1ede4; --pick:#e3f1ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --ink:#ecebe7; --soft:#a5a199; --line:#44464a; --box:#222427; --old:#e8935a; --new:#6fc7ae; --wash:#202225; --pick:#1d302b; }
+  }
+  body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; margin:0; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:26px; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:19px; margin:36px 0 8px; }
+  h3 { font-size:16px; margin:22px 0 4px; }
+  p, li { margin:8px 0; }
+  .lede { color:var(--soft); }
+  .q { background:var(--wash); border-left:4px solid var(--new); padding:12px 16px; border-radius:4px; font-size:18px; }
+  .pick { background:var(--pick); border:1px solid var(--new); border-radius:6px; padding:12px 16px; }
+  .old { color:var(--old); font-weight:600; } .new { color:var(--new); font-weight:600; }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--wash); }
+  .scroll { overflow-x:auto; }
+  svg { width:100%; height:auto; display:block; margin:10px 0 4px; }
+  svg text { fill:var(--ink); font:13px system-ui, sans-serif; }
+  svg .s { fill:var(--soft); font-size:12px; }
+  svg .b { fill:var(--box); stroke:var(--ink); stroke-width:1.2; }
+  svg .r { fill:var(--wash); stroke:var(--ink); stroke-width:1.2; }
+  svg .o { fill:var(--old); } svg .n { fill:var(--new); }
+  svg .a { stroke:var(--ink); stroke-width:1.2; fill:none; }
+  svg .d { stroke:var(--soft); stroke-width:1.2; stroke-dasharray:4 4; fill:none; }
+  code { font-size:13px; background:var(--wash); padding:1px 4px; border-radius:3px; }
+  small { color:var(--soft); }
+</style>
+</head>
+<body>
+<main>
+<p class="pick"><strong>Added 10 December, after the answer.</strong> Option B's premise was false: signed changes and comments keep the old name, and a converted file's new record carries only its id, team, type and who may write it. Miky was asked again on corrected options and chose to keep the former name, noted once in the type directory. See the record <a href="../a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name.md">a shared type's name can change</a>. The page below is as he first read it.</p>
+<h1>A signal's name underneath</h1>
+<p class="lede">Decision brief for Miky · 10 December 2026 · protocol · asked on its own</p>
+
+<p class="q">People will read “signal” everywhere. Underneath, every one of these files still calls itself a “highlight”. Should the name underneath become “signal” too, and if so, what happens to the ones already stored?</p>
+
+<h2>Today</h2>
+<p>Every Decision, Update, To-do, Insight and marked passage is one type of file. Each file carries its type's name in the first thing ever written about it, and that first record can never be edited. Apps, Claude and the relay all find these files, check them and search them by that name.</p>
+<p>The name was chosen on 28 November, when the three types became one. The type directory says a shared type's name “is final before the first file of that type is written”. This morning you renamed the thing people read to signal, and left this name for its own brief.</p>
+<p>On production there are at least <strong>789</strong> of these files, written since 2 November. Almost all are Journal entries and To-dos Claude recorded.</p>
+
+<h2>Why it reaches beyond this project</h2>
+<p>This sets what a name in the protocol <em>is</em>, for every type that follows and for every outside company:</p>
+<ul>
+  <li>either a name is a <strong>code</strong> nobody is meant to read, fixed for ever, while the words on screen are free to change;</li>
+  <li>or a name is the <strong>protocol's word for the thing</strong>, and when the word changes, the files move with it.</li>
+</ul>
+<p><strong>One-way door, and it is closing.</strong> Today every such file sits on one relay, ours, and we can move all of them. Once an outside company runs its own relay and stores its own, nobody can move theirs. From then on a rename can only mean “two names, read both for ever”. Each week also adds a few hundred files to move.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 560" role="img">
+  <title>What the relay holds and what each reader must know, for each option</title>
+  <!-- A -->
+  <text x="0" y="18" font-weight="600">A · Keep the name underneath</text>
+  <rect class="b" x="0" y="30" width="150" height="46" rx="5"/><text x="12" y="50">Leaf, Peek, Ship</text><text class="s" x="12" y="66">show “signal”</text>
+  <rect class="b" x="0" y="92" width="150" height="46" rx="5"/><text x="12" y="112">An outside app</text><text class="s" x="12" y="128">reads “signal” in the spec</text>
+  <rect class="r" x="300" y="30" width="420" height="108" rx="5"/><text x="314" y="50" font-weight="600">Relay</text>
+  <circle class="o" cx="324" cy="76" r="6"/><text x="338" y="81">789 old files · named highlight</text>
+  <circle class="o" cx="324" cy="104" r="6"/><text x="338" y="109">every new file · named highlight</text>
+  <path class="a" d="M150 53 H296"/><path class="a" d="M150 115 H296"/>
+  <text class="s" x="160" y="46">asks for “highlight”</text><text class="s" x="160" y="108">asks for “highlight”</text>
+  <text class="s" x="0" y="160">One name to ask for. It is not the word anyone reads, for good.</text>
+
+  <!-- B -->
+  <text x="0" y="208" font-weight="600">B · One name, signal: the stored files move over</text>
+  <rect class="b" x="0" y="220" width="150" height="46" rx="5"/><text x="12" y="240">Leaf, Peek, Ship</text><text class="s" x="12" y="256">show “signal”</text>
+  <rect class="b" x="0" y="282" width="150" height="46" rx="5"/><text x="12" y="302">An outside app</text><text class="s" x="12" y="318">reads “signal” in the spec</text>
+  <rect class="r" x="300" y="220" width="420" height="108" rx="5"/><text x="314" y="240" font-weight="600">Relay</text>
+  <circle class="n" cx="324" cy="266" r="6"/><text x="338" y="271">789 old files · moved to signal, same links</text>
+  <circle class="n" cx="324" cy="294" r="6"/><text x="338" y="299">every new file · named signal</text>
+  <path class="a" d="M150 243 H296"/><path class="a" d="M150 305 H296"/>
+  <text class="s" x="160" y="236">asks for “signal”</text><text class="s" x="160" y="298">asks for “signal”</text>
+  <path class="d" d="M510 340 V356"/><text class="s" x="300" y="372">a one-time move, done by us, checked file by file (unproven: see below)</text>
+  <text class="s" x="0" y="350">One name, and it is the word people read.</text>
+
+  <!-- C -->
+  <text x="0" y="418" font-weight="600">C · Two names for good</text>
+  <rect class="b" x="0" y="430" width="150" height="46" rx="5"/><text x="12" y="450">Leaf, Peek, Ship</text><text class="s" x="12" y="466">show “signal”</text>
+  <rect class="b" x="0" y="492" width="150" height="46" rx="5"/><text x="12" y="512">An outside app</text><text class="s" x="12" y="528">must know both names</text>
+  <rect class="r" x="300" y="430" width="420" height="108" rx="5"/><text x="314" y="450" font-weight="600">Relay</text>
+  <circle class="o" cx="324" cy="476" r="6"/><text x="338" y="481">789 old files · named highlight, for ever</text>
+  <circle class="n" cx="324" cy="504" r="6"/><text x="338" y="509">every new file · named signal</text>
+  <path class="a" d="M150 453 H296"/><path class="a" d="M150 515 H296"/>
+  <text class="s" x="160" y="446">asks for both</text><text class="s" x="160" y="508">asks for both</text>
+</svg>
+
+<h2>Options</h2>
+
+<h3>A · Keep the name underneath (do less)</h3>
+<p><strong>You and Katerina:</strong> nothing differs from B on any screen. <strong>An outside company:</strong> its developer reads “a signal” in the specification and types <span class="old">highlight</span> in every request, like our “team” whose code still says “folder”. <strong>Locks in:</strong> the rule that names underneath never follow the words. <strong>What could go wrong:</strong> open Nostr already has a “highlight”, a saved quote from an article, which is a different thing; a developer who knows Nostr meets two unrelated highlights. And the mismatch is the first thing every newcomer asks about, for as long as the protocol lives.</p>
+
+<h3>B · One name, signal, and the stored files move over</h3>
+<p><strong>You and Katerina:</strong> nothing visible, if the move works: every Journal entry, To-do and mark keeps its link, its comments, its history and who made it. <strong>An outside company:</strong> one name, the same word its developers read, and no trace of our first six weeks. <strong>Locks in:</strong> the rule that while a type is young its name can still follow the word, by moving every file; no reader ever reads two names. The type directory's “final before the first file” line is rewritten to say when a name really becomes final. <strong>What could go wrong:</strong> the move itself. A file's first record cannot be edited, so each file takes a second form under the new name, signed by another member of its team, the way a To-do becomes an issue. No app has done that between two named types yet. The relay's checks on a mark's source and its search both look for the old name and must switch on the same day, or new files go unchecked and unfound. A stale tab would still write the old name for a while. If the move turns out to lose links or authorship, I come back to you before anything is moved.</p>
+
+<h3>C · Two names for good</h3>
+<p><strong>You and Katerina:</strong> nothing visible. <strong>An outside company:</strong> must ask for both names in every request, for ever, and so must every app after it. <strong>Locks in:</strong> each future rename adds another name to that list. <strong>What could go wrong:</strong> it is the shape your 15 September decision turned down: “we don't want to poison [the protocol] with obsolete stuff from early experimentation”. Choosing it means replacing that decision.</p>
+
+<h2>Trade-offs</h2>
+<div class="scroll">
+<table>
+<tr><th></th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><strong>A</strong> keep</td><td>Names are codes, never renamed; word and name differ</td><td>Signal everywhere</td><td>Reads one word, types another</td><td>Moving to B later costs more each week, and is closed once an outside relay holds files</td><td>None</td></tr>
+<tr><td><strong>B</strong> move</td><td>One name, the protocol's word; a young type's files move with it</td><td>Signal everywhere; nothing else, if the move is clean</td><td>One name, the word it reads</td><td>Going back is the same move again</td><td>Largest: the specification, the shared code, the relay, every app and Claude switch together, plus the move</td></tr>
+<tr><td><strong>C</strong> both</td><td>Every reader carries a list of names per type</td><td>Signal everywhere</td><td>Two names for good</td><td>Cannot be undone without B's move</td><td>Middle: readers and the relay learn a second name</td></tr>
+</table>
+</div>
+
+<h2>How others do it</h2>
+<ul>
+  <li><strong>Slack</strong> shows “channel” and “workspace”; its API still says <code>team</code> for a workspace. Developers live with it, on a closed API with one owner who documents the quirk. That is A.</li>
+  <li><strong>Open Nostr</strong> never renames: a kind keeps its number and meaning, and a new idea gets a new kind. Names there are numbers, so the question does not arise; ours are words on purpose.</li>
+  <li><strong>AT Protocol</strong> treats a record type's name as permanent once published; a change is a new type, and old records stay as they are. That is C, and its apps do carry both.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<div class="pick">
+<p><strong>B: one name, signal, and move the stored files now.</strong></p>
+<p>We chose names that are words so an outside developer can read the protocol. A word that is wrong from the first page works against that, and “a shape left over from early experiments is migrated or deleted” is already your rule. This is the cheapest moment the move will ever have: one relay, about 800 files, nearly all Claude's own.</p>
+<p>The honest risk is that the move is unproven. So the wire project's first step is a trial on test files: move a few, then check links, comments, history, search and the source checks. If it loses anything a person would notice, you get that result and the choice between A and deleting what cannot move, before any real file is touched.</p>
+<p>Cost does not decide this. If it did, it would point to A.</p>
+</div>
+
+<h2>Checked</h2>
+<ul>
+  <li>789 files of this type are readable on production as QA-1 (10 Dec, one read), the oldest from 2 November. Files in teams QA-1 cannot read are not counted, so the real number is higher.</li>
+  <li>The name is written in the first record and in every change and comment on the file; a change must carry the name of the file it changes, and the relay refuses one that does not (specification, changing a field).</li>
+  <li>The relay checks a mark's sources, and indexes these files for search, only when the name matches exactly (relay code, branch in use).</li>
+  <li>A second form of a file between two named types is allowed only when signed by another author; “no app offers such a convert yet” (specification, converting a file).</li>
+  <li>The name is repeated in about twelve places across six repositories, not one shared constant.</li>
+  <li>The new name is used nowhere today.</li>
+  <li><strong>Not verified:</strong> that the move keeps links, comments, history and search working. Nobody has run it. The count of files outside QA-1's reach.</li>
+</ul>
+
+<h2>For the record</h2>
+<p><small><code>osnova.highlight</code> → <code>osnova.signal</code>: the <code>k</code> of a <code>kind:30852</code> first record, <code>K</code> on <code>kind:1851</code> changes and <code>kind:1111</code> comments, <code>#k</code>/<code>#K</code> filters, NIP-11 <code>file_search.types</code>. SPEC §6.1, §6.2, §6.15 (forms), §7.3 (<code>alsoRead</code>, the shape of C); TYPES “Shared types carry the protocol's name”. Also stored under the old word: the read-state key prefix <code>highlights:</code> and Leaf's <code>#highlight-</code> link ending. Records: <code>what-every-app-called-a-highlight-is-called-a-signal</code> (Accepted 10 Dec), <code>early-shapes-are-migrated-or-deleted</code> (Accepted 15 Sep), <code>a-highlight-is-one-type-and-its-word-is-a-field</code> (28 Nov). Upstream: NIP-84 highlights, <code>kind:9802</code>. Repos: estiva-docs, estiva-foundation, buzz (<code>nfb-demo-kinds</code>), leaf, peek-app, estiva-ship, estiva-agent.</small></p>
+</main>
+</body>
+</html>
