@@ -116,5 +116,5 @@ success. See [operations/SILENT-FAILURES.md](operations/SILENT-FAILURES.md).
 
 ## License
 
-- All text (the specification, design guidelines, decisions, process and every other page): [CC BY 4.0](LICENSE), © 2026 Estiva.
-- Code, scripts and code samples in the text: [Apache-2.0](LICENSE-CODE).
+- All text (the specification, design guidelines, decisions, process and every other page): [CC BY 4.0](https://github.com/estiva-app/estiva-docs/blob/main/LICENSE), © 2026 Estiva.
+- Code, scripts and code samples in the text: [Apache-2.0](https://github.com/estiva-app/estiva-docs/blob/main/LICENSE-CODE).
