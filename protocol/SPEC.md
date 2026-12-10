@@ -1354,13 +1354,17 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   adds): such a mark, and a `deleted` change naming them, which places them
   on nothing either (§11.8, *was placed on it*, its `deleted` exception). An app shows a run as one line: marks by the same agent from the
   same file, written close together, are grouped; no mark carries a run.
+  The relay does not check this `p`, so a reader counts it only when the
+  mark is signed by an agent with an owner, carries exactly one `p`, and
+  that `p` is not the owner and is whoever made the file its `o` names;
+  any other `p` on a highlight's first record is ignored.
 - **A highlight no person marked fades for agents** (*added 2026-12-10*,
   record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md),
   "What each side does next"). An agent reading highlights as context
   leaves out one with sources that no person marked (above) and no person
-  touched in 30 days: a touch is a `1851` on it or a `1111` on it signed by a
-  person, and the agent's own later edits do not count. It stays drawn where
+  touched in 30 days: a touch is a `1851` or a `1111` on it signed by a
+  person; no agent's edit counts. It stays drawn where
   it was made, and an app finding which passages are already marked still
   reads it. A highlight a person marked never fades. An app's add counts as
   a touch once this section says how the using side adds one.
