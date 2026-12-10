@@ -1,7 +1,7 @@
 # The relay knows whose agent a key is from the same signed line on its profile that every app reads
 
 - Date: 2026-12-09
-- Status: Accepted
+- Status: Superseded by the-relay-reads-whose-agent-a-key-is-from-its-current-profile.md
 - Decided by: Miky, in the CLAU-7 session, at the relay's production check ("The profile proof")
 - Area: Apps & agents
 
