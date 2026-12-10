@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A call's To-do in Ship</title>
+<style>
+:root{--bg:#fff;--ink:#1d1d1f;--mute:#6b6b70;--box:#f3f3f5;--line:#c9c9cf;--accent:#4b5bdc;--leaf:#2f8f5b;--warn:#b5651d}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--ink:#ececef;--mute:#9a9aa2;--box:#232327;--line:#3c3c43;--accent:#8b97ff;--leaf:#5ec48e;--warn:#e0a060}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 8px;border-top:1px solid var(--line);padding-top:20px}h3{font-size:16px;margin:22px 0 4px}
+p,li{margin:6px 0}.mute{color:var(--mute);font-size:14px}.rec{border-left:4px solid var(--accent);padding:6px 12px;background:var(--box);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--box)}
+svg{width:100%;height:auto;margin:8px 0}svg text{font:13px system-ui,sans-serif;fill:var(--ink)}svg .m{fill:var(--mute);font-size:12px}
+svg .b{fill:var(--box);stroke:var(--line)}svg .l{fill:none;stroke:var(--leaf);stroke-width:1.5}svg .s{fill:none;stroke:var(--accent);stroke-width:1.5}svg .d{stroke-dasharray:4 3}
+code{font-size:13px}
+</style></head><body>
+<h1>A call's To-do, answered in Ship</h1>
+<p class="mute">Brief for Miky · 10 Dec · HIGH-7 kickoff · two questions, one scenario · about 5 minutes</p>
+
+<p><b>The moment.</b> Claude marked "Ask Katerina for the Explore empty state" as a To-do in the 3 Dec call page. You added it to Teams and Topics navigation, so it sits under Scope to decide. Now you answer it there: you <b>make it an issue</b>, or you press <b>Later</b>, <b>Not doing</b> or <b>Done</b>.</p>
+
+<p><b>Today.</b> On 8 Dec you decided that Leaf makes signals and each app that uses one answers for itself, never changing the signal (record <i>a-highlight-is-made-on-one-side…</i>). For a To-do from Leaf: "turning it into an issue makes a new issue that links back; the signal stays in Leaf". Ship's Add already works that way: it is a line on the project's own list, signed by you. But Scope to decide's buttons today write the answer <i>on the To-do itself</i>, and the protocol now says a reader ignores a status written on a Leaf signal. So for a Leaf To-do those buttons would do nothing, and nothing yet says how the new issue points back.</p>
+
+<p><b>Why it reaches beyond this ticket.</b> This is the first time an app turns someone else's signal into its own work and keeps its own answers about it. A CRM making a task from a call's Concern, or resolving it for one account, will copy whatever we pick. Both are <b>one-way</b> once issues and answers are on the relay: changing them later means reading two shapes in Ship, Leaf and the agent.</p>
+
+<h2>1 · What remembers "this issue came from that To-do"?</h2>
+<p>It has to answer three things: the issue says where it came from; the project stops asking about the To-do; Leaf can later say "made into PRI-12" (HIGH-8).</p>
+
+<svg viewBox="0 0 720 300" role="img"><title>Three ways the new issue links back</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+<text x="10" y="18" font-weight="600">A · The issue lists the To-do, as the project does</text>
+<rect class="b" x="10" y="28" width="150" height="44" rx="6"/><text x="22" y="48">To-do in Leaf</text><text x="22" y="64" class="m">unchanged</text>
+<rect class="b" x="290" y="28" width="150" height="44" rx="6"/><text x="302" y="48">Project</text><text x="302" y="64" class="m">lists it (your Add)</text>
+<rect class="b" x="540" y="28" width="170" height="44" rx="6"/><text x="552" y="48">New issue PRI-12</text><text x="552" y="64" class="m">lists it too</text>
+<path class="s" d="M290 50H164" marker-end="url(#a)"/><path class="s d" d="M540 40 C460 10 240 10 164 40" marker-end="url(#a)"/>
+<text x="10" y="92" class="m">Leaf asks once "who lists me?" and gets both. One meaning of "uses", for every app.</text>
+
+<text x="10" y="128" font-weight="600">B · A "made from" field on the issue</text>
+<rect class="b" x="10" y="138" width="150" height="44" rx="6"/><text x="22" y="158">To-do in Leaf</text><text x="22" y="174" class="m">unchanged</text>
+<rect class="b" x="290" y="138" width="150" height="44" rx="6"/><text x="302" y="158">Project</text><text x="302" y="174" class="m">lists it</text>
+<rect class="b" x="540" y="138" width="170" height="44" rx="6"/><text x="552" y="158">New issue PRI-12</text><text x="552" y="174" class="m">made from: one To-do</text>
+<path class="s" d="M290 160H164" marker-end="url(#a)"/><path class="s d" d="M540 150 C460 120 240 120 164 150" marker-end="url(#a)"/>
+<text x="10" y="202" class="m">A second word for "uses" that every reader must learn; holds one To-do only.</text>
+
+<text x="10" y="238" font-weight="600">Do less · A link in the issue's text; the To-do leaves the project</text>
+<rect class="b" x="10" y="248" width="150" height="44" rx="6"/><text x="22" y="268">To-do in Leaf</text><text x="22" y="284" class="m">unchanged, fades</text>
+<rect class="b" x="290" y="248" width="150" height="44" rx="6"/><text x="302" y="268">Project</text><text x="302" y="284" class="m">takes it off</text>
+<rect class="b" x="540" y="248" width="170" height="44" rx="6"/><text x="552" y="268">New issue PRI-12</text><text x="552" y="284" class="m">URL in its text</text>
+</svg>
+
+<h3>A · The issue lists the To-do, as the project already does (recommended)</h3>
+<ul><li><b>You see:</b> PRI-12 says "From a To-do in Call about navigation, 3 Dec". The To-do leaves Scope to decide. Delete PRI-12 and the To-do is back in Scope to decide.</li>
+<li><b>Outside company:</b> one rule, "a file that uses a signal lists it". The one read that finds every project using a signal also finds issues, and a CRM's own task types.</li>
+<li><b>Odd cases:</b> moving PRI-12 to another project keeps the link. Two To-dos made into one issue: it lists both. One To-do split in two: both issues list it.</li>
+<li><b>What could go wrong:</b> making the issue copies the To-do's title into the project's team. If the call's team turned private after your Add, the server refuses the issue's link, and Ship must stop rather than make the issue without it.</li></ul>
+
+<h3>B · A "made from" field on the issue</h3>
+<ul><li><b>You see:</b> the same for one To-do.</li>
+<li><b>Outside company:</b> learns "lists" for projects and "made from" for issues, two ways to say "uses".</li>
+<li><b>What could go wrong:</b> merging two To-dos into one issue cannot be said.</li></ul>
+
+<h3>Do less · A link in the issue's text, and the To-do is taken off the project</h3>
+<ul><li><b>You see:</b> PRI-12's description starts with the To-do's link. The To-do disappears from the project, and Leaf no longer says it was added anywhere.</li>
+<li><b>What could go wrong:</b> nothing on the wire says the work exists, so Leaf (HIGH-8) cannot say "made into PRI-12", and Claude's To-do, now used by nobody, fades after 30 days and stops being read as context.</li></ul>
+
+<h2>2 · Where does Ship keep Later, Not doing and Done for that To-do?</h2>
+<p>On 8 Dec you decided "a To-do is kept or turned down in the app that uses it, such as Ship's Later, not on the highlight". The wire for it was left to the build.</p>
+
+<svg viewBox="0 0 720 220" role="img"><title>Where the project's answer lives</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+<text x="10" y="18" font-weight="600">A · The answer sits beside your Add, in the words every app already knows</text>
+<rect class="b" x="10" y="28" width="150" height="44" rx="6"/><text x="22" y="48">To-do in Leaf</text><text x="22" y="64" class="m">unchanged</text>
+<rect class="b" x="290" y="28" width="420" height="44" rx="6"/><text x="302" y="48">Project: lists it · kept for later (open)</text><text x="302" y="64" class="m">Ship says Later / Not doing / Done; others read kept / turned down / done</text>
+<path class="s" d="M290 50H164" marker-end="url(#b)"/>
+<text x="10" y="102" font-weight="600">B · The answer beside your Add, in Ship's own words</text>
+<rect class="b" x="10" y="112" width="150" height="44" rx="6"/><text x="22" y="132">To-do in Leaf</text><text x="22" y="148" class="m">unchanged</text>
+<rect class="b" x="290" y="112" width="420" height="44" rx="6"/><text x="302" y="132">Project: lists it · place = "later"</text><text x="302" y="148" class="m">another app must learn Ship's words to show it</text>
+<path class="s" d="M290 134H164" marker-end="url(#b)"/>
+<text x="10" y="186" font-weight="600">Do less · An added To-do offers only Make it an issue and Take off this project</text>
+<text x="10" y="206" class="m">No answer stored: no Later or Not doing on a To-do from a call.</text>
+</svg>
+
+<h3>A · Beside your Add, in the type's own words (recommended)</h3>
+<ul><li><b>You see:</b> the same Later, Not doing and Done as on every other line of Scope to decide; nothing changes in Leaf. In Leaf (HIGH-8), someone who can read the project sees "Added to Teams and Topics navigation · later".</li>
+<li><b>Outside company:</b> reads kept / turned down / done, words every app already counts, with no Ship vocabulary. If Katerina re-words the To-do into a Concern in Leaf, it stays "kept" on the project.</li>
+<li><b>Odd cases:</b> take it off the project and add it back, and it comes back undecided. Made into an issue, the issue's link wins over Later.</li>
+<li><b>What could go wrong:</b> Scope to decide then holds two kinds of To-do: Ship's own keep their answer on themselves, as today. Moving those onto the same place is a follow-up, parked.</li></ul>
+
+<h3>B · Beside your Add, in Ship's words</h3>
+<ul><li><b>You see:</b> the same in Ship.</li>
+<li><b>Outside company:</b> must learn "later", "not", "done" as Ship means them. Your 10 Dec record turned down a Ship-only mark on the project for this reason.</li></ul>
+
+<h3>Do less · No Later or Not doing for a To-do from a call</h3>
+<ul><li><b>You see:</b> a call's To-do has two choices, Make it an issue or take it off. The line beside it, a To-do typed in Ship, has five.</li>
+<li><b>What could go wrong:</b> "we decided not to do it" is lost: taken off reads the same as never added, and Claude's To-do fades after 30 days.</li></ul>
+
+<h2>Trade-offs</h2>
+<table><tr><th></th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>1A lists</td><td>one meaning of "uses"</td><td>where it went, everywhere</td><td>one read finds all uses</td><td>low</td><td>issue link + a server rule widened</td></tr>
+<tr><td>1B made from</td><td>second word for "uses"</td><td>same, one To-do only</td><td>learns two</td><td>one-way</td><td>similar</td></tr>
+<tr><td>1 do less</td><td>nothing on the wire</td><td>Leaf can't say where it went</td><td>nothing to read</td><td>—</td><td>smallest</td></tr>
+<tr><td>2A type's words</td><td>status per use</td><td>same buttons everywhere</td><td>no Ship words</td><td>low</td><td>SPEC rule + Ship</td></tr>
+<tr><td>2B Ship's words</td><td>Ship-only field</td><td>same in Ship</td><td>learns Ship's words</td><td>one-way</td><td>similar</td></tr>
+<tr><td>2 do less</td><td>none</td><td>two kinds of line</td><td>—</td><td>—</td><td>smallest</td></tr></table>
+
+<h2>How others do it</h2>
+<ul><li><b>Linear / Jira</b> "create issue from" a Slack message or a comment: the issue keeps a link to its source, the source gets a back-reference. That is A, except their back-reference is a second record; ours is the same list read.</li>
+<li><b>Notion</b> relations: one two-way relation per pair of databases — close to A, but it is per-database, which an open protocol cannot assume.</li></ul>
+
+<h2 class="rec" style="border-top:0">Recommendation: 1A and 2A</h2>
+<p>An app that uses a signal lists it on its own file, and keeps its own answer beside that listing, in words every app already understands. It is your 10 Dec rule applied once more, to the issue that now uses the To-do; it lets Leaf say where it went and what the project decided, and it never changes the To-do for anyone else.</p>
+
+<h2>Checked</h2>
+<ul><li>A Leaf signal carries no status, and a reader ignores one written on it: TYPES.md, highlight type ("Such a signal has no status and no about").</li>
+<li>Scope to decide's Later / Not doing / Done write the To-do's own status today: Ship <code>src/api/useScope.ts</code>.</li>
+<li>Ship's Add is a line on the project's own list, signed by you, and the server refuses it when some reader of the project cannot read the page: SPEC §6.14 and §6.16, live since 10 Dec (HIGH-6).</li>
+<li>No issue made from a Leaf To-do and no project answer about one exists on the relay yet: nothing to migrate.</li>
+<li>Not verified: that the server's refusal rule is today checked only for projects (read from the pre-reviewer and the relay source name, not run).</li></ul>
+
+<p class="mute"><b>For the record:</b> 1A = kind:1851 on the 30851 with field <code>lists:&lt;signal d&gt;</code>, value true, <code>o</code>; buzz <code>source-readers</code> widened to 30851. 1B = field <code>from</code>. 2A = field <code>status:&lt;d&gt;</code> on the 30850 (proposed/open/rejected/resolved) with <code>stage</code>, joining §6.14's per-entry skip and re-list rules beside <code>order:</code>/<code>look:</code>. 2B = <code>place:&lt;d&gt;</code>. SPEC §6.14, §6.16, TYPES osnova.project / osnova.issue / osnova.highlight, KINDS 1851. Records: a-highlight-is-made-on-one-side…, an-app-that-uses-a-signal-lists-it-on-its-own-file…. Ticket HIGH-7.</p>
+</body></html>
