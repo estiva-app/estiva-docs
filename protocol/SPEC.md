@@ -4090,7 +4090,11 @@ marker. Beside the states below: a suggestion whose listed file is deleted is
 not shown, and shown again if it is restored; and the relay refuses one
 (`source-readers`, §3.3) whose `lists:<d>` names a file that some reader of the
 `1853`'s team could not read, so a signal is never offered where its words
-would reach people who cannot read its page. Its `content` is a short why in
+would reach people who cannot read its page. It refuses a project's own entry
+the same way: a `1851` on a project (`K osnova.project`) setting `lists:<d>`
+to `true` whose file some reader of the project's team could not read, whoever
+signs it; one setting it to `false` is never refused, so a list can always be
+emptied. Its `content` is a short why in
 its writer's own words (why the signal bears on this file), never the signal's
 words; an app shows the signal's title from the signal itself. The relay
 checks readers once, when the suggestion arrives: the why stays readable by
