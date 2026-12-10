@@ -602,7 +602,7 @@ last owner. No new refusal code. Record
     not hold is refused with the same words, so the code never tells anyone a
     private file exists. The app files the signal in its source's team.
     A `1853` whose answer lists a file (§6.16, *added 2026-12-10*, HIGH-6)
-    passes the same test with that file, by its `o`, as the source and the
+    passes the same test with each file its `lists:<d>` answers name as the source and the
     `1853`'s `h` as the signal's team: a signal is suggested to a project in
     its own team, or in another when the signal's team is read by the whole
     company and the project's team has no outside readers.
@@ -4072,16 +4072,26 @@ Whoever signed a `9101` turning a suggestion down may delete it with a
 again unless something else answers it. An undone no was never a no. The
 suggestion itself stays undeletable.
 
+**An undone add is deleted too** (*added 2026-12-10*, HIGH-6; Miky at its
+`/land`). When the suggestion only lists a file (below), whoever signed the
+entry that accepted it may delete that entry with a `kind:5`; the suggestion
+reads *waiting* again, and the list reads as if the entry was never made (a
+reader leaves it out of the field's current change). An undone add was never
+an add.
+
 **A suggestion that a file list another** (*added 2026-12-10*, HIGH-6) is the
 way an app is offered a signal to use (§6.14). Its answer is
 `["set", "lists:<d>", "true", <based on>]`, and it carries `["o", <d>]` as the
 entry would. Accepting it is the entry itself (§6.14), with the `accepts`
 marker. Beside the states below: a suggestion whose listed file is deleted is
 not shown, and shown again if it is restored; and the relay refuses one
-(`source-readers`, §3.3) whose `o` names a file that some reader of the
+(`source-readers`, §3.3) whose `lists:<d>` names a file that some reader of the
 `1853`'s team could not read, so a signal is never offered where its words
-would reach people who cannot read its page. Its `content` names no more of
-the signal than its title. How long an app keeps offering one nobody answered
+would reach people who cannot read its page. Its `content` is a short why in
+its writer's own words (why the signal bears on this file), never the signal's
+words; an app shows the signal's title from the signal itself. The relay
+checks readers once, when the suggestion arrives: the why stays readable by
+the file's team even if the signal's team later turns private. How long an app keeps offering one nobody answered
 is the app's (Ship: 30 days), not a state.
 
 **Its signer takes it back with a signed statement**, never a deletion: a
