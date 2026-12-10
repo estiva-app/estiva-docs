@@ -822,16 +822,16 @@ page icon), and when a topic wants a pinned brief somebody types one and nothing
 behaviour (sort by last message, follow by default) versus page-like (sort by
 last edit) has to be a per-file setting or derived from content.
 
-**Highlights do not change this; they depend on it.** A highlight — what
+**Signals do not change this; they depend on it.** A signal — what
 mattered in a conversation, for a person catching up and for an AI that should
 read the distilled memory rather than every event — is derived from the
 *conversation*, and every file has one. A design review on a project's
-description wants highlights as much as a topic does. So a highlight is
+description wants signals as much as a topic does. So a signal is
 addressed at the file, like a comment, and a generic app derives them for any
-file without knowing its kind. Which kind a highlight is *published as* is still
+file without knowing its kind. Which kind a signal is *published as* is still
 open (the roadmap's note on `kind:9802` being append-only stands); where it
-hangs is not. A topic with no body may show its highlights where the body would
-be — a rendering rule, and when a body is written the highlights remain beside
+hangs is not. A topic with no body may show its signals where the body would
+be — a rendering rule, and when a body is written the signals remain beside
 it as a third thing.
 
 **Manifests need one more field.** Today a manifest says which kinds an app owns.

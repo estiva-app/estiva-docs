@@ -185,23 +185,25 @@ the earliest whose mark the relay honours counts ([SPEC §7.4](SPEC.md)).
 | field | value |
 | --- | --- |
 | `title` | its name, such as "Issue statuses" |
-| `property:<id>` | one property of the described type, such as `property:status`: JSON `{"label", "type": "choice", "default", "options": [{"value", "label", "colour", "stage", "words"?}]}`; `words` only on a type with a `word` field, such as a highlight. Each option's `colour` is a colour name (`neutral`, `blue`, `green`, `muted`), never a hex code, and its `stage` one of the described type's stages ([SPEC §7.4](SPEC.md)) |
+| `property:<id>` | one property of the described type, such as `property:status`: JSON `{"label", "type": "choice", "default", "options": [{"value", "label", "colour", "stage", "words"?}]}`; `words` only on a type with a `word` field, such as a signal. Each option's `colour` is a colour name (`neutral`, `blue`, `green`, `muted`), never a hex code, and its `stage` one of the described type's stages ([SPEC §7.4](SPEC.md)) |
 | `archived`, `deleted` | as on any file; an archived or deleted one does not count |
 
 Until a company saves its own, every app uses the defaults listed above.
 
 ## `osnova.highlight`
 
+> A **signal**. This type is being renamed `osnova.signal`; until that lands, every writer writes `osnova.highlight` (record [a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name.md), *2026-12-10*).
+
 Something worth keeping from the work: what was decided, what happened, what
-was learned, what worries us. People read highlights in their apps, and agents
+was learned, what worries us. People read signals in their apps, and agents
 read them as a team's memory. Whether it is a Decision, an Update, an Insight,
 a Concern, a Question or a Blocker is its **word**, a field that can change,
-so re-sorting a highlight never makes a new file (record
+so re-sorting a signal never makes a new file (record
 [a-highlight-is-one-type-and-its-word-is-a-field](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-one-type-and-its-word-is-a-field.md),
-Miky, 2026-11-28). **Every app shows a highlight, and no app claims it**, as
+Miky, 2026-11-28). **Every app shows a signal, and no app claims it**, as
 with a conversation ([SPEC §6.1](SPEC.md); record
 [every-app-shows-a-highlight-as-it-shows-a-conversation](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-app-shows-a-highlight-as-it-shows-a-conversation.md),
-Miky, 2026-11-30). In Ship, for example, a project's highlights whose word is
+Miky, 2026-11-30). In Ship, for example, a project's signals whose word is
 `decision` or `update` are its Journal tab.
 
 Its first record is a `kind:30852` with `["k", "osnova.highlight"]`, the team
@@ -211,22 +213,22 @@ its first change ([SPEC §6.1](SPEC.md)). **`about` and `decider` are always
 changes, never first values** (*added 2026-11-29*): a first record carries no
 `p` but the one an agent's mark writes to tell whose file it marked, which
 places that person on nothing (*added 2026-12-10*, [SPEC §6.1](SPEC.md)), and
-no `o` but its source's (below), so a highlight set there would never
+no `o` but its source's (below), so a signal set there would never
 be found on its file, and its decider never placed on it.
 
-**A highlight made from a file holds its sources**, passages of that one file
+**A signal made from a file holds its sources**, passages of that one file
 (*added 2026-12-09*, [SPEC §6.1](SPEC.md)): its first record carries
 `["o", <file d>]` and `["set", "sources", <JSON list>]`, each passage a run of
 blocks with the save it was read in (`part`, `pin`) or a comment on the file
 (`comment`), with a comment's `quote` when only words were marked. A passage
 is added by a change writing the whole list again, longer; the list only
 grows, and the file never changes. The relay stores it only when everyone who
-reads it can read that file, and with it. **Such a highlight has no
+reads it can read that file, and with it. **Such a signal has no
 `status` and no `about`** (record
 [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)):
 a writer sets neither, a reader ignores either change on one, it is never
 read as `proposed`, and the re-sort below sets no status when its word
-changes. Highlights written with no source, such as Ship's Journal entries,
+changes. Signals written with no source, such as Ship's Journal entries,
 keep their status and `about` until Ship's own record of adding one is
 shaped. Its file finds it with `{"kinds": [30852], "#k":
 ["osnova.highlight"], "#o": [<file d>]}`. An app may write an Update as `accepted` when it
@@ -237,14 +239,14 @@ stays each company's rule (below). A change an agent signs carries its why as it
 | field | tag | value |
 | --- | --- | --- |
 | `title` | — | its name, one line |
-| `word` | — | `decision`, `update`, `insight`, `concern`, `question`, `blocker` or `todo` (*added 2026-12-01*, below). Optional: a highlight with no word, or a word the reader does not know (a company's own), is read as a plain highlight |
-| `status` | — | the company's own status, below. A change carries its `stage` ([SPEC §6.2](SPEC.md)). A highlight with no status change is `proposed`, at stage `proposed`; one with a source has none (above) |
-| `about` | `o` | the id of the file it is about (an issue, a project, any file of any app), with `["o", <id>]` beside it; empty when it is just the team's. A reader that finds highlights by `#o` keeps one only while its current `about` is a file it asked about ([SPEC §6.2](SPEC.md)) |
+| `word` | — | `decision`, `update`, `insight`, `concern`, `question`, `blocker` or `todo` (*added 2026-12-01*, below). Optional: a signal with no word, or a word the reader does not know (a company's own), is read as a plain signal |
+| `status` | — | the company's own status, below. A change carries its `stage` ([SPEC §6.2](SPEC.md)). A signal with no status change is `proposed`, at stage `proposed`; one with a source has none (above) |
+| `about` | `o` | the id of the file it is about (an issue, a project, any file of any app), with `["o", <id>]` beside it; empty when it is just the team's. A reader that finds signals by `#o` keeps one only while its current `about` is a file it asked about ([SPEC §6.2](SPEC.md)) |
 | `decider` | `p` | the pubkey of who will decide a Question and who decided a Decision, with `["p", <pubkey>]` beside it; one field, so it stays set when a Question becomes a Decision |
-| `replacement` | `o` | the id of the highlight that replaced this one, with `["o", <id>]` beside it; set in the same change that sets a status at stage `superseded`, and shown only while the status is at that stage (*added 2026-11-30*, below) |
+| `replacement` | `o` | the id of the signal that replaced this one, with `["o", <id>]` beside it; set in the same change that sets a status at stage `superseded`, and shown only while the status is at that stage (*added 2026-11-30*, below) |
 | `summary` | — | its short line ([SPEC §6.12](SPEC.md)) |
 | `description` | — | its details, a block document ([SPEC §6.10](SPEC.md)) |
-| `archived`, `deleted` | — | as on any file ([SPEC §6.5](SPEC.md)). Anyone who can read a highlight can delete it, whatever its word or status |
+| `archived`, `deleted` | — | as on any file ([SPEC §6.5](SPEC.md)). Anyone who can read a signal can delete it, whatever its word or status |
 
 **Its statuses are one list for the type**, each with its stage
 ([SPEC §7.4](SPEC.md)) and the words an app offers it for; a status stays
@@ -273,19 +275,19 @@ Who may accept, reject or close one is each app's, company's or team's own
 rule; a reader weighs a status by who signed the change that set it (record
 [who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status](https://github.com/estiva-app/estiva-docs/blob/main/decisions/who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status.md)).
 
-**A replaced highlight names what replaced it** (*added 2026-11-30*; record
+**A replaced signal names what replaced it** (*added 2026-11-30*; record
 [a-replaced-decision-names-the-one-that-replaced-it](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-replaced-decision-names-the-one-that-replaced-it.md),
-Miky). Whoever marks a highlight `superseded` sets its `replacement` in the
+Miky). Whoever marks a signal `superseded` sets its `replacement` in the
 same change, so the link and the status are signed together and undone
 together: setting the status back clears it in the same change. An app may let
 a person make the link while writing the new one; it is still written on the
 old one. A reader shows "Replaced by" on the old one only while its status is
 at stage `superseded`, and may show "Replaces" on the new one by asking for the
-changes whose `o` is its id. One highlight names one replacement; a split is
+changes whose `o` is its id. One signal names one replacement; a split is
 said in the text. A replacement is not a source: sources, specified with
-marking, say where a highlight came from.
+marking, say where a signal came from.
 
-**A To-do is a word of a highlight** (*added 2026-12-01*; record
+**A To-do is a word of a signal** (*added 2026-12-01*; record
 [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md),
 Miky). A light task anyone marks or records, about a project, an issue or any
 file: what a project parks for later is a To-do about that project, and it
@@ -373,29 +375,29 @@ while it is an issue, and read again if it is turned back.
 
 **Turned back into a To-do**, the change sets `form` to the To-do form's
 address and `status` back to the value it had when the file was last a To-do,
-with that status's stage (an issue's statuses are not a highlight's); `title`, `summary` and the text
+with that status's stage (an issue's statuses are not a signal's); `title`, `summary` and the text
 keep what was written in between, and the issue's `assignee`, `project` and
 `ref` stay on the file, unseen, until it is an issue again.
 
-**The rules of a highlight hold only while the file is one.** A converted
-file's changes written while it was a highlight still carry `["K",
-"osnova.highlight"]` and its `about`'s `o`, so a reader of a file's highlights
+**The rules of a signal hold only while the file is one.** A converted
+file's changes written while it was a signal still carry `["K",
+"osnova.highlight"]` and its `about`'s `o`, so a reader of a file's signals
 (below) keeps one only while its current form is `osnova.highlight`
 ([SPEC §6.15](SPEC.md)). Likewise "anyone who can read it may delete it" and
 "it goes with its last source unless a person accepted it" apply to a
-highlight, never to the issue it became.
+signal, never to the issue it became.
 
 **It is not a NIP-84 highlight.** A `kind:9802` is a fixed quote of a source,
-with no status, team or word that can change; one can later be a highlight's
-source, never a highlight. A highlight's sources in a file are its `sources`
+with no status, team or word that can change; one can later be a signal's
+source, never a signal. A signal's sources in a file are its `sources`
 field (above); a message as a source waits for Peek's marking.
 
-**Reading a file's highlights**: a writer MUST put `["K",
-"osnova.highlight"]` on every change to a highlight (the type is new, so no
+**Reading a file's signals**: a writer MUST put `["K",
+"osnova.highlight"]` on every change to a signal (the type is new, so no
 older change lacks it; a change without it is not found by this read), and a
 reader asks for the changes
 `{"kinds": [1851], "#K": ["osnova.highlight"], "#o": [<file ids>]}`, then
-those highlights by their ids; a team's: `{"kinds": [30852], "#k":
+those signals by their ids; a team's: `{"kinds": [30852], "#k":
 ["osnova.highlight"], "#h": [<team>]}`.
 
 ## Why projects and issues are not git's

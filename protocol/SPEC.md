@@ -589,28 +589,28 @@ last owner. No new refusal code. Record
     group whose file a team lists stays open (§3.1, *added 2026-12-09*,
     PRI-11). A list change checked before its group turned private and
     applied after is not applied.
-  - `source-readers` (`restricted:`): a highlight's first record carrying a
+  - `source-readers` (`restricted:`): a signal's first record carrying a
     source (§6.1, TYPES `osnova.highlight`) that not everyone who reads the
-    highlight can read (*added 2026-12-09*; record
+    signal can read (*added 2026-12-09*; record
     [an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md),
     amended 2026-12-09). The relay accepts it only when it is filed in its
     source's own team, or its source is read by the whole company (an open
-    team, a private team's front, the Company team) and the highlight's team
+    team, a private team's front, the Company team) and the signal's team
     has no readers outside it. A private team marking another private team's
     file is refused even when everyone in it reads both today: anyone in it
     may add someone later, and this is checked once. A source the relay does
     not hold is refused with the same words, so the code never tells anyone a
-    private file exists. The app files the highlight in its source's team.
+    private file exists. The app files the signal in its source's team.
     A comment passage (§6.1) passes the same test for the comment's own
     team.
-  - `bad-source` (`invalid:`): a highlight's sources (§6.1) that are not one
+  - `bad-source` (`invalid:`): a signal's sources (§6.1) that are not one
     `o` naming a file by id beside a `sources` value, or an `o` without one;
     a value that is not a list of 1 to 50 passages, each a `part` of valid
     block ids with a `pin`, or a `comment` id, with at most a comment's
     `quote`; once its readers pass, a pin that is not the file's first record
     or a `description` change whose `a` is the file, or a comment that is not
     on the file; or a `sources` change with no value, or that drops,
-    changes or reorders a passage, or is made to a highlight made without
+    changes or reorders a passage, or is made to a signal made without
     sources (*added 2026-12-09*). A file whose team was deleted is refused as one the relay
     does not hold.
 
@@ -1262,7 +1262,15 @@ manifest cannot say which app opens or draws a named type: `records`,
 every named type shares `30852`. That is specified with apps declaring their
 types to the relay.
 
-**A highlight is shown by every app, and no app claims it** (*decided
+*Signals renamed 2026-12-10* (record
+[what-every-app-called-a-highlight-is-called-a-signal](https://github.com/estiva-app/estiva-docs/blob/main/decisions/what-every-app-called-a-highlight-is-called-a-signal.md)).
+**A signal is what was called a highlight**: the same files, ids and fields,
+with nothing moved. Every app and this specification say signal; the type's
+name `osnova.highlight`, the `highlight` aspect (§7.8), the `highlights:`
+read-state key (§11.1), code and the records named `a-highlight-…` keep the old
+word. The type's own name changes on its own (TYPES.md).
+
+**A signal is shown by every app, and no app claims it** (*decided
 2026-11-30*, record
 [every-app-shows-a-highlight-as-it-shows-a-conversation](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-app-shows-a-highlight-as-it-shows-a-conversation.md)).
 A reader draws a `30852` whose `k` is `osnova.highlight` from its fields in
@@ -1272,7 +1280,7 @@ in" link is the `naddr` `web` template of the newest manifest declaring the
 `highlight` aspect (§7.8), else of the one declaring `conversation`, as for a
 bare file. The file in its `about` opens in its own app.
 
-**A highlight made from a file holds its sources: passages of that one file**
+**A signal made from a file holds its sources: passages of that one file**
 (*added 2026-12-09*; records
 [a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-points-into-a-document-as-a-comment-does-and-keeps-the-words-it-quotes.md),
 [a-highlight-can-have-several-sources-all-in-one-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-can-have-several-sources-all-in-one-file.md),
@@ -1300,7 +1308,7 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   when whole blocks or a whole comment are marked. No other key. One to 50
   passages, set once on the first record with `set`, never `field`.
 - A comment is filed in a team of its own: a comment passage is accepted
-  only when everyone who reads the highlight reads that comment too, as for
+  only when everyone who reads the signal reads that comment too, as for
   the file (`source-readers`). A save or comment deleted since stays the
   passage it was.
 - The pin is the `description` change (§6.10) whose text the person was
@@ -1309,35 +1317,35 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   words.
 - The file is named by its id, as `about` names one, so the read
   `{"kinds": [30852], "#k": ["osnova.highlight"], "#o": [<file d>]}` finds
-  every highlight marked from it, in any team, and the name survives a
+  every signal marked from it, in any team, and the name survives a
   convert (§6.15): a pin or comment naming any form of the file is in it.
-  A highlight's first record carries no other `o`, so `#o`
+  A signal's first record carries no other `o`, so `#o`
   on a `30852` means "marked from"; on a `1851` it stays "about" (TYPES.md).
 - **A passage is added by writing the whole list again, longer.** A change
   setting `sources` (with its `prev`, §6.2) is the current list with one or
   more passages added at its end, all in the same file. The relay refuses a
   value that drops, changes or reorders a passage, or names another file,
-  and a `sources` change to a highlight made without one (`bad-source`): a
+  and a `sources` change to a signal made without one (`bad-source`): a
   passage is never re-pointed, and the file never changes, through any form
-  the highlight is converted to. Two people adding
+  the signal is converted to. Two people adding
   at once: the later one is refused as stale and its app writes again on top.
 - **Stored together or refused together.** The relay refuses the first
   record when its readers cannot all read the file (`source-readers`), or
-  the shape or a passage is wrong (`bad-source`, §3.3), so a highlight on
+  the shape or a passage is wrong (`bad-source`, §3.3), so a signal on
   the relay always has the sources it was made with. A reader reads the
   `sources` field's current value, folded as any field is.
-- **A highlight goes with its last passage** (*added 2026-12-09*). A reader
+- **A signal goes with its last passage** (*added 2026-12-09*). A reader
   places each passage of blocks against the file's text as it is now, as a
   comment's anchor (§13.6.1): a detached one is gone (cut from the file), a
   reworded one is not; a passage on a comment is gone when the comment is
-  deleted. While any passage is left, the highlight is drawn at each one left.
-  With every one gone, a highlight a person marked stays and says its passage
+  deleted. While any passage is left, the signal is drawn at each one left.
+  With every one gone, a signal a person marked stays and says its passage
   is no longer in the file; any other goes: no reader draws or lists it, and it
   is back once a passage is (an undo). A person marked it when its first record,
   or a change setting `sources`, is signed by a key whose profile does not say
   `bot` (NIP-24) and that the roster does not mark `service` (§3.4). No app
   writes a delete for one that goes. One an app uses stays as well, once this
-  section says how the using side adds a highlight. Not for a highlight
+  section says how the using side adds a signal. Not for a signal
   without sources, which keeps its own status.
 - **An agent's mark tells whose file it is** (*added 2026-12-10*, record
   [an-agents-mark-on-a-page-someone-else-made-names-them-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agents-mark-on-a-page-someone-else-made-names-them-and-places-them-on-nothing.md)).
@@ -1357,18 +1365,18 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   The relay does not check this `p`, so a reader counts it only when the
   mark is signed by an agent with an owner, carries exactly one `p`, and
   that `p` is not the owner and is whoever made the file its `o` names;
-  any other `p` on a highlight's first record is ignored.
-- **A highlight no person marked fades for agents** (*added 2026-12-10*,
+  any other `p` on a signal's first record is ignored.
+- **A signal no person marked fades for agents** (*added 2026-12-10*,
   record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md),
-  "What each side does next"). An agent reading highlights as context
+  "What each side does next"). An agent reading signals as context
   leaves out one with sources that no person marked (above) and no person
   touched in 30 days: a touch is a `1851` or a `1111` on it signed by a
   person; no agent's edit counts. It stays drawn where
   it was made, and an app finding which passages are already marked still
-  reads it. A highlight a person marked never fades. An app's add counts as
+  reads it. A signal a person marked never fades. An app's add counts as
   a touch once this section says how the using side adds one.
-- A highlight with sources carries no `status` and no `about`: its status
+- A signal with sources carries no `status` and no `about`: its status
   and where it is used belong to the app that uses it (record
   [a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself.md)).
   A writer sets neither; a reader ignores either change on one and never
@@ -1377,7 +1385,7 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   2026-12-09*, HIGH-4); its `decider` is a fact about the words marked, read by
   every app like any other field.
 - **On a relay that does not run the check** (upstream Buzz), a reader
-  draws a highlight's passages only when it can read the file itself, and
+  draws a signal's passages only when it can read the file itself, and
   otherwise "not available to you", as for a shown part (§13.6.1); it does
   not show the quote of a passage it cannot read.
 
@@ -1585,7 +1593,7 @@ The bracketed tags and those after `ts` appear only where a rule asks for them:
   the only file a change targets.
 - **`o`**, any other file the change points at, by its id (§6.4): the file a
   list entry lists or arranges (§6.14), or the file a field whose value is a
-  file's id names, such as a highlight's `about` (TYPES.md; *added
+  file's id names, such as a signal's `about` (TYPES.md; *added
   2026-11-28*). An `o` stays on its change when the field later names another
   file, so a reader that finds files by `#o` keeps one only while its
   field's current value is a file it asked about.
@@ -3895,7 +3903,7 @@ history, and is read again when a form that knows it is current. A field both
 forms know is one line: the convert writes its new value, and the old one is
 in the history. A turn-back sets a shared field whose value means nothing in
 the target's vocabulary back to the value it had when that form was last
-current (`status`: an issue's `todo` is no highlight status); one that does
+current (`status`: an issue's `todo` is no signal status); one that does
 (`title`) keeps the edits made in between.
 
 **Reading a converted file.**
@@ -3910,7 +3918,7 @@ current (`status`: an issue's `todo` is no highlight status); one that does
   in its `A`.
 - **`K` says the type the file had when the change was written**, and `#K`
   finds a change by it. A reader of a type's changes by `#K` keeps only those
-  whose file's current form is that type, as it keeps a highlight only while
+  whose file's current form is that type, as it keeps a signal only while
   its `about` is a file it asked about.
 - **Lists show a file under its current form only.** A read by kind, `#k` or
   `#h`, a list read and its catch-up (§6.13) return a first record only while
@@ -3941,7 +3949,7 @@ convert, and a change on the old address was refused `conflict: form follows
 …` while a comment on it landed; a turn-back and a second convert were
 accepted, and the second of two turn-backs on one `prev` was refused; a list of
 the team's issues showed the file only while it was an issue, a list of its
-highlights only while it was a To-do, and a read by its id returned both forms,
+signals only while it was a To-do, and a read by its id returned both forms,
 every change and both comments. A form in another team, one carrying a title,
 and a project form were refused `form-mismatch`; QA-2's convert and form were
 refused as not a member. `@estiva-app/interop` and Ship, Peek and Leaf follow
@@ -4067,7 +4075,7 @@ team, change nothing. Suggestions on a deleted file are not shown.
 **Who.** Anyone who may change the file may suggest a change to it, person or
 agent. On a private team's front, so may anyone who may comment there, though
 only the team's members change the file (§3; *added 2026-12-08*, PRI-3). **Who may answer one, by accepting it or by saying no, is each
-company's own rule**, as for a highlight's status (TYPES.md): the protocol
+company's own rule**, as for a signal's status (TYPES.md): the protocol
 carries who signed the answer, and a reader weighs it by that, so a no from a
 signer the rule does not let answer hides nothing from anyone. An app MUST NOT
 write an answer without a person's press unless its company's rule allows it,
@@ -4679,7 +4687,7 @@ describes:
 
   An option's `stage` is one of the described type's own stages, as its
   directory entry (TYPES.md) gives them. An option MAY carry `"words": [...]`,
-  the values of the type's `word` field it is offered for (a highlight,
+  the values of the type's `word` field it is offered for (a signal,
   TYPES.md; *added 2026-11-28*): an app offers it only for those words, and
   every reader still labels and counts it whatever the file's word is now.
   An option with no `words` is offered for every word. `default` is the option an app that
@@ -4732,7 +4740,7 @@ a word means the same whichever type uses it, and a type's directory entry
 (TYPES.md) says which of them its statuses use. `proposed` is suggested and
 not yet taken up; `accepted` is taken up and standing; `superseded` was
 replaced by a later one; `outdated` is no longer true. A project or an issue
-uses the first four, a highlight the others with `done` and `dropped`. Without it a consumer
+uses the first four, a signal the others with `done` and `dropped`. Without it a consumer
 reporting progress has to infer meaning from the label, and the only way to do
 that is a list of words in the consumer, which fails for the next app that
 spells its statuses differently: its objects render, its progress reads as zero,
@@ -5027,7 +5035,7 @@ consumer find it. It MAY declare that aspect in `content`:
 
 `aspect` is one of `conversation`, `document` or `highlight`. A specialized app omits it.
 `highlight` is for an app made for viewing and managing every file's
-highlights, as Peek is for conversations (§6.1; *added 2026-11-30*); none
+signals, as Peek is for conversations (§6.1; *added 2026-11-30*); none
 declares it yet.
 **An app MAY own kinds and declare an aspect.** The two are read separately:
 the `k` tags for what it owns, `aspect` for what it renders of everybody
@@ -5473,7 +5481,7 @@ does not already work. This section fixes the identifiers for the Estiva suite.
 | reply floor | `reply-floor` | the literal key, one per blob — see §11.3 and §11.6 |
 | reactions seen | `reactions:<context>` (*added 2026-11-13*) | `reactions:` and a channel, file or `file:<d>` context from the rows above — see below |
 | reactions floor | `reactions-floor` (*added 2026-11-13*) | the literal key, one per blob — see §11.3 and §11.6 |
-| highlights start | `highlights:<word>:file:<d>` (*added 2026-11-29*) | `highlights:`, a highlight's word (`[a-z][a-z0-9-]{0,31}`, TYPES.md), `:`, and a `file:<d>` context; a team is `file:<channel-uuid>` — see below |
+| signals start | `highlights:<word>:file:<d>` (*added 2026-11-29*) | `highlights:`, a signal's word (`[a-z][a-z0-9-]{0,31}`, TYPES.md), `:`, and a `file:<d>` context; a team is `file:<channel-uuid>` — see below |
 
 **A container context is the scope a message carries on the wire, verbatim.**
 The `h` tag scopes a message to a channel, and the channel uuid is the context.
@@ -5545,14 +5553,14 @@ key names what it remembers, never how an app draws it. `reactions-floor` is
 the person's floor under every `reactions:` key (§11.3), and only a trim raises
 it (§11.6).
 
-**A highlights start is when `P` first looked at a list** (*added 2026-11-29*,
+**A signals start is when `P` first looked at a list** (*added 2026-11-29*,
 THE-28). `highlights:<word>:file:<d>` is the time `P` first opened a list of
-the highlights (`osnova.highlight`, TYPES.md) of that word about the file `<d>`:
-a project's, an issue's, a team's. A highlight of that word about `<d>`,
+the signals (`osnova.highlight`, TYPES.md) of that word about the file `<d>`:
+a project's, an issue's, a team's. A signal of that word about `<d>`,
 created after it, is **new** to `P` in that list until `P`'s marker for the
-highlight (its file marker, §11.6) reaches its `created_at`. An app that groups
+signal (its file marker, §11.6) reaches its `created_at`. An app that groups
 several words in one list, such as a Journal (`decision`, `update`), writes and
-reads one key per word, so a look at one list never starts another. A highlight
+reads one key per word, so a look at one list never starts another. A signal
 is judged by the list it is drawn in. When its `about` or its word changes, the
 list it appears in now is the one that counts. It is a **start, not a
 frontier**: no stream, thread or floor marker reaches it, and it reaches none.
@@ -5562,10 +5570,10 @@ remainder is not a word and a `file:` context, as above, is carried as a key
 the client does not know. The key names the protocol's type and word, never
 the list an app draws.
 
-**A highlight drawn on the file it was marked from is new until opened**
-(*added 2026-12-09*, HIGH-4). A highlight with sources (§6.1) that an agent
+**A signal drawn on the file it was marked from is new until opened**
+(*added 2026-12-09*, HIGH-4). A signal with sources (§6.1) that an agent
 marked, drawn on its file, is **new** to `P` until `P`'s marker for the
-highlight (its file marker, §11.6) reaches its `created_at`. It needs no
+signal (its file marker, §11.6) reaches its `created_at`. It needs no
 start: an agent's run that marks a page before `P` ever opened it leaves its
 marks new to `P` until each is opened. Opening it writes the marker, which is private
 (§12.4). As above, being new is a mark on that file, never an unread count, and
@@ -5651,12 +5659,12 @@ the rules above, apart from it. Nothing else advances a `reactions:` key:
 reading a stream, a thread or a message sees none of its reactions unless the
 screen draws them.
 
-Opening a list of highlights (*added 2026-11-29*, THE-28) writes, for each word
+Opening a list of signals (*added 2026-11-29*, THE-28) writes, for each word
 the list draws, its `highlights:<word>:file:<d>` (§11.1) and nothing else. The
 value is the clock when no slot holds the key. When another slot holds it, the
 app copies that value into its own slot, so the start outlives a device that
 goes unused past the horizon. It never advances one: a start is written once.
-The list advances none of its highlights. Opening a highlight reads it, by the
+The list advances none of its signals. Opening a signal reads it, by the
 rules above, under its file marker.
 
 Advancing the parent when a person reads one reply silently marks every later
@@ -5874,9 +5882,9 @@ this way and never written as an ordinary marker, and a reader takes a slot's
 `reactions-floor` as at most that slot's `created_at`. What it costs is the
 oldest reactions nobody saw: those at or before it count as seen.
 
-**A highlights start needs no floor** (*added 2026-11-29*, THE-28). It never
+**A signals start needs no floor** (*added 2026-11-29*, THE-28). It never
 advances, so the trim drops it before the markers written after it. Dropping
-it costs the next look starting later: highlights created between the two
+it costs the next look starting later: signals created between the two
 looks and never opened are not marked new. That is fewer marks, never one
 for something already seen, so nothing pays for it.
 
@@ -5937,8 +5945,8 @@ and already carries what the rule needs:
 | created it | `F`'s root event, whose address names `P` as its pubkey. It joins at the earliest `created_at` of the root the reader holds. For a converted file, only its first form's root counts: converting a file makes nobody its creator (§6.15). |
 | took part in its conversation | a message in `F`'s stream (§11.1) authored by `P` |
 | was mentioned in it | a message in `F`'s stream whose content mentions `P` (§13) |
-| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a highlight: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a highlight of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)) |
-| was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) Not a highlight's first record (`k` `osnova.highlight`): its `p` is an agent's mark telling whose file it marked, and places that person on nothing (§6.1, *added 2026-12-10*). |
+| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a signal: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a signal of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)) |
+| was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) Not a signal's first record (`k` `osnova.highlight`): its `p` is an agent's mark telling whose file it marked, and places that person on nothing (§6.1, *added 2026-12-10*). |
 | its author works for `P` | `F`'s root event, whose author is an agent whose current profile names `P` as its owner (§6.5, *The owner on the agent's profile*: a `bot` profile, the first valid `auth` tag). It joins as `created it` does, and only as it does (*added 2026-12-01*, THEJ-2). |
 | was added, or joined | a `kind:1851` on `F` setting `member:<P>` to `true`, by anyone, carrying `["p", P]` |
 
@@ -7547,8 +7555,8 @@ tags:    ["h", <folder>], ["a", "30851:<pubkey>:<d>"],
 - A `part` gives no strength (§6.4) and no membership. The `a` beside it is the
   ordinary mention.
 - It applies to a `kind:9` and to a `kind:1111` alike.
-- **A highlight's passages are not `part` tags** (*added 2026-12-09*, §6.1).
-  A highlight holds them in its `sources` field, each a run of block ids
+- **A signal's passages are not `part` tags** (*added 2026-12-09*, §6.1).
+  A signal holds them in its `sources` field, each a run of block ids
   written as here, pinned to a save, or a comment on the file; no body names
   them, and they are pinned, not live. A reader resolves a run against its
   pinned save to show it as marked, and against the file's current text to

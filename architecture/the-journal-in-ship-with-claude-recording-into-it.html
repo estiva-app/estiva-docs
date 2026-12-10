@@ -78,7 +78,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h1>The Journal in Ship, with Claude recording into it</h1>
 <p class="sub"><span class="state">As built, 2026-12-01</span> (shaped 2026-11-28) · <a href="https://ship.estiva.app/#/project/636ba7cd-9100-42cd-94c6-793eda3eb2fc">Ship project</a> · Goal: you open a project in Ship and read on its Journal tab what was decided and what happened since you last looked, written there by Claude's sessions and by people. Earlier page: <a href="insights-journal-and-risks.html">Insights, Journal and Risks</a>.</p>
 
-<p>Today a Claude session writes what was decided and what happened as lines of text inside an issue's and a project's description. No app can list them, accept one or answer one. This project makes each a <b>Journal entry</b>: a highlight, a file of its own, whose word is Decision or Update. Highlight is one shared type, written here for the first time; the record that says so is written in this project's first issue. Claude writes entries with its own key, Ship lists a project's on a new <b>Journal</b> tab, and only the calls Claude made itself wait for a person. Marking a message or a block comes in a later project. Start with the Flow picture.</p>
+<p>Today a Claude session writes what was decided and what happened as lines of text inside an issue's and a project's description. No app can list them, accept one or answer one. This project makes each a <b>Journal entry</b>: a signal, a file of its own, whose word is Decision or Update. Signal is one shared type, written here for the first time; the record that says so is written in this project's first issue. Claude writes entries with its own key, Ship lists a project's on a new <b>Journal</b> tab, and only the calls Claude made itself wait for a person. Marking a message or a block comes in a later project. Start with the Flow picture.</p>
 
 <div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
 
@@ -110,7 +110,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="an" d="M545,272 L545,104"/><text x="553" y="116" class="m">list, accept, write</text>
 <path class="an" d="M470,272 L470,206"/>
 </svg>
-<figcaption>Changed from the shaped page: Peek draws an entry itself, built in from the shared conversation package, instead of sending you to Ship, because every app shows a highlight and no app claims it (record of 30 November). A comment on any file your agent created reaches you in Peek, Ship and Leaf as one on your own file does (record an-agents-owner-is-a-member-of-the-files-their-agent-writes, 29 November), and a topic or space it creates puts you in it at Important, as if you had made it (Miky, 1 December). Leaf does not draw an entry yet. A decision in your name can be corrected in Peek's card or in Ship. Kickoff, the reviewers, the sweep and project close are written to read entries through <code>ship show</code>; a kickoff doing so on a real project is not yet seen.</figcaption>
+<figcaption>Changed from the shaped page: Peek draws an entry itself, built in from the shared conversation package, instead of sending you to Ship, because every app shows a signal and no app claims it (record of 30 November). A comment on any file your agent created reaches you in Peek, Ship and Leaf as one on your own file does (record an-agents-owner-is-a-member-of-the-files-their-agent-writes, 29 November), and a topic or space it creates puts you in it at Important, as if you had made it (Miky, 1 December). Leaf does not draw an entry yet. A decision in your name can be corrected in Peek's card or in Ship. Kickoff, the reviewers, the sweep and project close are written to read entries through <code>ship show</code>; a kickoff doing so on a real project is not yet seen.</figcaption>
 </figure>
 
 <h2 id="objects">Objects</h2>
@@ -121,7 +121,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect class="b f" x="20" y="20" width="200" height="56" rx="8"/><text x="36" y="44" class="h f">A team</text><text x="36" y="62" class="m f">its people read the entry</text>
 <rect class="ok" x="260" y="20" width="440" height="190" rx="8"/><text x="276" y="44" class="h">A Journal entry</text><text x="400" y="44" class="m">a file of its own</text>
 <text x="276" y="68" class="m">title · summary · details</text>
-<text x="276" y="88" class="m">a highlight · word: Decision or Update (later: Insight, Concern…)</text>
+<text x="276" y="88" class="m">a signal · word: Decision or Update (later: Insight, Concern…)</text>
 <text x="276" y="108" class="m">status: Proposed → Accepted → Superseded, replaced by (or Rejected)</text>
 <text x="276" y="128" class="m">decided by (a person) · written by (whoever signed it)</text>
 <text x="276" y="148" class="m">why: where it was said, in words a person can check</text>
@@ -135,7 +135,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="an" d="M380,210 L370,246"/><text x="384" y="232" class="m">links</text>
 <path class="an" d="M560,210 L590,246"/><text x="586" y="226" class="m">decided by</text>
 </svg>
-<figcaption>The fields are the Accepted records of 13–19 November, with one change Miky merged on 28 November: a highlight is one type, <code>osnova.highlight</code>, whose word is a field, in place of the three types of 13 November. What it is about and who decided it are always changes, never first values, and only an accepted Decision can replace another (30 November). Also new in this project: an entry's text is its writer's own words, answered for as their own writing is (record of 27 November), and says where the decision was said, with a link when that was a comment. The link is not a source: this project writes no sources.</figcaption>
+<figcaption>The fields are the Accepted records of 13–19 November, with one change Miky merged on 28 November: a signal is one type, <code>osnova.highlight</code>, whose word is a field, in place of the three types of 13 November. What it is about and who decided it are always changes, never first values, and only an accepted Decision can replace another (30 November). Also new in this project: an entry's text is its writer's own words, answered for as their own writing is (record of 27 November), and says where the decision was said, with a link when that was a comment. The link is not a source: this project writes no sources.</figcaption>
 </figure>
 
 <h2 id="flow">Flow: Miky answers a question in a session, and reads it in Ship</h2>
@@ -186,7 +186,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <li>The relay keeps a named file and refuses one with text or a base type's name; nothing in Ship, Leaf, Peek, the shared packages or the agent creates one outside tests (buzz <code>nfb-demo-kinds</code> <code>crates/buzz-core/src/kind.rs</code>; SPEC §6.1; code search, 28 Nov).</li>
 <li>Ship, Peek and Leaf may sign a named file; a new agent credential may sign nothing but its sign-in until an admin grants more (estiva-id <code>src/db/seed.ts</code>, <code>src/http/routes/admin.ts</code>).</li>
 <li>The agent's plugin holds its server only: no skills, no hooks; its create command cannot make a file of a named type (estiva-agent 0.40.0, <code>plugin/</code>, <code>lib/agent/apps/file.ts</code>).</li>
-<li>No highlight or Journal type is in SPEC, TYPES or KINDS (estiva-docs, origin/main, 28 Nov). That a highlight is one type with its word as a field is Miky's call of 28 Nov; its record is written in the project's first issue.</li>
+<li>No signal or Journal type is in SPEC, TYPES or KINDS (estiva-docs, origin/main, 28 Nov). That a signal is one type with its word as a field is Miky's call of 28 Nov; its record is written in the project's first issue.</li>
 <li>Issues, documents and topics are kept in the new shape since 19 and 24 November (records every-file-type-is-kept-in-order…, architecture/issues-stop-downloading-every-edit.html).</li>
 <li>Not checked: what Claude's credential holds on production today, and the cost of reading a project's entries on Miky's workspace. Both are milestone 1's probe.</li>
 </ul>
