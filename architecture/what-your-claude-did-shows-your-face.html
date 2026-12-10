@@ -84,7 +84,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <main>
 
 <h1>What your Claude did shows your face</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-09</span> · <a href="https://ship.estiva.app/project/what-your-claude-did-shows-your-face-dafccd79-ff5c-4083-90db-1db274a7b4b3">Ship project</a> · Goal: everything a person's Claude wrote or changed in Peek, Ship and Leaf is drawn with that person's picture and name, with a small agent mark. Follows <a href="https://docs.estiva.app/architecture/claude-changes-a-team-wherever-you-may.html">Claude changes a team wherever you may</a>.</p>
+<p class="sub"><span class="state">As built, 2026-12-10</span> (shaped 2026-12-09) · <a href="https://ship.estiva.app/project/what-your-claude-did-shows-your-face-dafccd79-ff5c-4083-90db-1db274a7b4b3">Ship project</a> · Goal: everything a person's Claude wrote or changed in Peek, Ship and Leaf is drawn with that person's picture and name, with a small agent mark. Follows <a href="https://docs.estiva.app/architecture/claude-changes-a-team-wherever-you-may.html">Claude changes a team wherever you may</a>.</p>
 
 <p>This project changes how a row is drawn, not what is stored. The shared look gains an agent mark on a face, and each app learns to follow an agent to its person before it draws. Look first at the second picture: how a row finds its face.</p>
 
@@ -100,7 +100,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect class="ok" x="20" y="260" width="200" height="60" rx="8"/><text x="36" y="284" class="h">Peek</text><text x="36" y="303" class="m">draws the person's face</text>
 <rect class="ok" x="260" y="260" width="200" height="60" rx="8"/><text x="276" y="284" class="h">Ship</text><text x="276" y="303" class="m">draws the person's face</text>
 <rect class="ok" x="500" y="260" width="200" height="60" rx="8"/><text x="516" y="284" class="h">Leaf</text><text x="516" y="303" class="m">draws the person's face</text>
-<rect class="ok" x="20" y="374" width="680" height="60" rx="8"/><text x="36" y="398" class="h">Look and shared parts</text><text x="36" y="417" class="m">the face gains an agent mark, the name a ✦ · drawn in the prototype, built with Peek</text>
+<rect class="ok" x="20" y="374" width="680" height="60" rx="8"/><text x="36" y="398" class="h">Look and shared parts</text><text x="36" y="417" class="m">Avatar's agent mark, AgentStar after a name · drawn in the prototype, built with Peek</text>
 <path class="an" d="M140,80 L140,136"/><text x="150" y="104" class="tag">M2</text><text x="150" y="120" class="m">a new or renamed agent's profile arrives again</text>
 <path class="a f" d="M580,80 L580,136"/>
 <path class="a" d="M120,200 L120,256"/><path class="a" d="M360,200 L360,256"/><path class="a" d="M600,200 L600,256"/>
@@ -132,7 +132,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect class="b" x="20" y="60" width="180" height="72" rx="8"/><text x="34" y="84" class="h">A message, a comment,</text><text x="34" y="101" class="h">a change</text><text x="34" y="120" class="m">signed by Claude's key</text>
 <rect class="b" x="250" y="46" width="210" height="100" rx="8"/><text x="264" y="70" class="h">Claude's profile</text><text x="264" y="89" class="m">name: Claude (steered by Miky)</text><text x="264" y="106" class="m">says it is an agent</text><text x="264" y="123" class="m">whose: Miky, signed by Miky</text>
 <rect class="b" x="250" y="196" width="210" height="64" rx="8"/><text x="264" y="220" class="h">Miky's profile</text><text x="264" y="239" class="m">his name and picture</text>
-<rect class="ok" x="510" y="46" width="190" height="100" rx="8"/><text x="524" y="70" class="h">The row</text><text x="524" y="89" class="m">Miky's picture + agent mark</text><text x="524" y="106" class="m">Miky ✦</text><text x="524" y="123" class="m">on hover: Claude's name</text>
+<rect class="ok" x="510" y="46" width="190" height="100" rx="8"/><text x="524" y="70" class="h">The row</text><text x="524" y="89" class="m">Miky's picture + agent mark</text><text x="524" y="106" class="m">Miky ✦</text><text x="524" y="123" class="m">point or tap: Claude's name</text>
 <rect class="b" x="510" y="196" width="190" height="64" rx="8"/><text x="524" y="220" class="h">Agent with no person</text><text x="524" y="239" class="m">keeps the robot, as today</text>
 <path class="a" d="M200,96 L246,96"/>
 <path class="an" d="M355,146 L355,192"/><text x="345" y="166" class="tag" text-anchor="end">M3 · M4 · M5</text><text x="345" y="182" class="m" text-anchor="end">follow "whose", if the signature holds</text>
@@ -145,13 +145,26 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <h2>Flow and Access</h2>
 <p>Unchanged. Nothing moves differently between apps, and who can read or change anything stays as it is. Taking agents off member lists is the next project.</p>
 
+<h2>As built</h2>
+<p>The pictures above hold as built, with these differences from the shaped page:</p>
+<ul>
+<li>Pointing at the mark or the ✦ names the agent, and so does a tap on a phone; not yet from the keyboard. On a history line it also gives the change's why. Pressing the face opens nothing, as before.</li>
+<li>Your own Claude reads "You ✦" in Peek, as Peek names your own messages. An entry your Claude wrote down for you reads "Decided by Miky · written by Miky ✦" in Ship's Journal.</li>
+<li>In Peek, a person's Claude writing right after them starts its own group; a thread's replies row shows the person and their Claude as two faces, one plain and one marked; and a reaction's tooltip names the person's Claude with the sparkles.</li>
+<li>In Leaf the mark reaches past comments: a page's header reads "Edited … by Miky ✦", and an initiative's rows show the marked face with "Miky ✦".</li>
+<li>A direct message from someone's Claude stays out of Peek, as it was; the Screener and Activity rows draw the person.</li>
+<li>Until the next stage, Ship shows an issue's assignee as "Claude (steered by Miky)" with the robot, beside comments that read "Miky ✦". A person's two agents share one mark; pointing at it says which.</li>
+<li>When an agent's person is not already on screen, Ship reads that person's profile once per screen to draw their face.</li>
+<li>Not drawn yet: Peek's search results and its from-person filter, and each app's dark mode, are parked on the project as a To-do.</li>
+</ul>
+
 <h2>Checked</h2>
 <ul>
-<li>The kit's face draws an agent as a robot on lime and a picture wins: <code>estiva-ui src/Avatar.tsx</code> (<code>bot</code>, <code>AgentFace</code>), <code>origin/main</code>, 9 Dec 2026. No mark on a face exists in the kit.</li>
-<li>Whose agent a key is comes from the owner's signed line, with the signature checked: <code>estiva-foundation packages/protocol/src/owner.ts</code> <code>ownerOf</code>; <code>events.ts</code> <code>parseProfile</code> returns the owner only for an agent; <code>packages/conversation/src/people.ts</code> <code>ownersOf</code>.</li>
-<li>Each app's face keeps "is an agent" and drops "whose": Peek <code>src/api/people.ts</code> <code>useFaceOf</code>, Ship <code>src/api/useDirectory.ts</code>, Leaf <code>src/comments/people.tsx</code> (<code>DirectoryPerson</code>). Read at <code>origin/main</code>, 9 Dec 2026.</li>
-<li>Estiva ID publishes an agent's profile and the relay has refused it for a person's agent since 8 Dec: the open Ship issue "A person's agent's profile no longer reaches the relay since agents left the member list", found on production 9 Dec.</li>
-<li><strong>Not verified:</strong> whether an agent created after 8 Dec has any profile on the relay; whether the person's own profile is already loaded in every view that will need it. Both are probes in the project's Risks.</li>
+<li>The kit draws the mark: <code>estiva-ui src/Avatar.tsx</code> takes <code>agent</code> (<code>AgentOf</code>: the agent's name and the change's why) and draws a lime disc with sparkles on the face's corner; <code>src/AgentStar.tsx</code> (<code>AgentStar</code>, <code>NameWithAgent</code>) draws the ✦ after a name. <code>origin/main</code>, 10 Dec 2026; in <code>@estiva-app/ui</code> from 0.139.0 on (Peek took 0.140.0, with the reaction row; Leaf 0.141.1).</li>
+<li>Whose agent a key is still comes from the owner's signed line, with the signature checked: <code>estiva-foundation packages/protocol/src/owner.ts</code> <code>ownerOf</code>; <code>packages/conversation/src/people.ts</code> <code>ownersOf</code>.</li>
+<li>Each app now passes the agent's person to the face: Peek <code>src/api/people.ts</code> and <code>src/api/screener.ts</code>; Ship <code>src/api/useDirectory.ts</code>, <code>History.tsx</code>, <code>ConversationThread.tsx</code>, <code>IssuesTable.tsx</code>, <code>JournalEntryColumn.tsx</code>; Leaf <code>src/comments/people.tsx</code>, <code>src/pages/FilePage.tsx</code>, <code>src/pages/TopicPage.tsx</code>, <code>src/document/fileFacts.ts</code>. Read at <code>origin/main</code>, 10 Dec 2026.</li>
+<li>A new or renamed agent's profile reaches the relay again (estiva-id#124), checked on production on 10 Dec 2026: Miky renamed his Claude in Estiva ID, saw the new name in Peek, and the relay holds the profile with his owner line.</li>
+<li>Each app's rows were checked on production as a second account, QA-2, on 10 Dec 2026 (peek#807, peek#809, ship#559, ship#560, leaf#214, leaf#215). Reactions by someone's Claude, and an agent that works for no person keeping the robot, rest on the apps' tests, not a production check.</li>
 </ul>
 
 </main>
