@@ -2610,11 +2610,15 @@ agent cannot vouch for itself. A valid tag names the owner; an absent,
 conditioned or invalid one names nobody. With more than one valid tag, the
 first names the owner.
 
-A client does two things with it. First, **what an agent you own creates is
-yours too**: you are a member of each file it creates and in each topic or
-space it opens, from their creation, read from this tag when the file is read
+A client does three things with it. First, **what an agent you own does
+counts for you, and the agent is never a member**: you are a member of each
+file it creates and in each topic or space it opens, from their creation, of a
+file it writes in, is named in, is placed on or was added to, read from this
+tag when the file is read; and a name of it in a message is a name of you
 (§11.8; *added 2026-12-01*, THEJ-2, record
-`an-agents-owner-is-a-member-of-the-files-their-agent-writes`). Second, **a message by an agent you own
+`an-agents-owner-is-a-member-of-the-files-their-agent-writes`; *widened
+2026-12-11*, NOA-4, record `an-agents-acts-count-for-its-person-on-every-file`).
+Second, **a message by an agent you own
 counts as your own** for what you are told about, **unless it mentions you**.
 Such a message is never unread for you and makes no Screener row (§11.8); one
 that mentions you lights as any mention does. Your direct messages with your
@@ -5378,7 +5382,7 @@ throwaway relay or a fake query.
 | C14 | **Deletion left to the relay.** After the author's `kind:5`, the next read no longer holds the message, and the app shows nothing for it from local state. A non-author's `kind:5` is refused and the refusal is shown in the relay's words. Edit and Delete are offered only on the viewer's own message — not on another person's or an agent's (§6.5, 2026-10-06) |
 | C15 | **Attachment fold.** An edit carrying `imeta` replaces the message's set. A later edit with none leaves the message with no files. An edit carrying one file on a message with two leaves one (§6.8) |
 | C16 | **Reply shape.** A reply to a comment is a `kind:1111` with the comment's `A`/`K`/`P`, `e`/`k`/`p` naming the top-level comment, the comment's `h`, and no lowercase `a` for the object. A reply to a comment carrying a `block` copies its `block` and `quote` verbatim, before the `h` (§13.6). A reply read back threads under that comment in every conforming app (§6.4). The relay refuses a reply whose parent is missing, deleted, unreadable to its writer, not a `kind:1111`, or in another team with `invalid: reply parent not found in this team`, and accepts a top-level comment without that check (§6.4, *Replies*; *2026-11-06*) |
-| C17 | **Membership fold.** The file's author is a member from its first record (the earliest version, for a root written twice before its type was kept in order, §6.1); a membership change targeted by `O` counts as one by `a`, and one whose `h` is not the file's team is ignored (§11.8). A `member:<P>` change with no `prev` is accepted on every type. Writing in the stream, a body mention, an assignee change carrying `["p", P]`, and `member:<P>`=`true` by anyone each make the person a member. A comment's `p` tag alone does not, nor an assignee change without a `p`, nor an unassign, nor a `kind:9` with an `a`. An edit of the root after the author left does not re-join them. A `member:<P>`=`false` signed by someone else is ignored. One signed by `P` ends membership until a later trigger, and member-since is then that trigger's second. Two changes inside one second order by `ts` (§11.8). On a topic or space, writing in the stream and a mention in a message put the person only in that conversation, not the place, a name in its summary places nobody, and its author is in it at Important (§11.8, *Places and following*; *added 2026-11-02*). When the author is an agent whose `bot` profile carries a valid, unconditioned `auth` tag (§6.5), the person it names is a member, and in a topic or space at Important, from the same second; with no tag, a conditioned one, or one signed for another agent's key, nobody is. That owner, once they leave, is not brought back by the agent's later messages nor by an edit of the root (§11.8; *added 2026-12-01*) |
+| C17 | **Membership fold.** The file's author is a member from its first record (the earliest version, for a root written twice before its type was kept in order, §6.1); a membership change targeted by `O` counts as one by `a`, and one whose `h` is not the file's team is ignored (§11.8). A `member:<P>` change with no `prev` is accepted on every type. Writing in the stream, a body mention, an assignee change carrying `["p", P]`, and `member:<P>`=`true` by anyone each make the person a member. A comment's `p` tag alone does not, nor an assignee change without a `p`, nor an unassign, nor a `kind:9` with an `a`. An edit of the root after the author left does not re-join them. A `member:<P>`=`false` signed by someone else is ignored. One signed by `P` ends membership until a later trigger, and member-since is then that trigger's second. Two changes inside one second order by `ts` (§11.8). On a topic or space, writing in the stream and a mention in a message put the person only in that conversation, not the place, a name in its summary places nobody, and its author is in it at Important (§11.8, *Places and following*; *added 2026-11-02*). When the author is an agent whose `bot` profile carries a valid, unconditioned `auth` tag (§6.5), the person it names is a member, and in a topic or space at Important, from the same second; with no tag, a conditioned one, or one signed for another agent's key, nobody is. That owner, once they leave, is not brought back by the agent's later messages nor by an edit of the root (§11.8; *added 2026-12-01*). The agent's key is never a member (*added 2026-12-11*): its comment on a file someone else wrote makes its person a member, but not after the person's leave; a message naming the agent, an assignee change whose `p` is the agent, and a `member:<A>`=`true` signed by someone else each make its person a member, and a name of the agent brings a person who left back as a name of them would; the agent's own `member:<A>`=`false` changes nothing; a bot whose profile names nobody makes nobody a member; a join through an agent before 1797033600 makes nothing before that second unread. A message naming `P`'s agent is unread for `P` through a mute and without membership; one by `P`'s agent naming only itself is not |
 | C18 | **Unread for a member.** Someone mentioned for the first time on a year-old file has one unread message, the mention. The person's own messages, and their own agents' (§6.5) unless they mention the person, are never unread; in a DM with their agent only their own are excluded. A reply is read once its thread's marker or the reply floor passes it, or the file's marker passes it and it is at or before T0; the channel's marker never reads a file. A muted file shows only the messages that mention the person (§11.3, §11.8) |
 | C19 | **Urgent mention.** A message urgent for `P` carries `["urgent", P]` and `["p", P]` and names `P` in its body as published as an ordinary reference. It is urgent for `P` and for nobody else it names. An `urgent` tag for a person the body does not name is not urgent. An app that does not draw urgency renders it as an ordinary mention (§13.1) |
 | C20 | **Card fold.** A message with `["embed", V, "compact"]` whose body names `V` draws `V`'s row under it, and one with `detailed` its card. An edit with `["embed", V, "none"]` removes it and, with a byte-identical body, does not mark the message edited. A later edit with no `embed` leaves it removed. An `embed` for a value the folded body does not name draws nothing, and one for a value first named in an edit draws, with no `a` on the edit. With a `part` and an `embed` on the same address, the part wins. An unknown layout draws as `compact`. A reader that does not know `embed` draws the reference (§6.8, §13.6.2) |
@@ -6115,11 +6119,36 @@ a profile with no valid owner tag, or a reader without the profile, puts
 nobody in. The owner's join is the creation's and nothing else: the agent's
 messages are the agent taking part, never the owner, and an edit of the root
 orders as the creation does, so neither brings back an owner who left; only the
-owner's own triggers do. Whether an agent writing in a file somebody else
-created puts its owner in it is **not decided** (the record leaves it to be
-asked when it comes up); until it is, the shared implementation puts nobody in,
-and a reader MUST NOT rely on either answer. On a topic or space, the owner is in it as its author is
+owner's own triggers do. On a topic or space, the owner is in it as its author is
 (*Places and following*; Miky, 2026-12-01).
+
+**A person's agent stands for its person in every trigger, and is never a
+member** (*added 2026-12-11*, NOA-4; records
+[a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them.md),
+[an-agents-acts-count-for-its-person-on-every-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agents-acts-count-for-its-person-on-every-file.md)).
+A reader MUST read every key the fold meets as whom it stands for, from the
+key's current profile (§6.5): a person for themselves, an agent for the person
+its owner tag names, and an agent whose profile names nobody for nobody. So a
+reader MUST hold the `kind:0` of every key it folds; one without it reads the
+key as a person. Then:
+
+- **The agent wrote in the file** (*took part*): its person joins, but only as
+  their first step. A join of this kind that follows a leave by the person,
+  with no other join between, is dropped: only the person's own act undoes
+  their own leave. It never moves *since*.
+- **The agent is named** in a message's content (*was mentioned*), **placed**
+  by a change's `p`, or **added** by a `member:<A>` = `true` that someone else
+  signed: its person joins exactly as if they had been named, placed or added.
+  An Add the agent signed itself is the agent taking part, as above.
+- **The agent's own `member:<A>` = `false`, or `follow:<A>`,** is about nobody:
+  only the person changes where the person stands.
+- **No backlog.** A join that comes through an agent counts for membership from
+  its own second, but nothing before the release of this rule
+  (2026-12-12T00:00:00Z, Unix 1797033600) turns unread by it (Miky,
+  2026-12-11).
+
+When the profile's owner changes or is removed, every membership that came
+through the agent moves with it on the next read; nothing is written.
 
 A mention requires the content to name `P`, not merely a `p` tag. The comment
 builders tag the file's author and the parent's author on every comment
@@ -6233,8 +6262,9 @@ writes:**
   agent's. A writer that does not hold a key's profile reads it as a person;
   the relay refuses the change if the key is a person's own agent
   (`agent-not-member`, §2.1). A name in a message is still read by the *was
-  mentioned in it* trigger above; it follows the same rule when agents come off
-  member lists.
+  mentioned in it* trigger above, through the agent's person (*A person's agent
+  stands for its person*, above): naming a person's agent in a message places
+  its person, as naming them would, and brings them back as any mention does.
 - **Not on a topic or space** (*changed 2026-11-02*; record
   [a-team-holds-three-kinds-of-place-and-add-puts-you-in-one](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-team-holds-three-kinds-of-place-and-add-puts-you-in-one.md)).
   A topic has no text of its own (§6.7); a name in its `summary` (§6.12) is
@@ -6303,6 +6333,14 @@ most of them its own), so a client SHOULD bound it by time; the shared
 implementation reads 30 days. A comment it leaves out loses only being found,
 never the owner's membership.
 
+Since the agent stands for its person in every trigger (*added 2026-12-11*,
+NOA-4), each filter above for `P` is also run with `P`'s agents in place of
+`P`: what they wrote, the changes placing them, the messages and roots naming
+them. A client SHOULD bound these by the same time as the `#P` filter; the
+shared implementation reads 30 days, so a reply on someone else's file reaches
+the person for 30 days after their agent last wrote there (Miky, 2026-12-11),
+while the file's own Members, read from its events, still names them.
+
 #### What membership changes about unread
 
 A message in a file's stream is **unread for `P`** when all of these hold:
@@ -6341,9 +6379,14 @@ participants are its members.
 **An app lights nothing for a stream it has no screen for.** A dot the person
 cannot clear in that app is noise, whatever another app shows.
 
-**Agents are members like anyone else.** A comment the agent writes lights a
-member's dot the way a person's does. Membership is what keeps that bounded:
-nobody is told about a file they have no part in.
+**An agent is never a member; a name of it is a name of its person**
+(*changed 2026-12-11*, NOA-4). A comment the agent writes lights a member's dot
+the way a person's does, and membership keeps that bounded: nobody is told
+about a file they have no part in. In conditions 1 and 2, a message **names
+`P`** when its content names `P` or one of `P`'s own agents, written on or after
+the release second above; a message by one of `P`'s agents names `P` only by
+`P`'s own key. So a request to someone's agent reaches its person through a
+mute and without membership, as a mention does. Not in a DM.
 
 #### Places and following
 
