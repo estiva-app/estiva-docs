@@ -235,13 +235,24 @@ state naming what the team holds.
     agent, its person signed. Every other write of theirs is refused with
     `members-only` (§3.3), a `kind:1851` setting several fields whole. A
     front has **no chat**: a `kind:9` or `40002` there is refused for
-    everyone (`front-of-team`), since the team's chat is its inside. It takes the
-    team's name, and is archived and deleted with the team; nothing renames,
+    everyone (`front-of-team`), since the team's chat is its inside. It is stored under
+    the team's id as its name, which no app draws (*changed with the upstream
+    catch-up*), and is archived and deleted with the team; nothing renames,
     archives or deletes it on its own. **A front is never a team**: a consumer MUST NOT
     draw a `39000` carrying `front-of` as a team of its own, in any list,
     picker or move target, and draws its list on the team it names. To
     somebody outside, who reads no listing of the team itself, the front's
     `kind:30890` is the one that makes it a team.
+
+  **Names** (*added with the upstream catch-up*; record
+  [a-teams-name-is-unique-as-upstream-has-it-archived-teams-included](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-teams-name-is-unique-as-upstream-has-it-archived-teams-included.md)).
+  No two open teams in a workspace have the same name, whatever its case, an
+  archived team included; a `kind:9007` or `9002` that would break this is
+  refused. To reuse a name, rename the archived team. A private team's name is
+  not compared. On a team the relay also refuses `admin_adds`, `unlisted` and a
+  `join_role` other than `member`. It creates no NIP-29 group of type `group`
+  (record
+  [named-lists-of-people-stay-off-until-a-project-defines-them](https://github.com/estiva-app/estiva-docs/blob/main/decisions/named-lists-of-people-stay-off-until-a-project-defines-them.md)).
 
   The pairing is set once, by the relay, both ways, and never changes: a team
   is private exactly when its `kind:39000` carries `front`. A private group that
@@ -871,6 +882,14 @@ concerns are kept separate and MUST NOT be collapsed:
 
 Offboarding is therefore two revocations, neither of which requires cooperation
 from the person leaving.
+
+**Erasing a person is a different act** (*added with the upstream catch-up*;
+record
+[erasing-a-person-removes-what-they-said-and-keeps-the-work](https://github.com/estiva-app/estiva-docs/blob/main/decisions/erasing-a-person-removes-what-they-said-and-keeps-the-work.md)).
+Whoever runs the relay may erase a person and the agents they own. What they
+said goes: their messages, comments (`kind:1111`), reactions, edits, personal
+state and profile. The work stays: files, their changes (`kind:1851`),
+suggestions, assertions and signals. It cannot be undone.
 
 Admission also says whether the key is someone or a service (§3.4). A service,
 such as an app's listing key, is admitted so it can write; it is not one of the
@@ -2714,12 +2733,24 @@ publishing it lets an owner archive their own agent wherever a kind ceiling
 grants those kinds (none does today).
 Records: `an-agents-profile-says-whose-it-is`, and `your-own-agent-still-reaches-you-when-it-names-you-or-in-your-dm` for a mention and a DM.
 
+### 6.5a A direct message (*added with the upstream catch-up*)
+
+A DM is a relay channel with a fixed set of members, opened with `kind:41010`.
+Hiding one (`41011`) takes it out of that person's list until the other person
+writes again, when it comes back (record
+[a-hidden-dm-comes-back-when-the-other-person-writes](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-hidden-dm-comes-back-when-the-other-person-writes.md)).
+Once someone has left a DM, opening the same people again makes a new one.
+
 ### 6.6 Reactions
 
 **Added 2026-08-28**, recording behaviour that has been in production since before
 this document existed and was never written down.
 
 A reaction is a **`kind:7`** (NIP-25) pointing at the event being reacted to.
+
+*Added with the upstream catch-up:* an `h` on a reaction or a deletion MUST
+name the channel of the event it points at. The relay refuses one that names
+another.
 
 **A `kind:7` carries no `h` tag, and that is the whole difficulty.** Reactions
 cannot be found the way messages are — a channel query does not return them. An
