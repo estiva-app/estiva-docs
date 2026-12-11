@@ -210,8 +210,13 @@ which apps a workspace added; until then nothing is added to this table.
 
 ## 5. Per-app signing ceilings
 
-Gate 1 of three. Estiva ID's `/sign` refuses any kind not in the calling app's
-`allowed_kinds`, returning `422 policy_violation / kind_not_allowed`.
+Gate 1 of three. **The person's signer** refuses any kind not in the asking
+app's `allowed_kinds`, with the error `kind_not_allowed` (SPEC §4.3; *since
+2026-12-11*). Estiva ID's `/sign`, the interim path for a browser without the
+key and for agents, applies the same rows and returns
+`422 policy_violation / kind_not_allowed`. The signer reads the rows from
+Estiva ID with the person's sign-in; the table below documents Estiva's own
+deployment, not a list every company publishes.
 
 **A named type's first record is checked by its kind only** (*since
 2026-11-01*, estiva-id#91). The per-type list a credential held beside

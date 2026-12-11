@@ -33,7 +33,7 @@ assume about one. The reference relay is [Buzz](https://github.com/block/buzz).
 | Layer | Component | Standard |
 | --- | --- | --- |
 | Transport & storage | Buzz relay | NIP-01, NIP-29, NIP-09, NIP-98 |
-| Identity | Estiva ID | NIP-01 `kind:0`, NIP-05, NIP-43, Blossom BUD-11, WebAuthn PRF (§4.4) |
+| Identity | Estiva ID | NIP-01 `kind:0`, NIP-05, NIP-43, Blossom BUD-11, WebAuthn PRF (§4.4), NIP-46's method set for the person's signer (§4.3) |
 | Applications | Peek, Ship, yours | NIP-22, NIP-89 + §7 of this document |
 | Per-person state | read state, app data | NIP-RS, NIP-78 + §11 and §12 of this document |
 
@@ -865,7 +865,7 @@ concerns are kept separate and MUST NOT be collapsed:
 
 | Concern | Owner | Revocable? |
 | --- | --- | --- |
-| **Key** — who can sign | The person's devices; the identity service keeps a copy locked by each of their passkeys, which it cannot open (§4.4), and, until the second stage of the record below, its own copy | No. A leaver keeps their keypair |
+| **Key** — who can sign | The person's devices, where their signer signs with it for every app (§4.3); the identity service keeps a copy locked by each of their passkeys, which it cannot open (§4.4), and, until the second stage of the record below, its own copy | No. A leaver keeps their keypair |
 | **Admission** — who is in the workspace | The relay's member roster | Yes, instantly |
 | **Attestation** — the `nip05` handle | Estiva ID | Yes |
 
@@ -891,8 +891,89 @@ were mostly written by Peek, about people who have never opened Ship.
 
 ### 4.3 Signing
 
-An app MUST NOT hold a user's secret key. It builds an unsigned event and posts
-it to the identity service's `/sign` endpoint with the user's bearer token.
+An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
+**the person's signer** to sign it (*changed 2026-12-11*; record
+[a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored.md)).
+
+#### The person's signer
+
+**The contract is NIP-46's method set, whatever carries it.** A request is
+`{ id, method, params }` with string params; an answer is `{ id, result }` or
+`{ id, error }`, with an optional human `message`. A signer answers:
+
+| Method | Params | Result |
+| --- | --- | --- |
+| `connect` | — | `"ack"`: the app is known by its address (below), not a secret |
+| `ping` | — | `"pong"` |
+| `get_public_key` | — | the signed-in person's pubkey, whether or not the key is open |
+| `sign_event` | the unsigned event as JSON (`kind`, `created_at`, `tags`, `content`) | the signed event as JSON, always by the signed-in person, whatever `pubkey` the app put |
+| `nip44_encrypt` | the person's own pubkey, plaintext | NIP-44 v2 ciphertext |
+| `nip44_decrypt` | the person's own pubkey, ciphertext | plaintext |
+
+- **The `error` is a reason code**, and says what the app does next:
+  - the per-app rules below, with the same codes the reference deployment's
+    `/sign` returns: `app_disabled`, `kind_profile_forbidden`,
+    `kind_not_allowed`, `nip98_missing_url`, `nip98_url_not_allowed`,
+    `relay_auth_missing_relay`, `relay_auth_relay_not_allowed`. The app does
+    not retry.
+  - `peer_not_allowed`: encryption is **the person to themselves only** (read
+    state, mutes, follows). A signer that decrypted for any peer would read the
+    person's direct messages for any app that asked.
+  - `invalid_plaintext`: NIP-44's own bound, 1 to 65,535 bytes of UTF-8
+    (§12.5), not a policy. `undecryptable`: the ciphertext does not open.
+  - `not_signed_in`: the person is no longer signed in to the identity
+    service. The app treats its own sign-in as ended (§4.4).
+  - `not_on_device`: this person's key does not open on devices yet. The app
+    keeps signing through the identity service (below).
+- **No open key** is NIP-46's challenge: `{ id, result: "auth_url", error: <url> }`.
+  The app shows the person that address (the identity service's **Continue to
+  {app}** card, §4.4), and the signer answers **the same request, with the same
+  id,** once the key opens. The app does not send it again.
+- **An app compares `get_public_key` with its own sign-in's pubkey** (the
+  token response's `pubkey`, §4.4) once, and treats a difference as signed out.
+  A signer cannot tell the app's sign-in from another person's: `sign_event`
+  carries no pubkey.
+- **The app is known by its address**: the origin the browser reports for the
+  page that asks, matched against the origins of the app's registered redirect
+  URIs. An origin belongs to at most one app; one two apps registered is
+  answered for neither. A credential with no web origin (a command-line
+  sign-in, an agent) is never answered. An address that is no registered app
+  (a preview, a local build) gets no answer at all, and that app signs through
+  the identity service.
+- **The per-app rules are the identity service's**, applied by the signer:
+  `kind:0` is refused for every app; any kind outside the app's ceiling
+  (KINDS §5) is refused; `kind:27235` (NIP-98) only for URL prefixes both the
+  app and the deployment allow; `kind:22242` (NIP-42) only for relays both name.
+  They bind apps, not the person: the relay stays the only check of what a
+  person may write (§3).
+- **Signing on the device reports nothing to the identity service** (Miky,
+  2026-12-11). The relay keeps every signed event; an identity service that
+  does not see what a person signs is the point of the move. Its own audit keeps
+  sign-ins, passkeys and the signatures it still makes itself.
+
+**One transport today: the identity service's signer page in a frame.** The
+identity service serves a page (`/signer` in the reference deployment) that the
+registered apps on its own site show in a hidden frame and ask with
+`postMessage`. It answers only the page that framed it, and the identity
+service lets only those apps frame it (`frame-ancestors`). It reads the per-app
+rules from the identity service with the person's sign-in, on its own origin:
+they are not a public list of a company's apps. It works only for apps on the
+identity service's own site, since a frame inside another site gets neither the
+sign-in nor the stored key. A desktop signer, a hardware key or another
+company's identity service answers the same methods and errors over NIP-46's
+relay transport (`kind:24133`), with no change in an app.
+
+*Informative.* In Safari each app's frame keeps its own copy of the key, so
+"no open key" is one passkey tap inside the app's frame there, and the
+Continue card elsewhere.
+
+#### Signing through the identity service (interim)
+
+*Informative.* Until every app signs on the device, and for agents, the
+reference deployment also signs at the server: an app posts the unsigned event
+to `/sign` with the user's bearer token. This is not something an implementer
+builds. After the record's second stage the identity service holds no person's
+key and cannot sign for one.
 
 Tokens are JWTs where:
 
@@ -921,13 +1002,9 @@ Who reads a token, and how:
   signs with RS256 today; a verifier that follows the JWKS needs no change when
   that does.
 
-`/sign` enforces a per-app kind ceiling and returns
-`422 policy_violation / kind_not_allowed` for anything outside it. Two rules are
-normative:
-
-1. `kind:0` is refused for every app, unconditionally.
-2. `kind:27235` (NIP-98) is constrained by target URL prefix, so the endpoint
-   cannot mint HTTP credentials for arbitrary destinations.
+`/sign` applies the same per-app rules as the person's signer (above) and
+returns `422 policy_violation` with the same reason, `kind_not_allowed` for a
+kind outside the ceiling.
 
 **An app's kind ceiling MUST be the union of the kinds it writes for itself and
 the kinds declared by every app it offers actions on** (§7.3). Acting on another
@@ -994,6 +1071,13 @@ key from the person's signer (§4.3), never from sign-in.
   key is not the signed-in person's keeps nothing.
 - **Signing out wipes the open key** on that browser, and so does any page of
   the identity service that finds the sign-in ended or another person's.
+  Only a definite answer counts: a network error, a server error or an offline
+  open keeps the key, so a bad connection never costs a passkey tap.
+- **The signer checks the sign-in** when it loads, when an app's tab comes back
+  into view, every few minutes whether the tab is in view or not, and before
+  answering a request when its last check is that old (*added 2026-12-11*,
+  Miky): after "Sign out other devices", a device that holds the key stops
+  signing within minutes once online, an open app tab included.
 - **An admin's recovery restores the sign-in, never the key.** A passkey made
   through a recovery link, or added from that sign-in, never opens the key.
 
@@ -6001,8 +6085,9 @@ address key remains, an app also writes it under the address; both count
 against the blob's 65,535 bytes (below). *Added 2026-11-02, ALO-4.*
 
 **When a blob is full, the oldest markers go, and the reply floor pays for the
-threads among them** (CON-34, Miky 2026-10-05). `/nip44/encrypt` refuses a
-plaintext over 65,535 bytes (§12.5), so a blob is trimmed to fit, newest marker
+threads among them** (CON-34, Miky 2026-10-05). NIP-44 encryption, by the
+person's signer or `/nip44/encrypt`, refuses a plaintext over 65,535 bytes
+(§4.3, §12.5), so a blob is trimmed to fit, newest marker
 kept first, ties by key — deterministic, so a merge does not hand back what was
 dropped. Dropping a stream's marker costs that stream looking unread. Dropping
 a `thread:` marker would light replies the person already read, since under
@@ -6773,7 +6858,7 @@ section, which named four limits and called the wrong one operative.
 | `push.limitation.max_content_len` | 65536 | **the NIP-PL push executor.** Inside the `push` object, nothing to do with stored events |
 | `push.limitation.max_plaintext_len` | 32768 | also the push executor |
 | *(not advertised at all)* | 262144 | the per-event `content` cap the relay enforces at ingest |
-| *(not the relay's at all)* | **65535** | **the binding one.** Estiva ID's `POST /nip44/encrypt` refuses a plaintext over 65535 bytes of UTF-8 |
+| *(not the relay's at all)* | **65535** | **the binding one.** NIP-44's own bound: the person's signer (`nip44_encrypt`, §4.3) and Estiva ID's `POST /nip44/encrypt` both refuse a plaintext over 65535 bytes of UTF-8 (`invalid_plaintext`) |
 
 **The limit that applies is not in NIP-11, and it is not the relay's.** §12.4
 requires the content to be NIP-44 encrypted, and no Estiva app holds a key — so
