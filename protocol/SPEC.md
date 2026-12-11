@@ -1414,12 +1414,17 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   profile names when an agent made it. It carries none when `P` is the
   agent's own owner (a run you started tells you nothing), and a person's
   own mark carries none. A change adding a passage names nobody. Naming `P`
-  this way tells `P` and **places `P` on nothing** (§11.8). `P` finds every
-  line that tells them with one read, `{"kinds": [30852, 1851], "#p": [P]}`,
-  keeping the `30852`s whose `k` is `osnova.highlight` and the `1851`s whose
-  field is `deleted` (the same read also returns assignments, leads and
-  adds): such a mark, and a `deleted` change naming them, which places them
-  on nothing either (§11.8, *was placed on it*, its `deleted` exception). An app shows a run as one line: marks by the same agent from the
+  this way tells `P` and **places `P` on nothing** (§11.8). Such a mark also
+  carries the searchable word `["t", "told"]`, as a `deleted` change naming
+  someone does (*added 2026-12-11*, HIGH-9; record
+  [a-change-that-tells-someone-carries-the-word-told](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-change-that-tells-someone-carries-the-word-told.md)).
+  `P` finds every line that tells them with one read,
+  `{"kinds": [30852, 1851], "#p": [P], "#t": ["told"]}`: without the word the
+  same read also returns every assignment, lead, add and Journal decider
+  naming `P`. The word is an index only: a reader still keeps the `30852`s
+  whose `k` is `osnova.highlight` and the `1851`s whose field is `deleted`
+  and value `true` (§11.8, *was placed on it*, its `deleted` exception), and a mark or delete
+  written before the word is not found by this read. An app shows a run as one line: marks by the same agent from the
   same file, written close together, are grouped; no mark carries a run.
   The relay does not check this `p`, so a reader counts it only when the
   mark is signed by an agent with an owner, carries exactly one `p`, and
@@ -6084,7 +6089,7 @@ and already carries what the rule needs:
 | created it | `F`'s root event, whose address names `P` as its pubkey. It joins at the earliest `created_at` of the root the reader holds. For a converted file, only its first form's root counts: converting a file makes nobody its creator (§6.15). |
 | took part in its conversation | a message in `F`'s stream (§11.1) authored by `P` |
 | was mentioned in it | a message in `F`'s stream whose content mentions `P` (§13) |
-| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a signal: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a signal of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)) |
+| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a signal: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a signal of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)). Such a delete also carries `["t", "told"]`, so `P` reads what tells them with `{"kinds": [1851, 30852], "#p": [P], "#t": ["told"]}` (§6.1); a reader shows a delete (value `true`; a restore names nobody, and a reader ignores one that does) to `P` only when `P` marked the signal, `P`'s agent did, or `P` wrote the message or comment it marks, and never one `P` signed: a delete names nobody who made it, and tells its own author nothing. It reads the line's state (deleted, back) from the signal itself, since a restore names nobody (*added 2026-12-11*, [a-change-that-tells-someone-carries-the-word-told](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-change-that-tells-someone-carries-the-word-told.md)) |
 | was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) Not a signal's first record (`k` `osnova.highlight`): its `p` is an agent's mark telling whose file it marked, and places that person on nothing (§6.1, *added 2026-12-10*). |
 | its author works for `P` | `F`'s root event, whose author is an agent whose current profile names `P` as its owner (§6.5, *The owner on the agent's profile*: a `bot` profile, the first valid `auth` tag). It joins as `created it` does, and only as it does (*added 2026-12-01*, THEJ-2). |
 | was added, or joined | a `kind:1851` on `F` setting `member:<P>` to `true`, by anyone, carrying `["p", P]` |

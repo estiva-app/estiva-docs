@@ -225,7 +225,8 @@ made), and its title and word as first values; a text given at creation is
 its first change ([SPEC §6.1](SPEC.md)). **`about` and `decider` are always
 changes, never first values** (*added 2026-11-29*): a first record carries no
 `p` but the one an agent's mark writes to tell whose file it marked, which
-places that person on nothing (*added 2026-12-10*, [SPEC §6.1](SPEC.md)), and
+places that person on nothing (*added 2026-12-10*, [SPEC §6.1](SPEC.md)) and
+carries `["t", "told"]` beside it (*added 2026-12-11*), and
 no `o` but its source's (below), so a signal set there would never
 be found on its file, and its decider never placed on it.
 
