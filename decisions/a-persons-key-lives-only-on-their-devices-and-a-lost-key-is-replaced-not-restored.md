@@ -50,6 +50,7 @@ It is built in stages, each its own project: the apps sign on the device first, 
 - A stolen key has a remedy.
 - Apps sign on the device, without a trip to the identity service for each signature.
 - A signature is evidence of who wrote something.
+- The identity service does not see what a person signs on their device, and the signer reports nothing back to it. Its audit keeps sign-ins, passkeys and the signatures it still makes itself; the relay keeps every signed event (*added 2026-12-11*, Miky, at the kickoff of "Apps ask one signer on your device", in a Claude session).
 
 **Harder:**
 - A person who keeps no spare and loses their device gets a new key, and their read marks and mutes start fresh.
