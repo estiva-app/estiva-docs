@@ -12,14 +12,14 @@ the DM is back in the list.
 
 ## Context
 
-Upstream Buzz unhides a DM on a new message. Peek today keeps it hidden and puts
-the message in the Screener.
+Upstream Buzz brings a hidden DM back for each of its people when someone else
+in it writes (`unhide_dm_for_recipients`, checked in `1d7cca83ec`). The relay we
+run brings it back only when its person opens it again.
 
 ## Decision
 
-We take upstream's behaviour, and Peek's Screener path for hidden DMs changes to
-match. It is carried out by the merge of upstream (BUZ-3) and the Peek change
-that goes with it. SPEC's DM section changes in the merge's companion pull
+We take upstream's behaviour. It is carried out by the merge of upstream
+(BUZ-3); Peek's DM list is checked against it there. SPEC's DM section changes in the merge's companion pull
 request.
 
 ## Rejected alternatives
