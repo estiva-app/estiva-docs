@@ -248,10 +248,16 @@ state naming what the team holds.
   No two teams in a workspace have the same name, whatever its case, an
   archived team included; a private team is compared through its front, which
   carries its name. A `kind:9007` or `9002` that would break this is refused.
-  To reuse a name, rename the archived team. On every group the relay refuses
-  `admin_adds`, `["unlisted", "true"]` and `["join_role", "guest"]`. It creates
-  no NIP-29 group of type `group`
-  (record
+  To reuse a name, rename the archived team. An open room that is not a team is
+  compared too.
+
+  **Upstream settings** (*added with the upstream catch-up*; record
+  [upstreams-new-features-stay-on-unless-one-crosses-a-record](https://github.com/estiva-app/estiva-docs/blob/main/decisions/upstreams-new-features-stay-on-unless-one-crosses-a-record.md)).
+  On every group the relay refuses `["unlisted", "true"]` and `["join_role",
+  "guest"]`, and on a team `admin_adds`: anyone in the company may join an open
+  team and only its members add (record
+  [anyone-may-join-an-open-team-and-only-its-members-add-or-mark](https://github.com/estiva-app/estiva-docs/blob/main/decisions/anyone-may-join-an-open-team-and-only-its-members-add-or-mark.md)).
+  It creates no NIP-29 group of type `group` (record
   [named-lists-of-people-stay-off-until-a-project-defines-them](https://github.com/estiva-app/estiva-docs/blob/main/decisions/named-lists-of-people-stay-off-until-a-project-defines-them.md)).
 
   The pairing is set once, by the relay, both ways, and never changes: a team
@@ -888,8 +894,9 @@ record
 [erasing-a-person-removes-what-they-said-and-keeps-the-work](https://github.com/estiva-app/estiva-docs/blob/main/decisions/erasing-a-person-removes-what-they-said-and-keeps-the-work.md)).
 Whoever runs the relay may erase a person and the agents they own. What they
 said goes: their messages, comments (`kind:1111`), reactions, edits, personal
-state and profile. The work stays: files, their changes (`kind:1851`),
-suggestions, assertions and signals. It cannot be undone.
+state and profile. The work stays: files and every event about one (`1851`,
+`1852`, `1853`, `9101`, `9802`, `30840`, `30842`, `30850`, `30851`, `30852`,
+`30890`) and app listings (`31989`, `31990`). It cannot be undone.
 
 Admission also says whether the key is someone or a service (§3.4). A service,
 such as an app's listing key, is admitted so it can write; it is not one of the
