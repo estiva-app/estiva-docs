@@ -6135,7 +6135,12 @@ key as a person. Then:
 - **The agent wrote in the file** (*took part*): its person joins, but only as
   their first step. A join of this kind that follows a leave by the person,
   with no other join between, is dropped: only the person's own act undoes
-  their own leave. It never moves *since*.
+  their own leave. It never moves *since*. A name, in the agent's own
+  message, of its own person is the agent taking part too, not a mention.
+  A member whose every join is of this kind is **told until** 30 days after
+  the agent's last message in the file: after that a message lights for them
+  only when it names them (the *mentioned* condition below), and they stay a
+  member. Any join of their own ends the bound (Miky, 2026-12-11).
 - **The agent is named** in a message's content (*was mentioned*), **placed**
   by a change's `p`, or **added** by a `member:<A>` = `true` that someone else
   signed: its person joins exactly as if they had been named, placed or added.
@@ -6337,9 +6342,13 @@ Since the agent stands for its person in every trigger (*added 2026-12-11*,
 NOA-4), each filter above for `P` is also run with `P`'s agents in place of
 `P`: what they wrote, the changes placing them, the messages and roots naming
 them. A client SHOULD bound these by the same time as the `#P` filter; the
-shared implementation reads 30 days, so a reply on someone else's file reaches
-the person for 30 days after their agent last wrote there (Miky, 2026-12-11),
-while the file's own Members, read from its events, still names them.
+shared implementation reads 30 days, the same 30 days the fold tells the
+person for (above), so every app tells them the same. The file's own Members,
+read from its events, still names them. Because a bounded read can miss the
+person's own leave, a client running these legs MUST also read the person's own
+changes to themselves (`kind:1851` authored by `P` with `#p` `P`) with no time
+bound: a leave older than the horizon still holds against their agent's later
+comment.
 
 #### What membership changes about unread
 

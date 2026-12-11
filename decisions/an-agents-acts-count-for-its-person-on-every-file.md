@@ -46,7 +46,9 @@ to the person it works for, and its lists are lists of people.
 - **No backlog:** nothing written before the release that started counting this
   turns unread by it (Miky, 11 Dec).
 - **Being told about it lasts 30 days** after your agent last wrote on a file
-  someone else made; the file's Members still names you after that (Miky, 11
+  someone else made, or in a conversation of a topic or space, in every app;
+  a name of you still reaches you after that, anything you do there yourself
+  ends the bound, and the file's Members still names you (Miky, 11
   Dec, on load cost: 90 days would add about 3.7 MB to each cold open).
 
 Carried out by NOA-4: SPEC §11.8 and §6.5, conformance C17; the shared fold in
