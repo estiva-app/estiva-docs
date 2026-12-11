@@ -235,9 +235,8 @@ state naming what the team holds.
     agent, its person signed. Every other write of theirs is refused with
     `members-only` (§3.3), a `kind:1851` setting several fields whole. A
     front has **no chat**: a `kind:9` or `40002` there is refused for
-    everyone (`front-of-team`), since the team's chat is its inside. It is stored under
-    the team's id as its name, which no app draws (*changed with the upstream
-    catch-up*), and is archived and deleted with the team; nothing renames,
+    everyone (`front-of-team`), since the team's chat is its inside. It takes the
+    team's name, and is archived and deleted with the team; nothing renames,
     archives or deletes it on its own. **A front is never a team**: a consumer MUST NOT
     draw a `39000` carrying `front-of` as a team of its own, in any list,
     picker or move target, and draws its list on the team it names. To
@@ -246,11 +245,12 @@ state naming what the team holds.
 
   **Names** (*added with the upstream catch-up*; record
   [a-teams-name-is-unique-as-upstream-has-it-archived-teams-included](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-teams-name-is-unique-as-upstream-has-it-archived-teams-included.md)).
-  No two open teams in a workspace have the same name, whatever its case, an
-  archived team included; a `kind:9007` or `9002` that would break this is
-  refused. To reuse a name, rename the archived team. A private team's name is
-  not compared. On a team the relay also refuses `admin_adds`, `unlisted` and a
-  `join_role` other than `member`. It creates no NIP-29 group of type `group`
+  No two teams in a workspace have the same name, whatever its case, an
+  archived team included; a private team is compared through its front, which
+  carries its name. A `kind:9007` or `9002` that would break this is refused.
+  To reuse a name, rename the archived team. On every group the relay refuses
+  `admin_adds`, `["unlisted", "true"]` and `["join_role", "guest"]`. It creates
+  no NIP-29 group of type `group`
   (record
   [named-lists-of-people-stay-off-until-a-project-defines-them](https://github.com/estiva-app/estiva-docs/blob/main/decisions/named-lists-of-people-stay-off-until-a-project-defines-them.md)).
 
