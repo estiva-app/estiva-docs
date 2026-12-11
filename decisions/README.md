@@ -102,6 +102,7 @@ heading here.
 - [Someone you remove loses access the moment the removal lands](someone-you-remove-loses-access-at-once.md) — Accepted, 2026-10-14
 - [A person's link carries their key: /person/katerina-npub1…](person-links-carry-the-key.md) — Accepted, 2026-10-14
 - [A person's link names their handle: /person/katerina](person-links-name-the-handle.md) — Superseded by the one above, 2026-10-03
+- [Erasing a person's account removes what they said and keeps the work they did](erasing-a-person-removes-what-they-said-and-keeps-the-work.md) — Accepted, 2026-12-11
 
 ## Folders
 
@@ -135,6 +136,8 @@ heading here.
 - [On a private team's front, anyone in the company adds and changes only their own words, and only the team's members change the rest](on-a-private-teams-front-anyone-adds-and-only-its-members-change.md) — Accepted, 2026-12-08
 - [A team's list names only what the server holds and the person listing it could read themselves, whatever its type](a-teams-list-names-only-what-the-server-holds-and-you-could-read.md) — Accepted, 2026-12-09
 - [A group whose file a team lists stays open, and so does a group a project names as its team](a-group-whose-file-a-team-lists-stays-open.md) — Accepted, 2026-12-09
+- [Two teams cannot share a name, archived and private teams included](a-teams-name-is-unique-as-upstream-has-it-archived-teams-included.md) — Accepted, 2026-12-11
+- [Named lists of people stay switched off until a project says what they are](named-lists-of-people-stay-off-until-a-project-defines-them.md) — Accepted, 2026-12-11
 
 ## Read state
 
@@ -189,6 +192,7 @@ heading here.
 - [Who may accept an Insight, Journal entry or Risk, or unmark one, is each app's, company's or team's own rule; the protocol carries only the item's status, which starts at Proposed, and who signed each change](who-accepts-an-item-is-each-companys-own-rule-and-the-protocol-carries-its-status.md) — Accepted, 2026-11-16; its "unmarking is never a delete" superseded in part, for a highlight, by the one below, 2026-11-19; superseded in part, for a highlight made in Leaf or Peek, by a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself, 2026-12-08
 - [Anyone who can read a highlight can delete it; it leaves no trace in the thread or the lists, and the person who marked it and the message's author are told in Activity, where they can still open it](anyone-can-delete-a-highlight-and-only-activity-keeps-a-trace.md) — Accepted, 2026-11-19; its "author of the marked message", for a page's text, superseded in part by a-delete-names-the-people-it-tells-and-places-them-on-nothing, 2026-12-09
 - [A model's suggested mark never holds back sending: it shows before you send when it is ready in time, otherwise on the sent message, and on a document block when you pause or move on](a-suggested-mark-never-blocks-sending-and-shows-when-it-is-ready.md) — Accepted, 2026-11-19
+- [A DM you hid comes back to your list when the other person writes](a-hidden-dm-comes-back-when-the-other-person-writes.md) — Accepted, 2026-12-11
 
 ## Links & widgets
 
@@ -342,6 +346,7 @@ properties and its history.
 - [A page-open timing also carries when the app had read its copy on the device, when it first asked the relay and when the relay first answered, so a slow open says whether the device or the relay lost the time](a-page-open-timing-also-carries-when-the-copy-was-read-and-the-relay-asked-and-answered.md) — Accepted, 2026-12-08; one more step added by the next one, 2026-12-08
 - [A page-open timing also carries when the relay last answered before the screen was current, so the time after its first answer splits into relay rounds and work on the device](a-page-open-timing-also-carries-the-relays-last-answer-before-the-screen-was-current.md) — Accepted, 2026-12-08; amended by the next one, which also reverses "a click inside the app sends none" in the one above, 2026-12-08
 - [A page-open timing also carries where its wait went — sign-in, the app's code, the copy, Estiva ID and the relay with their counts, and the app's own work — and whether the browser had anything kept, and a move inside the app sends it too](a-page-open-timing-also-carries-where-its-wait-went-and-a-move-inside-the-app-sends-it-too.md) — Accepted, 2026-12-08
+- [What upstream Buzz adds stays switched on, unless it breaks something we decided](upstreams-new-features-stay-on-unless-one-crosses-a-record.md) — Accepted, 2026-12-11
 
 ## Search
 

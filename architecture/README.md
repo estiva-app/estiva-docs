@@ -43,6 +43,9 @@ Project pages, newest first:
   — Shaped, 2026-12-07. A save in Leaf or Peek past the per-minute limit waits
   and goes through, and a page that met a busy moment loads by itself; nothing
   changes on the relay.
+- [Our relay stays close to upstream Buzz](our-relay-stays-close-to-upstream-buzz.html)
+  — Shaped, 2026-12-09. Our relay runs current upstream Buzz, differs from it
+  only where we chose to, and catches up every month.
 - [Private teams](private-teams.html)
   — As built, 2026-12-11 (shaped 2026-12-07). A private team is one team with
   a front everyone in the company reads and an inside only its members read;

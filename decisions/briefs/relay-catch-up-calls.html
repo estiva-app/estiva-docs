@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay catch-up calls</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5f5e58;--box:#fff;--line:#c9c6bb;--accent:#b4530a;--keep:#1f7a4d;--gone:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#17171a;--ink:#ecebe6;--mute:#a8a79f;--box:#222227;--line:#45444c;--accent:#f0a057;--keep:#5fcf95;--gone:#ff8a80}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.25rem}h3{font-size:1rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+svg{width:100%;height:auto;margin:8px 0}svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+.b{fill:var(--box);stroke:var(--line)}.a{stroke:var(--ink);stroke-width:1.5;fill:none;marker-end:url(#m)}
+.pick{border-left:4px solid var(--accent);padding:4px 12px}.small{color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+
+<h1>Two calls before the relay catch-up</h1>
+<p>Upstream added both of these around the time we shaped the project. Your 9 December rule was "upstream's new features stay on, unless one breaks an accepted decision". Neither question was in front of you then.</p>
+
+<h2>1. May people make named lists of people before our apps show them?</h2>
+<p><b>Today.</b> Our server has teams, DMs and project conversations. When we shaped the project, upstream's new "groups" were switched off. On 9 December upstream switched them on.</p>
+<p>A group there is only a named list of people, like "@design". Anyone may create one, it is always visible to the whole company, only its owner or admins add people, agents can't be in it, and nobody can post into it.</p>
+<p><b>Why it reaches further.</b> The server tells every outside app that it offers groups. Our specification already uses "group" for something else. <b>Two-way until the first one is made</b>: switching it off later stops new ones but keeps the old ones.</p>
+
+<svg viewBox="0 0 720 190" role="img"><title>Groups off compared with groups on</title>
+<text x="10" y="20" font-weight="bold">A. Off</text>
+<rect class="b" x="10" y="30" width="120" height="44" rx="8"/><text x="28" y="57">Any app</text>
+<path class="a" d="M130 52H250"/><text x="136" y="44">make a group</text>
+<rect class="b" x="252" y="30" width="150" height="44" rx="8"/><text x="268" y="57">Our server: refuses</text>
+<text x="10" y="110" font-weight="bold">B. On</text>
+<rect class="b" x="10" y="120" width="120" height="44" rx="8"/><text x="28" y="147">Any app</text>
+<path class="a" d="M130 142H250"/><text x="136" y="134">make a group</text>
+<rect class="b" x="252" y="120" width="150" height="44" rx="8"/><text x="268" y="147">Our server: keeps it</text>
+<path class="a" d="M402 142H500"/>
+<rect class="b" x="502" y="120" width="208" height="56" rx="8"/><text x="514" y="143">Peek, Ship, Leaf: show nothing</text><text x="514" y="163">Outside apps: can list it</text>
+</svg>
+
+<table>
+<tr><th>Option</th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo</th><th>Build</th></tr>
+<tr><td><b>A. Off</b> until a Groups project says what a group is (do less)</td><td>"Group" keeps one meaning</td><td>No change</td><td>Server matches the specification</td><td>Switch on later; nothing to clean</td><td>One setting</td></tr>
+<tr><td><b>B. On</b>, as upstream</td><td>A second kind of group, defined only by upstream</td><td>No change; lists may exist that no screen shows</td><td>Can use them; we must write what they mean</td><td>Existing ones stay</td><td>A line in the specification and a test</td></tr>
+</table>
+<p class="pick"><b>Recommendation: A, off.</b> Your accepted rule says any group that isn't a team is only a conversation, and a list nobody can post in is neither. A company reading our server should not find a thing our specification doesn't describe. A list like "@design" is worth designing as its own project.</p>
+
+<h2>2. When someone's account is erased, what of their work does the company keep?</h2>
+<p><b>Today.</b> Removing someone takes away their sign-in and membership; what they wrote stays. Our server cannot yet erase a person's content. The newer upstream can, through a command that only whoever runs the server can use. It already says what goes (chat messages, reactions, edits, personal settings) and what stays (shared code repositories and canvases). It knows nothing about our comments, issues, projects, documents or Journal, and the merge cannot build until we say.</p>
+<p><b>Why it reaches further.</b> It is the answer to "what does erasing a person mean" for every company on the protocol. <b>One-way</b>: erased words cannot be brought back.</p>
+
+<svg viewBox="0 0 720 232" role="img"><title>What each option keeps and erases</title>
+<rect class="b" x="10" y="10" width="700" height="40" rx="8"/><text x="22" y="35">A colleague leaves and asks to be erased. Their messages and reactions go in every option.</text>
+<text x="200" y="82">Their comments</text><text x="380" y="82">Issues, projects, pages, Journal they wrote</text>
+<text x="10" y="118">A (recommended)</text><text x="200" y="118" style="fill:var(--gone)">erased</text><text x="380" y="118" style="fill:var(--keep)">kept, with their history</text>
+<text x="10" y="162">B (do less)</text><text x="200" y="162" style="fill:var(--keep)">kept</text><text x="380" y="162" style="fill:var(--keep)">kept, with their history</text>
+<text x="10" y="206">C</text><text x="200" y="206" style="fill:var(--gone)">erased</text><text x="380" y="206" style="fill:var(--gone)">erased; others' later edits lose their base</text>
+</svg>
+
+<table>
+<tr><th>Option</th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo</th><th>Build</th></tr>
+<tr><td><b>A. Words go, work stays</b></td><td>A comment is treated like a message; a file belongs to the company</td><td>Their comments disappear from issues and pages; the issues and pages stay</td><td>One clear rule to promise a leaver and a customer</td><td>None for erased words</td><td>Our kinds sorted into two lists</td></tr>
+<tr><td><b>B. Only what upstream names</b></td><td>A comment and a message differ</td><td>Their chat is gone, their comments remain</td><td>Hard to explain why one sentence goes and another stays</td><td>Can erase more later</td><td>Least</td></tr>
+<tr><td><b>C. Everything they made</b></td><td>A file belongs to its author</td><td>Issues vanish from projects</td><td>One person leaving can break a team's work</td><td>None</td><td>Most, and risky</td></tr>
+</table>
+<p class="pick"><b>Recommendation: A.</b> What a person said goes with them; the work the company holds stays. Words they typed inside a page or an issue description stay too. Removing those would be a later project, and I have not checked whether the law would require it.</p>
+
+<h2>Checked</h2>
+<p class="small">Read on 11 December in upstream's code at 1d7cca83ec and ours at 1bfd2c2f3a: groups on by default and their rules; our relay has erasure requests and inventory but no step that deletes content; upstream's lists of erased and retained kinds do not name ours. Not checked: any legal duty on erasure.</p>
+<h2>For the record</h2>
+<p class="small">BUZ-1. BUZZ_GROUPS_ENABLED (upstream #10277); user_deletion/event_kinds.rs (#10348); kinds 1111, 1851, 1852, 30850, 30851, 30842, 30852, 9802.</p>
+</body>
+</html>
