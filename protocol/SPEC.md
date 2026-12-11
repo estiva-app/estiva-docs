@@ -2736,10 +2736,9 @@ Records: `an-agents-profile-says-whose-it-is`, and `your-own-agent-still-reaches
 ### 6.5a A direct message (*added with the upstream catch-up*)
 
 A DM is a relay channel with a fixed set of members, opened with `kind:41010`.
-Hiding one (`41011`) takes it out of that person's list until the other person
-writes again, when it comes back (record
+Hiding one (`41012`) takes it out of that person's list until someone else in
+it writes, or they open it again, when it comes back (record
 [a-hidden-dm-comes-back-when-the-other-person-writes](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-hidden-dm-comes-back-when-the-other-person-writes.md)).
-Once someone has left a DM, opening the same people again makes a new one.
 
 ### 6.6 Reactions
 
