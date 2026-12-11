@@ -3665,6 +3665,34 @@ keeps the lists whose root is a `30840`. An add counts, for §6.1's survival
 after a cut and for the fade, only for a reader who can read the listing
 file: anyone else reads the signal as if no app had added it.
 
+**A file made from a signal lists it** (*added 2026-12-11*, HIGH-7; record
+[a-file-made-from-a-signal-lists-it-and-the-using-file-keeps-its-answer-beside-its-add](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-file-made-from-a-signal-lists-it-and-the-using-file-keeps-its-answer-beside-its-add.md)).
+Ship's reference is an issue (`30851`) made from a To-do its project added: the
+new issue lists the To-do by an entry of its own, below, signed by whoever made
+it, and the To-do is not changed (a signal with a source is never converted,
+§6.15). The writer writes the issue's first record with an empty `title`, then
+the entry, and sets the `title` to the To-do's only once the relay accepted the
+entry; refused, it stops, says so, and deletes the issue it began (§6.5). So the
+To-do's words never reach a team whose readers the relay would refuse. An issue
+may list several To-dos, and several issues one. "Where is this signal used"
+finds the issue as it finds the project. Ship leaves a To-do its project added
+out of Scope to decide while an issue it can read, not deleted, lists it;
+deleting that issue brings the To-do back.
+
+**The using file's answer** (*added 2026-12-11*, HIGH-7; same record). A file
+that lists a signal keeps its own answer about it beside the entry, never on
+the signal: a `kind:1851` with an entry's tags, `field` `status:<d>` and a
+value from the signal type's statuses (TYPES.md, `osnova.highlight`), with
+`["stage", "status:<d>", <that status's stage>]`. For a To-do: `proposed` (not
+answered), `open` (kept), `rejected` (turned down), `resolved` (done with no
+issue made). Ship names them Later, Not doing and Done; any other app reads the
+type's own labels and stages. It is folded as an entry is, newest per list and
+`<d>`, skipped by the same rules, and ignored when older (§6.3) than the
+file's newest `lists:<d>` = `true`: a signal taken off and added again comes
+back unanswered. It counts only while the file lists the signal. The
+signal's own `status`, which a signal with a source does not carry, is never
+read in its place.
+
 **An entry** is a `kind:1851` on the file that keeps the list (§6.2), signed by
 whoever adds or removes the listed file, with its tags in this order:
 
@@ -3694,8 +3722,8 @@ folds last write wins per field.
 and the file is on the list only when that entry's `value` is exactly `true`.
 A reader skips a change, and folds nothing from it, when:
 
-- its field, or a field it sets, is `lists:<d>`, `order:<d>` or `look:<d>`
-  (below) and none of its `o` tags is `<d>`, byte for byte. An
+- its field, or a field it sets, is `lists:<d>`, `status:<d>`, `order:<d>` or
+  `look:<d>` (above and below) and none of its `o` tags is `<d>`, byte for byte. An
   `o` that no `lists:` field names is not an entry: a move or another relation
   carries `o` too;
 - its `O` is not its `a`'s `d` (§6.2);
@@ -4096,9 +4124,9 @@ not shown, and shown again if it is restored; and the relay refuses one
 (`source-readers`, §3.3) whose `lists:<d>` names a file that some reader of the
 `1853`'s team could not read, so a signal is never offered where its words
 would reach people who cannot read its page. It refuses a project's own entry
-the same way: a `1851` on a project (its `a` names a `30850`, whatever its `K`
-says) setting `lists:<d>`
-to `true` whose file some reader of the project's team could not read, whoever
+the same way: a `1851` on a project or an issue (its `a` names a `30850` or,
+*since 2026-12-11* (HIGH-7), a `30851`, whatever its `K` says) setting
+`lists:<d>` to `true` whose file some reader of that file's team could not read, whoever
 signs it; one setting it to `false` is never refused, so a list can always be
 emptied. Its `content` is a short why in
 its writer's own words (why the signal bears on this file), never the signal's

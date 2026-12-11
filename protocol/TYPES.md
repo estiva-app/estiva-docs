@@ -61,6 +61,7 @@ it. Its first record is a `kind:30850` ([SPEC §6.1](SPEC.md)).
 | `milestone-note:<id>` | — | a short note on the milestone, plain text by [SPEC §6.12](SPEC.md)'s rules for a summary; written only when there is one |
 | `milestone-order:<id>` | — | the milestone's place, a [SPEC §6.14](SPEC.md) key; written only when it is moved |
 | `lists:<d>` | — | `true` while the signal `<d>` is added to the project, `false` once taken off ([SPEC §6.14](SPEC.md), *added 2026-12-10*, HIGH-6). Ship draws it on the tab of the signal's word |
+| `status:<d>` | — | the project's own answer about the signal `<d>` it added, a status of the signal type with its `stage`; Ship's Later (`open`), Not doing (`rejected`) and Done (`resolved`) for a To-do. Ignored when older than the newest `lists:<d>` = `true` ([SPEC §6.14](SPEC.md), *added 2026-12-11*, HIGH-7) |
 
 **Its suggested signals.** A suggestion about the project (SPEC §6.16) may
 propose `["set", "lists:<d>", "true", <based on>]` with `["o", <d>]`: that the
@@ -151,6 +152,7 @@ under at most one project, and it can move.
 | `deleted` | — | `true` while it is deleted; empty otherwise ([SPEC §6.5](SPEC.md)). A deleted issue keeps its `ref`. An issue deleted by a `kind:5` before issues were kept in order stays removed |
 | `description` | — (`content`, on issues written before the issues switch only) | the issue's text ([SPEC §6.10](SPEC.md)), as a project's. A new issue's text is its first change, never in its first record ([SPEC §6.1](SPEC.md)) |
 | `milestone` | — | OPTIONAL: the `<id>` of the milestone of its project it is in (above); empty when it is in none |
+| `lists:<d>` | — | `true` while the issue lists the signal `<d>`: a To-do it was made from, written before its `title` ([SPEC §6.14](SPEC.md), *added 2026-12-11*, HIGH-7) |
 
 **Its milestone counts only while its current project lists it**: an issue
 whose `milestone` is not a `milestones:<id>` = `true` of the project its
