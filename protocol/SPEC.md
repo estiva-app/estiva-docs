@@ -3873,8 +3873,12 @@ placed on it*). The relay does not check this `p`, so a reader shows the
 entry to `P` only when `P` marked the signal or `P`'s agent did, never one
 `P` or `P`'s agent signed, only while it is that list's newest entry for
 `<d>` and passes the fold's skips below; taking the signal off (or Undo)
-removes the line, and a later add tells again. Entries written before this
-carry no `p` and tell nobody. Taking a file off is a `false` entry, never a `kind:5` of the entry
+removes the line, and a later add tells again. The entry is filed in the
+listing file's team, so `P` finds it only while `P` can read that team (the
+relay serves it by `h`, §3.3), and a reader never shows a line whose listing
+file it cannot read: a marker who cannot read the project learns nothing
+about it. An answer (`status:<d>`) carries no `p` and tells nobody. Entries
+written before this carry no `p` and tell nobody. Taking a file off is a `false` entry, never a `kind:5` of the entry
 that listed it: deleting the newest entry only lets the one before it stand
 again (§6.3).
 
