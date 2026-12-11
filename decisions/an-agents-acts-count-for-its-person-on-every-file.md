@@ -1,7 +1,8 @@
 # What a person's agent does on any file counts for its person, and a name of the agent is a name of the person
 
 - Date: 2026-12-11
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in a Claude session on 2026-12-11 at NOA-4's kickoff (four answers, each a Decision on the issue's Journal), and by merging estiva-app/estiva-docs#608
 - Area: Apps & agents
 
 ## Who it affects
