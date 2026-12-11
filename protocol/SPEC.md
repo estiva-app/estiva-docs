@@ -33,7 +33,7 @@ assume about one. The reference relay is [Buzz](https://github.com/block/buzz).
 | Layer | Component | Standard |
 | --- | --- | --- |
 | Transport & storage | Buzz relay | NIP-01, NIP-29, NIP-09, NIP-98 |
-| Identity | Estiva ID | NIP-01 `kind:0`, NIP-05, NIP-43, Blossom BUD-11 |
+| Identity | Estiva ID | NIP-01 `kind:0`, NIP-05, NIP-43, Blossom BUD-11, WebAuthn PRF (§4.4) |
 | Applications | Peek, Ship, yours | NIP-22, NIP-89 + §7 of this document |
 | Per-person state | read state, app data | NIP-RS, NIP-78 + §11 and §12 of this document |
 
@@ -848,7 +848,7 @@ concerns are kept separate and MUST NOT be collapsed:
 
 | Concern | Owner | Revocable? |
 | --- | --- | --- |
-| **Key** — who can sign | Estiva ID | No. A leaver keeps their keypair |
+| **Key** — who can sign | The person's devices; the identity service keeps a copy locked by each of their passkeys, which it cannot open (§4.4), and, until the second stage of the record below, its own copy | No. A leaver keeps their keypair |
 | **Admission** — who is in the workspace | The relay's member roster | Yes, instantly |
 | **Attestation** — the `nip05` handle | Estiva ID | Yes |
 
@@ -961,6 +961,30 @@ to Estiva.
   `id_token_hint`). It ends the sign-in in that browser for every app and stops
   renewal. The identity service MAY end a token before its `exp`, so an app
   MUST handle a `401` at any time.
+
+**The key opens on the device at sign-in** (*added 2026-12-11*; record
+[a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored.md)).
+This is the identity service's own page and changes nothing above: OAuth, and
+`prompt=none`, stay as they are, and an app learns that a browser holds no open
+key from the person's signer (§4.3), never from sign-in.
+
+- **The passkey tap that signs a person in also opens their key** on that
+  browser, with the passkey's WebAuthn PRF output. The PRF output never leaves
+  the browser.
+- **The identity service keeps one locked copy per passkey**, made in the
+  browser and bound to the key's pubkey and the passkey, and gives it only in
+  the answer to that passkey's verified tap. A browser that finds the opened
+  key is not the signed-in person's keeps nothing.
+- **Signing out wipes the open key** on that browser, and so does any page of
+  the identity service that finds the sign-in ended or another person's.
+- **An admin's recovery restores the sign-in, never the key.** A passkey made
+  through a recovery link, or added from that sign-in, never opens the key.
+
+*Informative.* Until the record's second stage, the reference deployment still
+holds each key, and gives it once to a browser to lock for a passkey that has no
+locked copy yet: lock = AES-256-GCM under HKDF-SHA-256 of the PRF output, with
+the pubkey and passkey as associated data. It does so for test accounts only
+until the apps sign on the device.
 
 *Informative.* The reference deployment's numbers: a sign-in ends after 7 days
 unused or 14 days after the passkey tap, whichever comes first; a spent refresh
