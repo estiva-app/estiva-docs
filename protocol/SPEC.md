@@ -1074,7 +1074,8 @@ key from the person's signer (§4.3), never from sign-in.
   Only a definite answer counts: a network error, a server error or an offline
   open keeps the key, so a bad connection never costs a passkey tap.
 - **The signer checks the sign-in** when it loads, when an app's tab comes back
-  into view, and every few minutes while it is in view (*added 2026-12-11*,
+  into view, every few minutes whether the tab is in view or not, and before
+  answering a request when its last check is that old (*added 2026-12-11*,
   Miky): after "Sign out other devices", a device that holds the key stops
   signing within minutes once online, an open app tab included.
 - **An admin's recovery restores the sign-in, never the key.** A passkey made
