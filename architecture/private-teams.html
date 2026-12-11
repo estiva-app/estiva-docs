@@ -72,7 +72,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <body>
 <main>
 <h1>Private teams</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-07</span> · <a href="https://ship.estiva.app/project/private-teams-1a9bc238-7b15-42b9-81c8-509e0083ca8a">Ship project</a> · Goal: a team can be private: everyone in the company sees it and reads what it chose to make public, and only its members read the rest, the same in Peek, Ship and Leaf.</p>
+<p class="sub"><span class="state">As built, 2026-12-11</span> · shaped 2026-12-07 · <a href="https://ship.estiva.app/project/private-teams-1a9bc238-7b15-42b9-81c8-509e0083ca8a">Ship project</a> · Goal: a team can be private: everyone in the company sees it and reads what it chose to make public, and only its members read the rest, the same in Peek, Ship and Leaf.</p>
 <p>A team can be private: everyone sees it and reads what it made public, only members read the rest. This page shows where that lives and what checks it. Milestones: <b>M1</b> prototype · <b>M2</b> the server holds a private team: nothing private shows outside, and the front takes "add, never change" · <b>M3</b> the apps create one and add people · <b>M4</b> the apps show and make public things · <b>M5</b> Leadership on production.</p>
 <div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
 
@@ -87,7 +87,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect x="10" y="104" width="200" height="74" rx="6" class="ok"/><text x="22" y="124" class="h">Ship</text><text x="22" y="142" class="m">lock, who-reads on a project,</text><text x="22" y="158" class="m">private projects stay hidden</text><text x="134" y="172" class="tag">M2 M3 M4</text>
 <rect x="10" y="194" width="200" height="74" rx="6" class="ok"/><text x="22" y="214" class="h">Leaf</text><text x="22" y="232" class="m">lock, who-reads on a page</text><text x="150" y="262" class="tag">M3 M4</text>
 <rect x="10" y="284" width="200" height="56" rx="6" class="ok"/><text x="22" y="304" class="h">Shared kit, team dialogs</text><text x="22" y="322" class="m">new team: open or private</text><text x="170" y="334" class="tag">M3</text>
-<rect x="10" y="356" width="200" height="56" rx="6" class="q"/><text x="22" y="376" class="h">A member's agent</text><text x="22" y="394" class="m">reads the inside?</text><text x="176" y="404" class="tag">M5</text>
+<rect x="10" y="356" width="200" height="56" rx="6" class="ok"/><text x="22" y="376" class="h">A member's agent</text><text x="22" y="394" class="m">reads where its owner reads,</text><text x="22" y="408" class="m">the inside included</text>
 
 <path class="a" d="M210,50 L288,120"/><path class="a" d="M210,140 L288,160"/><path class="a" d="M210,230 L288,200"/>
 <text x="222" y="100" class="m">read</text><text x="222" y="114" class="m">write</text>
@@ -95,14 +95,14 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect x="290" y="14" width="420" height="326" rx="8" class="w"/><text x="304" y="36" class="h">The server (relay)</text>
 <rect x="304" y="50" width="392" height="130" rx="6" class="w"/><text x="316" y="70" class="h">🔒 Leadership: one team, one member list</text>
 <rect x="316" y="82" width="180" height="84" rx="6" class="b"/><text x="328" y="102" class="h">Inside</text><text x="328" y="120" class="m">team chat, private topics,</text><text x="328" y="136" class="m">pages, projects</text><text x="328" y="156" class="m">members read and write</text>
-<rect x="506" y="82" width="180" height="84" rx="6" class="ok"/><text x="518" y="102" class="h">Front</text><text x="518" y="120" class="m">public topics, pages,</text><text x="518" y="136" class="m">projects: all read, add;</text><text x="518" y="152" class="m">members change</text><text x="636" y="102" class="tag">M2 M4</text>
+<rect x="506" y="82" width="180" height="84" rx="6" class="ok"/><text x="518" y="102" class="h">Front</text><text x="518" y="120" class="m">public topics, pages,</text><text x="518" y="136" class="m">projects: all read, add;</text><text x="518" y="152" class="m">members change; no chat</text><text x="636" y="102" class="tag">M2 M4</text>
 <rect x="304" y="194" width="190" height="62" rx="6" class="ok"/><text x="316" y="214" class="h">Two lists of files</text><text x="316" y="232" class="m">the front's: everyone reads</text><text x="316" y="248" class="m">the inside's: members only</text><text x="464" y="214" class="tag">M2</text>
 <rect x="506" y="194" width="190" height="62" rx="6" class="ok"/><text x="518" y="214" class="h">A Ship project's record</text><text x="518" y="232" class="m">stored inside: members only</text><text x="666" y="250" class="tag">M2</text>
 <rect x="304" y="270" width="392" height="56" rx="6" class="b"/><text x="316" y="290" class="h">The check on every read and write</text><text x="316" y="308" class="m">"Which room is this stored in, and may you be there?"</text><text x="316" y="322" class="m">As today; on the front, outsiders add, never change.</text>
-<text x="10" y="432" class="m">Left out: Estiva ID, search and Activity. They should read through the same check;</text>
-<text x="10" y="448" class="m">M2's two-account probe proves each.</text>
+<text x="10" y="432" class="m">Search, Activity and links read through the same check: on production, someone</text>
+<text x="10" y="448" class="m">outside Leadership found nothing from its inside in them (2026-12-11).</text>
 </svg>
-<figcaption>What to notice: the server's read check keeps its shape. The team gains a second room, two things that today ignore the room (the list of files, a project's record) start to respect it, and the front gains one write rule: someone outside adds, never changes. The one dashed box is the open question.</figcaption>
+<figcaption>What to notice: the server's read check keeps its shape. The team gains a second room, two things that ignored the room before (the list of files, a project's record) now respect it, and the front has one write rule: someone outside adds, never changes. The one dashed box is the open question.</figcaption>
 </figure>
 
 <h2>Objects</h2>
@@ -118,35 +118,32 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <text x="382" y="206" class="m">It is made there and stays there in this project.</text>
 <text x="382" y="224" class="m">An open team stays one group, as today.</text>
 </svg>
-<figcaption>The outer box is the pairing the server must hold: the front takes its owners from the team's members, so members are not kept twice.</figcaption>
+<figcaption>The outer box is the pairing the server holds: the front takes its owners from the team's members, so members are not kept twice.</figcaption>
 </figure>
 
 <h2>Access</h2>
 <div class="tw"><table>
-<tr><th>What</th><th>Open team (today, unchanged)</th><th>Private team (after)</th><th>Checked by</th><th></th></tr>
-<tr class="new"><td>The team's name and lock</td><td>Everyone</td><td>Everyone. The server shows a closed group's name to members only today, so this is a change</td><td>Server</td><td>M2</td></tr>
+<tr><th>What</th><th>Open team (today, unchanged)</th><th>Private team</th><th>Checked by</th><th></th></tr>
+<tr class="new"><td>The team's name and lock</td><td>Everyone</td><td>Everyone: the server shows a private team's name and lock to the whole company</td><td>Server</td><td>M2</td></tr>
 <tr class="new"><td>Joining</td><td>Anyone joins</td><td>Only a member adds you</td><td>Server (already refuses a join)</td><td>M3</td></tr>
-<tr class="new"><td>Team chat, private topics, pages, projects</td><td>Everyone reads and writes</td><td>Members only</td><td>Server (already refuses the read)</td><td>M2</td></tr>
-<tr class="new"><td>The list of what the team holds</td><td>Everyone</td><td>Two lists: the inside's for members only, the front's for everyone. An inside file cannot be listed anywhere everyone reads</td><td>Server</td><td>M2</td></tr>
+<tr class="new"><td>Team chat, private topics, pages, projects</td><td>Everyone reads and writes</td><td>Members only; someone outside who opens a link is told only "You can't open this …", and the link carries no title. The front takes no chat</td><td>Server (already refuses the read)</td><td>M2</td></tr>
+<tr class="new"><td>The list of what the team holds</td><td>Everyone</td><td>Two lists: the inside's for members only, the front's for everyone. An inside file cannot be listed anywhere everyone reads: a list names only a file the server holds and the person listing it could read, and a topic another team lists, or a team a project names, can't be made private</td><td>Server</td><td>M2</td></tr>
 <tr class="new"><td>A Ship project's title and description</td><td>Everyone</td><td>Stored inside: members only</td><td>Server</td><td>M2</td></tr>
 <tr class="new"><td>Reading a public topic, page or project</td><td>—</td><td>Everyone</td><td>Server</td><td>M2 M4</td></tr>
 <tr class="new"><td>Adding to it: a message, a comment, a new issue</td><td>—</td><td>Everyone</td><td>Server</td><td>M2 M4</td></tr>
 <tr class="new"><td>Changing it: text, name, fields, archive</td><td>—</td><td>Members only. Someone outside edits or deletes only their own words</td><td>Server</td><td>M2 M4</td></tr>
-<tr class="new"><td>A Decision, Insight or Risk marked from an inside message, on a project the company reads</td><td>—</td><td>Whoever reads that message</td><td>Server</td><td>M2 M4</td></tr>
-<tr class="new"><td>Who is in the team</td><td>Everyone</td><td>Everyone, so a person who wants in knows whom to ask. The server shows a closed group's members to members only today, so this is a change</td><td>Server</td><td>M2</td></tr>
+<tr class="new"><td>A Decision, Insight or Risk marked inside a private team</td><td>—</td><td>Whoever reads its source: the server refuses one filed where its source's readers cannot read (<a href="https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-item-shows-its-source-as-marked-and-the-relay-refuses-one-its-readers-cannot-read.md">record</a>); Leaf files a marked passage in its page's own room</td><td>Server</td><td>M2 M4</td></tr>
+<tr class="new"><td>Who is in the team</td><td>Everyone</td><td>Everyone, so a person who wants in knows whom to ask</td><td>Server</td><td>M2</td></tr>
 <tr><td>A company admin who is not a member</td><td>—</td><td>Sees it as anyone outside does; adds an owner only when the team has none</td><td>Server</td><td>M3</td></tr>
-<tr><td>A member's agent reading the inside</td><td>Reads what its owner reads</td><td>Waits on Miky, as its own brief</td><td>Server</td><td>M5</td></tr>
+<tr><td>A member's agent reading the inside</td><td>Reads what its owner reads</td><td>Reads what its owner reads, the inside included (<a href="https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-agent-is-with-them-wherever-they-are-and-is-never-a-member-beside-them.md">record</a>)</td><td>Server</td><td></td></tr>
 </table></div>
-<p class="sub">No app offers a private team until M2 holds.</p>
 
 <h2>Checked</h2>
 <ul>
-<li>A team is one group whose membership decides who reads what is stored in it: the protocol spec, "A listing is not access".</li>
-<li>The server already gives a non-member nothing from a closed group and refuses their join; in an open group anyone reads and writes: the relay's accessible-groups query, write gate and join handler on the branch production runs.</li>
-<li>A team's list of files is public, and a Ship project's record is readable by the whole company whichever team holds it: the same spec section.</li>
-<li>No app offers a private team or draws a lock on its main branch; the outside and member views exist on the prototype branch in Peek, Ship and Leaf.</li>
-<li>The two-rooms rule: decision record "a private team has a front room and an inside room".</li>
-<li><b>Not verified:</b> that every read path (search, Activity, links, mentions) goes through the same check; M2's two-account probe is for that. Nothing on "add, never change" exists on the server yet.</li>
+<li><b>On production, 2026-12-11, with Leadership:</b> it was created private in Peek as Miky (his sign-in, held by Claude), Katerina was added, and it got one topic, page and project for everyone and one of each for Leadership only. As a member, each says "Everyone" or "Leadership only" in Peek, Ship and Leaf, and Peek's message box says who will read. Signed in as someone outside, the team shows with its lock and members and no Join; its three public things open; its three inside things say "You can't open this …"; search, Activity and Ship's project list show nothing from inside. That person posted, commented and filed an issue on the public things, and could not type into the page, rename anything or change the issue's status, owner or project.</li>
+<li>The two rooms, the members-only lists and project records, and "add, never change" on the front are held by the relay, each proven with two accounts, one inside and one outside, in the tickets that built them.</li>
+<li>Where a mark is filed: the relay refuses a Decision, Insight or Risk filed where its source's readers cannot read, with its own tests on the branch production runs. Read on <code>origin/main</code> of Leaf, Peek and Ship: Leaf files a marked passage in its page's own room and names no project, and Peek marks no message.</li>
+<li>The two-rooms rule: decision record "a private team has a front room and an inside room", narrowed by "a person's agent is with them wherever they are": a member's own agent reads the inside too. On production, Claude's key read Leadership's inside on 2026-12-11.</li>
 </ul>
 </main>
 </body>
