@@ -163,6 +163,7 @@ heading here.
 - [When your own agent marks a page because you asked it to, you are told nothing in Activity; anyone else whose page it marks is told](a-run-you-started-tells-you-nothing-in-activity.md) — Accepted, 2026-12-08; how they are told answered by the one below, 2026-12-10
 - [When an agent marks a page someone else made, each mark names that person, so any app tells them with one read; naming them this way puts them on nothing, and Activity shows a run as one row](an-agents-mark-on-a-page-someone-else-made-names-them-and-places-them-on-nothing.md) — Accepted, 2026-12-10
 - [When a highlight is deleted, the delete itself names the people it tells, so any app finds what was done to them with one read; naming them this way puts them on nothing](a-delete-names-the-people-it-tells-and-places-them-on-nothing.md) — Accepted, 2026-12-09
+- [A delete or a mark that tells someone also carries the searchable word "told", so any app finds what was done to a person with one small read, apart from everything else that names them](a-change-that-tells-someone-carries-the-word-told.md) — Accepted, 2026-12-11
 - [A Journal entry is new to everyone who can read it, from the first time they open that Journal, until they open the entry; it is a mark in the list, never an Activity row](a-journal-entry-is-new-to-its-teams-readers-from-their-first-look.md) — Accepted, 2026-11-29
 
 ## Messages
