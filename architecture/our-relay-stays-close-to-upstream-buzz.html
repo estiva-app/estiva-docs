@@ -150,7 +150,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tbody>
 <tr><td>A private team's history</td><td>Its members (and their agents)</td><td>Its members</td><td>The relay</td></tr>
 <tr><td>A team's visibility</td><td>Everyone in the company</td><td>Nobody: it never changes (<code>visibility-kept</code>), which runs before upstream's #9307</td><td>The relay</td></tr>
-<tr class="new"><td>A private team's front</td><td>Everyone in the company, as now</td><td>Unchanged; it is stored under its team's id, so it never takes a team's name</td><td>The relay</td></tr>
+<tr class="new"><td>A private team's front</td><td>Everyone in the company, as now</td><td>Unchanged; it keeps the team's name, so private team names are unique too</td><td>The relay</td></tr>
 <tr class="new"><td>Your read state</td><td>Only you, also through upstream's shared lookups</td><td>Only you</td><td>The relay, through upstream's author-only check</td></tr>
 <tr class="new"><td>A person's agent in a DM</td><td>The DM's people</td><td>Only its owner removes it (we keep ours, against upstream's #9727)</td><td>The relay</td></tr>
 </tbody>

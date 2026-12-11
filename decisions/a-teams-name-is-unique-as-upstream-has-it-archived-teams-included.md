@@ -1,4 +1,4 @@
-# Two open teams cannot share a name, archived teams included
+# Two teams cannot share a name, archived and private teams included
 
 - Date: 2026-12-11
 - Status: Accepted
@@ -7,8 +7,9 @@
 
 ## Who it affects
 
-Anyone who creates or renames a team. A name another open team holds is refused,
-an archived team's included; to reuse it, rename the archived team first.
+Anyone who creates or renames a team. A name another team already holds is
+refused, an archived or a private team's included; to reuse it, rename the
+archived team first.
 
 ## Context
 
@@ -16,16 +17,16 @@ Upstream Buzz keeps the names of listed open channels unique (its migration
 `0083`), and the relay we run does not. `0083` refuses to start while two such
 names are the same. Checked in upstream `1d7cca83ec`.
 
+A private team is two rooms on the relay (SPEC §3): its inside, which `0083`
+does not compare, and its front, an open room everyone reads, which carries the
+team's name.
+
 ## Decision
 
-We take upstream's rule as it is. Duplicates are cleared before the merge
-deploys. The rule covers the names of open teams. A private team's name is not
-compared, as upstream compares no private channel. A private team's front room
-is stored under its team's id, so it never takes a name; no app draws a front's
-own name (SPEC §3).
-
-It is carried out by BUZ-2 and BUZ-3. SPEC §3 and §3.3 and KINDS `9007` and
-`9002` change in the merge's companion pull request.
+We take upstream's rule. Duplicates are cleared before the merge deploys. A
+private team is compared through its front, so its name is unique too. It is
+carried out by BUZ-2 and BUZ-3. SPEC §3 and KINDS `9007` and `9002` change in
+the merge's companion pull request.
 
 ## Rejected alternatives
 
@@ -35,5 +36,6 @@ It is carried out by BUZ-2 and BUZ-3. SPEC §3 and §3.3 and KINDS `9007` and
 
 ## Consequences
 
-An app must say why a name was refused. Once names are unique, apps may come to
-rely on it.
+An app must say why a name was refused. A person outside a private team who
+picks its name learns only what its front already shows: that the team exists.
+Once names are unique, apps may come to rely on it.
