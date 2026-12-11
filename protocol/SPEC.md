@@ -356,10 +356,10 @@ The archive (`kind:1851` `archived`, §3.2) follows the same rule in every
 reader and in the relay (*2026-12-10*): an archive or restore by a person's own
 agent counts when its person is one of the people among the team's listed
 owners and admins and is on the relay-signed roster (`kind:13534`); its own row
-counts for nothing. It is judged as of now: a person demoted, taken off the
-list or gone from the company stops counting for their agent as for
-themselves, and the team reads live again until somebody who counts archives
-it. An agent whose person has left the company stands nowhere: its changes are
+counts for nothing. It is judged as of now: a person demoted or taken off the
+list stops counting for their agent as for themselves, a person gone from the
+company stops counting for their agent, and the team reads as the newest
+`archived` change by somebody who still counts. An agent whose person has left the company stands nowhere: its changes are
 refused with `not-in-company`. A team whose only listed owners are people's own
 agents has no owner, and the workspace's owners and admins look after it.
 Records
