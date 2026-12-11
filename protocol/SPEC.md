@@ -1506,8 +1506,11 @@ list of passages, beside its `d`, `k`, `h` and other first values:
   `{"kinds": [30852, 1851], "#p": [P], "#t": ["told"]}`: without the word the
   same read also returns every assignment, lead, add and Journal decider
   naming `P`. The word is an index only: a reader still keeps the `30852`s
-  whose `k` is `osnova.highlight` and the `1851`s whose field is `deleted`
-  and value `true` (§11.8, *was placed on it*, its `deleted` exception), and a mark or delete
+  whose `k` is `osnova.highlight`, the `1851`s whose field is `deleted`
+  and value `true` (§11.8, *was placed on it*, its `deleted` exception), and
+  the `1851`s listing a signal with value `true`, by `field` or by `set`
+  (§6.14, *An entry that lists someone else's signal tells them*; *added
+  2026-12-11*, HIGH-8), and a mark, delete or entry
   written before the word is not found by this read. An app shows a run as one line: marks by the same agent from the
   same file, written close together, are grouped; no mark carries a run.
   The relay does not check this `p`, so a reader counts it only when the
@@ -3848,8 +3851,42 @@ whoever adds or removes the listed file, with its tags in this order:
 | `ts` | §6.2 |
 | `o` | `<d>` again: the file the change points at (§6.4) |
 
-No `K`, `k` or `p`. `content` is empty, or a note the person wrote; each app
-says "added to" and "removed from" in its own words. Taking a file off is a `false` entry, never a `kind:5` of the entry
+No `K` or `k`, and no `p` except one that tells (below). `content` is empty, or a note the person wrote; each app
+says "added to" and "removed from" in its own words.
+
+**An entry that lists someone else's signal tells them** (*added
+2026-12-11*, HIGH-8; records
+[a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)
+and
+[a-change-that-tells-someone-carries-the-word-told](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-change-that-tells-someone-carries-the-word-told.md),
+which foresaw "Ship adding your signal"). An entry with `value` `true`
+listing a signal (§6.1, a `30852` of type `osnova.highlight` with sources),
+on any file that lists it (a project's add, an issue made from a To-do,
+another app's file), carries `["p", P]` and `["t", "told"]` after its other
+tags, where `P` is whoever marked the signal or, for one an agent marked,
+the owner its profile names (§6.5 *The owner on the agent's profile*). It
+carries neither when the entry's signer is `P` or `P`'s agent, and a
+`false` entry names nobody. The same holds when the entry is an accepted
+suggestion's several-field change setting `lists:<d>` = `true` (§6.16); a
+change carrying `["t", "told"]` places nobody whatever else it sets, and a
+writer puts a told `p` only on a change whose every `set` is a list field,
+splitting it otherwise. A writer adds the `p` only when every reader of the
+listing file can read the signal: the relay refuses any other add on a
+project or an issue (§6.16, *source-readers*); on any other file, such as a
+topic in a wider team, the writer checks it and names nobody when it cannot
+tell, so the entry never shows people who cannot read the signal who marked
+it.
+Naming `P` this way tells `P` and **places `P` on nothing** (§11.8, *was
+placed on it*). The relay does not check this `p`, so a reader shows the
+entry to `P` only when `P` marked the signal or `P`'s agent did, never one
+`P` or `P`'s agent signed, only while it is that list's newest entry for
+`<d>` and passes the fold's skips below; taking the signal off (or Undo)
+removes the line, and a later add tells again. The entry is filed in the
+listing file's team, so `P` finds it only while `P` can read that team (the
+relay serves it by `h`, §3.3), and a reader never shows a line whose listing
+file it cannot read: a marker who cannot read the project learns nothing
+about it. An answer (`status:<d>`) carries no `p` and tells nobody. Entries
+written before this carry no `p` and tell nobody. Taking a file off is a `false` entry, never a `kind:5` of the entry
 that listed it: deleting the newest entry only lets the one before it stand
 again (§6.3).
 
@@ -3977,8 +4014,9 @@ its own team's rule (§3.1). A listing is not:
   filed in a team adds nothing to it. A §3.3 move carries the files nested
   under the moved file, never the files it lists.
 - **a parent.** The §6.5 archive chain never walks a list.
-- **a membership.** An entry carries no `p` and is not a message in a stream,
-  so it makes nobody a member of the listed file or of the topic (§11.8).
+- **a membership.** An entry is not a message in a stream, and its only `p`
+  is one that tells (above), which places nobody (§11.8), so it makes nobody a
+  member of the listed file or of the topic.
 - **a mention.** Mentioned in and a file's activity read messages and comments
   (`kind:9`, `1111`, `40003`, §6.4). A reader that finds them by `#o` keeps to
   those kinds, so an entry never shows as one.
@@ -5466,7 +5504,7 @@ throwaway relay or a fake query.
 | C14 | **Deletion left to the relay.** After the author's `kind:5`, the next read no longer holds the message, and the app shows nothing for it from local state. A non-author's `kind:5` is refused and the refusal is shown in the relay's words. Edit and Delete are offered only on the viewer's own message — not on another person's or an agent's (§6.5, 2026-10-06) |
 | C15 | **Attachment fold.** An edit carrying `imeta` replaces the message's set. A later edit with none leaves the message with no files. An edit carrying one file on a message with two leaves one (§6.8) |
 | C16 | **Reply shape.** A reply to a comment is a `kind:1111` with the comment's `A`/`K`/`P`, `e`/`k`/`p` naming the top-level comment, the comment's `h`, and no lowercase `a` for the object. A reply to a comment carrying a `block` copies its `block` and `quote` verbatim, before the `h` (§13.6). A reply read back threads under that comment in every conforming app (§6.4). The relay refuses a reply whose parent is missing, deleted, unreadable to its writer, not a `kind:1111`, or in another team with `invalid: reply parent not found in this team`, and accepts a top-level comment without that check (§6.4, *Replies*; *2026-11-06*) |
-| C17 | **Membership fold.** The file's author is a member from its first record (the earliest version, for a root written twice before its type was kept in order, §6.1); a membership change targeted by `O` counts as one by `a`, and one whose `h` is not the file's team is ignored (§11.8). A `member:<P>` change with no `prev` is accepted on every type. Writing in the stream, a body mention, an assignee change carrying `["p", P]`, and `member:<P>`=`true` by anyone each make the person a member. A comment's `p` tag alone does not, nor an assignee change without a `p`, nor an unassign, nor a `kind:9` with an `a`. An edit of the root after the author left does not re-join them. A `member:<P>`=`false` signed by someone else is ignored. One signed by `P` ends membership until a later trigger, and member-since is then that trigger's second. Two changes inside one second order by `ts` (§11.8). On a topic or space, writing in the stream and a mention in a message put the person only in that conversation, not the place, a name in its summary places nobody, and its author is in it at Important (§11.8, *Places and following*; *added 2026-11-02*). When the author is an agent whose `bot` profile carries a valid, unconditioned `auth` tag (§6.5), the person it names is a member, and in a topic or space at Important, from the same second; with no tag, a conditioned one, or one signed for another agent's key, nobody is. That owner, once they leave, is not brought back by the agent's later messages nor by an edit of the root (§11.8; *added 2026-12-01*). The agent's key is never a member (*added 2026-12-11*): its comment on a file someone else wrote makes its person a member, but not after the person's leave; a message naming the agent, an assignee change whose `p` is the agent, and a `member:<A>`=`true` signed by someone else each make its person a member, and a name of the agent brings a person who left back as a name of them would; the agent's own `member:<A>`=`false` changes nothing; a bot whose profile names nobody makes nobody a member; a join through an agent before 1797033600 makes nothing before that second unread. A message naming `P`'s agent is unread for `P` through a mute and without membership; one by `P`'s agent naming only itself is not |
+| C17 | **Membership fold.** The file's author is a member from its first record (the earliest version, for a root written twice before its type was kept in order, §6.1); a membership change targeted by `O` counts as one by `a`, and one whose `h` is not the file's team is ignored (§11.8). A `member:<P>` change with no `prev` is accepted on every type. Writing in the stream, a body mention, an assignee change carrying `["p", P]`, and `member:<P>`=`true` by anyone each make the person a member. A comment's `p` tag alone does not, nor an assignee change without a `p`, nor a list entry's or answer's `p` (`lists:<d>`, `status:<d>`, by `field` or `set`; §6.14, *added 2026-12-11*), nor an unassign, nor a `kind:9` with an `a`. An edit of the root after the author left does not re-join them. A `member:<P>`=`false` signed by someone else is ignored. One signed by `P` ends membership until a later trigger, and member-since is then that trigger's second. Two changes inside one second order by `ts` (§11.8). On a topic or space, writing in the stream and a mention in a message put the person only in that conversation, not the place, a name in its summary places nobody, and its author is in it at Important (§11.8, *Places and following*; *added 2026-11-02*). When the author is an agent whose `bot` profile carries a valid, unconditioned `auth` tag (§6.5), the person it names is a member, and in a topic or space at Important, from the same second; with no tag, a conditioned one, or one signed for another agent's key, nobody is. That owner, once they leave, is not brought back by the agent's later messages nor by an edit of the root (§11.8; *added 2026-12-01*). The agent's key is never a member (*added 2026-12-11*): its comment on a file someone else wrote makes its person a member, but not after the person's leave; a message naming the agent, an assignee change whose `p` is the agent, and a `member:<A>`=`true` signed by someone else each make its person a member, and a name of the agent brings a person who left back as a name of them would; the agent's own `member:<A>`=`false` changes nothing; a bot whose profile names nobody makes nobody a member; a join through an agent before 1797033600 makes nothing before that second unread. A message naming `P`'s agent is unread for `P` through a mute and without membership; one by `P`'s agent naming only itself is not |
 | C18 | **Unread for a member.** Someone mentioned for the first time on a year-old file has one unread message, the mention. The person's own messages, and their own agents' (§6.5) unless they mention the person, are never unread; in a DM with their agent only their own are excluded. A reply is read once its thread's marker or the reply floor passes it, or the file's marker passes it and it is at or before T0; the channel's marker never reads a file. A muted file shows only the messages that mention the person (§11.3, §11.8) |
 | C19 | **Urgent mention.** A message urgent for `P` carries `["urgent", P]` and `["p", P]` and names `P` in its body as published as an ordinary reference. It is urgent for `P` and for nobody else it names. An `urgent` tag for a person the body does not name is not urgent. An app that does not draw urgency renders it as an ordinary mention (§13.1) |
 | C20 | **Card fold.** A message with `["embed", V, "compact"]` whose body names `V` draws `V`'s row under it, and one with `detailed` its card. An edit with `["embed", V, "none"]` removes it and, with a byte-identical body, does not mark the message edited. A later edit with no `embed` leaves it removed. An `embed` for a value the folded body does not name draws nothing, and one for a value first named in an edit draws, with no `a` on the edit. With a `part` and an `embed` on the same address, the part wins. An unknown layout draws as `compact`. A reader that does not know `embed` draws the reference (§6.8, §13.6.2) |
@@ -6178,7 +6216,7 @@ and already carries what the rule needs:
 | created it | `F`'s root event, whose address names `P` as its pubkey. It joins at the earliest `created_at` of the root the reader holds. For a converted file, only its first form's root counts: converting a file makes nobody its creator (§6.15). |
 | took part in its conversation | a message in `F`'s stream (§11.1) authored by `P` |
 | was mentioned in it | a message in `F`'s stream whose content mentions `P` (§13) |
-| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted`, and whose `value` is not empty — an assignee, a lead. A `deleted` change names the people it tells (on a signal: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a signal of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)). Such a delete also carries `["t", "told"]`, so `P` reads what tells them with `{"kinds": [1851, 30852], "#p": [P], "#t": ["told"]}` (§6.1); a reader shows a delete (value `true`; a restore names nobody, and a reader ignores one that does) to `P` only when `P` marked the signal, `P`'s agent did, or `P` wrote the message or comment it marks, and never one `P` signed: a delete names nobody who made it, and tells its own author nothing. It reads the line's state (deleted, back) from the signal itself, since a restore names nobody (*added 2026-12-11*, [a-change-that-tells-someone-carries-the-word-told](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-change-that-tells-someone-carries-the-word-told.md)) |
+| was placed on it | a `kind:1851` on `F` carrying `["p", P]`, whose field is not a membership field (`member:<P>` or `follow:<P>`) nor `deleted` nor a list's entry or answer (`lists:<d>`, `status:<d>`, §6.14), whether named by `field` or by a `set`, nor a change carrying `["t", "told"]`, and whose `value` is not empty — an assignee, a lead. An entry listing someone else's signal names whoever marked it and places them on nothing (§6.14, *An entry that lists someone else's signal tells them*; *added 2026-12-11*, HIGH-8); a reader ships this exception before any app writes such a `p`. A `deleted` change names the people it tells (on a signal: whoever marked it, or, for one an agent marked, the owner its profile names, §6.5 *The owner on the agent's profile*; and, for a signal of a message or a comment, that message's author) and places them on nothing ([a-delete-names-the-people-it-tells-and-places-them-on-nothing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-delete-names-the-people-it-tells-and-places-them-on-nothing.md)). Such a delete also carries `["t", "told"]`, so `P` reads what tells them with `{"kinds": [1851, 30852], "#p": [P], "#t": ["told"]}` (§6.1); a reader shows a delete (value `true`; a restore names nobody, and a reader ignores one that does) to `P` only when `P` marked the signal, `P`'s agent did, or `P` wrote the message or comment it marks, and never one `P` signed: a delete names nobody who made it, and tells its own author nothing. It reads the line's state (deleted, back) from the signal itself, since a restore names nobody (*added 2026-12-11*, [a-change-that-tells-someone-carries-the-word-told](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-change-that-tells-someone-carries-the-word-told.md)) |
 | was named on it when it was made | `F`'s root event carrying `["p", P]`, which a creation writes for a `pubkey` property (§7.3) — a lead set on a new project. It joins as `created it` does, at the earliest `created_at` of the root the reader holds. (Decided 2026-10-05.) Not a signal's first record (`k` `osnova.highlight`): its `p` is an agent's mark telling whose file it marked, and places that person on nothing (§6.1, *added 2026-12-10*). |
 | its author works for `P` | `F`'s root event, whose author is an agent whose current profile names `P` as its owner (§6.5, *The owner on the agent's profile*: a `bot` profile, the first valid `auth` tag). It joins as `created it` does, and only as it does (*added 2026-12-01*, THEJ-2). |
 | was added, or joined | a `kind:1851` on `F` setting `member:<P>` to `true`, by anyone, carrying `["p", P]` |
