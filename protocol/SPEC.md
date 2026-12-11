@@ -305,7 +305,7 @@ consulted. **A consumer MUST NOT let a `kind:31990` claim `39000`.**
 | `title` | the `name` of its `kind:39000`, and only that. The relay lets only the channel's owners and admins change it (`kind:9002`; on a team with no owner, the workspace's owners and admins too, §3.3), while any member may send a `kind:1852`; so a `name` in the state is never shown (Miky, 2026-10-03) |
 | `subtitle` | the `about` of its `kind:39000` (NIP-29), changed as the name is, by owners and admins (and on a team with no owner, the workspace's, §3.3) with `kind:9002`. It is the team's one-liner, a file's summary (§6.12) is not: a reader ignores a `summary` change aimed at a `39000`. A consumer cuts it at 120 characters, as `@estiva-app/interop` does. *Added 2026-10-15* |
 | `noun` | `team` (§7.9), the protocol's own word as a comment's is (§7.8), so a consumer labels one "team" and never by the app that opens it. *Added 2026-10-16*, as `folder`; `team` since the rename (§3), made on the same day in every app and in `@estiva-app/interop` 0.82.0 |
-| members | the people its `kind:39002` roster names, with the roles its `kind:39001` gives the owners and admins among them. Anyone in the workspace can read who is in a team, a private one included (§3). A person's own agent is never a member beside its person: it stands where its person stands (§3.3); agents listed before 2026-12-08 stay listed, granting nothing. *Added 2026-11-02; agents 2026-12-08* |
+| members | the people its `kind:39002` roster names, with the roles its `kind:39001` gives the owners and admins among them. Anyone in the workspace can read who is in a team, a private one included (§3). A person's own agent is never a member beside its person: it stands where its person stands, and no team's list names one (§3.3). *Added 2026-11-02; agents 2026-12-08, off every list 2026-12-11* |
 | followers | not on the relay as a list: each person keeps the teams they follow in their own private list (§11.8), so a consumer never shows who follows a team. *Added 2026-11-02* |
 | spaces | the list's entries carrying the `space` role (§3.3), in the list's order. Every other topic the list names is one the team leads. A private team's spaces are inside it, read by its members only. *Added 2026-11-02* |
 | list | the addresses its `kind:30890` names, and the files it names by id in `o` tags (§3.3), in the order it names them, folded with each file's own projection; an address the reader cannot resolve is not drawn, because the count is the disclosure. Never `kind:9` messages: they are the conversation, below. With no `kind:30890` the group has no list, not an empty one. A team referenced in a sentence draws its name only, with no list, and its consumer does not read the list for it: reading it costs a team page's read (Miky, 2026-10-16). A private team has two lists, its own (inside, read by its members) and its front's (the `kind:30890` whose `d` is the front's id, read by everyone); a consumer draws both on the team for a member, and the front's alone for anyone else (§3) |
@@ -330,7 +330,9 @@ the reference implementation; an implementer that does not use them MUST
 produce the same events in the same order.
 
 **A person's own agent stands where its person stands.** *Added 2026-12-08.*
-In a team (a stream or forum, never a DM), a key whose newest profile names its
+In a team, and in any other group but a direct message (a stream or forum; a
+direct message is a group whose relay-signed `kind:39000` carries
+`["t", "dm"]`, set when it is made and never changed), a key whose newest profile names its
 owner (§6.5, "The owner on the agent's profile"; the one answer every reader
 and the relay's archive count go by, *2026-12-10*; the relay's other rules
 move to it under [95b5da6c](https://ship.estiva.app/issue/the-relay-reads-whose-agent-a-key-is-from-its-current-profil-95b5da6c-a247-4dd6-8465-8dd3543fec77)) is judged by its person's place in the team
@@ -346,11 +348,26 @@ says which twin acted. Three consequences:
   is refused (`agent-not-member`), and so is a `kind:1851` adding one as a
   member (`member:<A>`) of a file or a place (§11.8, *added 2026-12-09*). A team an agent creates lists its person as
   its owner, and the create is refused while its person is not on the relay's
-  roster. A relay that learns a key is an agent only after it was listed treats
-  that row as granting nothing.
+  roster. A relay that learns a key is an agent only after it was listed takes
+  that row off, as below.
 - What only a workspace owner or admin may do — looking after a team with no
   owner, deleting any team — is judged on the signer alone: an owner's
   workspace role does not pass to their agent (§2.1, §6.1).
+
+**No list names a person's own agent.** *Added 2026-12-11.* The relay-signed
+`kind:39001` and `kind:39002` of every group but a direct message never name a
+person's own agent, so a member list is a list of people. A relay holding such
+a row from before 2026-12-08, or for a key it learns is an agent later, takes
+it off and republishes the lists. It writes no `kind:9001` and tells nobody:
+the row never granted anything, and nothing left. A direct message's lists
+name its parties, an agent included. A reader folding a team's `kind:9000`
+history ignores an add naming a person's own agent, and does not read an
+agent's own `kind:9021` or `kind:9022` signed before 2026-12-08 as its person's
+join or leave; a person's join time comes from their own join or add. An agent
+finds its teams through its person: they are the groups whose `kind:39002`
+names the person its own profile names. The groups whose lists name the agent
+itself are direct messages, and its person's direct messages are not its own
+to answer in.
 
 The archive (`kind:1851` `archived`, §3.2) follows the same rule in every
 reader and in the relay (*2026-12-10*): an archive or restore by a person's own
@@ -826,8 +843,8 @@ last owner. No new refusal code. Record
   (`service-key`, sent when `not-in-company` would apply too), and apps do not offer one as a
   person. "Everyone in the company" is every admitted key that is not a
   service; an agent admitted through its owner (§4) counts while its owner
-  does, and is kept on the Company team once someone adds it, though the relay
-  does not add it. A person's own agent has no entry on the list of its own and
+  does, and, like every person's own agent, is on no team's list, the Company
+  team's included (§3.3; *2026-12-11*). A person's own agent has no entry on the list of its own and
   cannot be given one (§2.1). Admitting an existing member again with `["service"]`
   marks it a service (an admin may mark a member; the owner, anyone), and
   the relay takes it off the Company team. A relay upgraded to this marks its
@@ -5478,7 +5495,7 @@ writing files for it.
 | R8 | refuses a `kind:9008` once the team ever held a file, deleted ones and ones removed for good before their type was kept in order included, and always on the Company team (§3.3, §3.4) |
 | R9 | refuses a `remove` that takes a topic its author has not archived (a deleted one included) off the only team that lists it (`leaves-by-moving`) |
 | R10 | refuses a file's event whose `d` is not exactly one random (version 4) lowercase uuid, and a change or move aimed at a file by any other id (`bad-file-id`, §6.1, §6.13; *added 2026-11-24*) |
-| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file or a place where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*) |
+| R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file or a place where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*); publishes no person's own agent in the `39001` or `39002` of any group but a direct message (`["t", "dm"]`), and takes an old row of one off with no `9001` (§3.3; *added 2026-12-11*) |
 
 `file_search` (§6.13) is optional; an app without it searches by title
 (§5.2). So is catching up with NIP-77 (§5.3); an app on a relay without it
