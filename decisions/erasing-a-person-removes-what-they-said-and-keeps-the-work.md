@@ -2,14 +2,16 @@
 
 - Date: 2026-12-11
 - Status: Accepted
-- Decided by: Miky, in the BUZ-1 kickoff session (2026-12-11), on the brief "Relay catch-up calls": "Let's follow the Buzz and let's erase only the basic, but keep the work that has been done."
+- Decided by: Miky, in the BUZ-1 kickoff session (2026-12-11), on the brief "Relay catch-up calls": "Let's follow the Buzz and let's erase only the basic, but keep the work that has been done"; and, asked the same day whether comments go too, "Comments go"
 - Area: People
 
 ## Who it affects
 
-A person who asks to be erased, and the colleagues who keep working. Their
-messages, comments, reactions, edits, personal settings and profile go. Issues,
-projects, documents, Journal entries and signals stay.
+A person who asks to be erased, and the colleagues who keep working. What they
+said goes: their messages, their comments on issues, projects and pages, their
+reactions and edits, their settings and their profile. The work stays: issues,
+projects, pages, Journal entries, signals, and the history of changes to them.
+A thread keeps the others' replies, with a gap where theirs was.
 
 ## Context
 
@@ -25,17 +27,17 @@ Removing someone from the workspace is a different act and erases nothing.
 ## Decision
 
 We follow upstream: what a person said is erased, the work they did stays. Our
-comments (`kind:1111`) are erased with their messages, as upstream erases its
-own comments. Files, their changes, suggestions, assertions and signals are
-retained. It is carried out by BUZ-3; SPEC §4.1 changes in the merge's
+comments are erased with their messages, as upstream erases its own comments.
+It is carried out by BUZ-3; SPEC §4.1 changes in the merge's
 companion pull request.
 
 Brief: [briefs/relay-catch-up-calls.html](briefs/relay-catch-up-calls.html).
 
 ## Rejected alternatives
 
-- **Keep comments too, erasing only the kinds upstream names.** A person's chat
-  would go while their comments stayed.
+- **Keep comments, erasing only what upstream names.** A comment often carries
+  why a decision was made, but a person who asked to be erased would still find
+  their words in work threads, while their chat was gone.
 - **Erase everything they made.** Colleagues would lose issues and pages they
   work in. A shared text is saved whole, so one person's sentences cannot be
   taken out of it.

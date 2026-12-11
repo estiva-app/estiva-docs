@@ -2,14 +2,15 @@
 
 - Date: 2026-12-11
 - Status: Accepted
-- Decided by: Miky, in the shaping session of "Our relay stays close to upstream Buzz" (2026-12-09)
+- Decided by: Miky, in the shaping session of "Our relay stays close to upstream Buzz" (2026-12-09: unique, archived teams included), and in the BUZ-1 session (2026-12-11: "All teams unique", private teams included)
 - Area: Folders
 
 ## Who it affects
 
 Anyone who creates or renames a team. A name another team already holds is
 refused, an archived or a private team's included; to reuse it, rename the
-archived team first.
+archived team first. An open room that is not a team, such as a conversation
+space, is compared too, as upstream compares every listed open room.
 
 ## Context
 
@@ -33,6 +34,9 @@ the merge's companion pull request.
 - **Keep names free.** One more difference from upstream to carry through every
   catch-up, and two teams with one name are hard to tell apart.
 - **Leave archived teams out of the rule.** Differs from upstream.
+- **Compare open teams only, as upstream does.** Everyone sees a private team's
+  name on its front, so two teams of one name would sit side by side in
+  everyone's list.
 
 ## Consequences
 
