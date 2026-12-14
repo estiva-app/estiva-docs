@@ -132,8 +132,30 @@ one `["member", <pubkey>, <role>]` per key, the role `owner`, `admin` or
 
 **A person's own agent runs no part of it**
 ([a-persons-agent-is-in-the-company-through-its-person-and-holds-no-workspace-role](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-agent-is-in-the-company-through-its-person-and-holds-no-workspace-role.md)).
-An agent is in the company because its person is (§4's NIP-OA proof), with no
-entry of its own on the list, and leaves with its person. A relay:
+An agent is in the company because its person is, with no entry of its own on
+the list, and leaves with its person. Whose agent a key is comes from one
+place: the owner its newest profile names (§6.5, *The owner on the agent's
+profile*), for the apps and for every relay rule (*changed 2026-12-14*;
+[the-relay-reads-whose-agent-a-key-is-from-its-current-profile](https://github.com/estiva-app/estiva-docs/blob/main/decisions/the-relay-reads-whose-agent-a-key-is-from-its-current-profile.md)).
+An agent signs in as its own key and shows its owner's NIP-OA tag in the
+`x-auth-tag` header (or an agent token naming the owner). The header is a
+check, never a source:
+
+- A relay MUST admit an agent through its owner only when the owner it shows
+  is the one its newest stored profile names. A profile that names another
+  owner or nobody, or no profile at all, refuses it with `restricted: agent
+  owner mismatch: …`. A time-conditioned header may still pass this check, but
+  never makes a key anyone's agent.
+- The one exception is how a profile gets there: a request that publishes the
+  agent's own `kind:0`, newer than any the relay holds and naming the owner the
+  header shows with its own unconditioned tag, is admitted, since that profile
+  becomes the answer once stored. An older profile sent again admits nothing.
+  An agent whose first profile is not yet on the relay can do nothing else.
+- A newer profile naming another owner or nobody changes the answer from then
+  on: the relay closes the agent's open connections, and every rule reads the
+  new answer.
+
+A relay:
 
 - MUST judge "owner or admin" when the act happens, and MUST NOT count a key it
   knows to be a person's own agent among them, whatever row it holds: a row
@@ -142,7 +164,9 @@ entry of its own on the list, and leaves with its person. A relay:
   and a `9030` naming one, or a `9032` making one admin, with
   `restricted: agent-not-admin: …` (adding one: `invalid: agent-not-member: …`);
 - MUST refuse an invite claim by a person's own agent (`agent-not-member`): it
-  joins through its person, never by an invite;
+  joins through its person, never by an invite. A claim that shows an owner
+  header is refused the same way, whether or not the relay holds the agent's
+  profile yet;
 - MUST NOT let a person's admin role pass to their agent: every role check reads
   the signer's own place, never its owner's (§6.1).
 
@@ -334,8 +358,7 @@ In a team, and in any other group but a direct message (a stream or forum; a
 direct message is a group whose relay-signed `kind:39000` carries
 `["t", "dm"]`, set when it is made and never changed), a key whose newest profile names its
 owner (§6.5, "The owner on the agent's profile"; the one answer every reader
-and the relay's archive count go by, *2026-12-10*; the relay's other rules
-move to it under [95b5da6c](https://ship.estiva.app/issue/the-relay-reads-whose-agent-a-key-is-from-its-current-profil-95b5da6c-a247-4dd6-8465-8dd3543fec77)) is judged by its person's place in the team
+and every relay rule goes by, *2026-12-10*, relay rules *2026-12-14*; §2.1) is judged by its person's place in the team
 alone, for reading, writing and every operation below: "the team's members",
 "its owners and admins" and "a member" read the person's row. The agent's own
 row counts for nothing: a listed agent is not let in by it, and a removed one
@@ -2567,14 +2590,12 @@ signing pubkey: `effective_message_author` resolves a relay-signed event to its
 `actor` or `p` tag, so even the narrow reading of "the pubkey that signed the
 original" was not the comparison being made.
 
-**No client can evaluate this predicate.** Ownership lives in
-`users.agent_owner_pubkey`, written from the NIP-OA attestation and read
-server-side only; no event carries it and no route returns it. The attestation
-runs one way — the identity service issues `owner_attestation` on the
-client-credentials grant, so an *agent* learns who owns it and a *human* never
-learns which agents they own.
-
-So the rule inverts:
+**When this was written, no client could evaluate this predicate**: ownership
+lived only on the relay. Since 2026-11-30 the owner is public, on the agent's
+profile (*The owner on the agent's profile*, below), and since 2026-12-14 the
+relay reads the same answer (§2.1), so a client can tell whose agent wrote
+something. The rule below still holds, because the relay may refuse for other
+reasons and remains the one that adjudicates:
 
 - An app **MUST NOT** hide a delete control behind an author comparison it
   computes itself. The comparison is narrower than the relay's and cannot be
@@ -2639,8 +2660,9 @@ these two controls it replaces both the 2026-09-06 MUST NOT and the choice of
 
 - An app **SHOULD** offer Edit and Delete on a message **the viewer wrote**.
 - An app **SHOULD** offer them on a message whose author's profile
-  (`kind:0`) declares **`bot: true`** (NIP-24). The viewer may be the agent's
-  NIP-OA owner, whom the relay accepts, and no client can tell whether they are.
+  (`kind:0`) declares **`bot: true`** (NIP-24). The viewer may be the owner that
+  profile names (*The owner on the agent's profile*, below), whom the relay
+  accepts.
 - An app **SHOULD NOT** offer them on a message by **another human**. The relay
   refuses that request every time.
 - Whichever it offers, the relay adjudicates. An app MUST surface a refusal in
@@ -2715,7 +2737,21 @@ does. For everyone else it is a message from someone else. Edit and Delete in th
 identity archive (`9035`/`9036`) already accepts the owner this tag names, so
 publishing it lets an owner archive their own agent wherever a kind ceiling
 grants those kinds (none does today).
-Records: `an-agents-profile-says-whose-it-is`, and `your-own-agent-still-reaches-you-when-it-names-you-or-in-your-dm` for a mention and a DM.
+**The relay reads the same answer, for every rule** (*added 2026-12-14*, NOA-9).
+Whose agent a key is, for the relay, is the owner its newest stored profile
+names, read exactly as above: newest by `created_at`, the lower id on a tie;
+marked `bot`; the first unconditioned `auth` tag that verifies. A relay
+recomputes it from storage whenever a profile is stored or deleted, so a
+re-sent older profile changes nothing, and a deleted profile leaves the key
+nobody's agent unless another is still stored (a newer profile replaces the
+older one, NIP-01). Everything the relay decides about a person's agent goes
+by it: where it stands in a team (§3.3), its admission through its owner and
+the owner header's check (§2.1), the archive count, who may delete its
+messages (above), Send Later at release, and who is told. Nothing else
+records an owner: not the sign-in header, an agent token, an invite claim or
+a scheduled send.
+
+Records: `an-agents-profile-says-whose-it-is`, `the-relay-reads-whose-agent-a-key-is-from-its-current-profile` for the relay, and `your-own-agent-still-reaches-you-when-it-names-you-or-in-your-dm` for a mention and a DM.
 
 ### 6.6 Reactions
 
