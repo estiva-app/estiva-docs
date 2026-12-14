@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A signal and its uses</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1f2328; --muted:#5f6670; --box:#ffffff; --line:#c9ccd1; --sig:#e8f0ff; --sigline:#3d6fd9; --use:#eef8ee; --useline:#3c8a46; --warn:#fff4e5; --warnline:#c2771a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181b; --ink:#e6e8eb; --muted:#9aa1a9; --box:#202327; --line:#3a3f45; --sig:#1c2a45; --sigline:#7aa2ff; --use:#1b2f1f; --useline:#6cc078; --warn:#33270f; --warnline:#e0a24a; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:32px 0 8px; }
+.sub { color:var(--muted); margin:0 0 16px; }
+.answer { background:var(--use); border-left:4px solid var(--useline); padding:10px 14px; border-radius:6px; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+svg { width:100%; height:auto; display:block; margin:8px 0 4px; color:var(--ink); }
+svg text { font:13px system-ui, sans-serif; fill:var(--ink); } svg .m { fill:var(--muted); font-size:12px; }
+.sig { fill:var(--sig); stroke:var(--sigline); } .use { fill:var(--use); stroke:var(--useline); } .host { fill:var(--box); stroke:var(--line); } .cp { fill:var(--warn); stroke:var(--warnline); }
+.ar { stroke:var(--ink); stroke-width:1.4; fill:none; marker-end:url(#a); }
+.cap { color:var(--muted); font-size:14px; margin:0 0 16px; }
+small, .rec { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>A signal and its uses</h1>
+<p class="sub">Decision brief · 14 Dec 2026</p>
+
+<p class="answer"><strong>Answered:</strong> B, a use is its own object that points at the signal. Miky, in a Claude session on 14 Dec: “B makes sense… It’s not just the project. The Signal can live in HR app for candidate or open position.”</p>
+
+<h2>The question</h2>
+<p>When a team takes up a signal (a project in Ship, a candidate or an open position in an HR app), where does what it means <em>there</em> live: how serious it is here, who owns it here, what happened here, the talk about it here?</p>
+
+<h2>Today</h2>
+<p>A signal is made once, in Leaf or Peek, and stays as it was made. When Ship adds it to a project, the project writes a line saying “I list this signal”, and keeps its answer (Added, Later, Not doing) beside that line, on the project itself. Nothing is written on the signal. That was decided on 10 and 11 Dec, when the only thing a project kept about a signal was its answer.</p>
+<p>Since then, the signal detail grew everything else a place keeps about it: severity, the person it turns on, who owns it here, how it helped here, the outcome when the work closes, comments and history. On today’s shape each of those becomes one more field on the project, and comments and history about “this signal in this project” have nothing to belong to.</p>
+
+<h2>Why it reaches beyond Ship</h2>
+<p>This sets what every app on the protocol does when it takes up someone else’s signal, an outside company’s HR or marketing app included. It also decides what a reader corrects: the claim, for everyone, or its use, for one place. <strong>Two-way door today:</strong> only Ship lists signals so far, and only since 10 Dec. Once other apps write uses, changing the shape means migrating every app’s uses.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 210" role="img"><title>A: today, the project keeps a line and an answer per signal</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="sig" x="250" y="10" width="220" height="64" rx="8"/><text x="268" y="34">Signal (made in Leaf)</text><text class="m" x="268" y="54">type · title · note · sources</text>
+<rect class="host" x="20" y="120" width="300" height="80" rx="8"/><text x="38" y="143">Project “Navigation” (Ship)</text><text class="m" x="38" y="163">lists the signal · answer: Added</text><text class="m" x="38" y="181">severity? owner? comments? → more fields here</text>
+<rect class="host" x="400" y="120" width="300" height="80" rx="8"/><text x="418" y="143">Open position “Designer” (HR)</text><text class="m" x="418" y="163">lists the signal · answer: Later</text><text class="m" x="418" y="181">its own fields, its own pattern</text>
+<path class="ar" d="M170 120 L300 76"/><path class="ar" d="M550 120 L420 76"/>
+</svg>
+<p class="cap">A · Today. Each place writes its answer onto itself, keyed by the signal. Anything more is another field.</p>
+
+<svg viewBox="0 0 720 250" role="img"><title>B: each use is its own object pointing at the signal</title>
+<rect class="sig" x="250" y="10" width="220" height="64" rx="8"/><text x="268" y="34">Signal (made in Leaf)</text><text class="m" x="268" y="54">the claim · kept true by its maker</text>
+<rect class="use" x="20" y="110" width="300" height="70" rx="8"/><text x="38" y="133">Use in “Navigation”</text><text class="m" x="38" y="153">status · severity · owner · helped here</text><text class="m" x="38" y="170">outcome · comments · history</text>
+<rect class="use" x="400" y="110" width="300" height="70" rx="8"/><text x="418" y="133">Use for “Designer” position</text><text class="m" x="418" y="153">its own status, owner, talk</text><text class="m" x="418" y="170">what HR needs, its own way</text>
+<rect class="host" x="20" y="205" width="300" height="38" rx="8"/><text x="38" y="229">Project “Navigation” lists its uses</text>
+<rect class="host" x="400" y="205" width="300" height="38" rx="8"/><text x="418" y="229">Open position lists its uses</text>
+<path class="ar" d="M170 110 L300 76"/><path class="ar" d="M550 110 L420 76"/>
+<path class="ar" d="M170 205 L170 182"/><path class="ar" d="M550 205 L550 182"/>
+</svg>
+<p class="cap">B · A use is a small object of its own that points at the signal. The place lists its uses, as a project lists its issues.</p>
+
+<svg viewBox="0 0 720 150" role="img"><title>C: each place copies the signal</title>
+<rect class="sig" x="250" y="10" width="220" height="52" rx="8"/><text x="268" y="40">Signal (made in Leaf)</text>
+<rect class="cp" x="20" y="92" width="300" height="50" rx="8"/><text x="38" y="114">Copy in “Navigation”</text><text class="m" x="38" y="132">edited here, drifts from the original</text>
+<rect class="cp" x="400" y="92" width="300" height="50" rx="8"/><text x="418" y="114">Copy for “Designer”</text><text class="m" x="418" y="132">a correction to the claim never arrives</text>
+<path class="ar" d="M300 62 L170 92" stroke-dasharray="4 4"/><path class="ar" d="M420 62 L550 92" stroke-dasharray="4 4"/>
+</svg>
+<p class="cap">C · Each place copies the signal into an object of its own.</p>
+
+<h2>Options</h2>
+<p><strong>A · Do less: keep today’s shape.</strong> Status works as built. Severity, owner and outcome become more fields on the project. Comments about the signal in one project land on the signal, so every place sees them. An HR app learns the same “line plus one field per signal” pattern for each thing it keeps. <em>Could go wrong:</em> a thread about why a Concern is low here shows up in five other projects, and the project grows a field per signal per property.</p>
+<p><strong>B · A use is its own object.</strong> The signal holds the claim: what it says, where it came from, who keeps it true, and right or wrong. Each use holds what it means in one place. Leaf shows the signal and every use you can read. A Ship project shows its use, with the signal as a compact head. An HR app makes a use for a candidate the same way. <em>Could go wrong:</em> someone can read the use but not the signal (it sits in a team they are not in); the use then needs to say so. And a correction to the claim must reach every use’s owner.</p>
+<p><strong>C · Copy.</strong> Each place has a fully independent object. <em>Could go wrong:</em> the copies drift, and fixing a wrong claim fixes one copy.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A</td><td>Answers as fields on the using file</td><td>Status per place; talk and history mixed across places</td><td>A pattern to learn per property</td><td>None</td><td>None now, grows per property</td></tr>
+<tr><td>B</td><td>One more object type: a use, pointing at a signal, listed by its place</td><td>The claim in one place, its meaning in each place</td><td>A clear object: “our use of your signal”</td><td>Low now; high once other apps write uses</td><td>Ship’s listing moves onto use objects; one extra small read per signal on a project</td></tr>
+<tr><td>C</td><td>Copies</td><td>Independent, drifting copies</td><td>Simple, but no shared truth</td><td>Low</td><td>Low</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<p><small>Linear attaches a customer request to an issue as its own record pointing at the feedback, so one request can sit on several issues. Productboard links one insight to many features, with an importance per link. Both keep “what was said” apart from “what it means here”, which is B.</small></p>
+
+<h2>Recommendation</h2>
+<p><strong>B.</strong> It keeps the claim and its meaning apart, so one signal can serve five projects and an HR app without them overwriting each other. Corrections to the claim reach everyone, and talk about one place stays in that place. The protocol already took this shape once: an issue made from a To-do is a new object that points at the To-do and leaves it unchanged.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Today a project lists a signal and keeps its answer beside the line, never on the signal: SPEC, “An app that uses a signal lists it” and “The using file’s answer” (added 10 and 11 Dec).</li>
+<li>An issue made from a To-do is its own object listing the To-do: SPEC, “A file made from a signal lists it”.</li>
+<li>Ship’s code on main writes those lines (its added-To-do wire test).</li>
+<li>Each place keeps its own answer and the signal stays for every other place: record <em>a highlight is made on one side and used on the other</em>.</li>
+<li><strong>Not checked:</strong> how many listings exist on production today; Linear’s and Productboard’s data models are from their public docs, not verified in depth.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="rec">Supersedes, in part: <code>an-app-that-uses-a-signal-lists-it-on-its-own-file-and-the-add-counts-for-that-files-readers</code> and <code>a-file-made-from-a-signal-lists-it-and-the-using-file-keeps-its-answer-beside-its-add</code> (the answer beside the entry). Today: <code>kind:1851</code> entries <code>lists:&lt;d&gt;</code> and <code>status:&lt;d&gt;</code> on the using file (SPEC §6.14). Signals: <code>30852</code>, type <code>osnova.highlight</code>. The use’s wire shape, and who may read a use of a signal they cannot read, are for the record’s SPEC PR. Came up reviewing the signal detail prototype (Ship concept/insights-journal-risks, 32626b7).</p>
+</main>
+</body>
+</html>
