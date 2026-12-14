@@ -75,7 +75,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 </svg>
 <main>
 <h1>No agent is listed in a team</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-10</span> · <a href="https://ship.estiva.app/#/project/90c67c15-ac60-493d-8802-104bdf5af4fe">Ship project</a> · Goal: every list of who is in a team or on a file names people only, in Peek, Ship, Leaf and in what the relay stores.</p>
+<p class="sub"><span class="state">As built, 2026-12-14</span> (shaped 2026-12-10) · <a href="https://ship.estiva.app/#/project/90c67c15-ac60-493d-8802-104bdf5af4fe">Ship project</a> · Goal: every list of who is in a team or on a file names people only, in Peek, Ship, Leaf and in what the relay stores.</p>
 
 <p>Two places decide who counts as a member: the relay's stored list for each team, and the shared code every app uses to work out who is on a file. Both stop holding a person's agent. The apps' lists and counts follow, and Ship's lead and decider pickers offer people only.</p>
 
@@ -110,12 +110,12 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <rect class="ok" x="530" y="20" width="170" height="72" rx="8"/><text x="546" y="44" class="h">Claude</text><text x="546" y="62" class="m">names whose agent;</text><text x="546" y="80" class="m">--lead me is its person</text><text x="670" y="44" class="tag">M3</text>
 <rect class="ok" x="20" y="136" width="330" height="60" rx="8"/><text x="36" y="160" class="h">Who is on a file</text><text x="36" y="180" class="m">an agent's writing or name places its person</text><text x="320" y="160" class="tag">M2</text>
 <rect class="ok" x="370" y="136" width="330" height="60" rx="8"/><text x="386" y="160" class="h">Claude comments on someone's file</text><text x="386" y="180" class="m">its person is on it; never brought back</text><text x="670" y="160" class="tag">M2</text>
-<rect class="ok" x="20" y="226" width="680" height="60" rx="8"/><text x="36" y="250" class="h">Relay</text><text x="36" y="270" class="m">team lists: people only, stored and published · every check asks where the agent's person stands</text><text x="670" y="250" class="tag">M1</text>
+<rect class="ok" x="20" y="226" width="680" height="60" rx="8"/><text x="36" y="250" class="h">Relay</text><text x="36" y="270" class="m">every team's and conversation's list: people only (a DM keeps its own) · checks ask where the person stands</text><text x="670" y="250" class="tag">M1</text>
 <path class="a" d="M95,92 L95,132"/><path class="a" d="M265,92 L265,132"/><path class="a" d="M435,92 L435,114 L320,114 L320,132"/><path class="a" d="M615,92 L615,114 L340,114"/>
 <path class="an" d="M185,196 L185,222"/>
 <path class="a" d="M560,92 L560,114"/>
 </svg>
-<figcaption>The rule sits in the two places that decide membership, so no screen has to hide anyone. The @ list keeps agents, and Ship's assignee picker waits for the next stage; neither is drawn.</figcaption>
+<figcaption>The rule sits in the two places that decide membership, so no screen has to hide anyone. The @ list keeps agents, and Ship's assignee picker waits for the next stage; neither is drawn. As built, whose agent a key is comes from the agent's current signed profile, in the apps and in every relay rule alike: hand an agent to someone else and its teams follow at once, and a new agent gets in only once its own profile names its person. The relay clears agents from every team's and every conversation's list, project conversations and old topics included, not only teams.</figcaption>
 </figure>
 
 <h2>Objects</h2>
@@ -130,7 +130,7 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <path class="a" d="M526,106 L454,106"/><text x="462" y="98" class="m">whose</text>
 <path class="an" d="M615,144 L615,176 L224,176"/><text x="350" y="170" class="m">what it writes counts for Miky</text><text x="560" y="170" class="tag">M2</text>
 </svg>
-<figcaption>A list holds people. An agent is found from its person, never the other way round. The struck rows are what goes away: 32 team lists in milestone 1, file members in milestone 2.</figcaption>
+<figcaption>A list holds people. An agent is found from its person, never the other way round. The struck rows are what went away: on 11 Dec, 30 groups' member lists and 16 admin lists, and the agent itself on every file it wrote, commented on, was named or assigned on, or was added to before 9 Dec.</figcaption>
 </figure>
 
 <h2>Access</h2>
@@ -139,7 +139,8 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 <tr><th>What</th><th>Today</th><th>After</th><th>Checked by</th></tr>
 <tr><td>An agent reads, posts in and changes a team</td><td>Where its person may</td><td>The same</td><td>Relay</td></tr>
 <tr class="new"><td>Moderation, workflows and webhooks, huddle audio, the archive count, the last owner</td><td>The agent's own row counts</td><td>Where its person stands <b>M1</b></td><td>Relay</td></tr>
-<tr class="new"><td>A team's published list</td><td>Holds agents' old rows</td><td>People only <b>M1</b></td><td>Relay</td></tr>
+<tr class="new"><td>A team's or conversation's published list</td><td>Holds agents' old rows</td><td>People only; a DM keeps its parties <b>M1</b></td><td>Relay</td></tr>
+<tr class="new"><td>Whose agent a key is</td><td>The relay: the owner stored at the agent's first sign-in; the apps: its profile</td><td>Its current signed profile, everywhere; a key whose profile names nobody stands for nobody</td><td>Relay and the shared code</td></tr>
 <tr><td>Adding an agent to a team or a file</td><td>Refused</td><td>The same</td><td>Relay</td></tr>
 <tr class="new"><td>Who is on a file</td><td>The agent, and its person beside it when it wrote the file</td><td>Its person only <b>M2</b></td><td>The shared code in each app</td></tr>
 </table>
@@ -148,12 +149,12 @@ code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius
 
 <h2>Checked</h2>
 <ul>
-<li>Production, 10 Dec 2026, read as Claude: 158 team lists; 32 hold an agent's row, 16 list one as admin; three hold an agent without its person, all QA fixtures (a QA-2 direct message, "THE-29 private QA", "Topic-list probe").</li>
-<li>Relay, branch <code>nfb-demo-kinds</code> (its <code>main</code> last moved 15 Oct): the five checks and the published list, from a code survey; no migration removes agent rows.</li>
-<li>Shared code: estiva-foundation <code>packages/conversation/src/membership.ts</code>, <code>places.ts</code>, from the same survey, not re-read line by line.</li>
-<li>Apps: Peek <code>TeamMembersDialog</code>, Ship <code>Members</code> and <code>pickerPeople</code>, Leaf <code>Members</code>, from the same survey.</li>
-<li>SPEC §3.3, §11.8, R11 and KINDS on <code>origin/main</code>: adding an agent is refused (<code>agent-not-member</code>).</li>
-<li>Not verified: how each list looks on screen today; the survey read code, not the rendered apps.</li>
+<li><b>As built, production, 14 Dec 2026</b>, read as Claude: 0 of 103 teams and 0 other groups list an agent as member or admin; the 2 direct messages keep theirs. Estiva HQ's Members in Peek, as QA-1, lists 8 people and no agent (11 rows on 10 Dec).</li>
+<li>As built, as QA-1 in the apps: an issue Claude filed and is assigned lists only Miky, its assignee reads Claude; a Leaf page and a Peek topic Claude made list only Miky; Claude's comment on QA-1's issue added Miky, and after he left, its next comment did not bring him back; QA-1's "@Claude (steered by Miky)" put Miky back, never Claude. The 7 Adds of an agent written before 9 Dec, on 6 files, each list the agent's person. Ship's lead picker offers no agent; the decider picker offers people only, and shows an agent only as the current decider of its own Proposed entry.</li>
+<li>Relay, branch <code>nfb-demo-kinds</code>: <code>handlers/agent_rows.rs</code> (<code>keep_agent_rows_off</code>, every stream and forum, never a DM, at start, every few minutes, and on an owner line in a profile); whose agent a key is from its profile (buzz#102). Claude still adds someone and marks a space in a team Miky is in, and is refused where he is not.</li>
+<li>Shared code: estiva-foundation <code>packages/conversation/src/membership.ts</code>, <code>places.ts</code>, <code>personOfFrom</code> in <code>textMentions.ts</code> (conversation 0.63–0.64); apps: Peek, Ship and Leaf Members and Ship's <code>deciderOptions</code> on <code>origin/main</code>.</li>
+<li>The relay's own service key, whose profile names no person, is still stored on 13 old project conversations; every app counts it for nobody, so no list shows it.</li>
+<li>Shaped from a code survey on 10 Dec: 158 team lists, 32 with an agent's row, 16 with one as admin.</li>
 </ul>
 </main>
 </body>

@@ -32,9 +32,10 @@ Project pages, newest first:
   page, the page reads the signals pointing into it, and Ship reads the
   ones about a project and opens the source.
 - [No agent is listed in a team](no-agent-is-listed-in-a-team.html)
-  — Shaped, 2026-12-10. The relay's team lists and the shared membership
-  code hold people only: what a person's Claude does counts for its person,
-  and no list, count or picker shows an agent.
+  — As built, 2026-12-14 (shaped 2026-12-10). The relay's team and
+  conversation lists and the shared membership code hold people only: what a
+  person's Claude does counts for its person, whose agent a key is comes from
+  its current profile, and no list, count or picker shows an agent.
 - [Claude changes a team wherever you may](claude-changes-a-team-wherever-you-may.html)
   — Shaped, 2026-12-08. When a person's own agent changes a team, the relay
   asks only whether its person may make that change there; no agent is newly
