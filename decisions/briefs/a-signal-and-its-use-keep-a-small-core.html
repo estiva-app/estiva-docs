@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What a signal and its use hold</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --bg:#fbfaf7; --ink:#1f2328; --muted:#5f6670; --box:#ffffff; --line:#c9ccd1; --sig:#e8f0ff; --sigline:#3d6fd9; --use:#eef8ee; --useline:#3c8a46; --app:#fff4e5; --appline:#c2771a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181b; --ink:#e6e8eb; --muted:#9aa1a9; --box:#202327; --line:#3a3f45; --sig:#1c2a45; --sigline:#7aa2ff; --use:#1b2f1f; --useline:#6cc078; --app:#33270f; --appline:#e0a24a; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; }
+main { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+h1 { font-size:26px; margin:0 0 8px; } h2 { font-size:19px; margin:36px 0 8px; }
+.muted { color:var(--muted); }
+.banner { border-left:4px solid var(--useline); background:var(--use); padding:10px 14px; margin:16px 0; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; }
+th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:var(--box); }
+svg text { fill:var(--ink); font:13px system-ui, sans-serif; } svg .m { fill:var(--muted); font-size:12px; }
+.opt { border:1px solid var(--line); background:var(--box); padding:10px 14px; margin:10px 0; }
+code { font-size:13px; }
+</style>
+</head>
+<body><main>
+<h1>What a signal and its use hold</h1>
+<p class="muted">Brief, 14 Dec 2026. Follows "A signal and its uses" (a use is its own object pointing at the signal).</p>
+<div class="banner"><strong>Answered: B.</strong> Miky, in a Claude session on 14 Dec: "On the usage, I think that each app should actually come up with custom properties… We need to have simple and robust core system, that is extensible by other apps", then "Agree" to a small core with no shared weight.</div>
+
+<h2>The question</h2>
+<p>The signal detail had grown to 16 properties on the signal and 12 on each use, and read as chaos. Which of them does every app share, and which belong to one app?</p>
+
+<h2>Why it reaches beyond Ship</h2>
+<p>Whatever sits in the core, every app that makes or uses a signal must write and show, and an outside company's app inherits it. A property added to the core later costs little; one removed later costs every app that wrote it. Two-way today, while only Ship lists signals.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 820 330" width="100%" role="img" aria-label="A signal with its core, and two uses: a Ship use with Ship's own properties and an HR use with the HR app's own">
+  <rect x="10" y="20" width="270" height="290" rx="8" fill="var(--sig)" stroke="var(--sigline)"/>
+  <text x="24" y="44" font-weight="600">Signal (where it was made)</text>
+  <text x="24" y="70">Type · Title · Note</text>
+  <text x="24" y="92">Source it was marked from</text>
+  <text x="24" y="114">Marked by, when</text>
+  <text x="24" y="136">Accepted or proposed</text>
+  <text x="24" y="158">Replaced by / replaces</text>
+  <text x="24" y="180">Decided by (Decisions)</text>
+  <text x="24" y="214" class="m">Not properties: who reads it (its team),</text>
+  <text x="24" y="232" class="m">is it right (reactions), used in (a count),</text>
+  <text x="24" y="250" class="m">comments and history (every file has them).</text>
+  <text x="24" y="276" class="m">Context, reasons, guidance for AI: the note.</text>
+
+  <rect x="400" y="20" width="400" height="135" rx="8" fill="var(--use)" stroke="var(--useline)"/>
+  <text x="414" y="44" font-weight="600">Use in a Ship project</text>
+  <text x="414" y="68">Core: signal · place · added by, when</text>
+  <rect x="414" y="82" width="372" height="58" rx="6" fill="var(--app)" stroke="var(--appline)"/>
+  <text x="426" y="104">Ship's own: Severity · Later</text>
+  <text x="426" y="126" class="m">declared in Ship's listing, ids under Ship's key</text>
+
+  <rect x="400" y="175" width="400" height="135" rx="8" fill="var(--use)" stroke="var(--useline)"/>
+  <text x="414" y="199" font-weight="600">Use in an HR app's open position</text>
+  <text x="414" y="223">Core: signal · place · added by, when</text>
+  <rect x="414" y="237" width="372" height="58" rx="6" fill="var(--app)" stroke="var(--appline)"/>
+  <text x="426" y="259">HR app's own: e.g. Fit for the role</text>
+  <text x="426" y="281" class="m">other apps show it as plain text, or hide it</text>
+
+  <line x1="400" y1="88" x2="282" y2="120" stroke="var(--useline)" stroke-width="2"/>
+  <line x1="400" y1="243" x2="282" y2="200" stroke="var(--useline)" stroke-width="2"/>
+</svg>
+
+<h2>The options</h2>
+<div class="opt"><strong>A. Every property in the shared shape.</strong> All 16 on the signal and 12 on each use, as drawn on 14 Dec. Every app sees the same rich detail. Could go wrong: most properties fit one type or one app, the detail reads as chaos, and every new app must write fields it has no use for.</div>
+<div class="opt"><strong>B. A small core, and each app adds its own (chosen).</strong> The signal keeps eight properties; a use keeps three. An app adds its own properties to its uses in its listing, as any app already extends a shared type. Could go wrong: a signal's "Used in" can count its uses but not weigh them across apps.</div>
+<div class="opt"><strong>C. B, plus one shared weight.</strong> One "Important here" in every use's core, as Productboard's importance or Linear's important flag. "Used in" can say "important in 3 of 5". Could go wrong: a field every app must fill before a second app needs it, and Ship's Severity becomes a finer scale over it.</div>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>A. Everything shared</th><th>B. Small core + app's own</th><th>C. B + shared weight</th></tr>
+<tr><td>Protocol shape</td><td>Large, type- and app-specific fields in the core</td><td>Core of 8 + 3; extensions as for any shared type</td><td>Core of 8 + 4</td></tr>
+<tr><td>What Miky and Katerina see</td><td>Long detail, many empty rows</td><td>Short detail; Ship shows Severity and Later on its uses</td><td>As B, plus Important on every use</td></tr>
+<tr><td>An outside company</td><td>Must write fields it does not use</td><td>Writes three; adds its own under its key</td><td>Writes four</td></tr>
+<tr><td>Undo cost</td><td>High: removing a core field touches every app</td><td>Low: a core field can be added later</td><td>Medium</td></tr>
+<tr><td>Build</td><td>Drawn</td><td>Smaller than drawn</td><td>As B, one more field</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<p>Productboard, Linear, Jira Product Discovery, Dovetail, Condens, Canny, Aha!, Notion synced blocks, Microsoft Loop, Obsidian and Roam, and decision records (MADR): a source is free text, a link back, who made it, at most tags; a type is a tag or its own object, never its own field set. A link holds at most one judgement (Productboard's importance, Linear's important flag). Access follows where the source lives. Custom fields are added by each tool's admins to the work object, and their known failures are sprawl and clashing names (Jira caps them at 700). Researched from public docs, partly from search summaries; not every page was opened.</p>
+
+<h2>Recommendation: B</h2>
+<p>A person sorts, filters or acts on a property; everything else is the note. The core holds only what every app must agree on, and each app's own needs live under its own key, where nobody else has to write them. The weight waits for a second app that needs it.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Any app already adds its own properties to a shared type in its listing, with ids under its own key, and other apps show them plainly or hide them (record a-files-type-is-a-shared-meaning-any-app-extends; one schema shape, record an-apps-listing-or-a-persons-database-defines-a-type).</li>
+<li>Who a signal's reader is follows its team, as for every file; nothing on the signal sets it.</li>
+<li>The Journal shows who decided a Decision and tells them once (record a-journal-entry-shows-who-decided-and-who-wrote-it-and-the-decider-is-told-once): Decided by stays.</li>
+<li>Whoever marked a signal answers for it (the two-sides record): no separate "keeps it true".</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">Narrows what a use holds in a-signals-use-is-its-own-object-that-points-at-the-signal. Comments across a signal and its uses are not decided here. The wire shape of the core and Ship's extension ids go in the SPEC PR.</p>
+</main></body></html>
