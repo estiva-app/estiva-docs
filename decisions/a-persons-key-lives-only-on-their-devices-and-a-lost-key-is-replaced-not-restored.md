@@ -28,6 +28,7 @@ It came up on 9 Dec 2026, while Miky prepared a security presentation: "We don't
 
 - **A person's key is made on their device** and locked with their passkey. The identity service stores only that locked copy, which it cannot open, so that the person's next browser can fetch it.
 - **One signer on the device holds the unlocked key.** Every app asks it to sign and none receives the key. What an app may sign is checked there. It stays unlocked on that device until the person signs out.
+- **A browser that wipes the signer's storage when it quits keeps the device remembered by the signer's own cookie** (*added 2026-12-14*, Miky, in a Claude session, on the brief ["Key after Safari quits"](briefs/key-after-safari-quits.html): B, as recommended). Safari, and every browser on iPhone, keeps the signer's storage inside an app's page only until it quits; its cookies outlive the quit. The device's half of what reopens the key sits in a cookie only the signer reads, and the identity service never receives it. The service keeps a copy of the key locked to that half, which it cannot open alone. After a quit, the signer puts the two together and nothing asks. A passkey tap is needed again only after a week without use, cleared history, or a sign-out, which deletes both halves. No separate signer app: Estiva ID stays the one signer.
 - **Only the person holds spares**: a second passkey, a second device paired by a scanned code, and a recovery sheet. No admin, company or service has a way to open a person's key.
 - **A key lost for good, or stolen, is replaced.** A company admin signs a statement that the person's new key replaces the old one, from a stated time. The relay and every app treat the chain as one person: their history, memberships and mentions stay theirs. The relay refuses the old key from that time.
 - **Nobody signs for a person who is not there.** What a company says about a person, such as their role or that they left, is the company's own signed statement. Someone who leaves is stopped by the relay refusing their key.
@@ -39,6 +40,14 @@ It came up on 9 Dec 2026, while Miky prepared a security presentation: "We don't
 It is built in stages, each its own project: the apps sign on the device first, then the identity service gives up its copies, then replacement, then agents' keys.
 
 ## Rejected alternatives
+
+On a browser that wipes the signer's storage when it quits (*added 2026-12-14*, the brief "Key after Safari quits"):
+
+- **A tap after each quit.** Nothing new is kept, and Face ID reopens the key after every quit, which iOS also does on its own to free memory. Turned down because the person is asked again and again on their phone.
+- **Each app keeps its own copy on Apple's browsers.** No tap after a quit, but Peek, Ship and Leaf would each hold the key, and a flaw in any of them could copy it out for good. Turned down because it breaks "none receives the key".
+- **A separate signer app on the phone.** Ruled out by Miky before the brief: "That was the point of Estiva ID."
+
+From the brief "Keys on devices" (2026-12-09):
 
 - **A. The company keeps a spare of every key.** Admins acting together, or a company vault, can open a copy and return the same key. A person stays one key for life and apps change nothing. But every key has a second holder from its first day, admins who act together can sign as anyone without a trace, and a stolen key has no remedy.
 - **C. A key for each device, vouched for by an identity key kept offline.** A lost or infected device is cut off and the identity never changes. But no event is signed by the person any more, so every app and every outside builder must work out whose device a key is before showing an author, a member or a mention, and plain Nostr tools see several strangers.
