@@ -1,7 +1,8 @@
 # A mark can be a Highlight, not sorted into a word yet, and a To-do is a fourth, light type anyone marks; both are a trial judged on the prototype
 
 - Date: 2026-11-19
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in a Claude session on 14 December 2026 (/sweep), for the part still standing: a mark with no word yet, which every app now reads as "Signal" (what-every-app-called-a-highlight-is-called-a-signal). The To-do part was already superseded on 1 December.
 - Area: Files
 
 ## Who it affects
@@ -9,7 +10,9 @@
 > Superseded in part, 2026-12-01, by
 > [a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting](a-to-do-is-a-word-of-a-highlight-and-becomes-an-issue-by-converting.md):
 > a To-do is a word of the one highlight type, not a fourth type. The
-> Highlight not sorted yet stays a trial.
+> Highlight not sorted yet was a trial until 14 December 2026, when Miky
+> accepted it as built: a mark with no word yet, which every app reads as
+> "Signal".
 
 Katerina reads a message she wants to keep but cannot say yet whether it is
 an Insight or a Concern. She marks it as a Highlight and moves on; a person, a
@@ -35,7 +38,8 @@ Ship only if someone makes it one.
 - **To-do** is a fourth type: a light task anyone marks, made formal later as
   an issue in Ship or a task in whichever app owns that work.
 - Both are a trial. This record is accepted, changed or rejected after Miky
-  and Katerina judge the prototype.
+  and Katerina judge the prototype. (Accepted 14 December 2026 for the
+  unsorted mark, which shipped in Peek, Ship and Leaf as "Signal".)
 
 ## Rejected alternatives
 
