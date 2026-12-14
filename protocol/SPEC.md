@@ -2660,8 +2660,9 @@ these two controls it replaces both the 2026-09-06 MUST NOT and the choice of
 
 - An app **SHOULD** offer Edit and Delete on a message **the viewer wrote**.
 - An app **SHOULD** offer them on a message whose author's profile
-  (`kind:0`) declares **`bot: true`** (NIP-24). The viewer may be the agent's
-  NIP-OA owner, whom the relay accepts, and no client can tell whether they are.
+  (`kind:0`) declares **`bot: true`** (NIP-24). The viewer may be the owner that
+  profile names (*The owner on the agent's profile*, below), whom the relay
+  accepts.
 - An app **SHOULD NOT** offer them on a message by **another human**. The relay
   refuses that request every time.
 - Whichever it offers, the relay adjudicates. An app MUST surface a refusal in
