@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key after Safari quits</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--mute:#5f5e58;--box:#fff;--line:#c9c6bb;--accent:#b4530a;--keep:#1f7a4d;--gone:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#17171a;--ink:#ecebe6;--mute:#a8a79f;--box:#222227;--line:#45444c;--accent:#f0a057;--keep:#5fcf95;--gone:#ff8a80}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.25rem}h3{font-size:1rem;margin-bottom:.25rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+svg{width:100%;height:auto;margin:8px 0;color:var(--ink)}svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+.b{fill:var(--box);stroke:var(--line);stroke-width:1.5}.k{fill:var(--box);stroke:var(--keep);stroke-width:2}.x{fill:var(--box);stroke:var(--gone);stroke-width:2;stroke-dasharray:5 4}
+.a{stroke:var(--ink);stroke-width:1.5;fill:none;marker-end:url(#m)}
+.pick{border-left:4px solid var(--accent);padding:4px 12px}.small{color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+
+<h1>On iPhone, how does Estiva ID keep your key once Safari is closed?</h1>
+
+<h2>The question</h2>
+<p>After Safari quits, Safari has wiped Estiva ID's key from inside Peek. Should Estiva ID get it back with one passkey tap, or should it remember this phone so nothing asks? Estiva ID stays the only signer either way.</p>
+
+<h2>Today</h2>
+<p>On 9 December you decided that only one signer on your device holds your unlocked key, and that Peek, Ship and Leaf never receive it. That signer is Estiva ID, running hidden inside each app's page. The record also says the key "stays unlocked on that device until the person signs out".</p>
+<p>That rested on a premise we hadn't checked: that Safari keeps what Estiva ID stores inside Peek's page. <b>It does not.</b> Safari keeps a frame's storage only in memory whenever the frame's address differs from the page's, even between two estiva.app addresses. So the storage is wiped when Safari quits: when you swipe it away, when the phone restarts, or when iOS closes it to free memory. Apple's engineers call this intended. That's why your retests on 12 and 14 December asked again. Every browser on iPhone does this.</p>
+<p>One thing does survive a quit inside Peek: <b>Estiva ID's cookies</b>. Safari counts cookies by site, and peek.estiva.app and id.estiva.app are the same site. Your phone shows this already: after each quit, Estiva ID inside Peek still knew you were signed in. That's why it asked for the passkey rather than for a sign-in.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>It sets what the identity service keeps for a person, and what Ship, Leaf and any outside company's app get on Apple's browsers. <b>Two-way door</b>: nothing on the relay changes, and a remembered phone can be forgotten at any time, for example at sign-out.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 440" role="img"><title>Where the key lives after Safari quits, under each option</title>
+<text x="0" y="18" font-weight="600">A · Tap after each quit</text>
+<rect class="b" x="0" y="30" width="200" height="70" rx="8"/><text x="14" y="55">Peek's page</text><text x="14" y="78" class="small">never sees the key</text>
+<rect class="x" x="270" y="30" width="230" height="70" rx="8"/><text x="284" y="55">Estiva ID inside Peek</text><text x="284" y="78" class="small">key wiped when Safari quits</text>
+<path class="a" d="M200 65 H266"/>
+<rect class="b" x="560" y="30" width="160" height="70" rx="8"/><text x="574" y="55">Your passkey</text><text x="574" y="78" class="small">Face ID after a quit</text>
+<path class="a" d="M560 65 H504"/>
+
+<text x="0" y="148" font-weight="600">B · Estiva ID remembers this phone (no tap after a quit)</text>
+<rect class="b" x="0" y="160" width="200" height="90" rx="8"/><text x="14" y="185">Peek's page</text><text x="14" y="208" class="small">never sees the key</text><text x="14" y="226" class="small">nor the cookie</text>
+<rect class="k" x="250" y="160" width="230" height="90" rx="8"/><text x="264" y="185">Estiva ID inside Peek</text><text x="264" y="208">reads its cookie: this phone's half</text><text x="264" y="226" class="small">survives a quit</text>
+<path class="a" d="M200 205 H246"/>
+<rect class="b" x="530" y="160" width="190" height="90" rx="8"/><text x="544" y="185">Estiva ID service</text><text x="544" y="208">keeps a copy locked</text><text x="544" y="226">to this phone's half</text>
+<path class="a" d="M530 205 H484"/>
+<text x="0" y="274" class="small">Neither half opens the key alone. The service never receives the phone's half.</text>
+
+<text x="0" y="320" font-weight="600">C · Each app keeps its own copy on Safari (against the record)</text>
+<rect class="x" x="0" y="332" width="220" height="70" rx="8"/><text x="14" y="357">Peek's page</text><text x="14" y="380">holds the key, signs itself</text>
+<rect class="x" x="250" y="332" width="200" height="70" rx="8"/><text x="264" y="357">Ship's page</text><text x="264" y="380">its own copy</text>
+<rect class="x" x="480" y="332" width="200" height="70" rx="8"/><text x="494" y="357">Leaf's page</text><text x="494" y="380">its own copy</text>
+<text x="0" y="426" class="small">A flaw in any one app, or in code it loads, can read the key.</text>
+</svg>
+
+<h2>Options</h2>
+<h3>A · One passkey tap after each quit (do less)</h3>
+<p><b>What you see:</b> while Safari stays open, nothing asks. After a quit, Peek's next open shows "Continue with passkey" once, and Face ID opens it again. How often iOS quits Safari on its own is unknown. Peek reports each such moment, so a week of use will tell us.</p>
+<p><b>Outside company:</b> the same rule on every browser, and its apps never hold a key.</p>
+<p><b>What could go wrong:</b> the Continue card becomes an everyday moment. The record's "until the person signs out" gets an amendment: "on Apple's browsers, until the browser quits".</p>
+
+<h3>B · Estiva ID remembers this phone</h3>
+<p><b>What you see:</b> one tap on a new phone, and then nothing, even after quits. You're asked again only after 7 days without opening any of the apps, after you clear Safari's history, or after a sign-out.</p>
+<p><b>How:</b> when the key opens, Estiva ID splits what is needed to open it again into two halves.</p>
+<ul>
+<li>This phone's half is in an Estiva ID cookie. Peek can't read it, and the browser never sends it to the service.</li>
+<li>The service's half is a copy of the key locked to that cookie.</li>
+</ul>
+<p>After a quit, Estiva ID inside Peek puts the halves together. Neither alone opens the key.</p>
+<p><b>Outside company:</b> its apps still never hold a key, and the same signer serves them.</p>
+<p><b>What could go wrong:</b></p>
+<ul>
+<li>Someone who gets both your phone's cookie and the service's stored copy could open your key, so that takes two separate break-ins. Today it takes your unlocked phone with Safari open.</li>
+<li>The service learns each time a remembered phone comes back. It already sees that phone check its sign-in.</li>
+<li>One check on your iPhone comes first: that a cookie Estiva ID writes is still there after a quit. The sign-in cookie survives, which suggests it will.</li>
+<li>The record gains one line: "the service may keep a copy locked to one of the person's devices, which it cannot open".</li>
+</ul>
+
+<h3>C · On Safari, each app keeps its own copy</h3>
+<p><b>What you see:</b> one tap per app per device, then nothing.</p>
+<p><b>What could go wrong:</b> Peek, Ship and Leaf all become key holders. A flaw in any of them, or in a library one of them loads, could copy your key out, and only a replacement key undoes that. It goes against "none receives the key". It's here only to show what B avoids.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A</td><td>One signer; the record amended for browser quits</td><td>A Face ID tap after each quit</td><td>Apps never hold a key</td><td>None</td><td>Done</td></tr>
+<tr><td>B</td><td>One signer; the service keeps a copy locked to the phone, which it can't open alone</td><td>A tap on a new phone, then nothing</td><td>Apps never hold a key</td><td>Forget the phone</td><td>Small, all in Estiva ID; one iPhone check first</td></tr>
+<tr><td>C</td><td>Apps hold the key on Safari; the record superseded</td><td>A tap per app, then nothing</td><td>Every app is a key holder</td><td>A leaked key can't be recalled</td><td>Moderate, in three apps</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul class="small">
+<li><b>Upstream Buzz</b> keeps no key in a browser. Its web app signs through a browser extension, or with a throwaway key that lasts one page. Its desktop app keeps the key in the computer's keychain.</li>
+<li><b>nsec.app</b> (a Nostr web signer) keeps the key on its own top-level page. When Safari wipes its frame inside an app, a popup puts it back: a click, not a passkey.</li>
+<li><b>Privy</b> keeps one share of a wallet key in its frame. When Safari wipes it, the person signs in again.</li>
+<li><b>Bitwarden</b>'s web vault locks when the browser closes, like A.</li>
+<li><b>Turnkey and MetaMask's</b> web wallets keep a key or a share in the app's own storage, like C.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<p class="pick"><b>B: Estiva ID remembers this phone, with A as what's left when the phone is forgotten.</b> It keeps your rule whole: one signer, apps never see the key, and the service can't open it alone. It also gives you what you asked for, nothing to tap after Safari restarts. It needs no new app and nothing new from Peek, Ship or Leaf. Before building, one quick check on your iPhone confirms that Safari keeps Estiva ID's cookie across a quit.</p>
+
+<h2>Checked</h2>
+<ul class="small">
+<li>Your iPhone's reports, 14 Dec 09:48–10:24: "device key lost (gone)", with no cause named after estiva-id#135. The signer's whole storage was empty after each quit. QA-1 on the same build named a cause.</li>
+<li>Safari keeps a frame's storage in memory when the frame's address differs from the page's, even on the same site. Sources: WebKit source (ScriptExecutionContext.cpp, IDBFactory.cpp); WebKit bug 231879, called "expected" by a WebKit engineer; webkit.org/tracking-prevention ("goes away with the application").</li>
+<li>Safari's "allow access" prompt doesn't make that storage last: WebKit source, and a developer's test on Safari 27.2 for Mac (saintego/nostr-shard-signer#149).</li>
+<li>Cookies count by site, so id.estiva.app's cookies are first-party inside peek.estiva.app (webkit.org/tracking-prevention). Your phone confirms it: after a quit, the signer still read your sign-in cookie and asked for a passkey, not a sign-in.</li>
+<li>Cookies a page writes itself last at most 7 days in Safari (webkit.org/blog/8613), so B rewrites its cookie on each use.</li>
+<li><b>Not checked:</b> that a cookie Estiva ID writes, as opposed to the sign-in cookie the service sets, survives a quit on your iPhone; and how often iOS quits Safari on its own.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="small">Record a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored (Accepted 9 Dec). PEEKS-6 Done-when leg 2. estiva-id#134, #135; peek#821; Sentry PEEK-Y. B: a script-written, host-only cookie on id.estiva.app holding a device secret, on a path the server never serves; the service stores the key sealed to it; the cookie is rewritten on each unlock; sign-out deletes both halves. block/buzz main 5414efb, web/src/shared/lib/nostr-signer.ts.</p>
+</body>
+</html>
