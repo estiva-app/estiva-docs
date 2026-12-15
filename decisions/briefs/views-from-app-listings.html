@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views from app listings</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1f2328; --muted:#5f6670; --box:#ffffff; --line:#c9ccd1; --sig:#e8f0ff; --sigline:#3d6fd9; --use:#eef8ee; --useline:#3c8a46; --warn:#fff4e5; --warnline:#c2771a; --no:#fdecec; --noline:#c24a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181b; --ink:#e6e8eb; --muted:#9aa1a9; --box:#202327; --line:#3a3f45; --sig:#1c2a45; --sigline:#7aa2ff; --use:#1b2f1f; --useline:#6cc078; --warn:#33270f; --warnline:#e0a24a; --no:#3a1d1d; --noline:#e07a7a; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:20px; margin:36px 0 8px; } h3 { font-size:17px; margin:24px 0 6px; }
+.sub { color:var(--muted); margin:0 0 16px; }
+.note { background:var(--sig); border-left:4px solid var(--sigline); padding:10px 14px; border-radius:6px; margin:12px 0; }
+.warn { background:var(--warn); border-left:4px solid var(--warnline); padding:10px 14px; border-radius:6px; margin:12px 0; }
+.lean { background:var(--use); border-left:4px solid var(--useline); padding:10px 14px; border-radius:6px; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; } th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+code, pre { font-size:13px; } pre { background:var(--box); border:1px solid var(--line); border-radius:8px; padding:10px 12px; overflow-x:auto; line-height:1.45; }
+svg { width:100%; height:auto; display:block; margin:8px 0 4px; color:var(--ink); }
+svg text { font:13px system-ui, sans-serif; fill:var(--ink); } svg .m { fill:var(--muted); font-size:12px; } svg .b { font-weight:600; }
+.sig { fill:var(--sig); stroke:var(--sigline); } .use { fill:var(--use); stroke:var(--useline); } .host { fill:var(--box); stroke:var(--line); } .cp { fill:var(--warn); stroke:var(--warnline); } .no { fill:var(--no); stroke:var(--noline); }
+.ar { stroke:var(--ink); stroke-width:1.4; fill:none; marker-end:url(#a); }
+.dash { stroke:var(--muted); stroke-width:1.2; fill:none; stroke-dasharray:4 3; marker-end:url(#a); }
+.cap { color:var(--muted); font-size:14px; margin:0 0 16px; }
+small, .rec { color:var(--muted); font-size:13px; }
+li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Views from app listings</h1>
+<p class="sub">Brainstorm, part 2 of 2 · 15 Dec 2026 · dynamic views. Part 1, static artifacts as a document type, is its own page.</p>
+
+<div class="lean"><b>Answered.</b> Miky, in a Claude session on 15 Dec 2026: the direction above, plus A2 (queries the listing declares) and B1 (drawn in the app's own page). On C: “every app should have their own Desk with own dynamic views” (C1). The name is still open. Record: <i>a-view-is-markup-whose-live-parts-the-app-draws</i>.</div>
+<div class="note"><b>Your direction.</b> A dynamic view is “enhanced HTML”. The AI writes a page, but every live piece in it is a prepared widget that comes from the apps' listings: a list of issues, a count, a Done button. The app showing the view brings the JavaScript that makes those widgets work. Neither the person nor their AI may add any script, for security. This page works out what that takes, and the choices inside it.</div>
+
+<h2>Why this shape fits Osnova</h2>
+<ul>
+<li><b>It is the rule we already have.</b> The SPEC says a widget “names a kind of thing to draw, never how to draw it”, and that is why it refuses iframes. A view written this way names widgets, and each app draws them. The iframe objection does not need reopening.</li>
+<li><b>No author script means no silent reads or writes.</b> A view cannot send your data anywhere, cannot sign, and cannot act on its own. Every write starts with a person pressing a button that the app drew, from an action some app declared. Consent becomes the click itself, not a permission screen.</li>
+<li><b>It works in every app.</b> The markup is the protocol's, so the same view draws in Ship's Desk, in Peek, or in an outside company's app that implements the widgets.</li>
+<li><b>The AI is good at it.</b> HTML is what models write best. The listings and the skills apps declare (Accepted 30 Nov) tell it which widgets and actions exist.</li>
+</ul>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 740 330" role="img"><title>How a view is made and drawn</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="20" width="190" height="110" rx="10" class="sig"/>
+<text x="22" y="46" class="b">App listings</text>
+<text x="22" y="70">types and their fields</text><text x="22" y="88">actions and their inputs</text><text x="22" y="106">skills; widget names</text>
+<rect x="10" y="180" width="190" height="120" rx="10" class="cp"/>
+<text x="22" y="206" class="b">You and your AI</text>
+<text x="22" y="230">“show my week in Ship,</text><text x="22" y="248">grouped by day”</text>
+<text x="22" y="276" class="m">writes HTML + CSS +</text><text x="22" y="292" class="m">widgets; no script</text>
+<rect x="270" y="100" width="190" height="120" rx="10" class="host"/>
+<text x="282" y="126" class="b">The view (a file)</text>
+<text x="282" y="150">markup only</text><text x="282" y="168">private until shared</text>
+<text x="282" y="196" class="m">pinned on your Desk</text>
+<rect x="530" y="20" width="200" height="290" rx="10" class="use"/>
+<text x="542" y="46" class="b">The app showing it</text>
+<text x="542" y="70">keeps allowed HTML/CSS</text>
+<text x="542" y="92">draws each widget with</text><text x="542" y="110">its own code (estiva-ui)</text>
+<text x="542" y="134">reads with the viewer's</text><text x="542" y="152">access, never the maker's</text>
+<text x="542" y="176">a button runs a declared</text><text x="542" y="194">action as the person</text><text x="542" y="212">who pressed it</text>
+<text x="542" y="236">Undo after a write;</text><text x="542" y="254">confirm before a delete</text>
+<text x="542" y="290" class="m">signs on your device</text>
+<path d="M105,130 L105,178" class="dash"/><path d="M200,240 L268,180" class="ar"/><path d="M460,160 L528,160" class="ar"/><path d="M200,60 L528,60" class="dash"/>
+</svg>
+<p class="cap">The AI only ever writes markup. Everything that runs, reads or signs belongs to the app showing the view, and the app learns what is possible from the listings.</p>
+
+<h2>What a view might look like</h2>
+<pre>&lt;h2&gt;My week&lt;/h2&gt;
+&lt;osnova-list type="issue" query="assigned-to-me" group="due-day" sort="due"&gt;
+  &lt;template&gt;
+    &lt;div class="row"&gt;
+      &lt;osnova-field name="title"&gt;&lt;/osnova-field&gt;
+      &lt;osnova-field name="project" widget="chip"&gt;&lt;/osnova-field&gt;
+      &lt;osnova-action name="set-issue-status" value="done"&gt;Done&lt;/osnova-action&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/osnova-list&gt;
+&lt;osnova-count type="signal" query="new-for-me" word="decision"&gt;&lt;/osnova-count&gt;
+&lt;style&gt; .row { display:grid; grid-template-columns:1fr auto auto; gap:8px } &lt;/style&gt;</pre>
+<p class="cap">Element names are placeholders. Layout is free HTML and CSS; anything live is a widget the app draws; the AI never writes an event handler.</p>
+
+<h3>The vocabulary, in two layers</h3>
+<p>The same rule as widgets today: a closed floor every app implements, plus names an app's listing adds, each falling back to the floor.</p>
+<table>
+<tr><th>Layer</th><th>Elements (sketch)</th><th>Who implements</th></tr>
+<tr><td>Protocol floor</td><td>list (with a template), field, count, action (a button), form (built from an action's inputs), file card, person, toggle via <code>&lt;details&gt;</code></td><td>Every app that shows views, from estiva-ui</td></tr>
+<tr><td>From a listing</td><td>Ship's board (drag = set status), a burndown, a calendar; an HR app's pipeline</td><td>The app that declares it; other apps fall back to a list or a card</td></tr>
+</table>
+
+<h2>Choice A · What a view may ask for</h2>
+<p>This is the main protocol question: a view needs data, and someone has to say which reads are allowed and what they cost.</p>
+<p><b>A1 · Any filter on any field.</b> A view says “issues where assignee is me and status is not done”. The app turns that into relay reads. <i>Could go wrong:</i> it needs a query language every app agrees on, and a view can ask for reads that are slow on your workspace size. Our rule that a feature states its load cost has nowhere to hold.</p>
+<p><b>A2 · Named queries the listing declares.</b> Ship declares “assigned to me”, “waiting on me”, “in a project”, each with parameters and a known cost. A view picks from them and filters lightly on fields within the result. <i>Could go wrong:</i> a view the AI wants may need a query Ship has not declared; it then asks for a list it can only narrow down, or the app adds the query.</p>
+<p><b>A3 · Do less: only what the app already shows.</b> A view can only rearrange lists the app already loads, such as Ship's “Needs you”. <i>Could go wrong:</i> views become reskins of the existing screens, which defeats the point.</p>
+<div class="lean">Lean: <b>A2.</b> The app that owns the data knows what is cheap to read, and the listing is where it already declares what others may do. A view gets real freedom of layout and grouping without a query language on the wire. It also mirrors actions: apps declare both what you may read and what you may do.</div>
+
+<h2>Choice B · Where it draws</h2>
+<p><b>B1 · In the app's own page.</b> The markup is rebuilt from the allowlist into the page, inside its own enclosed area. Widgets are the app's real components, so a view looks native, follows light and dark, and shares the app's loaded data. <i>Could go wrong:</i> CSS can imitate the app, for example a fake sign-in box, so position, z-index and outside URLs in CSS are refused, and the view's area is clearly bounded.</p>
+<p><b>B2 · In a sandboxed frame, with the app's code put in.</b> Stronger isolation. <i>Could go wrong:</i> the frame has no origin, so it cannot share the app's session or loaded data. Every widget needs a message bridge, each view loads its own copy of the widgets, and a Desk with four views costs four page loads.</p>
+<div class="lean">Lean: <b>B1.</b> With no script in the markup, the frame's main reason (containing code) is gone. What is left is containing CSS, which an allowlist does with less cost.</div>
+
+<h2>Choice C · One Desk, or a Desk per app</h2>
+<p><b>C1 · Per app.</b> Ship's Desk pins views about work, Peek's about conversations; each app keeps its pins. <b>C2 · One set of pins, shown in each app.</b> A view is a file you pin once, and every app shows the pins relevant to it, by the types the view reads. <i>Could go wrong (C1):</i> a view that mixes signals and issues has to be pinned twice. <i>(C2)</i> “relevant to this app” needs a rule, and today each app's private settings are only its own.</p>
+<p>No lean yet. This ties into how the Desk design comes out of Katerina's exploration.</p>
+
+<h2>What a view cannot do, and the way out</h2>
+<ul>
+<li><b>Behaviour the vocabulary lacks</b>, such as dragging to reschedule or a custom calculation. The way out: the app adds a widget to its listing (a board, a calendar), and every view gains it.</li>
+<li><b>Data from outside the workspace.</b> A view reads only Osnova files. Outside data comes through Buzz's connectors or an app first.</li>
+<li><b>A view a whole team builds a process on.</b> That is an app. The path is the one we have: a listing, the roster's app role, a steward adding it.</li>
+</ul>
+
+<h2>Sharing</h2>
+<p>A view is a file, so it is shared like one: private on your Desk, then attached to a project or sent in a conversation. A shared view shows each person <b>their own</b> data, read with their access, and its buttons act as whoever presses them. A view can never show Katerina what only Miky can read.</p>
+
+<h2>How others do it</h2>
+<ul>
+<li><b>Microsoft Adaptive Cards</b>: a declarative card that Teams, Outlook and others each draw in their own style, with actions the host runs. It is the closest precedent for many hosts drawing one format, but JSON, not HTML.</li>
+<li><b>Slack Block Kit</b>: fixed blocks and actions drawn by Slack. Safe, but the layout is Slack's, not yours.</li>
+<li><b>Buzz plugins</b>: the opposite choice. Real code, unsandboxed in one app, trusted by who signed it. Richer, but tied to one app and holding its full power.</li>
+<li><b>MCP Apps</b> (as I know it, not checked): code in a sandboxed frame calling tools through the host. Our choice B2, with author script allowed.</li>
+<li><b>Notion database views and Airtable Interfaces</b>: views over one vendor's data. Here, the listings of many apps' makers play that role.</li>
+</ul>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A1 any filter</td><td>A query language on the wire</td><td>Any view; some slow</td><td>Must run arbitrary queries</td><td>High: a language is forever</td><td>High</td></tr>
+<tr><td>A2 named queries</td><td>Queries declared beside actions</td><td>Free layout over known lists</td><td>Declares its queries, gets views for free</td><td>Medium</td><td>Medium</td></tr>
+<tr><td>A3 existing lists</td><td>Nothing new</td><td>Reskins</td><td>Nothing</td><td>Low</td><td>Low</td></tr>
+<tr><td>B1 in the page</td><td>An HTML and CSS allowlist</td><td>Native, fast</td><td>An allowlist plus the widgets</td><td>Low</td><td>Medium</td></tr>
+<tr><td>B2 in a frame</td><td>A frame bridge</td><td>Slower, less native</td><td>A bridge plus the widgets</td><td>Medium</td><td>High</td></tr>
+</table>
+
+<h2>The calls this leads to, in order</h2>
+<ol>
+<li><b>Is the vocabulary the protocol's</b> (a floor plus listing names, like widgets today)? Your direction implies yes. Saying it makes it the shape.</li>
+<li><b>What a view may ask for:</b> A2, queries declared in the listing.</li>
+<li><b>Where it draws:</b> B1, in the page.</li>
+<li><b>Desk:</b> one set of pins or one per app, after Katerina's Desk exploration.</li>
+<li><b>Its name</b> (“view” is a working word).</li>
+</ol>
+
+<h2>Checked</h2>
+<ul>
+<li>“A widget names a kind of thing to draw, never how… which is the objection that rules out iframes”: SPEC §7.5; the closed floor card, row, table, stat with fallback chains.</li>
+<li>Actions declared with inputs and an effect (safe, writes, destructive), runnable by any app: SPEC §7.3; record <i>an-app-makes-another-apps-file-in-place-from-its-declared-action</i>.</li>
+<li>Apps teach agents their skills beside their actions: record of 30 Nov, Accepted, not built.</li>
+<li>Readers build output from a parsed model: SPEC §13.5.</li>
+<li>Keys on the device; apps sign by their address: record of 11 Dec, SPEC §4.3.</li>
+<li><b>Not checked:</b> whether a listing today can declare anything like a named query (I found none); Adaptive Cards' and MCP Apps' current specs.</li>
+</ul>
+</main>
+</body>
+</html>
