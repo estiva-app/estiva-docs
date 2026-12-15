@@ -5,6 +5,12 @@
 - Decided by: Miky, in a Claude session on 2026-12-15, on the brief "An artifact is a document" ([briefs/artifact-as-a-document.html](briefs/artifact-as-a-document.html))
 - Area: Documents
 
+> Superseded in part, 2026-12-15, by
+> [an-ai-made-page-is-an-artifact-and-every-signal-its-maker-marks-is-made-on-the-page](an-ai-made-page-is-an-artifact-and-every-signal-its-maker-marks-is-made-on-the-page.md):
+> the type is called Artifact; a hint becomes a signal on the page with no
+> status, as a mark in a Leaf document is, not a Proposed one; no cap on hints
+> per save; Leaf offers turning one into a document and back. The rest stands.
+
 ## Who it affects
 
 Katerina makes many Claude artifacts (UX reviews, catch-ups, research). They
