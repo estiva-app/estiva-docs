@@ -8270,8 +8270,10 @@ is its own (a shadow root, `@scope`, rewritten selectors). What it MUST meet:
 
 - `html`, `body` and `:root` in a selector match the area's root, where an AI's
   page sets its colours, fonts and dark-mode variables;
-- the area starts from CSS initial values: the app's own font and colours do
-  not reach in, and no selector of the page reaches out;
+- no selector of the page reaches out, and none of the app's own reaches in:
+  the area starts from CSS initial values. A reader MAY set the area's text and
+  background colours to its theme before the page's own rules, so a page with
+  no dark rules does not draw as a white sheet in a dark app;
 - painting is clipped to the area (`contain: paint` or equal), so nothing drawn
   with `position: absolute` and a transform lands on the app's own controls;
 - `prefers-color-scheme` follows the reader's theme, not the device's, so a
