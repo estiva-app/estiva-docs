@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifacts in Leaf, stage 1 · architecture</title>
+<!--
+  Template for a project's architecture page (process/ARCHITECTURE.md).
+  Copy to architecture/<project-slug>.html, then redraw every example below:
+  the drawings here show the visual language, not any real project.
+  Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
+  · .f untouched (faint) · .a arrow · .an new arrow · .aq undecided arrow
+  · .m muted second line · .h bold label · .tag milestone tag.
+-->
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>Claude's pages live in Leaf as Artifacts</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-15</span> · <a href="https://ship.estiva.app/project/claude-s-pages-live-in-leaf-as-artifacts-20e274b2-1252-4d11-9022-ee5c025dd6ee">Ship project</a> · Goal: Claude's pages stop being thrown away: Katerina saves them to Leaf as Artifacts, where the team reads them, comments on them, and their signals count.</p>
+
+<p>Today a page Claude makes lives in Claude and is thrown away. After this project, Claude saves it to a Leaf team, and <b>one save rule</b> in the shared protocol package cleans it, gives its blocks ids and turns Claude's marks into signals. Leaf draws it and Ship lists its signals as it does a document's. Start with the Map's "After" picture, then the Flow.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lgone">goes away</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 250" role="img">
+<title>Today: Claude's pages stay in Claude and are thrown away; Claude can write Leaf documents through the agent; Leaf draws documents and marks; Ship lists signals made in a document</title>
+<g class="f"><rect class="b" x="20" y="20" width="170" height="60" rx="8"/><text x="36" y="44" class="h">Claude's own pages</text><text x="36" y="62" class="m">in claude.ai · thrown away</text></g>
+<rect class="b" x="20" y="150" width="170" height="60" rx="8"/><text x="36" y="174" class="h">Claude, with Estiva</text><text x="36" y="192" class="m">agent · file create / mark</text>
+<rect class="b" x="275" y="150" width="170" height="60" rx="8"/><text x="291" y="174" class="h">Relay</text><text x="291" y="192" class="m">stores files and signals</text>
+<rect class="b" x="530" y="110" width="170" height="54" rx="8"/><text x="546" y="134" class="h">Leaf</text><text x="546" y="152" class="m">documents · marks</text>
+<rect class="b" x="530" y="186" width="170" height="54" rx="8"/><text x="546" y="210" class="h">Ship</text><text x="546" y="228" class="m">lists a document's signals</text>
+<path class="a" d="M190,180 L271,180"/><text x="200" y="172" class="m">a document</text>
+<path class="a" d="M445,170 L526,140"/>
+<path class="a" d="M445,195 L526,210"/>
+</svg>
+<figcaption>Claude already writes Leaf documents and marks signals in them through the agent. Its own pages, the reviews and catch-ups Katerina makes, never reach Estiva. Peek and Estiva ID are left out: nothing changes there.</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 305" role="img">
+<title>After: Claude saves a page as an Artifact through the agent (M1); the save rule cleans it, gives blocks ids and turns marks into signals (M1); Leaf draws it with comments (M2) and marks (M3); Ship lists its signals unchanged (M3); the type's exact shape waits on the protocol pre-review</title>
+<rect class="ok" x="20" y="20" width="170" height="60" rx="8"/><text x="36" y="44" class="h">Claude, with Estiva</text><text x="36" y="62" class="m">"save this to Leaf"</text>
+<rect class="ok" x="20" y="130" width="200" height="90" rx="8"/><text x="36" y="154" class="h">Save rule</text><text x="36" y="172" class="m">safe HTML only · no scripts</text><text x="36" y="188" class="m">block ids that stay</text><text x="36" y="204" class="m">hints → signals, comments</text>
+<rect class="b" x="275" y="150" width="170" height="60" rx="8"/><text x="291" y="174" class="h">Relay</text><text x="291" y="192" class="m">stores files and signals</text>
+<rect class="ok" x="275" y="20" width="170" height="60" rx="8"/><text x="291" y="44" class="h">Artifact type</text><text x="291" y="62" class="m">osnova.artifact · SPEC §13.7</text>
+<rect class="ok" x="530" y="110" width="170" height="54" rx="8"/><text x="546" y="134" class="h">Leaf</text><text x="546" y="152" class="m">draws Artifacts too</text>
+<rect class="b" x="530" y="186" width="170" height="54" rx="8"/><text x="546" y="210" class="h">Ship</text><text x="546" y="228" class="m">lists their signals</text>
+<path class="an" d="M105,80 L105,126"/><text x="112" y="108" class="tag">M1</text>
+<path class="an" d="M220,180 L271,180"/>
+<path class="an" d="M445,170 L526,140"/><text x="452" y="132" class="tag">M2 · M3</text>
+<path class="a" d="M445,195 L526,210"/><text x="470" y="226" class="tag">M3</text>
+<path class="an" d="M360,80 L360,146"/><text x="368" y="112" class="tag">M1</text>
+<rect class="ok" x="275" y="228" width="200" height="40" rx="8"/><text x="291" y="252" class="m">search reads its words · M2</text>
+<text x="20" y="276" class="tag">M1</text><text x="20" y="292" class="m">a new version from Claude keeps the review: removed marks stay removed</text>
+</svg>
+<figcaption>Milestone 1 builds the save rule and Claude's way in, milestone 2 Leaf's reading and comments, milestone 3 the marks and Ship's check. The type is a named type, <code>osnova.artifact</code>, with its HTML format and allowlist in the SPEC so an outside company can read one. A new version from Claude only adds: a mark someone removed stays removed, and a comment whose passage is gone keeps its quote.</figcaption>
+</figure>
+
+<h2>Objects</h2>
+<figure>
+<svg viewBox="0 0 720 270" role="img">
+<title>A team holds an Artifact; the Artifact's blocks carry ids; a comment and a signal each point at a run of blocks; Ship's use of a signal points at the signal; the Artifact is not a Leaf document and does not run</title>
+<rect class="w" x="20" y="20" width="440" height="230" rx="10"/><text x="36" y="44" class="h">Team</text><text x="36" y="62" class="m">who reads and writes, as for any file</text>
+<rect class="ok" x="34" y="80" width="200" height="110" rx="8"/><text x="48" y="102" class="h">Artifact</text><text x="48" y="120" class="m">a page Claude made</text><text x="48" y="136" class="m">its own look, no scripts</text>
+<rect class="b" x="48" y="148" width="54" height="30" rx="4"/><text x="56" y="168" class="m">b1</text><rect class="b" x="108" y="148" width="54" height="30" rx="4"/><text x="116" y="168" class="m">b2</text><rect class="b" x="168" y="148" width="54" height="30" rx="4"/><text x="176" y="168" class="m">b3</text>
+<rect class="b" x="270" y="80" width="170" height="46" rx="8"/><text x="284" y="102" class="h">Comment</text><text x="284" y="118" class="m">on blocks b1–b2 + quote</text>
+<rect class="ok" x="270" y="146" width="170" height="54" rx="8"/><text x="284" y="168" class="h">Signal · decision</text><text x="284" y="186" class="m">source b3 · no status</text>
+<rect class="b" x="520" y="146" width="180" height="54" rx="8"/><text x="534" y="168" class="h">Ship's use of it</text><text x="534" y="186" class="m">added, or not: Ship's call</text>
+<path class="a" d="M270,104 L236,104"/>
+<path class="an" d="M270,172 L236,166"/>
+<path class="a" d="M520,172 L444,172"/>
+<text x="470" y="232" class="m">supply side ←│→ demand side</text>
+</svg>
+<figcaption>An Artifact is a file like a document: comments and signals point at runs of its blocks, so they survive a new version from Claude. It is <em>not</em> a Leaf document (turning one into a document comes in stage 2) and it is <em>not</em> a page that runs: Leaf rebuilds it from the allowlist.</figcaption>
+</figure>
+
+<h2>Flow</h2>
+<figure>
+<svg viewBox="0 0 720 320" role="img">
+<title>Katerina asks Claude to save her UX review; the agent applies the save rule and writes the Artifact and its signals; the relay checks she may write in the team and stores them; Leaf shows the page with Claude's marks; Ship lists the signals</title>
+<rect class="b" x="20" y="14" width="150" height="40" rx="8"/><text x="34" y="39" class="h">Katerina · Claude</text>
+<rect class="b" x="200" y="14" width="150" height="40" rx="8"/><text x="214" y="39" class="h">Agent · save rule</text>
+<rect class="b" x="380" y="14" width="150" height="40" rx="8"/><text x="426" y="39" class="h">Relay</text>
+<rect class="b" x="560" y="14" width="140" height="40" rx="8"/><text x="574" y="39" class="h">Leaf · Ship</text>
+<line class="life" x1="95" y1="54" x2="95" y2="310"/><line class="life" x1="275" y1="54" x2="275" y2="310"/><line class="life" x1="455" y1="54" x2="455" y2="310"/><line class="life" x1="630" y1="54" x2="630" y2="310"/>
+<text x="104" y="84">1  "save this review to the UX team"</text>
+<path class="an" d="M95,96 L271,96"/>
+<rect class="ok" x="285" y="104" width="160" height="70" rx="6"/><text x="293" y="122" class="m">2  removes scripts and</text><text x="293" y="136" class="m">outside pictures · ids</text><text x="293" y="150" class="m">marks → signals</text><text x="293" y="164" class="m">notes → comments</text>
+<path class="an" d="M275,196 L451,196"/><text x="290" y="190" class="m">3  all of it, in order</text>
+<rect class="b" x="465" y="190" width="150" height="40" rx="6"/><text x="473" y="208" class="m">4  may she write here?</text><text x="473" y="222" class="m">stores them</text>
+<path class="an" d="M455,250 L626,250"/><text x="470" y="244" class="m">5  Leaf: page + marks</text>
+<text x="470" y="286" class="m">6  Ship lists the signals</text><text x="470" y="300" class="m">for the project</text>
+</svg>
+<figcaption>Katerina's 11 Dec scenario. Step 2 is the only new logic; steps 4–6 are what already happens for a Leaf document today. A page over 512 KB is refused at step 2 with a message to Claude.</figcaption>
+</figure>
+
+<h2>Access</h2>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr class="new"><td>An Artifact</td><td>The team it is saved in, as any file</td><td>Who may write in that team; Claude as the person it works for</td><td>The relay (team membership), as for a document</td></tr>
+<tr><td>A signal made from it</td><td>Its readers, only when all of them can read the Artifact</td><td>People who can read the Artifact steer it on the page</td><td>The relay (a signal's readers must read its source)</td></tr>
+<tr><td>Ship's use of a signal</td><td>The project's readers</td><td>Who may change the project</td><td>The relay, unchanged</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">No access rule changes: an Artifact gets a document's rules. "Private until attached to a project" (11 Dec) needs Publish and is not in this project.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Claude writes Leaf documents and marks signals through the agent: <code>estiva-agent-main/lib/agent/apps/file.ts:375-470</code>, <code>lib/agent/apps/marks.ts</code>. The agent cannot take an HTML body today: <code>lib/agent/descriptions.ts:20-45</code>.</li>
+<li>A signal made from a file has sources (runs of blocks with the save) and no status, and the relay stores it only when everyone who reads it can read the file: TYPES.md <code>osnova.highlight</code> (lines 233-245), SPEC §6.1 sources, §6.14 <code>source-readers</code>.</li>
+<li>Comments anchor to runs of blocks and a quote: SPEC §13.6. Readers build output from a parsed model: SPEC §13.5. A format is named by <code>content-format</code>, never guessed: SPEC §13.4.</li>
+<li>Size: a writer refuses an event over 512,000 bytes (SPEC §6.10); the relay's frame limit is 512 KiB (<code>buzz-relay/src/config.rs:14</code>). No writer checks it in code today.</li>
+<li>No HTML allowlist or sanitiser exists in leaf, peek-app, estiva-ui, estiva-ship, estiva-agent-main or buzz (survey, 15 Dec).</li>
+<li>Leaf's type comes from its listing: <code>leaf/src/manifest.ts</code> (document projection :51, <code>describe</code> :111).</li>
+<li>Not verified: whether Katerina's Claude has the Estiva connector, and how her real pages measure; milestone 1's probes check both.</li>
+</ul>
+
+</main>
+</body>
+</html>

@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Claude's pages live in Leaf as Artifacts](claude-s-pages-live-in-leaf-as-artifacts.html)
+  — Shaped, 2026-12-15. A new type of file, the Artifact: one save rule cleans
+  a Claude page, gives its blocks ids and turns Claude's marks and comments
+  into signals and comments; Leaf draws it and Ship lists its signals.
 - [What your Claude did shows your face](what-your-claude-did-shows-your-face.html)
   — Shaped, 2026-12-09. The shared look gains an agent mark on a face, and
   Peek, Ship and Leaf follow an agent's signed owner line to its person before
