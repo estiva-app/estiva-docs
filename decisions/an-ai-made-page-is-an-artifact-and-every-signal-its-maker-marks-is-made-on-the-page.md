@@ -2,7 +2,7 @@
 
 - Date: 2026-12-15
 - Status: Accepted
-- Decided by: Miky, in the Claude session shaping the first stage of AI-made pages on 2026-12-15: on the name, "We need to call it Artifact. That's the standard name in industry"; on marks, "we have two ways to look at signal: 1: supply-side - what apps generate as signal … 2: demand-side: how is the signal use on one or multiple places, but that's decided by the app where it's used. If katerina created artificat with signals in leaf, then she can review it there.. but it's independt if such signal will be and how used in Ship"; on a limit, "long document can have tens of signals vs short just one or none. hard limit makes no sense to me"; on converting, "Yes, in stage 2"
+- Decided by: Miky, in the Claude session shaping the first stage of AI-made pages on 2026-12-15: on the name, "We need to call it Artifact. That's the standard name in industry"; on marks, "we have two ways to look at signal: 1: supply-side - what apps generate as signal … 2: demand-side: how is the signal use on one or multiple places, but that's decided by the app where it's used. If katerina created artificat with signals in leaf, then she can review it there.. but it's independt if such signal will be and how used in Ship"; on a limit, "long document can have tens of signals vs short just one or none. hard limit makes no sense to me"; on converting, "Yes, in stage 2"; on a new version after a review, "Her review stays"; asked whether a comment should come in as a signal does, "Add comment hints too"
 - Area: Documents
 - Supersedes in part: [an-ai-made-page-is-a-document-with-blocks-a-person-can-mark](an-ai-made-page-is-a-document-with-blocks-a-person-can-mark.md): "each one becomes a Proposed signal", "the number of hints taken per save needs a cap", and the type's name and converting as still open
 
@@ -51,6 +51,15 @@ many passages as are real signals.
 - **No limit on how many passages one save marks.** A long page may hold tens
   of signals and a short one none. Keeping marks to real signals is the job of
   each app's marking skill, not of a number in the type's rule.
+- **The maker can leave comments the same way.** It may put
+  `data-comment="<text>"` on a passage; on save that becomes a comment from
+  the maker on that passage's blocks, in the page's conversation, and the
+  attribute is removed. A comment, like a signal, is never stored in the page:
+  both are objects of their own that point at the page's block ids.
+- **A new version never undoes a review.** A mark someone removed stays
+  removed, a passage already marked with that word or already carrying that
+  comment gets nothing new, and a comment whose passage is gone shows as on a
+  passage no longer there, with its quote.
 - **Leaf offers turning an Artifact into a document, and back**, with the
   convert every type already has: the same link, comments, signals and
   history. Built after the first stage.
@@ -66,6 +75,11 @@ many passages as are real signals.
   underneath.** Artifact is the industry's word for this; two names for one
   thing was turned down in the signals rename.
 - **No convert.** Against "transforming file types stays wanted".
+- **Every version makes fresh signals, or the maker's version wins** (it may
+  take marks back). Either would undo a person's review without anyone
+  noticing.
+- **Only signals have a way in through the HTML.** Turned down: Miky asked
+  for comments to come in the same way.
 - **Convert in the first stage.** Katerina's loop (keep, read, comment, mark)
   does not need it.
 
