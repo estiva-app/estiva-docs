@@ -8240,9 +8240,17 @@ at-rules. In short:
   than `url(#…)` (a gradient or marker inside the page), `image-set(`,
   `image(`, `element(` or `expression(`. `@import` and `@font-face` are
   dropped, so are `position: fixed` and `sticky`, and every at-rule but
-  `@media`, `@supports` and `@keyframes`. Custom properties (`--name`) are kept.
-  A declaration whose strings or brackets do not close is dropped: it would
-  swallow what follows it.
+  `@media`, `@supports` and `@keyframes`. Custom properties (`--name`) are kept,
+  held to the same value check. A declaration whose strings or brackets do not
+  close is dropped: it would swallow what follows it.
+- **The value check reads CSS as a browser does**, never as raw text: line ends
+  made one (CSS Syntax §3.3), comments taken out but never inside a string,
+  escapes decoded, and only then the functions above looked for. An SVG
+  attribute is read as CSS too and held to the same check, so `fill` and
+  `mask` keep only `url(#…)`.
+- **A selector holding `:host`, `::slotted` or `::part` is dropped**, as is one
+  whose strings or brackets do not close: either would reach past the page's
+  own tree.
 - **An element the list does not know is dropped and its text kept.** One the
   list drops whole goes with its content. A part that needed a script or an
   outside source to draw (`canvas`, `iframe`, `video`…) leaves a placeholder,
@@ -8275,7 +8283,9 @@ is its own (a shadow root, `@scope`, rewritten selectors). What it MUST meet:
   background colours to its theme before the page's own rules, so a page with
   no dark rules does not draw as a white sheet in a dark app;
 - painting is clipped to the area (`contain: paint` or equal), so nothing drawn
-  with `position: absolute` and a transform lands on the app's own controls;
+  with `position: absolute` and a transform lands on the app's own controls.
+  The clip sits on an element outside the page's tree (around a shadow host,
+  never on it), so no rule of the page, `!important` included, can lift it;
 - `prefers-color-scheme` follows the reader's theme, not the device's, so a
   page drawn in a dark app takes its own dark rules.
 
