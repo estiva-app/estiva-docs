@@ -196,6 +196,7 @@ heading here.
 
 ## Links & widgets
 
+- [A dynamic view is HTML that names widgets from the apps' listings and runs no script of its own; the app showing it draws the widgets, reads only queries a listing declares, and each app has its own Desk of views](a-view-is-markup-whose-live-parts-the-app-draws.md) — Accepted, 2026-12-15
 - [A file's address is the same in every app with only the host changed, every app answers it, and a pasted one is that file on any Estiva app's host](a-files-path-is-the-same-on-every-apps-host.md) — Accepted, 2026-10-20; its "a click opens the address as written" superseded by the one below, 2026-11-03
 - [A file's id is a random (version 4) lowercase uuid, the same rule as a team's id](a-files-id-is-a-random-uuid-the-same-rule-as-a-teams-id.md) — Accepted, 2026-11-24
 - [Every server that speaks the protocol refuses a file whose id is not a random uuid, not only ours](every-server-refuses-a-file-whose-id-is-not-a-random-uuid.md) — Accepted, 2026-11-24
@@ -293,6 +294,7 @@ properties and its history.
 - [Leaf writes the title, summary and text of any file whose own app shares each, as Peek shows every file's conversation; the file's own app keeps its other fields, its name and where it opens, and a topic has no text](a-document-app-writes-what-a-files-app-shares.md) — Superseded by the one above, 2026-10-21
 - [Leaf edits the text of any file whose own app shares it, as Peek shows every file's conversation; the file's own app keeps its name, its fields and where it opens](a-files-text-is-shared-by-every-app.md) — Superseded by the one above, 2026-10-19
 - [Every app edits and reads a document with one shared editor, and its links draw with the kit's chip, row and card](every-app-edits-a-document-with-one-shared-editor.md) — Accepted, 2026-10-19
+- [A page an AI makes in HTML is its own type of document: saving keeps only safe HTML and gives its blocks ids, so people edit its text, comment and mark signals as on a Leaf page, and an AI's signal hints become signals](an-ai-made-page-is-a-document-with-blocks-a-person-can-mark.md) — Accepted, 2026-12-15
 
 ## Apps & agents
 

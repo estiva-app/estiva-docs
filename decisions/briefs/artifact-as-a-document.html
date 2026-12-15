@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An artifact is a document</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1f2328; --muted:#5f6670; --box:#ffffff; --line:#c9ccd1; --sig:#e8f0ff; --sigline:#3d6fd9; --use:#eef8ee; --useline:#3c8a46; --warn:#fff4e5; --warnline:#c2771a; --no:#fdecec; --noline:#c24a4a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#16181b; --ink:#e6e8eb; --muted:#9aa1a9; --box:#202327; --line:#3a3f45; --sig:#1c2a45; --sigline:#7aa2ff; --use:#1b2f1f; --useline:#6cc078; --warn:#33270f; --warnline:#e0a24a; --no:#3a1d1d; --noline:#e07a7a; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:20px; margin:36px 0 8px; } h3 { font-size:17px; margin:24px 0 6px; }
+.sub { color:var(--muted); margin:0 0 16px; }
+.note { background:var(--sig); border-left:4px solid var(--sigline); padding:10px 14px; border-radius:6px; margin:12px 0; }
+.warn { background:var(--warn); border-left:4px solid var(--warnline); padding:10px 14px; border-radius:6px; margin:12px 0; }
+.lean { background:var(--use); border-left:4px solid var(--useline); padding:10px 14px; border-radius:6px; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; } th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+code { font-size:13.5px; }
+svg { width:100%; height:auto; display:block; margin:8px 0 4px; color:var(--ink); }
+svg text { font:13px system-ui, sans-serif; fill:var(--ink); } svg .m { fill:var(--muted); font-size:12px; } svg .b { font-weight:600; }
+.sig { fill:var(--sig); stroke:var(--sigline); } .use { fill:var(--use); stroke:var(--useline); } .host { fill:var(--box); stroke:var(--line); } .cp { fill:var(--warn); stroke:var(--warnline); } .no { fill:var(--no); stroke:var(--noline); }
+.ar { stroke:var(--ink); stroke-width:1.4; fill:none; marker-end:url(#a); }
+.cap { color:var(--muted); font-size:14px; margin:0 0 16px; }
+small, .rec { color:var(--muted); font-size:13px; }
+li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>An artifact is a document</h1>
+<p class="sub">Brainstorm, part 1 of 2 · 15 Dec 2026 · static artifacts. Part 2, dynamic views, is its own page.</p>
+
+<div class="lean"><b>Answered.</b> Miky, in a Claude session on 15 Dec 2026: A2 (a hint becomes a signal) and B1 (no scripts). On C: “you should be able to edit simple text, add comments and mark something as Signal manually”, so a person edits simple text in place (C2), comments, and marks signals by hand. Converting to a Leaf page (C3) was not decided. Record: <i>an-ai-made-page-is-a-document-with-blocks-a-person-can-mark</i>.</div>
+<div class="note"><b>Your direction.</b> A static artifact is another type of document, beside Leaf's. It is HTML that an AI (or a person) wrote. We give it a few enhanced elements, such as an attribute that marks a signal, so it does what a Leaf page does: comments, signals, sharing a part, links that draw as cards. This page works out what that takes, and the choices inside it.</div>
+
+<h2>Today: what makes a Leaf page work</h2>
+<ul>
+<li><b>Every block has an id.</b> A comment points at a run of blocks plus the words marked in them. A signal's sources point the same way, together with the save it was read in. Sharing “part of a page” is a run of blocks. Ids are what all of it stands on.</li>
+<li><b>A link is stored as the URL a person wrote,</b> and draws as a chip, a row or a card depending on where it sits.</li>
+<li><b>A reader never runs a body as markup.</b> The SPEC requires every app to parse a body into a model and build its own output from that model. An app may always fall back to plain text.</li>
+<li><b>A new type of document costs no new kind.</b> An app's listing defines it, as signals were defined.</li>
+</ul>
+<p>So an HTML artifact needs three things to behave like a Leaf page: stable ids on its blocks, a reader that rebuilds it from an allowlist instead of running it, and readable text for search and the signals loop. Its look stays its own.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 740 300" role="img"><title>From an AI's HTML to a document every app can comment on and mark</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="20" width="200" height="130" rx="10" class="cp"/>
+<text x="22" y="46" class="b">HTML from Claude</text>
+<text x="22" y="70">headings, text, tables,</text><text x="22" y="88">layout, its own CSS</text>
+<text x="22" y="112" class="m">may carry hints:</text><text x="22" y="130" class="m">data-signal="decision"</text>
+<rect x="270" y="20" width="200" height="130" rx="10" class="host"/>
+<text x="282" y="46" class="b">Saving (Leaf or agent)</text>
+<text x="282" y="70">keeps only allowed tags</text><text x="282" y="88">and CSS; drops scripts</text>
+<text x="282" y="106">gives each block an id</text>
+<text x="282" y="130" class="m">hints become signals</text>
+<rect x="530" y="20" width="200" height="130" rx="10" class="sig"/>
+<text x="542" y="46" class="b">The artifact (a file)</text>
+<text x="542" y="70">title · summary</text><text x="542" y="88">body: HTML with block ids</text>
+<text x="542" y="106">saves, history</text>
+<text x="542" y="130" class="m">private until shared</text>
+<path d="M210,85 L268,85" class="ar"/><path d="M470,85 L528,85" class="ar"/>
+<rect x="10" y="200" width="170" height="80" rx="8" class="host"/><text x="22" y="226" class="b">Comments</text><text x="22" y="248" class="m">on a run of blocks</text><text x="22" y="266" class="m">and the words in it</text>
+<rect x="196" y="200" width="170" height="80" rx="8" class="use"/><text x="208" y="226" class="b">Signals</text><text x="208" y="248" class="m">sources = blocks</text><text x="208" y="266" class="m">+ the save they were in</text>
+<rect x="382" y="200" width="170" height="80" rx="8" class="host"/><text x="394" y="226" class="b">Part of it in a message</text><text x="394" y="248" class="m">a run of blocks, live,</text><text x="394" y="266" class="m">as from a Leaf page</text>
+<rect x="568" y="200" width="162" height="80" rx="8" class="host"/><text x="580" y="226" class="b">Search, agents</text><text x="580" y="248" class="m">read its text,</text><text x="580" y="266" class="m">block by block</text>
+<path d="M600,150 L95,198" class="ar"/><path d="M610,150 L281,198" class="ar"/><path d="M620,150 L467,198" class="ar"/><path d="M640,150 L649,198" class="ar"/>
+</svg>
+<p class="cap">Saving does the work once. After that, everything Leaf does with a run of blocks works on an artifact unchanged, because the ids are there.</p>
+
+<h2>The enhanced elements</h2>
+<p>A small vocabulary, kept apart from everything else by its prefix. Most of it is written by Leaf on save, not by the AI.</p>
+<table>
+<tr><th>Element or attribute</th><th>Who writes it</th><th>What it gives</th></tr>
+<tr><td><code>data-block="b7"</code> on each block</td><td>Leaf, on save. The AI never writes it, and an id never changes once given.</td><td>Comments, signals, sharing a part, showing one block in a message</td></tr>
+<tr><td><code>data-signal="decision"</code> (and <code>-title</code>, optional)</td><td>The AI that made it, or a person</td><td>A hint: “this passage is a decision”. On save it becomes a signal (below).</td></tr>
+<tr><td><code>&lt;a href&gt;</code> to an Estiva file</td><td>Anyone</td><td>A chip, row or card, under the same placement rules as in Leaf</td></tr>
+<tr><td><code>@</code> mention, written as a link to a person</td><td>Anyone</td><td>Notifies them, as in Leaf</td></tr>
+<tr><td><code>&lt;img&gt;</code> from the company's file store only</td><td>Saving moves outside images in</td><td>No outside tracking pixel, and pictures survive</td></tr>
+<tr><td>A summary line</td><td>The AI, or the file's Details</td><td>The card's second line, and the Journal's preview</td></tr>
+</table>
+
+<h2>Choice A · Where a signal mark lives</h2>
+<p><b>A1 · The mark is the attribute.</b> The signal is the <code>data-signal</code> passage in the HTML. To change its word or status, the HTML changes. <i>Could go wrong:</i> a signal is meant to be one object that Ship, an HR app and the loops all point at (record <i>a signal and its uses</i>, 14 Dec). Here it lives inside one file's text, so nobody else can hold on to it, and every status change makes a new save of the artifact.</p>
+<p><b>A2 · The attribute is a hint; saving turns it into a signal.</b> When an artifact is saved with <code>data-signal</code> passages, each becomes a Proposed signal whose source is that passage's blocks. The attribute is then removed, and the page draws the mark from the signal, as Leaf does. <i>Katerina sees</i> her UX review arrive with three Proposed signals already marked, which she accepts or turns down. <i>Could go wrong:</i> an AI over-marks, and the Proposed list fills with noise (record <i>highlights are signal: cut noise</i>); a cap per save, or marking only on the person's say-so, keeps it in check.</p>
+<p><b>A3 · Do less: no hints.</b> The signals loop reads the artifact like any page and proposes signals itself. The AI writes no attributes. <i>Could go wrong:</i> the AI that made the page knew exactly which passage was the decision, and that knowledge is thrown away.</p>
+<div class="lean">Lean: <b>A2.</b> The signal stays one object, with the same shape it has in Leaf. The hint lets the AI share what it knows, and the loop (A3) still runs for pages without hints.</div>
+
+<h2>Choice B · Scripts in a static artifact</h2>
+<p>Many Claude artifacts carry a little JavaScript: a chart that draws itself, tabs, a clickable prototype.</p>
+<p><b>B1 · No scripts.</b> HTML and CSS only, rebuilt from an allowlist and drawn in the app's own page. Tabs and toggles use <code>&lt;details&gt;</code>; charts come in as pictures, or as an enhanced element later. <i>Could go wrong:</i> a clickable prototype is not possible; Claude must be told to make static pages, and an imported artifact loses its behaviour (it still reads).</p>
+<p><b>B2 · The whole page in a sandbox.</b> As Buzz's repository viewer does: scripts on, no shared origin, no network. <i>Could go wrong:</i> the app cannot reach inside the frame, so selecting words to comment or mark, and drawing marks and comment dots, all have to cross the frame wall. It becomes a second Leaf inside a box.</p>
+<p><b>B3 · The page is native; scripted parts are sandboxed islands.</b> The body is B1. A block may be an island, a small frame with its own scripts and no network, such as a prototype or an interactive chart. The island is one block: you comment on it as a whole, and it draws as a card elsewhere. <i>Could go wrong:</i> two kinds of block to explain; an island's look cannot follow the app's light and dark unless it reads the colours it is given.</p>
+<div class="lean">Lean: <b>B1 first, B3 when a real artifact needs it.</b> Most of what Katerina makes reads without scripts (reviews, catch-ups, research). B3 keeps marks and comments native and confines the risk to one block. Our rule that new UI starts as a Storybook prototype also means app prototypes should not live in artifacts.</div>
+
+<h2>Choice C · Who edits it</h2>
+<p><b>C1 · Read-only; the AI makes a new save.</b> “Claude, update this with Friday's findings” writes a new save. Block ids survive wherever the block did, so comments stay attached. <b>C2 · Edit text in place.</b> Leaf lets a person retype words inside the HTML, keeping the ids. <b>C3 · Convert to a Leaf page</b> when someone wants to keep working in it (layout is lost, the text and its ids survive). C1 and C3 combine; C2 is a second editor and costs the most.</p>
+<div class="lean">Lean: <b>C1 + C3.</b> An artifact is the AI's medium; a person who wants to write turns it into a page. Converting between types is already something you said stays wanted.</div>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A1 mark in HTML</td><td>Signals inside a file's text</td><td>Marks that only this page knows</td><td>Must parse our HTML to find signals</td><td>High once others read them</td><td>Low</td></tr>
+<tr><td>A2 hint → signal</td><td>Same signal object as Leaf</td><td>Proposed signals on arrival</td><td>One attribute to write</td><td>Low</td><td>Low</td></tr>
+<tr><td>B1 no scripts</td><td>HTML allowlist, built from a model</td><td>Reads natively, light and dark</td><td>An allowlist to implement</td><td>Low: B3 adds islands later</td><td>Medium</td></tr>
+<tr><td>B2 sandboxed page</td><td>An opaque body</td><td>Rich pages; marks and comments awkward</td><td>A frame and a bridge</td><td>Medium</td><td>High</td></tr>
+<tr><td>B3 native + islands</td><td>B1 plus one island block</td><td>Both, with risk in one block</td><td>B1 plus a frame</td><td>Low</td><td>Medium-high</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><b>Claude artifacts</b>: a sandboxed page with scripts; no ids, comments sit on the whole artifact.</li>
+<li><b>Hypothesis and W3C Web Annotation</b>: comments anchored on any HTML page by quote plus surrounding text. Our quote anchor already works this way, and the block id makes it sturdier.</li>
+<li><b>Notion and Google Docs importing HTML</b>: they convert to their own blocks and lose the layout. That is C3, not the type itself.</li>
+</ul>
+
+<h2>The calls this leads to, in order</h2>
+<ol>
+<li><b>Its name</b>, now that “artifact” also means a Buzz record. This is naming, asked on its own.</li>
+<li><b>Scripts:</b> B1 now, B3 later, or B2.</li>
+<li><b>Signal marks:</b> A2, hints that become signals.</li>
+<li><b>Editing:</b> C1 + C3.</li>
+</ol>
+<p class="rec">Related: part 2 (dynamic views) would use the same block ids and link rules, so one allowlist serves both.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Comments anchor to a run of blocks and a quote: SPEC §13.6. Signal sources are runs of block ids with the save (<code>part</code>, <code>pin</code>) and a quote: SPEC around line 1461, TYPES.md.</li>
+<li>Readers build output from a parsed model, never from markup: SPEC §13.5.</li>
+<li>A new type needs no new kind: records <i>an-apps-listing-or-a-persons-database-defines-a-type</i>, <i>osnova-base-types-keep-their-records-and-every-new-type-starts-named</i>.</li>
+<li>Size: a save must stay under about 500 KB (relay message limit).</li>
+<li><b>Not checked:</b> how big Katerina's real artifacts are, or how many carry scripts. Looking at ten of them would settle B.</li>
+</ul>
+</main>
+</body>
+</html>
