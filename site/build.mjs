@@ -69,6 +69,8 @@ function rewriteLink(href, fromFile) {
 
   const [path, hash = ''] = href.split('#')
   let target = relative(ROOT, resolve(dirname(join(ROOT, fromFile)), path)).replace(/\\/g, '/')
+  // A file published as it is (DRAWINGS) is served at its own path.
+  if (DRAWINGS.includes(target)) return `/${target}${hash ? '#' + hash : ''}`
   // A link to a directory means that directory's README, the way it resolves
   // when the same markdown is read on GitHub.
   if (!target.endsWith('.md')) target = join(target, 'README.md').replace(/\\/g, '/')
