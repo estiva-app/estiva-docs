@@ -414,6 +414,39 @@ reader asks for the changes
 those signals by their ids; a team's: `{"kinds": [30852], "#k":
 ["osnova.highlight"], "#h": [<team>]}`.
 
+## `osnova.artifact`
+
+A page an AI made, kept with its own look: a review, a catch-up, research
+(*added 2026-12-15*; records
+[an-ai-made-page-is-a-document-with-blocks-a-person-can-mark](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-ai-made-page-is-a-document-with-blocks-a-person-can-mark.md)
+and
+[an-ai-made-page-is-an-artifact-and-every-signal-its-maker-marks-is-made-on-the-page](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-ai-made-page-is-an-artifact-and-every-signal-its-maker-marks-is-made-on-the-page.md)).
+People read it, comment on its passages and mark them as signals, as in a
+document. Upstream Buzz's NIP-AR uses "artifact" for its own channel records
+(`kind:45010`, [KINDS.md](KINDS.md)); an `osnova.artifact` is not one of them.
+
+Its first record is a `kind:30852` with `["k", "osnova.artifact"]`, its team
+as its `h`, and its title (and summary) as first values ([SPEC §6.1](SPEC.md)).
+Its text is an HTML body, `estiva-html-1`: safe HTML and CSS kept to a
+published allowlist, every block with a `data-block` id
+([SPEC §13.7](SPEC.md)). A reader that does not draw the format shows its title
+and summary, never the source ([SPEC §13.4](SPEC.md)). No app shares a
+`describe` action for it yet: its text is changed by the app or agent that
+saves it, which turns the passages its maker marked into signals
+(`osnova.highlight`, above) and comments, and never undoes a person's review
+([SPEC §13.7](SPEC.md), "Saving").
+
+| field | tag | value |
+| --- | --- | --- |
+| `title` | — | its name, one line |
+| `summary` | — | its short line ([SPEC §6.12](SPEC.md)) |
+| `description` | — | its page, `estiva-html-1` ([SPEC §13.7](SPEC.md)), with an `imeta` per picture from the file store |
+| `archived`, `deleted` | — | as on any file ([SPEC §6.5](SPEC.md)) |
+
+A team's Artifacts: `{"kinds": [30852], "#k": ["osnova.artifact"], "#h":
+[<team>]}`. A list reads their titles and summaries, never their text
+([SPEC §6.13](SPEC.md)).
+
 ## Why projects and issues are not git's
 
 Nostr already has issues and projects for code: NIP-34's issue (`kind:1621`)

@@ -4904,7 +4904,10 @@ make the value mandatory, and it does not refuse a plain one:
   *A mention in a file's text*, §13.1; *added 2026-10-20*, WBD-2).
 
 A consumer SHOULD draw a prose field as a block editor and MAY draw a
-multi-line text box. `estiva-blocks-1` is the only format defined (§13.3).
+multi-line text box. Two formats are defined: `estiva-blocks-1` (§13.3), the
+one a `describe` action declares today, and `estiva-html-1` (§13.7), which no
+shared action writes yet: an Artifact's text is changed only by the app or
+agent that saves it.
 
 **A summary is not prose** (§6.12, 2026-10-15). The action that changes it
 emits `{ "kind": 1851, "field": "summary" }`, and its input is a plain string
@@ -7687,6 +7690,11 @@ and later edited into blocks is a root with no tag and a change with one; the
 fold takes the change's value, tag and all. An app MUST read the tag from the
 event it took the value from, never from the object's root.
 
+**A format a reader does not know** (*added 2026-12-15*) is drawn as nothing:
+the file's title and summary stand in for its text, and the reader MUST NOT
+show the body's source. An Artifact's HTML (§13.7) is the case: up to 512 KB of
+markup and CSS is not words to show a person.
+
 A file's summary (§6.12) is not a body: it is plain text whatever its event
 carries, no `content-format` applies to it, and §13.2's markers in it are drawn
 as the characters they are.
@@ -7705,6 +7713,8 @@ dialect, not for a block document, and not for a fenced block's contents.
 
 An app MAY render any body as plain text. Doing so is conformant: what this
 section forbids is *interpreting* a body as markup, not declining to format it.
+For an HTML body (§13.7) plain text means its blocks' text, never its source
+(*added 2026-12-15*).
 
 
 ### 13.6 Anchoring a comment to a run of blocks and the words in it
@@ -7826,7 +7836,7 @@ failure this section exists to prevent**:
 | **unanchored** | no `block` tag | nothing — it is a comment about the whole object |
 | **resolved** | the run is present, and its `quote` is found or it has none | show what it points at: the words, or the whole blocks |
 | **reworded** | the run is present, and its `quote` is not found in order | the comment beside its blocks, no highlight, and the quoted words as what the commenter quoted, marked as changed |
-| **unaddressable** | the body is not a block document | say the comment refers to a part of something that has no parts |
+| **unaddressable** | the body is neither a block document nor an HTML body (§13.7) | say the comment refers to a part of something that has no parts |
 | **detached** | none of the run's blocks is present | **say so** |
 
 **A reader MUST NOT render a detached anchor as if the comment were
@@ -7892,6 +7902,9 @@ tags:    ["h", <folder>], ["a", "30851:<pubkey>:<d>"],
   *about*, and a part is what a message *shows*. They are separate tags so a
   comment can be both, and so that a reader that knows neither still draws an
   ordinary reference to the object.
+- **A block of an HTML body** (§13.7) is drawn as its text, never its look: a
+  block's look depends on selectors across its whole page (*added
+  2026-12-15*).
 - **Pointer, never copy.** A reader resolves the block against the object as it
   is now, and MUST NOT write the resolved content into the message, a draft, a
   notification or any store that outlives the view. A copy goes stale and keeps
@@ -8190,3 +8203,176 @@ the content names) and NIP-18 (`q` holds an id or an address).
 `lineDrawOf`, `isOnlyReferenceLine`, `valuesIn`, `defaultCardOf`, `withCard`,
 `valueOfReference`, and `buildEdit` with `embeds`) and `@estiva-app/conversation` 0.11.0 (`foldEmbeds`) implement
 this section.
+
+### 13.7 An HTML body: `estiva-html-1`
+
+*Added 2026-12-15*, records
+[an-ai-made-page-is-a-document-with-blocks-a-person-can-mark](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-ai-made-page-is-a-document-with-blocks-a-person-can-mark.md)
+and
+[an-ai-made-page-is-an-artifact-and-every-signal-its-maker-marks-is-made-on-the-page](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-ai-made-page-is-an-artifact-and-every-signal-its-maker-marks-is-made-on-the-page.md).
+
+An **Artifact** (TYPES.md `osnova.artifact`) is a page an AI made, kept with
+its own look. Its text, the `description` field (§6.10), is HTML: a change
+carrying it has `["content-format", "estiva-html-1"]`. The format is read per
+event, as every format is (§13.4): an Artifact whose current text is a block
+document is drawn as one, and a reader never infers HTML from the type.
+`estiva-html-1` on another type's field is valid only where that type's
+directory entry (TYPES.md) or a `describe` action's `format` (§7.3) declares it.
+
+**The allowlist** is published as a machine-readable list,
+[`estiva-html-1.json`](estiva-html-1.json), with a `version`. It names the
+elements kept, which of them are blocks, the SVG subset, the attributes, the
+places a link may point, the CSS properties, the `position` values and the
+at-rules. In short:
+
+- **No script runs and nothing outside loads.** No `script`, no event-handler
+  attribute, no `javascript:` link, no `iframe`, `object`, `embed`, `canvas`,
+  `video` or `audio`, no form controls, no `link` or `meta`. A link may point to
+  `http:`, `https:`, `mailto:` or a place in the page (`#…`); clicking one is
+  not loading it.
+- **Pictures come only from the company's file store**, each with its `imeta`
+  on the change carrying the body (§6.10, §13.3). Any other `img` is dropped.
+- **SVG is kept as a subset**: shapes, paths, text, gradients, markers, clips,
+  masks, patterns and `use`. No `foreignObject`, no `image`, no `href` that does
+  not start with `#`.
+- **CSS is kept by property**, never by filtering out tokens: a declaration
+  whose property is not listed is dropped, as is any value with `url(` other
+  than `url(#…)` (a gradient or marker inside the page), `image-set(`,
+  `image(`, `element(` or `expression(`. `@import` and `@font-face` are
+  dropped, so are `position: fixed` and `sticky`, and every at-rule but
+  `@media`, `@supports` and `@keyframes`. Custom properties (`--name`) are kept,
+  held to the same value check. A declaration whose strings or brackets do not
+  close is dropped: it would swallow what follows it.
+- **The value check reads CSS as a browser does**, never as raw text: line ends
+  made one (CSS Syntax §3.3), comments taken out but never inside a string,
+  escapes decoded, and only then the functions above looked for. An SVG
+  attribute is read as CSS too and held to the same check, so `fill` and
+  `mask` keep only `url(#…)`.
+- **A selector holding `:host`, `::slotted` or `::part` is dropped**, as is one
+  whose strings or brackets do not close: either would reach past the page's
+  own tree.
+- **An element the list does not know is dropped and its text kept.** One the
+  list drops whole goes with its content. A part that needed a script or an
+  outside source to draw (`canvas`, `iframe`, `video`…) leaves a placeholder,
+  `<div data-lost="<element name>">`, which a reader may draw as a small note.
+
+**Readers apply the allowlist themselves.** The save is a courtesy: any app can
+write a raw change, and the relay checks nothing in a body (§13.5). A reader
+parses the body with an HTML parser (a browser's `DOMParser`, parse5), keeps
+the list it knows and builds its output from that tree, never by inserting the
+string.
+
+**Versions.** The format's name stays `estiva-html-1` while the list only grows
+or shrinks: a reader applies the list version it knows and drops what that list
+does not hold, so an older reader draws a newer body less richly, never
+unsafely. A change to which elements are blocks or how a block's text is read
+is `estiva-html-2`.
+
+**The stored body is a fragment**: its `<style>` elements, then the content of
+the page's body. No `<html>`, `<head>` or `<body>`.
+
+#### Its styles stay inside its area
+
+A reader MUST keep the page's styles to the area it draws the page in, and how
+is its own (a shadow root, `@scope`, rewritten selectors). What it MUST meet:
+
+- `html`, `body` and `:root` in a selector match the area's root, where an AI's
+  page sets its colours, fonts and dark-mode variables;
+- no selector of the page reaches out, and none of the app's own reaches in:
+  the area starts from CSS initial values. A reader MAY set the area's text and
+  background colours to its theme before the page's own rules, so a page with
+  no dark rules does not draw as a white sheet in a dark app;
+- painting is clipped to the area (`contain: paint` or equal), so nothing drawn
+  with `position: absolute` and a transform lands on the app's own controls.
+  The clip sits on an element outside the page's tree (around a shadow host,
+  never on it), so no rule of the page, `!important` included, can lift it;
+- `prefers-color-scheme` follows the reader's theme, not the device's, so a
+  page drawn in a dark app takes its own dark rules.
+
+#### Blocks: `data-block`
+
+§13.3's blocks, on HTML. **Which elements are blocks is set by name** in the
+allowlist (`blocks`), never by how an element is drawn: headings, paragraphs,
+lists and list items, tables, rows and cells, sections, `div`s, `pre`, figures,
+`details`, `hr` and `svg`, among others. Every block carries a `data-block`
+id matching `[A-Za-z0-9_-]{1,64}`, unique in the body; inline elements never
+carry one, and an `svg`'s descendants are never blocks. A block's parent is its
+nearest ancestor block (or the body). §13.3's run rule then applies unchanged:
+a comment's anchor (§13.6) and a signal's sources (§6.1) name runs of these
+ids.
+
+**A block's text** is read from the parsed tree, never from the drawn page:
+
+1. Its own text is read in runs, between its child blocks. A run is the text
+   nodes in it, in document order, `<style>` and SVG `title` and `desc`
+   excluded.
+2. Outside a `pre`, every run of ASCII whitespace becomes one space; `<br>`
+   becomes a line break, with no space either side of it; a run has no space or
+   line break at its start or end, and an empty run is not one. Inside a `pre`
+   the text is as written.
+3. A block's text is its runs and its child blocks' texts, in document order,
+   joined by `\n`. A block with child blocks and text of its own (`<div>Intro
+   <p>…</p> tail</div>`) holds both.
+
+A quote (§13.6) is matched in the innermost block holding its words, with these
+offsets. This text is also what search reads (§5.2) and what an app without
+the format may show.
+
+**There is no merge** for `estiva-html-1` in this version (§6.10's three-way
+merge is for block documents). A save refused with `conflict:` is planned again
+against the current text, and the writer asks its person when the text
+changed since it read it.
+
+#### Saving
+
+A writer saves an Artifact in this order, every event signed by the same key
+(the agent's, for an AI):
+
+1. **The first record**, only for a new one: a `kind:30852` with
+   `["k", "osnova.artifact"]`, its team in `h`, its title and summary as first
+   values (§6.1).
+2. **The text change**: the body kept to the allowlist, every block given its
+   id, with `["content-format", "estiva-html-1"]` and an `imeta` per picture.
+   A change the agent signs carries its why as its note (§6.2). A writer keeps
+   the signed event under 512,000 bytes and refuses the save with a message
+   (§6.10).
+3. **The signals**: each passage the page's maker marked with
+   `data-signal="<word>"` becomes a signal on the Artifact (TYPES.md
+   `osnova.highlight`), its source that passage's block, and its words when
+   only part of a block was marked, pinned to the change of step 2. It has no
+   status, as a mark made in a Leaf document has none. There is no limit on how
+   many a save makes; the relay's limit of 50 passages is per signal.
+4. **The comments**: each passage marked `data-comment="<text>"` becomes the
+   maker's comment (`kind:1111`) on that passage, anchored by its run and
+   quote (§13.6), in the Artifact's conversation.
+
+`data-signal` and `data-comment` are read by the save and never stored; a
+reader never draws from them.
+
+**A new version keeps its ids.** A block that carries a valid id keeps it, and
+a writer MUST keep it. A block without one SHOULD take the id of the stored
+block with the same element and the same text, and MAY take the id of the
+stored block of the same element whose words are most alike (the reference
+build takes one when the two share at least 60% of their words). Every other
+block gets a new id, never one the stored body used. A passage whose words
+changed and found no match is a new passage.
+
+**A new version never undoes a review.** Before step 3 the writer reads the
+Artifact's signals (`{"kinds": [30852], "#k": ["osnova.highlight"], "#o":
+[<artifact id>]}`), deleted ones included, and its top-level comments, resolved
+ones included:
+
+- a mark is not made again when a signal already has that block among its
+  sources and that word **on its first record**: a mark someone removed stays
+  removed, and one someone re-sorted to another word stays re-sorted;
+- a comment is not made again when one on the Artifact already holds that
+  block in its run with exactly that text.
+
+Both checks cover only what the writer can read. A comment its author deleted
+leaves nothing to check against, so a save from a copy still carrying its
+`data-comment` makes it again.
+
+`@estiva-app/protocol` 0.82.0 implements this section: `HTML_ALLOWLIST`,
+`sanitizeHtml`, `htmlBlockDocument`, `htmlNodesFromDom` and `planArtifactSave`,
+and on its own entry point, `@estiva-app/protocol/artifact-save`, the save from
+HTML text with parse5.
