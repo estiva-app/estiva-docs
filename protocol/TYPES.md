@@ -447,9 +447,11 @@ A team's Artifacts: `{"kinds": [30852], "#k": ["osnova.artifact"], "#h":
 [<team>]}`. A list reads their titles and summaries, never their text
 ([SPEC §6.13](SPEC.md)).
 
-Leaf opens it: its listing claims `["k", "osnova.artifact"]` and projects it
-under `"osnova.artifact"` ([SPEC §6.1](SPEC.md), *An app claims a named type
-by its name*; *added 2026-12-16*). A search finds one by the words of its
+It is shared, like a signal: no app claims it, every app reads it built in and
+shows it where it is used, and the app declaring the `document` aspect (Leaf)
+draws its whole page, the reader of last resort ([SPEC §6.1](SPEC.md),
+*Estiva's shared types are the protocol's, not an app's*; *added
+2026-12-16*). A search finds one by the words of its
 current title, summary and text, its text as [SPEC §13.7](SPEC.md) reads a
 block's text, asked with `"#k": ["osnova.artifact"]` ([SPEC §6.13](SPEC.md)).
 

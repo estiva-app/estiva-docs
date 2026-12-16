@@ -1430,18 +1430,28 @@ Every named type shares `30852`, so a kind number cannot say which app opens
 one. An app that opens a named type says so in its own listing (§7) with the
 type's name where a kind takes its number: a `["k", "<type>"]` on its
 `kind:31990` beside its `["k", "<kind>"]` tags, and `projections` (and
-`records`, `urls`, `noun`) keyed by `"<type>"`. Leaf's listing carries
-`["k", "osnova.artifact"]` and a projection under `"osnova.artifact"`. An
-outside company's app declares `acme.invoice` the same way, with no entry in
-the directory needed. A consumer resolves a `30852` by its `k`, read from its
+`records`, `urls`, `noun`) keyed by `"<type>"`. An outside company's app
+declares `acme.invoice` so, with no entry in the directory needed. A consumer resolves a `30852` by its `k`, read from its
 first record: the manifest claiming that type is its owner, chosen as for a
-kind (§7, a recommendation first, then the newest claim). A signal
-(`osnova.highlight`) is the one shared type read without a claim (§7.8, its
-`highlight` aspect). A `30852` whose type no manifest claims is not listed in a
+kind (§7, a recommendation first, then the newest claim). A type's name is
+never a kind number. A `30852` whose type no manifest claims is not listed in a
 team's files and has nowhere to open; a link to it draws as a file a reader
 cannot show. Claiming a type never redefines it: the type's core fields stay
-the directory's (TYPES.md), and an app's `records` adds only its own fields.
-Which of two apps that both claim a type a company uses is not decided here.
+the directory's (TYPES.md), its changes fold by this section's rule, and an
+app's `records` adds only its own fields. Which of two apps that both claim a
+type a company uses is not decided here.
+
+**Estiva's shared types are the protocol's, not an app's** (*added
+2026-12-16*, record
+[an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page.md)).
+Two named types are read by every app without a claim, and a manifest claiming
+either changes nothing: a signal (`osnova.highlight`), opened by the app that
+declares the `highlight` aspect, else the `conversation` one (§7.8); and an
+Artifact (`osnova.artifact`), opened by the app that declares the `document`
+aspect (§7.8), which draws its whole page. Each app shows one where it is used
+(a project, a message, a team's files) and answers only for itself there; the
+document app is the reader of last resort. A team's files list an Artifact; a
+signal is listed only where a reader asks for `30852`.
 
 *Signals renamed 2026-12-10* (record
 [what-every-app-called-a-highlight-is-called-a-signal](https://github.com/estiva-app/estiva-docs/blob/main/decisions/what-every-app-called-a-highlight-is-called-a-signal.md)).
