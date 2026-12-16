@@ -80,9 +80,8 @@ that layout (`../peek-app/...`), never as absolute paths.
 
 ## The docs site
 
-Part of this repo is published to **https://docs.estiva.app**, behind a shared
-password while the protocol settles. Live since 2026-08-19; ask Jan for the
-credentials.
+Part of this repo is published to **https://docs.estiva.app**, open to anyone.
+Live since 2026-08-19; public since 2026-12-16.
 
 Pushing to `main` redeploys it within about two minutes — CI builds an image and
 a systemd timer on the box pulls it. Nothing connects inward to the server.
@@ -94,11 +93,10 @@ the only way the split can go wrong quietly.
 
 ```bash
 npm install && npm run serve      # preview at localhost:5195
-DOCS_PASSWORD=x npm run serve     # preview with the gate on
 ```
 
 Before publishing anything new, ask the question the split was made against:
-**would this still be fine to serve on the day the password comes off?**
+**is this fine for anyone on the internet to read?**
 
 ## For Claude
 

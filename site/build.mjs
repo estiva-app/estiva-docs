@@ -199,7 +199,6 @@ function page({ title, section, slug, body, toc, prev, next }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} — ${escape(SITE.title)} docs</title>
-<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>

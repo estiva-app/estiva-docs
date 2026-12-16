@@ -4,12 +4,11 @@
  * **Publication is opt-in, and that is the whole point of this file.** A doc
  * added to the repo is NOT published until it is listed here. The alternative —
  * publishing everything except a denylist — puts one forgotten entry between an
- * internal runbook and the public internet, and the password is scheduled to be
- * removed, so a mistake made now becomes permanent later rather than being
- * caught then.
+ * internal runbook and the public internet. The site is public (since
+ * 2026-12-16), so every listed page is served to anyone.
  *
- * The test for adding something: **would this still be fine to serve on the day
- * the password comes off?** If the answer needs a caveat, leave it out.
+ * The test for adding something: **is this fine for anyone on the internet to
+ * read?** If the answer needs a caveat, leave it out.
  *
  * Deliberately absent, and not to be added without a decision:
  *
@@ -28,7 +27,7 @@ export const SITE = {
   title: 'Estiva',
   tagline: 'Nostr for Business',
   /** Shown on every page while the site is gated. Set to null once it is public. */
-  banner: 'Pre-release documentation. Shared with invited readers while the protocol settles.',
+  banner: null,
 }
 
 export const NAV = [
@@ -135,7 +134,7 @@ export const isInternal = (file) => INTERNAL.has(file) || INTERNAL_DIRS.some((di
  * Self-contained HTML pages published as they are, at the same path — a
  * project's architecture page (process/ARCHITECTURE.md) is drawings, not
  * markdown. Opt-in like NAV, and the same test applies: each page is listed
- * by name, and only if it would still be fine to serve with the password off.
+ * by name, and only if it is fine for anyone on the internet to read.
  * Not in the sidebar or search; the project's description links it (the base
  * page, from architecture/README.md).
  */
