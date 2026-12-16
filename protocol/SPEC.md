@@ -1422,11 +1422,36 @@ Every change to a `30852` but a `member:<P>` names the change it follows from
 the start (§6.2): the kind has no older events.
 
 A type joins the base when the relay builds it in and the public directory
-lists it; no file moves and nothing is re-signed. Until §7 can name a type, a
-manifest cannot say which app opens or draws a named type: `records`,
-`projections`, `urls` and a `kind:31990`'s claims are keyed by kind number, and
-every named type shares `30852`. That is specified with apps declaring their
-types to the relay.
+lists it; no file moves and nothing is re-signed.
+
+**An app claims a named type by its name** (*added 2026-12-16*, record
+[an-app-names-the-types-it-opens-in-its-own-listing](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-names-the-types-it-opens-in-its-own-listing.md)).
+Every named type shares `30852`, so a kind number cannot say which app opens
+one. An app that opens a named type says so in its own listing (§7) with the
+type's name where a kind takes its number: a `["k", "<type>"]` on its
+`kind:31990` beside its `["k", "<kind>"]` tags, and `projections` (and
+`records`, `urls`, `noun`) keyed by `"<type>"`. An outside company's app
+declares `acme.invoice` so, with no entry in the directory needed. A consumer resolves a `30852` by its `k`, read from its
+first record: the manifest claiming that type is its owner, chosen as for a
+kind (§7, a recommendation first, then the newest claim). A type's name is
+never a kind number. A `30852` whose type no manifest claims is not listed in a
+team's files and has nowhere to open; a link to it draws as a file a reader
+cannot show. Claiming a type never redefines it: the type's core fields stay
+the directory's (TYPES.md), its changes fold by this section's rule, and an
+app's `records` adds only its own fields. Which of two apps that both claim a
+type a company uses is not decided here.
+
+**Estiva's shared types are the protocol's, not an app's** (*added
+2026-12-16*, record
+[an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page.md)).
+Two named types are read by every app without a claim, and a manifest claiming
+either changes nothing: a signal (`osnova.highlight`), opened by the app that
+declares the `highlight` aspect, else the `conversation` one (§7.8); and an
+Artifact (`osnova.artifact`), opened by the app that declares the `document`
+aspect (§7.8), which draws its whole page. Each app shows one where it is used
+(a project, a message, a team's files) and answers only for itself there; the
+document app is the reader of last resort. A team's files list an Artifact; a
+signal is listed only where a reader asks for `30852`.
 
 *Signals renamed 2026-12-10* (record
 [what-every-app-called-a-highlight-is-called-a-signal](https://github.com/estiva-app/estiva-docs/blob/main/decisions/what-every-app-called-a-highlight-is-called-a-signal.md)).
@@ -3806,7 +3831,21 @@ current title, summary and text; a topic by its title and summary, since a
 topic has no text: what an old topic's first record carries in `content` is
 not its words (*added 2026-11-20*). A search that names no type is answered
 from the types listed, so a type still being indexed takes search from no
-other. An app that finds no `file_search`, or
+other.
+
+**A named type is searched by its `k`** (*added 2026-12-16*). Every named
+type shares `30852`, so `types` lists each by its name, and a search for one
+names it: `{"kinds": [30852], "#k": ["osnova.artifact"], "search": …}`. The
+relay applies `#k` to the files it answers, as it applies `#h`, so `limit`
+counts files of that type only. A `#k` naming a type it does not search is
+refused as any type it does not search is (above). A search of `30852` with
+no `#k` is answered from every `30852` type listed. An Artifact (TYPES.md
+`osnova.artifact`) is found by the words of its current title, summary and
+text, its text read as §13.7's *A block's text* reads it; a signal by its
+title. A reader asking for one type sends its `#k` before the relay lists a
+second type on the same kind, or its answers fill with files of the other.
+
+An app that finds no `file_search`, or
 not its type, falls back to §5.2's search by title. That is a different way
 to find a file, not a second way to read one: the list read above is the
 only one.

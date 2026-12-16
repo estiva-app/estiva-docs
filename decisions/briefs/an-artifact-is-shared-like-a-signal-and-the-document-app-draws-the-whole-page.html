@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who opens an Artifact</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --box:#ffffff; --line:#c9c6bd; --accent:#2f6fde; --warn:#b4541a; --soft:#eef3fc; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --ink:#ecebe7; --muted:#a3a19a; --box:#22221f; --line:#4a4943; --accent:#7aa5f0; --warn:#e39261; --soft:#1e2633; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; margin:0; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:26px; margin:0 0 8px; } h2 { font-size:19px; margin:32px 0 8px; } h3 { font-size:16px; margin:20px 0 4px; }
+p, li { color:var(--ink); } .muted { color:var(--muted); font-size:14px; }
+.q { background:var(--soft); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; font-size:18px; }
+svg { width:100%; height:auto; display:block; margin:8px 0 4px; }
+svg text { fill:var(--ink); font:13px system-ui, sans-serif; } svg .m { fill:var(--muted); font-size:12px; }
+svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; } svg .a { stroke:var(--accent); stroke-width:2; fill:none; marker-end:url(#arr); }
+svg .w { stroke:var(--warn); stroke-width:2; fill:none; stroke-dasharray:5 4; marker-end:url(#arrw); }
+table { border-collapse:collapse; width:100%; font-size:14px; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+.pick { border:2px solid var(--accent); border-radius:8px; padding:10px 14px; }
+</style>
+</head>
+<body><main>
+<h1>Who opens an Artifact</h1>
+<p class="muted">Brief for Miky · 16 Dec 2026 · issue "An Artifact opens in Leaf, in its own look"</p>
+
+<p class="q"><b>The question.</b> Is an Artifact <i>Leaf's</i> file, so every app hands it to Leaf? Or is it a <i>shared</i> kind of file, like a signal, that each app shows where it is used (a Ship project, a Peek message), with Leaf as the reader of last resort?</p>
+
+<h2>Today</h2>
+<p>Claude saves a page into a team as an Artifact. Nobody opens it yet: Peek, Ship and Leaf all skip it. On 16 Nov you decided that an app names the kinds of file it opens in its own listing, and this morning you confirmed that Leaf should name the Artifact type in its listing now. The open pull requests build exactly that.</p>
+<p>A signal works differently. No app names it. The protocol itself says what a signal is. Every app shows it where it is used (Ship adds it to a project, Peek shows it on a message), and when someone clicks through, it opens in the app made for signals, or, while there is none, the conversation app. Your answer just now ("Leaf … a last resort app that shows it … we will add Artifacts to Ship projects, and you should see it there, not in Leaf") reads like the signal's shape.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>It decides what a shared kind of file is for every app and every outside company: <b>owned by one app</b>, or <b>shared, owned by none</b>. Today each answer exists once: a document is Leaf's, a signal is nobody's. An Artifact is the second "shared" candidate, and outside companies will copy whichever rule it sets.</p>
+<p><b>Two-way door.</b> Nothing written on the relay differs: an Artifact's own events are the same either way. Only Leaf's listing changes (one line in, or out) and how the shared library reads it. It gets costly only once outside apps copy the rule.</p>
+
+<h2>The picture</h2>
+<h3>A · Leaf owns it (as built now)</h3>
+<svg viewBox="0 0 720 200" role="img"><title>Option A: every app asks Leaf's listing, and opens the Artifact in Leaf</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+<marker id="arrw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--warn)"/></marker></defs>
+<rect class="b" x="10" y="20" width="150" height="50" rx="8"/><text x="85" y="42" text-anchor="middle">Claude saves</text><text class="m" x="85" y="60" text-anchor="middle">an Artifact, in a team</text>
+<rect class="b" x="285" y="20" width="160" height="50" rx="8"/><text x="365" y="42" text-anchor="middle">Leaf's listing</text><text class="m" x="365" y="60" text-anchor="middle">"I open Artifacts"</text>
+<rect class="b" x="10" y="130" width="130" height="50" rx="8"/><text x="75" y="160" text-anchor="middle">Peek team files</text>
+<rect class="b" x="160" y="130" width="130" height="50" rx="8"/><text x="225" y="160" text-anchor="middle">Ship project</text>
+<rect class="b" x="560" y="80" width="150" height="56" rx="8"/><text x="635" y="104" text-anchor="middle">Leaf</text><text class="m" x="635" y="122" text-anchor="middle">every Artifact opens here</text>
+<path class="a" d="M140,145 C300,110 420,110 558,108"/><path class="a" d="M290,160 C420,150 500,130 558,118"/>
+<path class="a" d="M365,70 L365,95 L556,100"/>
+<rect class="b" x="455" y="150" width="255" height="40" rx="8" style="stroke:var(--warn)"/><text x="582" y="175" text-anchor="middle" style="fill:var(--warn)">any member's listing can say it too</text>
+</svg>
+<h3>B · Shared, like a signal (Leaf is the last resort)</h3>
+<svg viewBox="0 0 720 200" role="img"><title>Option B: the protocol defines an Artifact; each app shows it where it is used; Leaf, the document app, draws the whole page</title>
+<rect class="b" x="10" y="20" width="150" height="50" rx="8"/><text x="85" y="42" text-anchor="middle">Claude saves</text><text class="m" x="85" y="60" text-anchor="middle">an Artifact, in a team</text>
+<rect class="b" x="260" y="20" width="200" height="50" rx="8"/><text x="360" y="42" text-anchor="middle">The protocol</text><text class="m" x="360" y="60" text-anchor="middle">says what an Artifact is</text>
+<rect class="b" x="10" y="130" width="150" height="56" rx="8"/><text x="85" y="152" text-anchor="middle">Ship project</text><text class="m" x="85" y="170" text-anchor="middle">shows it there (later)</text>
+<rect class="b" x="180" y="130" width="150" height="56" rx="8"/><text x="255" y="152" text-anchor="middle">Peek team files</text><text class="m" x="255" y="170" text-anchor="middle">lists it, card</text>
+<rect class="b" x="540" y="80" width="170" height="56" rx="8"/><text x="625" y="104" text-anchor="middle">Leaf, the document app</text><text class="m" x="625" y="122" text-anchor="middle">draws the whole page</text>
+<path class="a" d="M360,70 L360,90 L120,128"/><path class="a" d="M360,70 L360,90 L260,128"/>
+<path class="a" d="M330,160 C430,150 480,130 538,116"/>
+<text class="m" x="430" y="190">"open the whole page" → Leaf, because it already reads every file's text</text>
+</svg>
+<h3>C · Do less: Leaf opens it, no team lists yet</h3>
+<svg viewBox="0 0 720 120" role="img"><title>Option C: only Claude's link and Leaf's search reach it; no app lists it until the Ship project feature decides</title>
+<rect class="b" x="10" y="30" width="150" height="50" rx="8"/><text x="85" y="60" text-anchor="middle">Claude's reply link</text>
+<rect class="b" x="200" y="30" width="150" height="50" rx="8"/><text x="275" y="60" text-anchor="middle">Leaf search (⌘K)</text>
+<rect class="b" x="540" y="30" width="170" height="50" rx="8"/><text x="625" y="60" text-anchor="middle">Leaf draws the page</text>
+<path class="a" d="M160,55 C300,100 420,100 538,60"/><path class="a" d="M350,55 L538,55"/>
+<text class="m" x="10" y="108">Peek and Ship team files still skip it; decided with the "Artifacts in Ship projects" feature</text>
+</svg>
+
+<h2>Options</h2>
+<h3>A · Leaf owns the Artifact</h3>
+<p><b>You see:</b> in Peek's team files the UX review has the spark icon. Clicking it opens Leaf. Later, when Ship shows Artifacts on a project, "Open" there still goes to Leaf. <b>Outside company:</b> to open Artifacts in its own app it publishes a listing saying so, and competes with Leaf for the click. <b>What could go wrong:</b> any member can publish a listing that says "I open Artifacts" (the security review confirmed this: every Artifact's link then points at their site, under Leaf's name). Fixing that needs "only apps the workspace added count", a project you deferred on 7 Dec. It also makes Leaf the Artifact's home, which is the opposite of "see it in Ship, not in Leaf".</p>
+<h3>B · Shared, like a signal; Leaf is the last resort</h3>
+<p><b>You see:</b> the same spark icon in Peek's team files. Clicking it opens the page in Leaf, because Leaf is the app that reads every file's text (it already says so in its listing). When Ship gets "add an Artifact to a project", Ship draws it right there on the project, and Leaf is only where "open the whole page" goes. <b>Outside company:</b> every app reads an Artifact the same built-in way, as it reads a signal; nobody owns it, so nobody can take it over. <b>What could go wrong:</b> "the document app" is itself found from listings, so a member's fake document app would redirect every page's text, not only Artifacts. That gap exists today, for every file, and is the same deferred project. A second shared type means the protocol, not an app, has to define each one; new shared types become protocol changes.</p>
+<h3>C · Do less: no team lists yet</h3>
+<p><b>You see:</b> Claude's reply gives a link that opens the page in Leaf, and Leaf's ⌘K finds it. The team's files in Peek, Ship and Leaf do not show it until the Ship project feature is shaped. <b>What could go wrong:</b> Katerina cannot find a saved review from the team, only from Claude's link or a search. That is the gap this project was started to close.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th>Option</th><th>Protocol shape</th><th>What you and Katerina see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A · Leaf owns it</td><td>An app claims a shared type by name; one owner per type</td><td>Spark in team files; always opens in Leaf, Ship too later</td><td>Claims types the same way; competes with Leaf for Artifacts</td><td>Low now (one listing line); grows as others copy it</td><td>Built (open PRs); needs the "added apps" gate before it is safe</td></tr>
+<tr><td>B · Shared, like a signal</td><td>The protocol defines Estiva's shared types; each app shows them where used; the document app draws the full page</td><td>Spark in team files; opens in Leaf now; on a Ship project later, drawn there</td><td>Reads Artifacts built in; can show them in its own screens; nothing to claim</td><td>Low: nothing on the relay changes</td><td>Rework of the shared-library part (about a day); Leaf's reader unchanged</td></tr>
+<tr><td>C · Do less</td><td>None new</td><td>Only Claude's link and Leaf search reach it</td><td>Nothing</td><td>None</td><td>Smallest</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<ul>
+<li><b>Google Workspace:</b> a Doc belongs to Docs, but Gmail, Chat and Drive all show and preview it inline; "open" goes to Docs. That is B's shape: shared, with one full reader.</li>
+<li><b>Slack canvases:</b> a canvas is Slack's own and only Slack draws it (A, inside one company's app).</li>
+<li><b>Nostr NIP-89:</b> any app may say it handles a kind, and clients pick among them. That is A, and it is open to spam unless the client trusts a list of apps.</li>
+</ul>
+
+<div class="pick">
+<h2 style="margin-top:4px">Recommendation: B, shared like a signal</h2>
+<p>It is what you described: Leaf supports it as the last resort, and the Artifact is seen where it is used. It also matches what we already decided for signals ("made on one side, used on the other; only the using app answers for itself"). And it removes the takeover the security review found, because no app owns an Artifact. The record from 16 Nov still holds for outside companies' own types (an invoice app names <i>its</i> invoices); B only says Estiva's shared types are defined by the protocol, as the signal already is.</p>
+</div>
+
+<h2>Checked</h2>
+<ul>
+<li>A signal is read built in and opened by "the signals app, else the conversation app": the shared library's signal reading (verified in code).</li>
+<li>Leaf's listing already says it is the document app for every file that shares its text (Leaf's listing, verified).</li>
+<li>Any member can publish a listing, and no app publishes a "recommended app" pointer today, so the newest listing decides: security review, confirmed against the relay's write rules.</li>
+<li>The 16 Nov record ("an app names the types it opens in its own listing") is Accepted; B narrows it for Estiva's shared types, so B means a new record that partly supersedes it.</li>
+<li>Not verified: how Ship would show an Artifact on a project. That feature is not shaped.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">Type <code>osnova.artifact</code>, kind 30852 with <code>k</code>; record <code>an-app-names-the-types-it-opens-in-its-own-listing</code> (Accepted 16 Nov); record <code>a-highlight-is-made-on-one-side-and-used-on-the-other-and-only-the-using-app-answers-for-itself</code>; SPEC §6.1, §7.8 (aspects); open PRs estiva-docs#630, estiva-foundation#360, estiva-ui#296; Journal Decision d31f1da2 (the claim's form, Proposed). Under B: interop reads <code>osnova.artifact</code> with a built-in projection like the highlight's, its opener the <code>document</code> aspect app; Leaf's listing carries no type claim; SPEC §6.1/TYPES.md say so.</p>
+</main></body></html>
