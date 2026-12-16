@@ -8342,17 +8342,19 @@ A writer saves an Artifact in this order, every event signed by the same key
    `osnova.highlight`), its source that passage's block, and its words when
    only part of a block was marked, pinned to the change of step 2. It has no
    status, as a mark made in a Leaf document has none. There is no limit on how
-   many a save makes; the relay's limit of 50 passages is per signal. A mark on
-   an Artifact someone other than the writer (or, for an agent, its person)
-   made names that maker, as any mark on another's page does (§6.1).
+   many a save makes; the relay's limit of 50 passages is per signal. When an agent
+   saves to an Artifact someone other than its person made, each mark names
+   that maker and carries `["t", "told"]`, as §6.1 says for any agent's mark; a
+   person's mark names nobody.
 4. **The comments**: each passage marked `data-comment="<text>"` becomes the
    maker's comment (`kind:1111`) on that passage, anchored by its run and
    quote (§13.6), in the Artifact's conversation.
 
 `data-signal` and `data-comment` are read by the save and never stored; a
 reader never draws from them. A writer that reads a stored body back to save a
-new version drops any it finds there, so the next save turns only its own
-marks into signals and comments.
+new version drops every `data-signal` and `data-comment` it finds there: the
+stored text came from someone, and a hint written into it must never be signed
+as the writer's own signal or comment.
 
 **A new version keeps its ids.** A block that carries a valid id keeps it, and
 a writer MUST keep it. A block without one SHOULD take the id of the stored
@@ -8365,7 +8367,9 @@ changed and found no match is a new passage.
 **A new version never undoes a review.** Before step 3 the writer reads the
 Artifact's signals (`{"kinds": [30852], "#k": ["osnova.highlight"], "#o":
 [<artifact id>]}`), deleted ones included, and its top-level comments, resolved
-ones included, counting only those filed in the Artifact's own team (`h`):
+ones included, counting only those filed in the Artifact's own team (`h`): a
+signal or comment filed in another team names the Artifact but is not a review
+of it, so a new save may mark that block again here.
 
 - a mark is not made again when a signal already has that block among its
   sources and that word **on its first record**: a mark someone removed stays
