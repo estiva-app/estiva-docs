@@ -2,7 +2,7 @@
 
 - Date: 2026-12-16
 - Status: Accepted
-- Decided by: Miky, in the Claude session landing "An Artifact opens in Leaf, in its own look" (16 December 2026), on the brief "Who opens an Artifact", choosing B over Leaf owning the type and over listing it nowhere yet: "I'm wondering if we should declare it. Leaf should definitely supports and be kind a last resort app that shows it, but we will add feature to add artificat to Ship project. And you should see it there not in Leaf." Lines marked as Claude's are not his words; his merge of this record accepts them
+- Decided by: Miky, in the Claude session landing "An Artifact opens in Leaf, in its own look" (16 December 2026), on the brief "Who opens an Artifact" ([page](briefs/an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page.html)), choosing B over Leaf owning the type and over listing it nowhere yet: "I'm wondering if we should declare it. Leaf should definitely supports and be kind a last resort app that shows it, but we will add feature to add artificat to Ship project. And you should see it there not in Leaf." Lines marked as Claude's are not his words; his merge of this record accepts them
 - Area: Files
 
 ## Who it affects
