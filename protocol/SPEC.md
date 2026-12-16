@@ -8352,7 +8352,7 @@ A writer saves an Artifact in this order, every event signed by the same key
 
 `data-signal` and `data-comment` are read by the save and never stored; a
 reader never draws from them. A writer that reads a stored body back to save a
-new version drops every `data-signal` and `data-comment` it finds there: the
+new version MUST drop every `data-signal` and `data-comment` it finds there: the
 stored text came from someone, and a hint written into it must never be signed
 as the writer's own signal or comment.
 
@@ -8367,7 +8367,7 @@ changed and found no match is a new passage.
 **A new version never undoes a review.** Before step 3 the writer reads the
 Artifact's signals (`{"kinds": [30852], "#k": ["osnova.highlight"], "#o":
 [<artifact id>]}`), deleted ones included, and its top-level comments, resolved
-ones included, counting only those filed in the Artifact's own team (`h`): a
+ones included, counting only those filed (`h`) in the team that lists the Artifact: a
 signal or comment filed in another team names the Artifact but is not a review
 of it, so a new save may mark that block again here.
 
@@ -8384,4 +8384,6 @@ leaves nothing to check against, so a save from a copy still carrying its
 `@estiva-app/protocol` 0.82.0 implements this section: `HTML_ALLOWLIST`,
 `sanitizeHtml`, `htmlBlockDocument`, `htmlNodesFromDom` and `planArtifactSave`,
 and on its own entry point, `@estiva-app/protocol/artifact-save`, the save from
-HTML text with parse5.
+HTML text with parse5. Two rules are the writer's, not the package's: reading
+the prior signals and comments from the team that lists the Artifact, and
+dropping the hints in a stored body it reads back.
