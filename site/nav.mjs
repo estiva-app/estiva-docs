@@ -28,7 +28,7 @@ export const SITE = {
   title: 'Estiva',
   tagline: 'Nostr for Business',
   /** Shown on every page while the site is gated. Set to null once it is public. */
-  banner: 'Pre-release documentation. Shared with invited readers while the protocol settles.',
+  banner: null,
 }
 
 export const NAV = [
