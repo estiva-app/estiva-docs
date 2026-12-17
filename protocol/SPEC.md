@@ -237,8 +237,9 @@ state naming what the team holds.
     **Whether it is archived is read by everyone too** (*added 2026-12-17*;
     record
     [whether-a-private-team-is-archived-is-read-by-the-whole-company](https://github.com/estiva-app/estiva-docs/blob/main/decisions/whether-a-private-team-is-archived-is-read-by-the-whole-company.md)):
-    a `kind:1851` changing `archived` (as `field` or `set`) whose only `a` is
-    the team's own `kind:39000` address is stored globally too, once the
+    a `kind:1851` that changes `archived` and no other field (as `field` or
+    `set`), whose only `a` is the team's own `kind:39000` address, and whose
+    signer is one §3.2 counts for this team, is stored globally too, once the
     relay has accepted it under the team's `h`, so a reader outside the team
     reads it with the same `#a` read and the same §3.2 count as a member. Its
     `content`, the note left with the archive, is read company-wide with it,
