@@ -137,6 +137,7 @@ heading here.
 - [A team's list names only what the server holds and the person listing it could read themselves, whatever its type](a-teams-list-names-only-what-the-server-holds-and-you-could-read.md) — Accepted, 2026-12-09
 - [A group whose file a team lists stays open, and so does a group a project names as its team](a-group-whose-file-a-team-lists-stays-open.md) — Accepted, 2026-12-09
 - [Two teams cannot share a name, archived and private teams included](a-teams-name-is-unique-as-upstream-has-it-archived-teams-included.md) — Accepted, 2026-12-11
+- [Whether a private team is archived is read by the whole company, from its one archive, as its name and members are](whether-a-private-team-is-archived-is-read-by-the-whole-company.md) — Accepted, 2026-12-17
 - [Named lists of people stay switched off until a project says what they are](named-lists-of-people-stay-off-until-a-project-defines-them.md) — Accepted, 2026-12-11
 
 ## Read state

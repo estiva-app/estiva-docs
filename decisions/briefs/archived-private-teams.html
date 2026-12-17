@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archived private teams</title>
+<style>
+:root { --bg:#fbfbf9; --ink:#1d1d1b; --muted:#6b6b66; --box:#ffffff; --line:#c9c8c2; --inside:#efe7fb; --front:#e6f2ea; --warn:#fbeee0; --pick:#2f6f4f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1a1a19; --ink:#ecebe6; --muted:#a3a29c; --box:#262624; --line:#4a4945; --inside:#3a3150; --front:#2a3d31; --warn:#4a3a28; --pick:#8fd1ac; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.5em; margin:0 0 .3em } h2 { font-size:1.15em; margin:1.8em 0 .4em } h3 { font-size:1em; margin:1.2em 0 .3em }
+.q { font-size:1.15em; border-left:4px solid var(--pick); padding:.4em .8em; background:var(--box) }
+.muted { color:var(--muted) } table { border-collapse:collapse; width:100%; font-size:.92em } td,th { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left }
+svg { width:100%; height:auto; display:block; margin:.6em 0 } svg text { fill:var(--ink); font:13px system-ui, sans-serif } svg .s { font-size:12px; fill:var(--muted) }
+.bx { fill:var(--box); stroke:var(--line) } .in { fill:var(--inside); stroke:var(--line) } .fr { fill:var(--front); stroke:var(--line) } .ar { stroke:var(--ink); fill:none; marker-end:url(#h) } .no { stroke:#c0392b; fill:none; stroke-dasharray:5 4 }
+.pick { color:var(--pick); font-weight:600 } code { font-size:.9em }
+</style>
+</head>
+<body>
+<h1>Archived private teams</h1>
+<p class="muted">Brief for Miky · 17 Dec 2026 · issue "An archived private team still shows under Other teams for everyone outside it"</p>
+
+<p class="q">When the owners archive a private team, how does everyone outside it learn that it is archived, and do they also see the note left with the archive?</p>
+
+<h2>Today</h2>
+<p>You already decided the outcome: archiving a private team hides both its sides, decided by its owners (17 Dec). This brief is about how that fact gets to people outside the team.</p>
+<p>A private team has an inside, which only its members read, and a public side, which everyone in the company reads. Its name, lock and member list are readable by everyone. The archive is a change stored in the inside, so only members can read it. Everyone else never learns the team was archived. As QA-3 on production today, Peek's Other teams lists all 34 probe teams their owners archived, and Ship's All projects lists the two projects filed on their public sides.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>This sets which facts about a private team every app and every outside company may show to people outside it. Today those facts are the name, the lock, the description and the members. Option C adds "it is archived" to that list. Option A instead lets one fact live in two places that have to agree.</p>
+<p><b>C is a two-way door</b>: the server stops serving the archive to outsiders and it is hidden again. One part is not undoable: a note someone wrote while outsiders could read it has been read. <b>A is one-way in practice</b>: every app, ours and an outside company's, learns to write twice, and the copies stay on the server.</p>
+
+<h2>The picture</h2>
+<svg viewBox="0 0 720 210" role="img"><title>Today: the archive is stored inside, outsiders never read it</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text x="0" y="16"><tspan font-weight="600">Today</tspan></text>
+<rect class="bx" x="0" y="40" width="130" height="50" rx="6"/><text x="12" y="62">Owner</text><text class="s" x="12" y="80">archives the team</text>
+<rect class="in" x="200" y="30" width="220" height="70" rx="6"/><text x="212" y="52">Inside (members only)</text><text class="s" x="212" y="72">the archive is stored here</text>
+<rect class="fr" x="200" y="120" width="220" height="70" rx="6"/><text x="212" y="142">Public side</text><text class="s" x="212" y="162">name, lock, members, its projects</text>
+<rect class="bx" x="520" y="30" width="190" height="50" rx="6"/><text x="532" y="52">Member</text><text class="s" x="532" y="70">sees it archived</text>
+<rect class="bx" x="520" y="130" width="190" height="50" rx="6"/><text x="532" y="152">Everyone else</text><text class="s" x="532" y="170">still sees the team</text>
+<path class="ar" d="M130,65 L198,65" color="var(--ink)"/><path class="ar" d="M420,55 L518,55"/><path class="no" d="M420,80 L518,140"/><path class="ar" d="M420,155 L518,155"/>
+</svg>
+
+<svg viewBox="0 0 720 200" role="img"><title>Option C: one archive, read by everyone like the team's name</title>
+<text x="0" y="16"><tspan font-weight="600">C · One archive, read by everyone</tspan> <tspan class="s">(recommended)</tspan></text>
+<rect class="bx" x="0" y="40" width="130" height="50" rx="6"/><text x="12" y="62">Owner</text><text class="s" x="12" y="80">archives once</text>
+<rect class="in" x="200" y="30" width="220" height="90" rx="6"/><text x="212" y="52">The team's own facts</text><text class="s" x="212" y="72">name, lock, members,</text><text class="s" x="212" y="90"><tspan font-weight="600">and whether it is archived</tspan></text><text class="s" x="212" y="108">served to the whole company</text>
+<rect class="bx" x="520" y="30" width="190" height="50" rx="6"/><text x="532" y="52">Member</text><text class="s" x="532" y="70">sees it archived</text>
+<rect class="bx" x="520" y="110" width="190" height="50" rx="6"/><text x="532" y="132">Everyone else</text><text class="s" x="532" y="150">sees it archived (and the note)</text>
+<path class="ar" d="M130,65 L198,65"/><path class="ar" d="M420,55 L518,55"/><path class="ar" d="M420,95 L518,130"/>
+<text class="s" x="200" y="150">Public side: never archived on its own; it follows the team.</text>
+</svg>
+
+<svg viewBox="0 0 720 220" role="img"><title>Option A: a second copy of the archive on the public side</title>
+<text x="0" y="16"><tspan font-weight="600">A · A second copy on the public side</tspan></text>
+<rect class="bx" x="0" y="70" width="130" height="50" rx="6"/><text x="12" y="92">Owner's app</text><text class="s" x="12" y="110">writes twice</text>
+<rect class="in" x="200" y="30" width="220" height="60" rx="6"/><text x="212" y="52">Inside: the archive</text><text class="s" x="212" y="72">members read this copy</text>
+<rect class="fr" x="200" y="110" width="220" height="60" rx="6"/><text x="212" y="132">Public side: a copy</text><text class="s" x="212" y="152">everyone else reads this one</text>
+<rect class="bx" x="520" y="30" width="190" height="50" rx="6"/><text x="532" y="52">Member</text><text class="s" x="532" y="70">sees the inside copy</text>
+<rect class="bx" x="520" y="120" width="190" height="50" rx="6"/><text x="532" y="142">Everyone else</text><text class="s" x="532" y="160">sees the public copy</text>
+<path class="ar" d="M130,90 L198,60"/><path class="ar" d="M130,100 L198,140"/><path class="ar" d="M420,60 L518,55"/><path class="ar" d="M420,140 L518,145"/>
+<rect x="200" y="182" width="510" height="30" rx="6" fill="var(--warn)" stroke="var(--line)"/><text class="s" x="212" y="202">If an app writes only one copy, the team is archived for members and live for everyone else.</text>
+</svg>
+
+<h2>Options</h2>
+<h3>C · One archive, read by everyone, like the team's name <span class="pick">(recommended)</span></h3>
+<p><b>What you and Katerina see:</b> you archive Leadership once and it leaves Other teams for everyone. You unarchive it and it is back for everyone. If you write a note when archiving ("merged into Management"), everyone in the company can read it, just as they can already read the team's description.</p>
+<p><b>Outside company:</b> one rule: "a private team's name, lock, members and whether it is archived are company-wide; what is filed in it is members only." It is one change, and apps that read today's archive work unchanged.</p>
+<p><b>What could go wrong:</b> someone who thinks the team is private writes a note meant only for the members. The archive dialog should say who reads the note. The 35 probe teams need nothing more: their owners' archives become readable as soon as the server changes.</p>
+
+<h3>C2 · As C, but a private team's archive carries no note</h3>
+<p><b>What you see:</b> the same as C, but the archive dialog of a private team offers no note, and nobody, members included, sees why it was archived.</p>
+<p><b>Outside company:</b> C's rule, and the server refuses a note on a private team's archive. There is no privacy surprise.</p>
+<p><b>What could go wrong:</b> members lose the "why" line every other archived file has, so they ask in chat.</p>
+
+<h3>A · A second copy on the public side</h3>
+<p><b>What you see:</b> the same as C, as long as every app writes both copies. The note can stay members-only.</p>
+<p><b>Outside company:</b> two changes for one fact, against today's protocol line that a public side is "never archived on its own". It is the same two-switch problem you turned down for teams on 3 Nov ("an outside company has two archives to learn").</p>
+<p><b>What could go wrong:</b> an old tab, the agent's tool, Leaf or an outside app writes only one copy, and the team is archived for members while live for everyone else, or the reverse after an unarchive. Private teams archived before the change stay visible until someone archives them again.</p>
+
+<h2>Trade-offs</h2>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td><b>C</b></td><td>One fact, one place; it joins the team's other company-wide facts</td><td>Archive and unarchive work for everyone; the note is company-wide</td><td>One sentence, readers unchanged</td><td>Low (a read rule), except notes already read</td><td>Server read rule, Ship's public-side projects follow their team, SPEC</td></tr>
+<tr><td><b>C2</b></td><td>As C, plus "no note on a private team"</td><td>As C, with no "why" line on private teams</td><td>As C, with one refusal</td><td>Low</td><td>C plus one server refusal and a dialog change</td></tr>
+<tr><td><b>A</b></td><td>One fact, two places that must agree</td><td>Same while every app behaves; split views when one doesn't</td><td>Two writes to learn; drift to handle</td><td>High: copies stay, every writer changes</td><td>Writes in Peek and Ship, readers, re-archiving old teams</td></tr>
+</table>
+
+<h2>How others do it</h2>
+<p>Slack: an archived private channel just disappears for people outside it, but they never saw it listed in the first place, so there is no public side to hide. Nostr groups (NIP-29): the server publishes each group's settings for anyone to read, and that would include an archived flag. That is the groups flag you turned down for teams on 3 Nov. C keeps your one archive and only changes who can read it.</p>
+
+<h2>Recommendation</h2>
+<p class="pick">C.</p>
+<p>Whether a team is archived is a fact about the team, like its name and members, and those are already company-wide. Keeping it in one place means members and outsiders can never see different answers, and an outside company learns one rule instead of two copies to keep in step. On the note, I lean C over C2: the team's description is already company-wide, so the dialog can simply say "Everyone in the company sees this note."</p>
+
+<h2>Checked</h2>
+<ul>
+<li>As QA-3 on production, 17 Dec: Peek's Other teams lists 34 of the 34 probe teams, and Ship's All lists both public-side projects (probe in <code>~/estiva/a851767b-scratch/probe.sh</code>).</li>
+<li>The probe teams' owners archived their insides on 17 Dec, and the server took every one (cleanup logs). Under C these become readable with no new writes.</li>
+<li>Readers never look at a public side's archive at all. They drop the public side before reading archives, so the QA-1/QA-2 copies written there on 17 Dec are ignored, not miscounted (interop code).</li>
+<li>Ship also has to treat a project filed on a public side as its team's when it moves archived projects out of All. It does that already for the team column, but not for the archive. That is needed under every option.</li>
+<li>Peek and Ship both offer a note when archiving a team (their archive dialogs).</li>
+<li><b>Not verified:</b> whether a private team with no owner can be archived at all. The workspace admins who look after it are usually not inside, and the server may refuse them. This affects every option, and I will probe it while building.</li>
+</ul>
+
+<h2>For the record</h2>
+<p class="muted">Archive = <code>kind:1851</code> <code>field archived</code> on the inside's <code>39000</code> address, <code>h</code> = inside (interop <code>planArchiveFolder</code>). C: buzz serves that change to every workspace member at REQ and live fan-out, matched narrowly (field <code>archived</code>, <code>a</code> = the private team's own <code>39000</code>); refuses an archive on a front with <code>front-of-team</code>; applies its archived-team <code>1852</code> check to the front. C2 adds: refuses non-empty content on it. A: a second <code>1851</code> on the front's <code>39000</code>, <code>h</code> = front, counted against the team's <code>39001</code>. SPEC §3 (front), §3.1, §3.2 <code>archived</code> row, §3.3 archive row and refusal codes. Records: only-owners-and-admins-rename-or-archive-a-folder, a-team-is-archived-only-by-its-field, a-private-team-has-a-front-room-and-an-inside-room, a-private-teams-id-is-its-inside-room. Ship <code>src/lib/archive.ts</code> vs <code>placement.ts</code>. Issue 30851:b38fd268…:a851767b.</p>
+</body>
+</html>
