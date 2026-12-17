@@ -42,11 +42,12 @@ about a private team people outside it may read.
 ## Decision
 
 - **Whether a private team is archived is a company-wide fact about the team**,
-  like its name, lock and members. The relay serves a private team's archive
-  change to everyone in the workspace. The rule is narrow and is applied when
-  the relay answers a read or sends a live event: a `kind:1851` setting
-  `archived` whose `a` is the private team's own `39000`. Nothing else stored
-  inside is widened.
+  like its name, lock and members. The relay stores a private team's archive
+  change where it stores the team's name and members, so everyone in the
+  workspace reads it, at a read and live. The rule is narrow: a `kind:1851`
+  changing `archived` whose only `a` is the private team's own `39000`,
+  accepted from whoever may archive the team. Nothing else stored inside is
+  widened. Archives stored inside before this are moved there once.
 - **Readers are unchanged.** They count the change from the team's owners and
   admins, as for any team. A front's files follow their team's archive in
   every app.
@@ -80,6 +81,7 @@ SPEC §3, §3.1, §3.2 and §3.3 carry it, in the issue's work.
   their archive, with no new writes.
 - A note left on a private team's archive is read company-wide, and it cannot
   be unread.
-- Two-way: lifting the read rule hides the archive from people outside again.
+- Two-way: storing the change inside the team again, and moving the stored
+  ones back, hides the archive from people outside again.
 - Whether a private team with no owner can be archived at all, by workspace
   admins who are not inside it, is checked when this is built.
