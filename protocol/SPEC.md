@@ -961,6 +961,14 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
     (§12.5), not a policy. `undecryptable`: the ciphertext does not open.
   - `not_signed_in`: the person is no longer signed in to the identity
     service. The app treats its own sign-in as ended (§4.4).
+  - *Unasked* (*added 2026-12-17*, 8f51dd07): a signer in a frame SHOULD tell
+    the app that framed it when a sign-in it answered that app for ends, with
+    `{ error: "not_signed_in" }` and **no `id`**, since it answers no request.
+    The app treats it as that answer (§4.4). It may hear it more than once, or
+    beside requests refused the same way, and treats every `not_signed_in`
+    alike. An app with nothing to ask (a page back in view with nothing to
+    read) otherwise learns only at its next request. The relay transport
+    (`kind:24133`) sends nothing unasked: NIP-46 has no such message.
   - `not_on_device`: this person's key does not open on devices yet. The app
     keeps signing through the identity service (below).
 - **No open key** is NIP-46's challenge: `{ id, result: "auth_url", error: <url> }`.
@@ -992,7 +1000,7 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
 **One transport today: the identity service's signer page in a frame.** The
 identity service serves a page (`/signer` in the reference deployment) that the
 registered apps on its own site show in a hidden frame and ask with
-`postMessage`. It answers only the page that framed it, and the identity
+`postMessage`. It answers only the app that framed it, and the identity
 service lets only those apps frame it (`frame-ancestors`). It reads the per-app
 rules from the identity service with the person's sign-in, on its own origin:
 they are not a public list of a company's apps. It works only for apps on the
