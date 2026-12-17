@@ -234,6 +234,17 @@ state naming what the team holds.
     in the workspace, so
     somebody outside sees that the team exists, who is in it, and that it is
     closed to them; the relay stores them globally, not under the team's `h`.
+    **Whether it is archived is read by everyone too** (*added 2026-12-17*;
+    record
+    [whether-a-private-team-is-archived-is-read-by-the-whole-company](https://github.com/estiva-app/estiva-docs/blob/main/decisions/whether-a-private-team-is-archived-is-read-by-the-whole-company.md)):
+    a `kind:1851` that changes `archived` and no other field (as `field` or
+    `set`), whose only `a` is the team's own `kind:39000` address, and whose
+    signer is one §3.2 counts for this team, is stored globally too, once the
+    relay has accepted it under the team's `h`, so a reader outside the team
+    reads it with the same `#a` read and the same §3.2 count as a member. Its
+    `content`, the note left with the archive, is read company-wide with it,
+    and an app's archive dialog on a private team says so. No other change
+    filed in the team is stored globally.
     Its `kind:39000` carries `["front", <front id>]` and never NIP-29's
     `hidden`.
   - **its front**: an open group the relay creates beside it, the first time
@@ -261,7 +272,9 @@ state naming what the team holds.
     front has **no chat**: a `kind:9` or `40002` there is refused for
     everyone (`front-of-team`), since the team's chat is its inside. It takes the
     team's name, and is archived and deleted with the team; nothing renames,
-    archives or deletes it on its own. **A front is never a team**: a consumer MUST NOT
+    archives or deletes it on its own: a `kind:1851` changing `archived` on
+    the front is refused for everyone (`front-of-team`, *added 2026-12-17*),
+    and a reader never counts one stored before. **A front is never a team**: a consumer MUST NOT
     draw a `39000` carrying `front-of` as a team of its own, in any list,
     picker or move target, and draws its list on the team it names. To
     somebody outside, who reads no listing of the team itself, the front's
@@ -334,7 +347,7 @@ consulted. **A consumer MUST NOT let a `kind:31990` claim `39000`.**
 | spaces | the list's entries carrying the `space` role (§3.3), in the list's order. Every other topic the list names is one the team leads. A private team's spaces are inside it, read by its members only. *Added 2026-11-02* |
 | list | the addresses its `kind:30890` names, and the files it names by id in `o` tags (§3.3), in the order it names them, folded with each file's own projection; an address the reader cannot resolve is not drawn, because the count is the disclosure. Never `kind:9` messages: they are the conversation, below. With no `kind:30890` the group has no list, not an empty one. A team referenced in a sentence draws its name only, with no list, and its consumer does not read the list for it: reading it costs a team page's read (Miky, 2026-10-16). A private team has two lists, its own (inside, read by its members) and its front's (the `kind:30890` whose `d` is the front's id, read by everyone); a consumer draws both on the team for a member, and the front's alone for anyone else (§3) |
 | conversation | `kind:9` messages carrying the team's `h` — the team's own conversation, its **chat**, §6.4's chat, §11.1's general stream. An `a` on one is a mention (§6.4) and does not take it out of the team's conversation. Threads and replies follow §6.4. A team's members follow its chat at Important by default; everyone else is told only of a message that names them (§11.8). Anyone in the company may read and write an open team's conversation; only members are told about it. A private team's conversation is inside: only its members read and write it, and its front has none of its own |
-| `archived` | the `archived` field of `kind:1851` changes on its address (§6.2), counting only a change carrying the team's own `h` whose author is a person the relay lists as the team's owner or admin (`kind:39001`), a person's own agent whose person is one of them and is on the relay's roster (`kind:13534`, relay-signed; the agent's owner read from its newest profile, §6.5; *2026-12-10*), or, on a team with no owner (§3.3), an owner or admin of the workspace on that roster, judged on the signer alone — the same people who may rename it (Miky, 2026-10-03). An agent's own row on the list counts for nothing. Archive and restore are counted alike, and by who stands where now. While a team is archived, nobody is in any of its places by any way, a level someone chose included (§11.8; Miky, 2026-11-02) |
+| `archived` | the `archived` field of `kind:1851` changes on its address (§6.2), counting only a change carrying the team's own `h` whose author is a person the relay lists as the team's owner or admin (`kind:39001`), a person's own agent whose person is one of them and is on the relay's roster (`kind:13534`, relay-signed; the agent's owner read from its newest profile, §6.5; *2026-12-10*), or, on a team with no owner (§3.3), an owner or admin of the workspace on that roster, judged on the signer alone — the same people who may rename it (Miky, 2026-10-03). An agent's own row on the list counts for nothing. Archive and restore are counted alike, and by who stands where now. A private team's are stored globally and read by everyone in the workspace (§3, *2026-12-17*); a front has none of its own and is archived with its team. While a team is archived, nobody is in any of its places by any way, a level someone chose included (§11.8; Miky, 2026-11-02) |
 | open in | the `naddr` `web` template of the generic app declaring the `conversation` aspect (§7.8), as for a bare file; with no such app the team still draws, with nowhere to open |
 | actions | built in, declared by this section and by no manifest: `create-file` — §3.3's **place** for a bare file: a `kind:30840` with a `title`, an optional `summary` (§6.12) and this team's `h` (§6.7, never `buzz-channel`), then the `kind:1852` `add` (`emits.listed`, §7.3). Its `declaredBy` is `spec:3.2`; another app's manifest declaring a `30840` creation on a team is not offered beside it (and no manifest may claim `39000` to offer one as its owner). A consumer offers it only on a `39000` whose relay-signed `kind:30890` it has read — one without state is a conversation space, not a team (§7.3) — and only if it may sign `30840` and `1852`, and calls it by the opener's `fileNoun` (§7.8) — Peek's "Create topic" (INT-12, 2026-10-12). It makes a bare file and never a document: an app owning documents (§6.11) leaves it out of its own interface and offers its own creation instead (Miky, 2026-10-14). `start-a-conversation` — §3.3's **start a conversation**: a `kind:9` whose `content` is the message, carrying this team's `h` and no `a` naming the `39000` (an `a` is a mention, §6.4). Same `declaredBy`, same gate — a relay-signed `kind:30890` read, and only if the consumer may sign `kind:9` — and a manifest's own creation of a `kind:9` on a team is not offered beside it. A team holds a conversation; a DM or another conversation space is written to by its app's own composer, not through this action. *Added 2026-10-16; until then Peek's manifest declared it* |
 
@@ -624,7 +637,9 @@ last owner. No new refusal code. Record
     no members of its own, or a `kind:9002` or `9008` sent to the front, which
     follows its team (§3). The app adds the person to, or changes, the team.
     Also a chat message (`kind:9`, `40002`) on a front, from anyone: the
-    team's chat is its inside (*added 2026-12-08*, PRI-3).
+    team's chat is its inside (*added 2026-12-08*, PRI-3). And a
+    `kind:1851` changing `archived` on a front, from anyone: a front is
+    archived with its team (*added 2026-12-17*).
   - `members-only` (`restricted:`): a write on a private team's front, by
     somebody who is not one of its team's members, that does not add or
     touch only their own words (§3, *added 2026-12-08*, PRI-3): starting a
