@@ -979,13 +979,24 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   token response's `pubkey`, §4.4) once, and treats a difference as signed out.
   A signer cannot tell the app's sign-in from another person's: `sign_event`
   carries no pubkey.
+- **Silence means unreachable, never absent** (*added 2026-12-18*, PEEKS-26).
+  An app that asks its signer and hears nothing (a laptop waking before its
+  network, a signer still checking the sign-in on a slow connection) asks again,
+  reloading the frame if it has one, tells the person when it still cannot, and
+  never signs or decrypts anywhere else in its place. A request answered
+  `auth_url` is waiting, not silent: the app does not reload a signer holding
+  one. An app that sends a request again uses a new `id` and ignores a late
+  answer to the old one, so one request is never answered twice.
 - **The app is known by its address**: the origin the browser reports for the
   page that asks, matched against the origins of the app's registered redirect
   URIs. An origin belongs to at most one app; one two apps registered is
   answered for neither. A credential with no web origin (a command-line
   sign-in, an agent) is never answered. An address that is no registered app
-  (a preview, a local build) gets no answer at all, and that app signs through
-  the identity service.
+  (a preview, a local build) gets no answer at all. An app knows from its own
+  registration whether the page's address is a registered one (*changed
+  2026-12-18*, PEEKS-26): on any other it does not ask the signer and signs
+  through the identity service (interim); on a registered one it never reads
+  silence as "not registered" (above).
 - **The per-app rules are the identity service's**, applied by the signer:
   `kind:0` is refused for every app; any kind outside the app's ceiling
   (KINDS §5) is refused; `kind:27235` (NIP-98) only for URL prefixes both the
