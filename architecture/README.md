@@ -25,12 +25,12 @@ Project pages, newest first:
   Peek, Ship and Leaf follow an agent's signed owner line to its person before
   drawing a row. Nothing on the relay or in what is stored changes.
 - [Every open says where its time went](every-open-says-where-its-time-went.html)
-  — Shaped, 2026-12-08. The shared page-open timer keeps a tally for the open
-  in progress: each app tells it about its requests to Estiva ID and the relay
-  where they already pass, and a timing, a move inside the app included,
-  carries six steps that add up to the wait, two counts and whether anything
-  was kept; Estiva ID's list grows by those numbers. Nothing on the relay
-  changes.
+  — As built, 2026-12-18 (shaped 2026-12-08). The shared page-open timer keeps
+  a tally for the open in progress: each app tells it about its requests to
+  Estiva ID and the relay at the one place they already pass, and the timing
+  carries six steps that add up to the wait, two counts, and whether anything
+  was kept, for a move inside the app too. A Peek open also says which relay
+  request was its slowest. Nothing on the relay changed.
 - [Signals marked in a Leaf document](highlights-marked-in-a-leaf-document.html)
   — Shaped, 2026-12-08. Leaf writes a signal whose source points into a
   page, the page reads the signals pointing into it, and Ship reads the

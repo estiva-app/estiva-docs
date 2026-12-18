@@ -70,36 +70,36 @@ tr.new td { background: var(--ok-bg); }
 <main>
 
 <h1>Every open says where its time went</h1>
-<p class="sub"><span class="state">Shaped, 2026-12-08</span> · <a href="https://ship.estiva.app/project/every-open-says-where-its-time-went-710fe4b3-27f7-4feb-86c0-1cac4aa49f43">Ship project</a> · builds on <a href="https://docs.estiva.app/architecture/real-page-open-timings.html">Real page-open timings</a> · Goal: every open Miky or Katerina makes, in Peek, Ship and Leaf, reports what its wait was made of.</p>
+<p class="sub"><span class="state">As built, 2026-12-18</span> · shaped 2026-12-08 · <a href="https://ship.estiva.app/project/every-open-says-where-its-time-went-710fe4b3-27f7-4feb-86c0-1cac4aa49f43">Ship project</a> · builds on <a href="https://docs.estiva.app/architecture/real-page-open-timings.html">Real page-open timings</a> · Goal: every open Miky or Katerina makes, in Peek, Ship and Leaf, reports what its wait was made of.</p>
 
-<p>Today each open sends one number, the wait, and since 8 December a Ship page load also says when five things happened inside it. Nothing says how long an open spent waiting on Estiva ID, which a cold open asks about a hundred times, or on the relay, and a move inside an app says nothing but its total. This project gives the shared timer a small tally for the open in progress. Each app tells the timer about its requests at the one place they already pass, and the timing carries six steps that add up to the wait, two counts, and whether anything was kept. Nothing on the relay changes. Look at the Flow first: it is the rule that makes the steps add up.</p>
+<p>Before this project an open sent its wait, and a Ship page load also when five things happened inside it; nothing said how much of it was spent on Estiva ID or on the relay. Now the shared timer keeps a small tally for the open in progress. Each app tells the timer about its requests at the one place they already pass, and the timing carries six steps that add up to the wait, two counts, and whether anything was kept. A move inside the app carries them too, and a Peek open also says which relay request was its slowest. Nothing on the relay changed. Look at the Flow first: it is the rule that makes the steps add up.</p>
 
-<div class="legend"><span>runs today, unchanged</span><span class="lnew">new</span></div>
+<div class="legend"><span>runs today, unchanged</span><span class="lnew">added by this project</span></div>
 
 <h2>Map</h2>
 <figure>
 <svg viewBox="0 0 720 640" role="img">
-<title>Ship, then Peek and Leaf, tell the shared page-open timer about each request to Estiva ID and to the relay at the one place those requests already pass, and when the copy was read. The timer keeps a tally for the open in progress and sends it with the wait in the one report, after the screen is current. Estiva ID's server builds the timing again from its own list, which grows by the steps, two counts and whether anything was kept, and passes it to Sentry. The speed kit compares its own record of every request with Ship's tally, and later the open-time pages are rebuilt from a week of real opens.</title>
+<title>Ship, Peek and Leaf tell the shared page-open timer about each request to Estiva ID and to the relay at the one place those requests already pass, and when the copy was read. The timer keeps a tally for the open in progress and sends it with the wait in the one report, after the screen is current. Estiva ID's server builds the timing again from its own list, which grew by the steps, two counts, whether anything was kept and Peek's slowest relay request, and passes it to Sentry. The speed kit compared its own record of every request with Ship's tally, and the open-time pages were rebuilt from a week of real opens.</title>
 <rect class="b" x="20" y="20" width="210" height="58" rx="8"/><text x="34" y="42" class="h">Ship</text><text x="34" y="60" class="m">keeps a copy on the device</text><text x="196" y="42" class="tag">M1</text>
-<rect class="b" x="255" y="20" width="210" height="58" rx="8"/><text x="269" y="42" class="h">Peek</text><text x="269" y="60" class="m">moves to today's package first</text><text x="431" y="42" class="tag">M2</text>
+<rect class="b" x="255" y="20" width="210" height="58" rx="8"/><text x="269" y="42" class="h">Peek</text><text x="269" y="60" class="m">keeps a copy on the device</text><text x="431" y="42" class="tag">M2</text>
 <rect class="b" x="490" y="20" width="210" height="58" rx="8"/><text x="504" y="42" class="h">Leaf</text><text x="504" y="60" class="m">keeps no copy: no copy step</text><text x="666" y="42" class="tag">M2</text>
 
 <rect class="ok" x="20" y="104" width="680" height="62" rx="8"/>
 <text x="34" y="126" class="h">Each app tells the timer, at the one place each kind of request already passes</text>
 <text x="34" y="144" class="m">a signature or decryption asked of Estiva ID · a read from the relay, over the web or a socket</text>
-<text x="34" y="159" class="m">the copy read, and whether it held anything before the open · never what was asked</text>
+<text x="34" y="159" class="m">the copy read, and whether it held anything before the open · never which items were asked for</text>
 <path class="an" d="M125,78 L125,100"/><path class="an" d="M360,78 L360,100"/><path class="an" d="M595,78 L595,100"/>
 
 <rect class="b" x="20" y="208" width="400" height="118" rx="8"/><text x="34" y="230" class="h">Page-open timer</text><text x="34" y="247" class="m">shared package, all three apps · from the click or the new tab</text><text x="34" y="262" class="m">until no placeholder is left, as today</text>
 <rect class="ok" x="34" y="272" width="372" height="44" rx="6"/><text x="44" y="290">a tally for the open in progress</text><text x="44" y="307" class="m">waiting on Estiva ID · on the relay · counts · code · copy</text><text x="378" y="290" class="tag">M1</text>
 <path class="an" d="M220,166 L220,204"/>
 
-<rect class="b" x="460" y="208" width="200" height="52" rx="8"/><text x="474" y="230" class="h">Estiva ID</text><text x="474" y="248" class="m">signs and decrypts, as today</text>
+<rect class="b" x="460" y="208" width="200" height="52" rx="8"/><text x="474" y="230" class="h">Estiva ID</text><text x="474" y="248" class="m">signs, or your device does</text>
 <rect class="b" x="460" y="274" width="240" height="52" rx="8"/><text x="474" y="296" class="h">The relay</text><text x="474" y="314" class="m">answers reads, as today · no change</text>
 <path class="a" d="M500,166 L540,204"/><path class="a" d="M685,166 L685,270"/><text x="552" y="190" class="m">requests, as today</text>
 
 <rect class="b" x="140" y="370" width="440" height="96" rx="8"/><text x="154" y="392" class="h">Estiva ID's server</text><text x="154" y="410" class="m">builds each timing again from its own list, as today</text>
-<rect class="ok" x="154" y="420" width="412" height="36" rx="6"/><text x="164" y="436">the list grows: six steps that add up to the wait,</text><text x="164" y="451">two counts, kept or not · moves inside the app too</text><text x="538" y="436" class="tag">M1</text>
+<rect class="ok" x="154" y="420" width="412" height="36" rx="6"/><text x="164" y="436">the list grew: six steps, two counts, kept or not,</text><text x="164" y="451">Peek's slowest relay request · moves inside the app too</text><text x="538" y="436" class="tag">M1</text>
 <path class="a" d="M220,326 L300,366"/><text x="310" y="352" class="m">one report, after the screen is current, as today</text>
 
 <rect class="b" x="140" y="502" width="440" height="48" rx="8"/><text x="154" y="524" class="h">Sentry</text><text x="154" y="541" class="m">keeps timings 30 days, apart from errors, as today</text>
@@ -111,7 +111,7 @@ tr.new td { background: var(--ok-bg); }
 <path class="an" d="M520,580 L460,554"/><text x="560" y="570" class="tag">M3 · rebuilds the pages</text>
 <text x="290" y="612" class="tag">M3 · a move leg,</text><text x="290" y="627" class="tag">five cold runs</text>
 </svg>
-<figcaption>Green is new. The wire to Estiva ID and to the relay does not change: the apps only note when each request starts and ends. Ship comes first (M1) because the tally may not match the truth: requests overlap, and one that went around the noted place would be counted as the app's own work. Peek and Leaf adopt the tally only once Ship's agrees with the speed kit closely enough, and how close that is gets measured, then written on the project.</figcaption>
+<figcaption>Green was added. The wire to Estiva ID and to the relay did not change: the apps only note when each request starts and ends. Ship came first (M1) because the tally might not have matched the truth. Measured on 8 December against the speed kit's own record: the count of Estiva ID requests was exact, the relay's within one, and the two waits together within 43 ms; how the time split between the two differed by up to 185 ms. Peek and Leaf then took it. Since 14 December a browser that holds your key signs there, so the Estiva ID step of an ordinary open is close to zero.</figcaption>
 </figure>
 
 <h2>Flow: Miky opens Ship's Topics in a new tab</h2>
@@ -164,16 +164,16 @@ tr.new td { background: var(--ok-bg); }
 <table>
 <thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
 <tbody>
-<tr class="new"><td><strong>A timing may also contain:</strong> the six steps, each a whole number of milliseconds, adding up to the wait; how many requests the open made to Estiva ID and to the relay; whether the browser had anything kept (Peek and Ship). A move inside the app carries them too.</td><td>Miky, in Sentry. Claude, reading. Sentry the company, as the host. As today.</td><td>Nobody. Sentry deletes it after 30 days.</td><td>Estiva ID's server, from its own list: it drops a step that is not a whole number within the wait, a count that is not a whole number, and all the steps when they do not add up.</td></tr>
-<tr><td><strong>A timing never contains,</strong> as today: titles, file names, page addresses, which issue, page or conversation was opened, any text, what the relay was asked, the IP address. Now also never: what was signed or decrypted, or which request it was.</td><td>Nobody outside the browser.</td><td>—</td><td>The timer builds it from the list, and the server builds it again. Tested by planting text on the request and reading what leaves the browser and what arrives in Sentry.</td></tr>
-<tr class="new"><td><strong>What the timings add up to:</strong> per person, how long each open waited on what, and now also each move within a screen: in Ship a change of tab or filter, in Peek a DM opened on the Desk.</td><td>As the first row.</td><td>—</td><td>Katerina is told what more her opens send before Peek sends it; Miky sees that message first.</td></tr>
+<tr class="new"><td><strong>A timing may also contain:</strong> the six steps, each a whole number of milliseconds, adding up to the wait; how many requests the open made to Estiva ID and to the relay; whether the browser had anything kept (Peek and Ship). A move inside the app carries them too. Since 17 December a Peek open also carries its slowest relay request: how long it waited, whether it was a web read, a live read, a catch-up or the relay's information page, whether the live connection was open yet, and which kinds of event it asked for, as numbers (<a href="https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-page-open-timing-also-carries-its-slowest-relay-request.md">record</a>).</td><td>Miky, in Sentry. Claude, reading. Sentry the company, as the host. As today.</td><td>Nobody. Sentry deletes it after 30 days.</td><td>Estiva ID's server, from its own list: it drops a step that is not a whole number within the wait, a count that is not a whole number, and all the steps when they do not add up.</td></tr>
+<tr><td><strong>A timing never contains,</strong> as today: titles, file names, page addresses, which issue, page or conversation was opened, any text, whose files or which ones the relay was asked for, the IP address. Also never: what was signed or decrypted.</td><td>Nobody outside the browser.</td><td>—</td><td>The timer builds it from the list, and the server builds it again. Tested by planting text on the request and reading what leaves the browser and what arrives in Sentry.</td></tr>
+<tr class="new"><td><strong>What the timings add up to:</strong> per person, how long each open waited on what, and now also each move within a screen: in Ship a change of tab or filter, in Peek a DM opened on the Desk.</td><td>As the first row.</td><td>—</td><td>Katerina was not told separately before the steps were sent: Miky's decision, 8 and 9 December.</td></tr>
 </tbody>
 </table>
 </div>
 <p class="sub">Who may send a timing, where it goes, and that a company's own deployment sends none unless it names a place, are unchanged from <a href="https://docs.estiva.app/architecture/real-page-open-timings.html">Real page-open timings</a>.</p>
 
 <h2>Checked</h2>
-<p class="sub">Read on 2026-12-08 from <code>origin/main</code> of each repository.</p>
+<p class="sub">As built, checked on 2026-12-18 on production: all 753 opens Miky and Katerina made in the last seven days, in the three apps, carry the six steps and both counts, and the steps add up to the wait exactly. The slowest relay request arrives on Peek's opens with no field outside the list. The points below were read on 2026-12-08 from <code>origin/main</code> of each repository, before the work.</p>
 <ul>
 <li>The timer is <code>createPageTimer</code> in estiva-foundation's <code>packages/platform/src/page-timings.ts</code>. Its steps today are moments (<code>copyMs</code>, <code>askMs</code>, <code>answerMs</code>, <code>lastMs</code>, and <code>pictureMs</code>), read only on a page load, and an open is carried across the sign-in pass to the next page.</li>
 <li>Estiva ID's <code>src/domain/page-timings.ts</code> builds each timing again from its own list, drops a step that is not a whole number within the wait, and drops every step when the open was a move inside the app.</li>
