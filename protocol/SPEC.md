@@ -986,7 +986,7 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   never signs or decrypts anywhere else in its place. A request answered
   `auth_url` is waiting, not silent: the app does not reload a signer holding
   one. An app that sends a request again uses a new `id` and ignores a late
-  answer to the old one, so one request is never signed twice.
+  answer to the old one, so one request is never answered twice.
 - **The app is known by its address**: the origin the browser reports for the
   page that asks, matched against the origins of the app's registered redirect
   URIs. An origin belongs to at most one app; one two apps registered is
