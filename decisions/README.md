@@ -86,7 +86,7 @@ Accepted. It also checks that every record is listed below, under its Area.
 
 Code points to its record with a comment, `why:
 https://github.com/estiva-app/estiva-docs/blob/main/decisions/<name>.md`. The
-app repositories are private, so this CI cannot see them:
+app repositories are separate, so this CI does not see them:
 `node scripts/decision-pointers.mjs <repo>` checks that every pointer in a
 repository names a record on `main` that is Accepted. Run it on the pull
 request's repository before merging one that adds or moves a pointer.
@@ -376,7 +376,8 @@ on, read in that light; where an older one says a made signal is Proposed, the
 ## Protocol
 
 - [A shape left over from early experiments is migrated or deleted, never kept on the relay for compatibility](early-shapes-are-migrated-or-deleted.md) — Accepted, 2026-09-15; its "never kept on the relay for compatibility" superseded in part, for a type's former name, by a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name, 2026-12-10
-- [The Specification states what a relay and an identity service must do, and Estiva hosts the only deployment](estiva-hosts-the-only-deployment.md) — Accepted, 2026-10-02
+- [Anyone may run their own relay, sign-in service and apps, and Estiva's hosted ones are one choice](anyone-may-run-their-own-relay-sign-in-and-apps.md) — Accepted, 2026-12-18
+- [The Specification states what a relay and an identity service must do, and Estiva hosts the only deployment](estiva-hosts-the-only-deployment.md) — Superseded by the one above, 2026-12-18
 - [RFCs are no longer a kind of document: what is still true moves into the Specification and a builder's guide](rfcs-are-retired.md) — Accepted, 2026-10-02
 - [A copy of an app holds one workspace, which the sign-in picks and a company's own address picks for you; a sign-in is good for that one workspace, and a person has one name and picture in all of them](the-sign-in-picks-the-workspace.md) — Accepted, 2026-10-26
 - [A relay too busy to answer says it is busy, at every door; a host it does not know still gets the same answer as before](a-busy-relay-says-it-is-busy.md) — Accepted, 2026-10-27

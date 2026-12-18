@@ -1,7 +1,7 @@
 # The Specification states what a relay and an identity service must do, and Estiva hosts the only deployment
 
 - Date: 2026-10-02
-- Status: Accepted
+- Status: Superseded by anyone-may-run-their-own-relay-sign-in-and-apps.md
 - Decided by: Miky, in the SHA-29 shaping session
 - Area: Protocol
 

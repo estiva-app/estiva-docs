@@ -6,14 +6,24 @@ you have access, it takes about fifteen minutes.
 
 Every app on Nostr for Business uses the same two services: **Estiva ID**
 (`https://id.estiva.app`), which signs you in and signs events for you, and
-**the relay** (`https://estiva.estiva.app`), which stores them. We host both.
-Running your own is not supported.
+**the relay** (`https://estiva.estiva.app`), which stores them. We host both, and
+this page uses ours.
+
+> **You can also run your own.** The relay, Estiva ID and the apps are all open
+> source. For the relay, use the
+> [`nfb-demo-kinds` branch of our Buzz repository](https://github.com/estiva-app/buzz/tree/nfb-demo-kinds):
+> Block's own Buzz does not accept the kinds these apps store. Estiva ID is at
+> [estiva-app/estiva-id](https://github.com/estiva-app/estiva-id). We have not
+> written an install guide yet, so expect to work some steps out yourself.
+> [Running locally](../local-dev/RUNNING.md) has our notes for one computer,
+> which are partly out of date.
 
 You need Node.js and npm, and a browser that can use a passkey.
 
 ## 1. Ask us for access
 
-Before you start, you need two things, and only we can set them up today:
+To use the services we host, you need two things, and only we can set them up
+today:
 
 - **An Estiva ID account.** Accounts are by invitation.
 - **Your app registered with Estiva ID.** Estiva ID signs only for apps it

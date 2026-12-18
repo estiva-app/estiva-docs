@@ -1,8 +1,18 @@
 # Running the Estiva Suite locally
 
-Every command on this page was run on a Windows 11 + WSL Ubuntu box on
-2026-08-18 and produced the output shown. Where something does **not** work
-yet, it says so rather than describing what it would do.
+> **Out of date in places (18 December 2026).** The commands on this page were
+> run on a Windows 11 + WSL Ubuntu box on 2026-08-18, and the apps have moved
+> on since. Known differences:
+>
+> - Clone the relay from the branch that accepts these apps' kinds:
+>   `git clone -b nfb-demo-kinds https://github.com/estiva-app/buzz`. The
+>   repository's `main` refuses them.
+> - Ship starts with `npm run dev`, on port 5191. The `npm run serve` that this
+>   page and `estiva-up.sh` use is gone.
+> - Peek shows built-in sample data until you set `VITE_RELAY_URL`.
+> - Sign-in from your own apps also needs their return addresses and the relay's
+>   address in Estiva ID's settings; its `.env.example` lists them.
+> - Leaf is not covered.
 
 > **Do not follow `peek-app/docs/buzz-compat/RUNNING.md`.** It describes a
 > backend and a sign-in Peek no longer has, and following it gets you stuck on

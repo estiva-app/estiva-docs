@@ -26,7 +26,11 @@ objects those apps publish, and to be identified as the same person across all
 of them.
 
 It does **not** specify a relay implementation. It specifies what an app may
-assume about one. The reference relay is [Buzz](https://github.com/block/buzz).
+assume about one. The reference relay is Estiva's version of
+[Buzz](https://github.com/block/buzz), on the
+[`nfb-demo-kinds` branch](https://github.com/estiva-app/buzz/tree/nfb-demo-kinds).
+Block's own Buzz does not accept the object kinds in this document. Anyone may
+run their own relay and identity service.
 
 ### 1.1 What this is built out of
 
