@@ -9,7 +9,7 @@
     "test": "node --test scripts/decisions.test.mjs scripts/decision-pointers.test.mjs"
   },
   "dependencies": {
-    "markdown-it": "^14.1.0",
+    "markdown-it": "^14.3.3",
     "markdown-it-anchor": "^9.2.0"
   }
 }
