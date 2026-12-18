@@ -72,7 +72,7 @@ tr.new td { background: var(--ok-bg); }
 <h1>Every open says where its time went</h1>
 <p class="sub"><span class="state">As built, 2026-12-18</span> · shaped 2026-12-08 · <a href="https://ship.estiva.app/project/every-open-says-where-its-time-went-710fe4b3-27f7-4feb-86c0-1cac4aa49f43">Ship project</a> · builds on <a href="https://docs.estiva.app/architecture/real-page-open-timings.html">Real page-open timings</a> · Goal: every open Miky or Katerina makes, in Peek, Ship and Leaf, reports what its wait was made of.</p>
 
-<p>Before this project each open sent one number, the wait, and nothing said how much of it was spent on Estiva ID or on the relay. Now the shared timer keeps a small tally for the open in progress. Each app tells the timer about its requests at the one place they already pass, and the timing carries six steps that add up to the wait, two counts, and whether anything was kept. A move inside the app carries them too, and a Peek open also says which relay request was its slowest. Nothing on the relay changed. Look at the Flow first: it is the rule that makes the steps add up.</p>
+<p>Before this project an open sent its wait, and a Ship page load also when five things happened inside it; nothing said how much of it was spent on Estiva ID or on the relay. Now the shared timer keeps a small tally for the open in progress. Each app tells the timer about its requests at the one place they already pass, and the timing carries six steps that add up to the wait, two counts, and whether anything was kept. A move inside the app carries them too, and a Peek open also says which relay request was its slowest. Nothing on the relay changed. Look at the Flow first: it is the rule that makes the steps add up.</p>
 
 <div class="legend"><span>runs today, unchanged</span><span class="lnew">added by this project</span></div>
 
@@ -111,7 +111,7 @@ tr.new td { background: var(--ok-bg); }
 <path class="an" d="M520,580 L460,554"/><text x="560" y="570" class="tag">M3 · rebuilds the pages</text>
 <text x="290" y="612" class="tag">M3 · a move leg,</text><text x="290" y="627" class="tag">five cold runs</text>
 </svg>
-<figcaption>Green was added. The wire to Estiva ID and to the relay did not change: the apps only note when each request starts and ends. Ship came first (M1) because the tally might not have matched the truth. Measured on 8 December against the speed kit's own record: the count of Estiva ID requests was exact, the relay's within one, and the two waits together within 43 ms. Peek and Leaf then took it. Since 14 December a browser that holds your key signs there, so the Estiva ID step of an ordinary open is close to zero.</figcaption>
+<figcaption>Green was added. The wire to Estiva ID and to the relay did not change: the apps only note when each request starts and ends. Ship came first (M1) because the tally might not have matched the truth. Measured on 8 December against the speed kit's own record: the count of Estiva ID requests was exact, the relay's within one, and the two waits together within 43 ms; how the time split between the two differed by up to 185 ms. Peek and Leaf then took it. Since 14 December a browser that holds your key signs there, so the Estiva ID step of an ordinary open is close to zero.</figcaption>
 </figure>
 
 <h2>Flow: Miky opens Ship's Topics in a new tab</h2>
