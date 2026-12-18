@@ -86,7 +86,7 @@ Accepted. It also checks that every record is listed below, under its Area.
 
 Code points to its record with a comment, `why:
 https://github.com/estiva-app/estiva-docs/blob/main/decisions/<name>.md`. The
-app repositories are private, so this CI cannot see them:
+app repositories are separate, so this CI does not see them:
 `node scripts/decision-pointers.mjs <repo>` checks that every pointer in a
 repository names a record on `main` that is Accepted. Run it on the pull
 request's repository before merging one that adds or moves a pointer.

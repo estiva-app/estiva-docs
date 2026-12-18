@@ -34,8 +34,8 @@ protocol whose point is that an organization owns its data.
   says so, and names the relay branch that accepts the Specification's kinds.
 - Estiva's hosted relay and Estiva ID stay the quickest way to start, by
   invitation.
-- The documentation also says what is missing: there is no guide yet for
-  installing it on a server.
+- The documentation also says what is missing: there is no install guide yet,
+  and the notes for running it on one computer are partly out of date.
 - What the replaced record says about the Specification stays: it states what
   any relay and identity service must do.
 
@@ -52,6 +52,12 @@ protocol whose point is that an organization owns its data.
   Estiva's hosting.
 - Nobody outside has been shown to do it yet, so no page may say that it is
   easy or tested. A guide, tried on a clean server, is still to be written.
+- Two records left open whether a company may run its own relay:
+  [a file's type is a shared meaning any app extends](a-files-type-is-a-shared-meaning-any-app-extends.md)
+  and
+  [a shared Folder lives on both relays](a-shared-folder-lives-on-both-relays-and-its-host-runs-it.md).
+  This record answers that it may. How two companies' relays connect stays as
+  those records leave it.
 - Some defaults still point at Estiva's addresses: a link to a project opens on
   `ship.estiva.app` unless the app says otherwise.
 - Taking this back later would break a promise to anyone who moved their data.

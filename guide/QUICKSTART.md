@@ -14,9 +14,9 @@ this page uses ours.
 > [`nfb-demo-kinds` branch of our Buzz repository](https://github.com/estiva-app/buzz/tree/nfb-demo-kinds):
 > Block's own Buzz does not accept the kinds these apps store. Estiva ID is at
 > [estiva-app/estiva-id](https://github.com/estiva-app/estiva-id). We have not
-> written a guide for installing them on a server yet.
-> [Running locally](../local-dev/RUNNING.md) shows how we start them on one
-> computer.
+> written an install guide yet, so expect to work some steps out yourself.
+> [Running locally](../local-dev/RUNNING.md) has our notes for one computer,
+> which are partly out of date.
 
 You need Node.js and npm, and a browser that can use a passkey.
 
