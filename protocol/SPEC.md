@@ -985,15 +985,17 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   token response's `pubkey`, §4.4) once, and treats a difference as signed out.
   `sign_event` carries no pubkey, so the app SHOULD also compare each signed
   event's `pubkey` with its own.
-- **A signer answers an app only as the person it last told that app it is**
-  (*added 2026-12-21*, PEEKS-20, Miky): the answer to its `get_public_key`, or
-  else the person it first signed or encrypted for it. Once another person is
-  signed in, it answers that app's `sign_event`, `nip44_encrypt` and
-  `nip44_decrypt` with `not_signed_in` until the app asks `get_public_key`
-  again, so a page still open for one person never signs or reads as the next
-  one on a shared browser. `connect` and `ping` are answered as before. The
-  signer is the one party that knows both people; the app's own comparison
-  above stays, as a second check.
+- **A signer answers a page as one person for its whole life** (*added
+  2026-12-21*, PEEKS-20, Miky), as a NIP-46 connection is one person's: the
+  person of its first `get_public_key`, signature or encryption. While another
+  person is signed in, it answers that page's `get_public_key`, `sign_event`,
+  `nip44_encrypt` and `nip44_decrypt` with `not_signed_in`, so a page still
+  open for one person never signs or reads as the next one on a shared
+  browser. Asking `get_public_key` does not undo it: an app may ask that
+  freely. The app starts over with a new signer (in a frame, a new frame),
+  as its sign-in does. `connect` and `ping` are answered as before. The signer
+  is the one party that knows both people; the app's own comparison above
+  stays, as a second check.
 - **Silence means unreachable, never absent** (*added 2026-12-18*, PEEKS-26).
   An app that asks its signer and hears nothing (a laptop waking before its
   network, a signer still checking the sign-in on a slow connection) asks again,
