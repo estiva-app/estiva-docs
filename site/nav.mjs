@@ -148,6 +148,7 @@ export const DRAWINGS = [
   'architecture/every-open-says-where-its-time-went.html',
   'architecture/highlights-marked-in-a-leaf-document.html',
   'architecture/leaf-opens-instantly.html',
+  'architecture/each-sweep-catches-what-got-slow-and-why.html',
   'architecture/claude-changes-a-team-wherever-you-may.html',
   'architecture/ship-peek-and-leaf-wait-round-2.html',
   'architecture/private-teams.html',

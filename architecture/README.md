@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Each sweep catches what got slow, and why](each-sweep-catches-what-got-slow-and-why.html)
+  — Shaped, 2026-12-21. The relay's access log, Sentry's page freezes and
+  Postgres's statement stats feed one speed watch in the sweep, which files
+  every row over its limit as a blocker.
 - [Leaf opens instantly](leaf-opens-instantly.html)
   — Shaped, 2026-12-21. Leaf gets its own copy on the device, and the code
   around the copy moves into the shared package once, for Peek, Ship and Leaf.
