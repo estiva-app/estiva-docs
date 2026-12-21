@@ -964,9 +964,11 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   - `invalid_plaintext`: NIP-44's own bound, 1 to 65,535 bytes of UTF-8
     (§12.5), not a policy. `undecryptable`: the ciphertext does not open.
   - `not_signed_in`: the person is no longer signed in to the identity
-    service. The app treats its own sign-in as ended (§4.4).
+    service, or another person is signed in in their place. The app treats its
+    own sign-in as ended (§4.4).
   - *Unasked* (*added 2026-12-17*, 8f51dd07): a signer in a frame SHOULD tell
-    the app that framed it when a sign-in it answered that app for ends, with
+    the app that framed it when a sign-in it answered that app for ends, or
+    another person is signed in in its place (*added 2026-12-21*, PEEKS-20), with
     `{ error: "not_signed_in" }` and **no `id`**, since it answers no request.
     The app treats it as that answer (§4.4). It may hear it more than once, or
     beside requests refused the same way, and treats every `not_signed_in`
@@ -981,8 +983,17 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   id,** once the key opens. The app does not send it again.
 - **An app compares `get_public_key` with its own sign-in's pubkey** (the
   token response's `pubkey`, §4.4) once, and treats a difference as signed out.
-  A signer cannot tell the app's sign-in from another person's: `sign_event`
-  carries no pubkey.
+  `sign_event` carries no pubkey, so the app SHOULD also compare each signed
+  event's `pubkey` with its own.
+- **A signer answers an app only as the person it last told that app it is**
+  (*added 2026-12-21*, PEEKS-20, Miky): the answer to its `get_public_key`, or
+  else the person it first signed or encrypted for it. Once another person is
+  signed in, it answers that app's `sign_event`, `nip44_encrypt` and
+  `nip44_decrypt` with `not_signed_in` until the app asks `get_public_key`
+  again, so a page still open for one person never signs or reads as the next
+  one on a shared browser. `connect` and `ping` are answered as before. The
+  signer is the one party that knows both people; the app's own comparison
+  above stays, as a second check.
 - **Silence means unreachable, never absent** (*added 2026-12-18*, PEEKS-26).
   An app that asks its signer and hears nothing (a laptop waking before its
   network, a signer still checking the sign-in on a slow connection) asks again,
@@ -1138,7 +1149,13 @@ key from the person's signer (§4.3), never from sign-in.
   into view, every few minutes whether the tab is in view or not, and before
   answering a request when its last check is that old (*added 2026-12-11*,
   Miky): after "Sign out other devices", a device that holds the key stops
-  signing within minutes once online, an open app tab included.
+  signing within minutes once online, an open app tab included. It also checks
+  at once when the identity service signs a person in or out on that browser,
+  where it can hear it (*added 2026-12-21*, PEEKS-20), so an app open in
+  another tab shows its sign-in screen within seconds of a sign-out or an
+  account switch there. *Informative:* the reference deployment's own pages,
+  its `end_session` page included, post on a `BroadcastChannel` that its
+  signer frames on the same site listen to.
 - **An admin's recovery restores the sign-in, never the key.** A passkey made
   through a recovery link, or added from that sign-in, never opens the key.
 
