@@ -58,7 +58,7 @@ ul { padding-left:20px; } li { margin:4px 0; }
 <li><b>2. Each sweep names what got slow, and files it</b>: the speed watch, proven on 17–21 Dec's data first.</li>
 </ul>
 <h2>As built</h2>
-<p>Checked on production, 21 Dec, against the buzz and process repositories' <code>main</code> and the box:</p>
+<p>Checked on production, 21 Dec, against buzz's production branch (<code>nfb-demo-kinds</code>), the process repository's <code>main</code> and the box:</p>
 <ul>
 <li><b>Postgres</b> loads <code>pg_stat_statements</code> (buzz#107). The watch only reads it and never resets it. "Since the last sweep" is the difference from a snapshot the last sweep saved in <code>~/estiva/speed-watch-kit/state/</code>, so a trial run does not shorten the next sweep's window. This differs from the shaped plan, which reset the stats at each sweep.</li>
 <li><b>The relay's access log</b> is saved every hour by <code>estiva-relay-access.timer</code> into <code>/var/log/estiva/relay-access/&lt;day&gt;.jsonl.gz</code> and kept 30 days (buzz#108). A deploy no longer erases it.</li>
