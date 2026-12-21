@@ -21,9 +21,9 @@ ul { padding-left:20px; } li { margin:4px 0; }
 </head>
 <body><main>
 <h1>Each sweep catches what got slow, and why</h1>
-<p class="muted">Shaped, 2026-12-21. How a slow read or a frozen screen reaches Ship, today and after this project. Green is new; the milestone that adds it is in brackets.</p>
+<p class="muted"><b>As built, 2026-12-21</b> (shaped the same day). How a slow read or a frozen screen reaches Ship, before and after this project. Green is new; the milestone that added it is in brackets.</p>
 
-<h2>Today</h2>
+<h2>Before</h2>
 <svg viewBox="0 0 720 230" role="img"><title>Today: the data exists, nothing reads it regularly</title>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker>
 <marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--new)"/></marker></defs>
@@ -43,6 +43,8 @@ ul { padding-left:20px; } li { margin:4px 0; }
 <rect class="n" x="10" y="96" width="190" height="56" rx="8"/><text x="22" y="120">Saved hourly, 30 days</text><text class="s" x="22" y="138">survives relay deploys [1]</text>
 <rect class="b" x="10" y="172" width="190" height="34" rx="8"/><text x="22" y="194">Sentry page opens</text>
 <rect class="n" x="10" y="216" width="190" height="38" rx="8"/><text x="22" y="240">Postgres statement stats [1]</text>
+<rect class="b" x="270" y="196" width="200" height="56" rx="8"/><text x="282" y="220">The box's relay warnings</text><text class="s" x="282" y="238">statement and pool timeouts</text>
+<path class="an" d="M370 196 V176"/>
 <path class="a" d="M105 76 V96"/>
 <rect class="n" x="270" y="96" width="200" height="80" rx="8"/><text x="282" y="120">Speed watch in /sweep [2]</text><text class="s" x="282" y="140">each row against its limit:</text><text class="s" x="282" y="156">read 1 s · open 3 s · freeze 0.5 s</text>
 <path class="an" d="M200 124 H270"/><path class="an" d="M200 189 L270 160"/><path class="an" d="M200 235 L270 170"/>
@@ -55,6 +57,14 @@ ul { padding-left:20px; } li { margin:4px 0; }
 <li><b>1. We can see which statement is slow on production</b>: Postgres keeps statement stats; the relay's access log is kept across deploys.</li>
 <li><b>2. Each sweep names what got slow, and files it</b>: the speed watch, proven on 17–21 Dec's data first.</li>
 </ul>
-<p class="muted">Checked 21 Dec: Postgres 17 (alpine) has pg_stat_statements but does not load it; it starts as plain <code>postgres</code> from buzz deploy/compose/compose.yml. The relay container was recreated by today's deploy, and <code>docker logs</code> starts at 09:10 UTC. Sweep §1d sends a slow screen to the update draft as one line.</p>
+<h2>As built</h2>
+<p>Checked on production, 21 Dec, against buzz's production branch (<code>nfb-demo-kinds</code>), the process repository's <code>main</code> and the box:</p>
+<ul>
+<li><b>Postgres</b> loads <code>pg_stat_statements</code> (buzz#107). The watch only reads it and never resets it. "Since the last sweep" is the difference from a snapshot the last sweep saved in <code>~/estiva/speed-watch-kit/state/</code>, so a trial run does not shorten the next sweep's window. This differs from the shaped plan, which reset the stats at each sweep.</li>
+<li><b>The relay's access log</b> is saved every hour by <code>estiva-relay-access.timer</code> into <code>/var/log/estiva/relay-access/&lt;day&gt;.jsonl.gz</code> and kept 30 days (buzz#108). A deploy no longer erases it.</li>
+<li><b>Timeouts</b> are read live from the box: statement timeouts from the running relay's warnings, and pool timeouts from a count kept every minute (<code>estiva-relay-pool-timeouts.timer</code>). Warnings from before the last relay deploy are not kept.</li>
+<li><b>The watch</b> is <code>skills/sweep/speed-watch.mjs</code>, run by <code>/sweep</code> §1d. It matches each kind of relay read to the statement closest in shape and marks the match "≈", which is not proof. Every row over its limit is filed as a blocker in the current speed project, or names the open issue that covers it (§2). Its first run, on 21 Dec, filed five blockers and matched one to an open issue.</li>
+</ul>
+<p class="muted">When shaped, 21 Dec: Postgres 17 (alpine) has pg_stat_statements but does not load it; it starts as plain <code>postgres</code> from buzz deploy/compose/compose.yml. The relay container was recreated by today's deploy, and <code>docker logs</code> starts at 09:10 UTC. Sweep §1d sends a slow screen to the update draft as one line.</p>
 </main></body>
 </html>
