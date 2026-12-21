@@ -16,6 +16,9 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [Leaf opens instantly](leaf-opens-instantly.html)
+  — Shaped, 2026-12-21. Leaf gets its own copy on the device, and the code
+  around the copy moves into the shared package once, for Peek, Ship and Leaf.
 - [Claude's pages live in Leaf as Artifacts](claude-s-pages-live-in-leaf-as-artifacts.html)
   — Shaped, 2026-12-15. A new type of file, the Artifact: one save rule cleans
   a Claude page, gives its blocks ids and turns Claude's marks and comments

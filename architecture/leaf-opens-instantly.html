@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf opens instantly</title>
+<!--
+  Template for a project's architecture page (process/ARCHITECTURE.md).
+  Copy to architecture/<project-slug>.html, then redraw every example below:
+  the drawings here show the visual language, not any real project.
+  Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
+  · .f untouched (faint) · .a arrow · .an new arrow · .aq undecided arrow
+  · .m muted second line · .h bold label · .tag milestone tag.
+-->
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>Leaf opens instantly</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-21</span> · <a href="https://ship.estiva.app/project/leaf-opens-instantly-380bad14-1ff1-4198-b8f6-080dea8d93d5">Ship project</a> · follows <a href="ship-opens-instantly.html">Ship opens instantly</a> · Goal: a Leaf document, topic page or Home you opened before is on screen at once and current within 3 seconds, and Leaf downloads only what changed since.</p>
+
+<p>Leaf keeps nothing on the device, so every open asks the relay for the whole screen again: 16–18 asks for a document, 23–25 for Home. Peek and Ship keep a copy and catch it up. This project gives Leaf the same copy. First it moves the code Ship wrote around the copy into the shared package, so Leaf adopts shared code and the next speed rule can be written once. Look at the Map first: the change is where that code lives, and one new box in Leaf.</p>
+
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lgone">goes away</span><span class="lq">waits on a decision</span><span class="lf">untouched, for orientation</span></div>
+
+<h2>Map</h2>
+
+<h3>Today</h3>
+<figure>
+<svg viewBox="0 0 720 400" role="img">
+<title>Today: Peek and Ship each keep a copy on the device and each has its own code around it; the copy and the catch-up are in the shared package; Leaf keeps no copy and asks the relay for everything on every open</title>
+<rect class="w" x="20" y="16" width="210" height="150" rx="10"/><text x="34" y="38" class="h">Peek</text>
+<rect class="b" x="34" y="48" width="182" height="50" rx="8"/><text x="46" y="68">Peek's own code</text><text x="46" y="85" class="m">around the copy</text>
+<rect class="b" x="34" y="106" width="182" height="48" rx="8"/><text x="46" y="126">Peek's copy</text><text x="46" y="143" class="m">on the device</text>
+<rect class="w" x="255" y="16" width="210" height="150" rx="10"/><text x="269" y="38" class="h">Ship</text>
+<rect class="b" x="269" y="48" width="182" height="50" rx="8"/><text x="281" y="68">Ship's own code</text><text x="281" y="85" class="m">around the copy</text>
+<rect class="b" x="269" y="106" width="182" height="48" rx="8"/><text x="281" y="126">Ship's copy</text><text x="281" y="143" class="m">on the device</text>
+<rect class="w" x="490" y="16" width="210" height="150" rx="10"/><text x="504" y="38" class="h">Leaf</text>
+<text x="504" y="72">no copy</text><text x="504" y="90" class="m">every open asks for the</text><text x="504" y="106" class="m">whole screen again:</text><text x="504" y="122" class="m">16–18 asks a document,</text><text x="504" y="138" class="m">23–25 asks Home</text>
+<rect class="b" x="20" y="196" width="445" height="64" rx="8"/><text x="34" y="218" class="h">Shared package</text><text x="34" y="236" class="m">the copy on the device · asking what is new first · comparing in full</text><text x="34" y="252" class="m">estiva-foundation, platform 0.29</text>
+<rect class="b" x="20" y="320" width="680" height="60" rx="8"/><text x="34" y="344" class="h">Relay</text><text x="34" y="362" class="m">says what a copy is missing · answers a question · 50 requests per 5 s per person, all apps</text>
+<path class="a" d="M125,166 L125,192"/><path class="a" d="M360,166 L360,192"/>
+<path class="a" d="M240,260 L240,316"/><text x="250" y="292" class="m">only what changed</text>
+<path class="a" d="M595,166 L595,316"/><text x="605" y="236" class="m">everything,</text><text x="605" y="252" class="m">every open</text>
+</svg>
+<figcaption>The copy and its catch-up are shared, but the code that connects an app to them is written twice, once in Peek and once in Ship. It keeps each answer, answers a screen from the copy alone, hands back a text held from the last open and wipes at sign-out. Left out: Estiva ID, the agent, and the socket each app holds open to hear that something changed.</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 440" role="img">
+<title>After: Ship's code around the copy moves into the shared package and Ship uses it from there (milestone 1); Leaf gains its own copy through the same shared code (milestone 2) and catches up asking only what changed (milestone 3); the speed kit measures Leaf (milestone 1); Peek's own code goes too and Peek uses the shared code (milestone 1)</title>
+<rect class="w" x="20" y="16" width="210" height="150" rx="10"/><text x="34" y="38" class="h">Peek</text><text x="185" y="38" class="tag">M1</text>
+<rect class="bad" x="34" y="48" width="182" height="50" rx="8"/><text x="46" y="68">Peek's own code</text><text x="46" y="85" class="m">goes; Peek uses the shared</text>
+<rect class="b" x="34" y="106" width="182" height="48" rx="8"/><text x="46" y="126">Peek's copy</text><text x="46" y="143" class="m">unchanged</text>
+<rect class="w" x="255" y="16" width="210" height="150" rx="10"/><text x="269" y="38" class="h">Ship</text><text x="420" y="38" class="tag">M1</text>
+<rect class="bad" x="269" y="48" width="182" height="50" rx="8"/><text x="281" y="68">Ship's own code</text><text x="281" y="85" class="m">moves into the package</text>
+<rect class="b" x="269" y="106" width="182" height="48" rx="8"/><text x="281" y="126">Ship's copy</text><text x="281" y="143" class="m">unchanged</text>
+<rect class="w" x="490" y="16" width="210" height="150" rx="10"/><text x="504" y="38" class="h">Leaf</text><text x="655" y="38" class="tag">M2</text>
+<rect class="ok" x="504" y="48" width="182" height="50" rx="8"/><text x="516" y="68">Every screen draws</text><text x="516" y="85" class="m">from the copy first</text>
+<rect class="ok" x="504" y="106" width="182" height="48" rx="8"/><text x="516" y="126">Leaf's own copy</text><text x="516" y="143" class="m">wiped at sign-out</text>
+<rect class="b" x="20" y="196" width="680" height="104" rx="8"/><text x="34" y="218" class="h">Shared package</text>
+<text x="34" y="238" class="m">the copy on the device · asking what is new first · comparing in full</text>
+<rect class="ok" x="34" y="246" width="652" height="44" rx="8"/><text x="46" y="265">The code around the copy, one version for all three apps</text><text x="46" y="282" class="m">keep each answer · answer from the copy alone · held texts · wipe at sign-out</text><text x="655" y="265" class="tag">M1</text>
+<rect class="b" x="20" y="360" width="500" height="60" rx="8"/><text x="34" y="384" class="h">Relay</text><text x="34" y="402" class="m">unchanged: says what a copy is missing · answers a question</text>
+<rect class="ok" x="545" y="360" width="155" height="60" rx="8"/><text x="557" y="384" class="h">Speed kit</text><text x="557" y="402" class="m">measures Leaf</text><text x="668" y="384" class="tag">M1</text>
+<path class="an" d="M360,166 L360,242"/><path class="an" d="M595,166 L595,242"/>
+<path class="an" d="M125,166 L125,242"/>
+<path class="an" d="M440,300 L440,356"/><text x="450" y="326" class="tag">M3</text><text x="450" y="342" class="m">Leaf asks only what changed</text>
+<path class="a" d="M240,300 L240,356"/>
+</svg>
+<figcaption>Milestone 1 moves the code around the copy into the package once; Ship and then Peek use it from there, each proved on its own reopen numbers. From then on all three apps are on one codebase. Milestone 2 gives Leaf a copy through that code. Milestone 3 makes Leaf's reopen ask only what changed. Leaf's copy is its own, as Ship's is, and stays as Safari's path when "One copy for all three apps" comes. Nothing changes on the relay, and images are not in the copy.</figcaption>
+</figure>
+
+<h2>Flow</h2>
+
+<h3>Today: Miky opens a document in a new tab</h3>
+<figure>
+<svg viewBox="0 0 720 250" role="img">
+<title>Today: Leaf has nothing on the device; it asks the relay for the tree, the document, its comments, signals and read marks, 16 to 18 asks, and the document shows after about 2.1 to 2.3 seconds</title>
+<rect class="b" x="20" y="14" width="180" height="40" rx="8"/><text x="34" y="39" class="h">Miky · a Leaf document</text>
+<rect class="b" x="520" y="14" width="180" height="40" rx="8"/><text x="590" y="39" class="h">Relay</text>
+<line class="life" x1="110" y1="54" x2="110" y2="240"/><line class="life" x1="610" y1="54" x2="610" y2="240"/>
+<text x="125" y="84">1  placeholders</text>
+<path class="a" d="M110,116 L606,116"/><text x="125" y="110">2  the tree, the document, its comments, signals and read marks: 16–18 asks</text>
+<path class="a" d="M610,160 L114,160"/><text x="125" y="154">3  each answered in full</text>
+<text x="125" y="204">4  the document shows: 2.1–2.3 s typical, up to 4.0 s</text>
+</svg>
+<figcaption>Miky's 15 new-tab and reload opens of a document, 14–21 Dec, from Sentry. Home is the same shape with 23–25 asks: 3.9–5.5 s typical, and all 10 of his opens were over 3 s.</figcaption>
+</figure>
+
+<h3>After</h3>
+<figure>
+<svg viewBox="0 0 720 400" role="img">
+<title>After: the document shows at once from Leaf's copy; whether Miky may type in it before it is current waits on a decision; Leaf compares who is in which team, asks only what is new, and the document is current; a newer text saved by someone else merges with what he typed; later the rest is compared in the background</title>
+<rect class="b" x="20" y="14" width="180" height="40" rx="8"/><text x="34" y="39" class="h">Miky · a Leaf document</text>
+<rect class="ok" x="270" y="14" width="180" height="40" rx="8"/><text x="316" y="39" class="h">Leaf's copy</text>
+<rect class="b" x="520" y="14" width="180" height="40" rx="8"/><text x="590" y="39" class="h">Relay</text>
+<line class="life" x1="110" y1="54" x2="110" y2="390"/><line class="life" x1="360" y1="54" x2="360" y2="390"/><line class="life" x1="610" y1="54" x2="610" y2="390"/>
+<path class="an" d="M360,90 L114,90"/><text x="125" y="84">1  the document as he left it, at once</text><text x="300" y="106" class="tag">M2</text>
+<rect class="ok" x="20" y="116" width="330" height="48" rx="6"/><text x="30" y="136">2  he can type straight away</text><text x="30" y="153" class="m">his save follows the save the copy's text came from</text>
+<path class="an" d="M360,196 L606,196"/><text x="375" y="190">3  who is in which team, in full</text>
+<path class="an" d="M360,232 L606,232"/><text x="375" y="226">4  "what is new since my last visit?"</text><text x="560" y="248" class="tag">M3</text>
+<path class="an" d="M610,268 L364,268"/><text x="375" y="262">5  only what changed</text>
+<text x="125" y="304">6  the document is current, within 3 s;</text><text x="125" y="321" class="m">a newer text merges with what he typed</text>
+<path class="a" d="M360,362 L606,362"/><text x="375" y="356" class="m">7  later, in the background: the rest</text><text x="375" y="380" class="m">compared, what is gone dropped</text>
+</svg>
+<figcaption>Steps 3 to 7 are the order Miky chose for Peek on 30 Nov and Ship follows. A team he has left drops at step 3; a page deleted while Leaf was closed may stay on screen until step 7, a few minutes at most. Step 2 is Miky's answer of 21 Dec to the brief "A document from the copy": type at once, and merge.</figcaption>
+</figure>
+
+<h2>Access</h2>
+<div class="tw">
+<table>
+<thead><tr><th>What</th><th>Who can see it</th><th>Who can change it</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr><td>A document, its comments and signals on the relay</td><td>The people of its team, as today</td><td>As today</td><td>The relay, as today</td></tr>
+<tr class="new"><td>Leaf's copy on the device (new)</td><td>Whoever is at this browser while it holds a Leaf sign-in it can use or renew. They see the same pages in the live Leaf anyway. Without such a sign-in, the sign-in page shows and the copy is wiped.</td><td>Nobody changes the copy by hand. Leaf writes into it what the relay answered.</td><td>Leaf, on the device. Signing out of Leaf, or another person signing in, wipes it.</td></tr>
+<tr class="new"><td>A page from a team you have left (in the copy)</td><td>Dropped at the first step of the next reopen, before anything else is asked</td><td>—</td><td>The relay's answer on who is in which team, compared in full</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">These are the rules Miky set for Ship's copy on 3 Dec; that Leaf follows them is asked with the draft. The copy is plain, not encrypted, as Peek's and Ship's are.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>Leaf keeps no copy: no IndexedDB and no use of the package's copy, catch-up or socket reader in <code>leaf</code> <code>src</code> on <code>origin/main</code> (5a3d15e); every read is an HTTP query through <code>src/relay/bridge.ts</code> with no "since".</li>
+<li>The copy and the catch-up are in the shared package: <code>estiva-foundation</code> <code>packages/platform</code> 0.29, which Peek, Ship and Leaf all depend on (<code>event-snapshot.ts</code>, <code>copy-catch-up.ts</code>, <code>catch-up.ts</code>).</li>
+<li>The code around the copy is each app's own: Ship's <code>src/nostr/deviceCopy.ts</code>, <code>copyRelay.ts</code>, <code>listReadRelay.ts</code>, <code>src/api/copyFirst.ts</code> and <code>catchUp.ts</code>; Peek's <code>src/nostr/deviceCopy.ts</code> and its bridge (<code>origin/main</code>, ship 452a624, peek 78c80674).</li>
+<li>The waits and asks: Sentry's page-open timings of 62 real Leaf opens, 14–21 Dec, read on 21 Dec.</li>
+<li>A document's text is saved whole after the change it follows, and merges by block when someone saved first: <code>leaf</code> <code>src/document/save.ts</code> (<code>saveTextInOrder</code>) and the record "Two people's changes to one text merge block by block".</li>
+<li>The reopen's order and the copy's rules: the records "A reopen compares who is in which team in full…" and "Until the shared copy exists, Ship keeps its own copy…".</li>
+<li>Not measured yet: what a Leaf reopen downloads, how long a Leaf screen takes to draw from a copy, and how many events Miky's Leaf would keep against the copy's limit of 20,000. The first issue measures them.</li>
+</ul>
+
+</main>
+</body>
+</html>

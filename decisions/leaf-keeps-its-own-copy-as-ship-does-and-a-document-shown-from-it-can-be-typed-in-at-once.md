@@ -1,7 +1,8 @@
 # Until the shared copy exists, Leaf keeps its own copy on the device by Ship's rules, and a document shown from it can be typed in at once
 
 - Date: 2026-12-21
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in a Claude session shaping the project "Leaf opens instantly" (21 December 2026: "Yes, A makes sense, go with it" and "Yes, as Ship"), on the brief ["A document from the copy: may you type in it at once?"](briefs/a-document-from-the-copy.html), and by merging the pull request that added this record
 - Area: Devices & sessions
 - Amends: [the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md), on when Leaf adopts the shared copy and what a sign-out wipes until then; [a-reopen-asks-what-is-new-first-and-compares-in-full-after.md](a-reopen-asks-what-is-new-first-and-compares-in-full-after.md), on which apps its order covers
 
@@ -51,9 +52,6 @@ change the order of an open's reads.
 
 ## Decision
 
-Proposed, waiting on Miky's answer to the brief "A document from the copy:
-may you type in it at once?".
-
 1. Until the shared copy is built, Leaf keeps its own copy on the device, by
    the rules Ship's record sets for Ship's.
 2. A document shown from the copy is the editor, and can be typed in at once.
@@ -63,15 +61,19 @@ may you type in it at once?".
 
 ## Rejected alternatives
 
-The options as the brief puts them; which are rejected is Miky's answer.
-
+- **Leaf waits for the one shared copy.** It keeps the shared-copy record as
+  written, but Leaf would go on asking the relay for everything on every open
+  until that copy is built.
 - **Read only until current.** The document shows at once but cannot be typed
   in until Leaf has asked the relay what is new: usually 1–3 s, and as long as
   the relay takes when it is slow or restarting. One rule would then cover
-  picks and texts alike.
+  picks and texts alike. It was turned down because the page would look ready
+  while it is not, and writing would wait on the relay's worst moments.
 - **The copy keeps lists, not a document's words.** Home and the sidebar show
   at once; a document's text is asked from the relay on every open and shows
-  about a second later.
+  about a second later. It was turned down because the wait Miky named on
+  23 October 2026 ("any time I open Leaf") is mostly a document's, and it
+  would stay.
 
 ## Consequences
 
