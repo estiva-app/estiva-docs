@@ -964,9 +964,11 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   - `invalid_plaintext`: NIP-44's own bound, 1 to 65,535 bytes of UTF-8
     (§12.5), not a policy. `undecryptable`: the ciphertext does not open.
   - `not_signed_in`: the person is no longer signed in to the identity
-    service. The app treats its own sign-in as ended (§4.4).
+    service, or another person is signed in in their place. The app treats its
+    own sign-in as ended (§4.4).
   - *Unasked* (*added 2026-12-17*, 8f51dd07): a signer in a frame SHOULD tell
-    the app that framed it when a sign-in it answered that app for ends, with
+    the app that framed it when a sign-in it answered that app for ends, or
+    another person is signed in in its place (*added 2026-12-21*, PEEKS-20), with
     `{ error: "not_signed_in" }` and **no `id`**, since it answers no request.
     The app treats it as that answer (§4.4). It may hear it more than once, or
     beside requests refused the same way, and treats every `not_signed_in`
@@ -980,9 +982,22 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
   {app}** card, §4.4), and the signer answers **the same request, with the same
   id,** once the key opens. The app does not send it again.
 - **An app compares `get_public_key` with its own sign-in's pubkey** (the
-  token response's `pubkey`, §4.4) once, and treats a difference as signed out.
-  A signer cannot tell the app's sign-in from another person's: `sign_event`
-  carries no pubkey.
+  token response's `pubkey`, §4.4) once, before its first signature,
+  encryption or decryption, and treats a difference as signed out.
+  `sign_event` carries no pubkey, so the app SHOULD also compare each signed
+  event's `pubkey` with its own.
+- **A signer answers a page as one person for its whole life** (*added
+  2026-12-21*, PEEKS-20, Miky), as a NIP-46 connection is one person's: the
+  person it first answers it as, for a `get_public_key`, a signature, an
+  encryption or a decryption. While another person is signed in, it answers
+  that page's `get_public_key`, `sign_event`, `nip44_encrypt` and
+  `nip44_decrypt` with `not_signed_in`, so a page it has answered for one
+  person never signs or reads as the next one on a shared browser. Asking
+  `get_public_key` does not undo it: an app may ask that freely. The app
+  starts over: it signs in again and opens a new signer (in a frame, a new
+  frame). `connect` and `ping` are answered as before. The signer is the one
+  party that knows both people; the app's own comparison above stays, and is
+  the only check before the page's first answer.
 - **Silence means unreachable, never absent** (*added 2026-12-18*, PEEKS-26).
   An app that asks its signer and hears nothing (a laptop waking before its
   network, a signer still checking the sign-in on a slow connection) asks again,
@@ -1114,7 +1129,9 @@ to Estiva.
 - **Signing out** goes through the discovery document's `end_session_endpoint`,
   with `client_id` and `post_logout_redirect_uri` (both required; there is no
   `id_token_hint`). It ends the sign-in in that browser for every app and stops
-  renewal. The identity service MAY end a token before its `exp`, so an app
+  renewal. Another person signing in on that browser ends an app's sign-in
+  too: the app learns it from its signer's `not_signed_in` (§4.3), whatever
+  its token says. The identity service MAY end a token before its `exp`, so an app
   MUST handle a `401` at any time.
 
 **The key opens on the device at sign-in** (*added 2026-12-11*; record
@@ -1138,7 +1155,15 @@ key from the person's signer (§4.3), never from sign-in.
   into view, every few minutes whether the tab is in view or not, and before
   answering a request when its last check is that old (*added 2026-12-11*,
   Miky): after "Sign out other devices", a device that holds the key stops
-  signing within minutes once online, an open app tab included.
+  signing within minutes once online, an open app tab included. It also checks
+  at once when the identity service signs a person in or out on that browser
+  and it can hear that (its pages on the same site, for example) (*added 2026-12-21*, PEEKS-20), so an app open in
+  another tab shows its sign-in screen within seconds of a sign-out or an
+  account switch there. *Informative:* the reference deployment's own pages
+  post on a `BroadcastChannel` that its signer frames on the same site listen
+  to; its `end_session` endpoint does so, with a page, when the person's key
+  opens on that browser, and otherwise redirects at once, leaving the
+  signer's next check to notice.
 - **An admin's recovery restores the sign-in, never the key.** A passkey made
   through a recovery link, or added from that sign-in, never opens the key.
 
