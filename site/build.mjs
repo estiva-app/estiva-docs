@@ -92,6 +92,13 @@ function renderMarkdown(source, file) {
     const children = token.children ?? []
     for (let n = 0; n < children.length; n++) {
       const child = children[n]
+      // A picture is published like a drawing: only when nav.mjs lists it, and an unlisted one fails the build.
+      if (child.type === 'image') {
+        const s = child.attrIndex('src')
+        const src = rewriteLink(child.attrs[s][1], file)
+        if (typeof src === 'string') child.attrs[s][1] = src
+        continue
+      }
       if (child.type !== 'link_open') continue
       const i = child.attrIndex('href')
       if (i < 0) continue

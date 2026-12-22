@@ -353,3 +353,6 @@ figure.dg figcaption { font-family: var(--mono); font-size: 11.5px; color: var(-
 .dg-call .dg-l { font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase;
   color: var(--accent); display: block; margin-bottom: 7px; }
 .dg-call p { margin: 0; font-size: 16px; }
+
+/* A screenshot in a page: never wider than the text, and edged so a light one shows on a light page. */
+p > img { display: block; max-width: min(100%, 640px); height: auto; margin: 24px 0; border: 1px solid var(--border); border-radius: 8px; }
