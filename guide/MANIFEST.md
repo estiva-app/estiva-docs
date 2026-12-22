@@ -195,9 +195,12 @@ A shortened piece of Ship's manifest, with the status menu from the examples:
 {
   "vocabularies": {
     "issueStatuses": [
-      { "value": "todo", "label": "Todo", "colour": "neutral", "stage": "open" },
-      { "value": "in_progress", "label": "In Progress", "colour": "blue", "stage": "started" },
-      { "value": "done", "label": "Done", "colour": "green", "stage": "done" }
+      { "value": "todo", "label": "Todo",
+        "colour": "neutral", "stage": "open" },
+      { "value": "in_progress", "label": "In Progress",
+        "colour": "blue", "stage": "started" },
+      { "value": "done", "label": "Done",
+        "colour": "green", "stage": "done" }
     ]
   },
   "actions": [
