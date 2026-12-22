@@ -1,40 +1,39 @@
 # Changing an app's data
 
-> **A proposal, not part of the specification.** The manifest below exists and
-> is in use. Versions, steps and upgrades are not built and not decided. The
-> page is here to be argued with: what we would most like feedback on is
-> [at the end](#where-we-want-pushback).
+> **Status: proposal.** Manifests exist and are in use. Versions, steps and
+> upgrades are not built yet, and this page is not part of the
+> [specification](SPEC.md).
 
-Several apps from different makers work on the same company data. One of them
-changes the shape of that data. What happens to the files already stored, and
-to every other app that reads them?
+An app's data changes shape over time: one assignee becomes several, hours
+become minutes. In Osnova, apps from different makers work on the same files, so
+such a change reaches further than the app that makes it.
 
-With a normal public API this is the painful part: you version it, keep old
-versions running, and chase customers to move. Internal APIs are easier because
-one team deploys both sides. In Osnova every shared type is a public contract,
-so the question can't be avoided. This page is our proposed answer.
+This page describes how an app changes its data without breaking the other apps
+or the files a company already has. It comes down to three rules:
 
-## Osnova in one minute
+1. **An app publishes the change in its manifest**, with *steps* that say how to
+   get from the old shape to the new one.
+2. **Every app reads the current manifest** and applies the steps. Most apps show
+   other apps' files as widgets, which follow the change by themselves.
+3. **The relay refuses the old shape** once it is replaced, so there is only one
+   current shape to write.
+
+## Background
 
 - **A company has one server, called a relay.** It stores the company's data,
-  and every app reads and writes there. Apps don't integrate with each other
-  one by one.
-- **People work in teams.** Most teams are open to the whole company. A private
-  team can be read only by its members, and the relay enforces that. Admins look
-  after the company's workspace, which is all its teams and apps together.
-- **Everything stored is a signed event** ([Nostr](https://github.com/nostr-protocol/nips)).
-  It can't be edited afterwards, and it carries the key that signed it.
+  and every app reads and writes there.
+- **People work in teams.** Most are open to the whole company. A private team
+  can be read only by its members, and the relay enforces that.
 - **A file is a set of fields.** An issue, a project or an invoice starts with
-  one record. After that, each edit is a new event: "set `status` to `done`".
-  The newest value of each field is the current one.
-- **An app writes only the fields it changes.** An app that has never heard of
-  a field can't wipe it by saving, as often happens when a client sends back a
-  whole object.
-- **The relay doesn't check schemas.** It checks signatures, access and order.
-  If two people change the same field from the same starting point, the second
-  write is refused as a conflict.
+  one record. After that, each edit is a new signed event: "set `status` to
+  `done`". Events can't be edited afterwards. The newest value of each field is
+  the current one.
+- **An app writes only the fields it changes.** Saving a title never touches the
+  other fields, including those the app doesn't know.
+- **The relay keeps changes in order.** If two people change the same field from
+  the same starting point, the second write is refused as a conflict.
 
-## The manifest today
+## The manifest
 
 Each app publishes a **manifest**: one public document that says which types of
 file it handles, how to show one, and what can be done to it. For example, this
@@ -61,53 +60,24 @@ is how Ship, a project tracker, declares "change the status of an issue"
 }
 ```
 
-A chat app can read this and show the issue as a card with a working status
-menu, with no code about Ship. An AI agent reads the same document and knows
-what it may do. That part is close to MCP: the reader looks at the current
-description instead of being built against a fixed one.
+A chat app reads this and shows the issue as a card with a working status menu,
+with no code about Ship. An AI agent reads the same document and knows what it
+may do.
 
-**What works today: adding.** We added milestones to projects and issues in
-December 2026. The chat app, the documents app and the relay kept working
-without a change. Apps that don't know milestones show the same issues without
-them, and don't damage them.
+Today a manifest has no version, and the rule is to only add. A breaking change
+makes a new type of file, which every app has to learn before it shows those
+files. The rest of this page is about lifting that limit.
 
-**What doesn't:**
+## Publishing a change
 
-- There is no version. A new manifest replaces the old one, and apart from two
-  narrow cases nothing says how the data used to look.
-- Today's rule is to only add. Any breaking change to a shared type makes a new
-  type, and every app has to learn it before it shows those files.
-- A manifest describes what its app chooses to show, not every property. Ship's
-  doesn't mention milestones, so another app can't discover them from it.
-
-## Why the usual answers don't fit
-
-| Usual answer | What it relies on | Why it doesn't work here |
-| --- | --- | --- |
-| Run API v1 and v2 side by side, translate on the server | A server you control | There is none between the data and the reader; apps read events directly |
-| Migrate the database | Access to the database, and the right to rewrite rows | Each company has its own relay, and signed events can't be rewritten |
-| Deploy both sides together | One team | The other side is somebody else's app |
-| Let an AI read the new API (MCP) | The reader is a model | It works for agents. It doesn't help a hand-built screen, or data already stored in the old shape |
-
-## The proposal
-
-**The way to change data travels with the app.** A developer publishes a new
-version: the new shape, and the *steps* that lead to it from the previous
-version. Apps that know the steps apply them when they read. Older apps keep
-working because the old property is kept up to date for them. Nothing already
-stored is rewritten.
-
-Below, an *old app* is any app, from any maker, that doesn't know the change
-yet. A *new app* does.
-
-As an example, an issue has one `assignee`. Ship wants several.
+Ship wants an issue to have several assignees instead of one, and estimates in
+minutes instead of hours. It publishes a new version:
 
 ```jsonc
-// One permanent record per version. Never edited after it is published.
-// The manifest points to the newest. Field names here are only a sketch.
+// One permanent record per version. The manifest points to the newest.
+// The names in this example are a sketch.
 {
   "version": 7,
-  "supports": 5,              // the oldest version still kept working
   "appliesTo": "30851",       // an issue
   "properties": {
     "assignees": { "label": "Assignees", "type": "people" },
@@ -120,196 +90,217 @@ As an example, an issue has one `assignee`. Ship wants several.
 }
 ```
 
-### The rules
+- **A version is never edited** after it is published. A mistake is corrected by
+  the next version.
+- **A property that changes gets a new id**, and an id is never used again with
+  another meaning. The id alone says which shape a value has.
+- **Steps contain no code.** They come from a short list in the specification,
+  with test cases, so an app can apply them with the shared library or without.
+- **Most releases need no step.** A new optional property, a new option or a new
+  label is only an addition.
 
-1. **The steps are a short, fixed list in the specification, with no code:**
-   renamed, merged, converted (such as hours to minutes), one to many, many to
-   one, default, retired. The specification would define each one and come with
-   test cases, so an app can apply them without using our library.
-2. **A property that changes gets a new id**, and an id is never reused with
-   another meaning. The same goes for the options of a property: once `qa` is
-   merged into `review`, `qa` never comes back as something else. An app that
-   missed an update may then miss a value, but it doesn't read hours as minutes.
-3. **Each property has one owner**, the app that defined it, and only the owner
-   publishes steps for it. One issue can hold properties from a tracker, an HR
-   app and the company itself, so a file has no version of its own. The
-   property's id says which shape a value has.
-4. **Most releases need no step.** A new optional property, option or label is
-   only an addition.
+### The steps
 
-### Reading
+Each step works in both directions. Widgets only need the way forward, from old
+values to the new shape. The way back is for an app whose own code still uses
+the old shape.
 
-1. Read the newest manifest, and any version records you don't have yet. They
-   never change, so each is fetched once.
-2. Combine all the steps into one lookup: old id → current id, and how to
-   convert the value.
-3. For each field of a file, use the lookup. If a property has values under
-   both an old and a new id, the newest one wins. Clearing a property is also a
-   change, with an empty value, so it wins in the same way.
-4. **One to many is the exception.** An old app that sets `assignee` later than
-   the list was changed means "swap the person I can see", not "this is the
-   whole list". The last change made by a new app says who that person was, so
-   only they are replaced.
-
-In one test, 200 steps were 14 KB, and reading 1,540 files that were all in the
-oldest shape took about 20 ms on one computer. Those steps renamed, merged and
-converted values.
-
-### Writing keeps the old property up to date
-
-Our first idea was to translate only when reading. We modelled an old app and a
-new app working on the same issue, and it went wrong in five of eight cases:
-
-| What happens | Only translate | Write both |
+| Step | Example | What code written for the old shape gets |
 | --- | --- | --- |
-| A new app opens an old issue | Right | Right |
-| A new app adds a second person; an old app looks | Right | Right |
-| A new app removes the first person; an old app looks | **Still shows them** | Right |
-| An old app replaces the person it sees | **Everyone else is lost** | Right: only that person is swapped |
-| A new app then adds a third person | **The lost person stays lost** | Right |
-| An old app clears the assignee | **Everyone is removed** | Right: only that person |
-| Both edit at the same moment | **One silently wins** | Right: the second is refused and tries again |
-| An old app edits the title | Right | Right |
+| Renamed | `lead` → `owner` | The same value |
+| Merged | "Urgent" and "High" → "High" | "High"; if it saves "Urgent", "High" is stored |
+| Converted | Hours → minutes | 100 minutes as 1.67 hours; if it saves 2 hours, 120 minutes are stored |
+| One to many | Assignee → assignees | The first person; if it changes them, only they are replaced |
+| Many to one | First and last name → name | Read-only: one name can't be divided reliably |
+| Default | A VAT number becomes required | Nothing changes |
+| Retired | "Estimate" is dropped | Read-only; the value stays in history |
 
-So while an older version is supported, whoever writes the new property also
-sets the old one, in the same event. Here Karel was the only assignee and
-somebody adds Petra:
+## In a widget
+
+Most apps focus on their own job and show other apps' files as **widgets**. A
+calendar shows an issue as a card, with its status and assignee, and lets people
+change both there. The calendar has no code about issues. The shared widget
+library draws the card from Ship's manifest and picks a control for each
+property:
 
 ```text
-set  assignees:karel  true       ← copied from the old property, once
-set  assignees:petra  true
-set  assignee         karel      ← what an old app still sees
+ Ship's manifest says                  The card in the calendar shows
+
+ "assignee"   one person        ───→   [ Karel ▾ ]
+
+        Ship publishes version 7
+
+ "assignees"  several people    ───→   [ Karel × ] [ Petra × ] [ + ]
 ```
 
-One event is accepted or refused as a whole. An old app that writes from
-outdated data has its change to `assignee` refused as an ordinary conflict. We
-ran the main cases, including that refusal, on a production relay, and the relay
-needed no change.
+When Ship allows several assignees, the card in the calendar gets the control
+for several people. It isn't limited to the old shape, and the calendar's
+developer does nothing. Issues saved before the change open in the same control,
+with their one person in it.
+
+If a manifest asks for a control that an app's copy of the library doesn't have
+yet, the card shows the value without letting people change it.
+
+Cards already work this way for a status and for one person. A control for
+several people doesn't exist yet.
+
+## In an app's own code
+
+Some apps do more than show a file: they use its data for their own work. A time
+tracker from another maker needs to know whose hours to log. It was built when
+an issue had one assignee, and its code still asks for `assignee`.
+
+```text
+ Time tracker              Shared library                     Relay
+
+ "who is the    ───→  the manifest says that       ───→   assignees:
+  assignee?"          assignee is now assignees            karel, petra
+                                                               │
+ shows Karel    ←───  gives it the first person    ←───────────┘
+
+ "set it to     ───→  replaces Karel,              ───→   assignees:
+  Quinn"              leaves Petra alone                   quinn, petra
+```
+
+Its developer changes nothing either. For widgets and for code, the library:
+
+1. Reads the newest manifest and any versions it doesn't have yet.
+2. Combines the steps from every version into one lookup.
+3. Translates old values to the newest shape, and back again only for code that
+   asks for an older one. Only the newest shape is ever stored.
+
+Files saved before the change are not rewritten. Their old values are translated
+each time they are read.
+
+### When an app's copy of the manifest is old
+
+An app keeps a copy of the manifest and refreshes it regularly. In between, it
+may try to write a property that was just replaced. The relay refuses, the
+library reads the new manifest and tries again, and the person doesn't notice.
+
+The relay doesn't need to understand schemas for this. It checks the property's
+id against the list of replaced ones.
+
+An app that only reads may show an old value until its next refresh.
+
+### What steps can't do
+
+Steps say where data is and how to convert it. They don't redesign another app's
+own screens. The time tracker logs hours for one person because it was designed
+that way. It can say "Karel and 2 more", but logging hours for all three is a
+feature its developer has to build.
 
 ## When a step isn't enough
 
-Some changes need data that nobody has yet. No rule can decide which old
-"Done" issues were "Shipped" and which were "Released", and a milestone can't
-have a page of its own until somebody creates that page.
+Some changes need information that nobody has recorded. An invoice has one
+**Amount** and now needs **Net** and **VAT**, but nothing says which VAT rate
+applied to the old invoices. A project's milestones become pages of their own,
+and somebody has to create those pages.
 
-For these, an app update would carry an **upgrade** that runs once in each
-company. It doesn't rewrite history either. It adds new changes and new files.
+For these, the new version carries an **upgrade** that runs once in each
+company:
 
 ```text
  New version published
         │
-        ├─ steps only ─────→ can install by itself, no file is written
+        ├─ steps only ─────→ installs by itself, no file is written
         │
-        └─ changes data ───→ an admin sees "38 files will be created",
-                             answers the developer's question if there
-                             is one ("What should Done become?"),
-                             and approves once
+        └─ needs an upgrade → the admin sees "212 invoices will change",
+                              answers the developer's question
+                              ("Which VAT rate for old invoices?"),
+                              and runs it now or later,
+                              up to the date the version sets
                                    │
                                    ▼
-                             the upgrade runs in every team
+                              the upgrade runs in every team, and the
+                              relay starts refusing the old shape
 ```
 
-None of this is built. These are the requirements we would hold it to:
-
+- **Companies are kept on the latest version.** An admin can postpone an upgrade
+  but not decline it. The developer provides a default answer, used if nobody
+  answers by the date.
+- **It covers every team, private ones included, and no person gets to read them
+  because of it.** Its access is for that one version and ends with the upgrade.
+  The admin sees only counts, and it writes only to the team it read from.
 - **It runs inside the company's own workspace**, next to the relay, closed off
-  from the internet, so that the developer never receives a customer's data.
-- **It covers private teams, and no person gets to read them because of it.**
-  Its access is for that one version and ends with the upgrade. The admin sees
-  only counts. What it writes stays in the team it was read from.
-- **It can stop and run again** without doing anything twice. We tested only the
-  building blocks: when two people claim the same piece of work, one is refused,
-  and a file with the same id can't be created twice.
+  from the internet, so that the developer never receives a company's data.
+- **It can stop and run again** without doing anything twice.
 - **It is visible.** Each team's history names the app, the version and who
   approved it.
-- **New apps cope with a half-finished upgrade**, because people keep working
-  while it runs.
 
-**Why not do this for every change?** We could always add the migrated values to
-every file and skip translating. Then every small change writes to every file in
-every company and needs an approval, old and new values drift apart as soon as
-an old app writes again, and people see edits nobody made. We would rather keep
-that for changes where nothing else works.
+Afterwards, a widget shows Net and VAT as two fields. Code that still asks for
+Amount gets the two added together, read-only, and its app needs an update to
+change them. That is why an upgrade is announced with a date, while a step can
+take effect at once.
 
 ## Common changes
 
 | Change | Example | How it is handled |
 | --- | --- | --- |
-| Rename a label | "Todo" → "To do" | Nothing to do; the id stays |
-| Add an optional property or option | Milestone; status "Blocked" | Nothing to do |
-| Add a required property | Every invoice needs a VAT number | Step: a default, or shown as missing |
-| Remove a property | Drop "Estimate" | Step: retired; hidden in forms, kept in history |
-| Change a property's id | `lead` → `owner` | Step: renamed |
-| Merge options | "QA" and "Review" → "Review" | Step: merged |
-| Change a unit or format | Hours → minutes | Step: converted |
-| One → many | Assignee → assignees | Step; an old app sees and swaps one person |
-| Many → one, or combine | First and last name → name | Step, one way only: a new app can't fill the two old properties from one name |
-| Split an option or a property | "Done" → "Shipped" or "Released" | Upgrade |
-| A property becomes its own file | A milestone gets a page | Upgrade |
-| Change an action | "Add issue" gets a new input | New inputs are optional; the action keeps its id |
+| Rename a label | "Todo" → "To do" | Edit the manifest |
+| Add an optional property or option | Milestone; priority "Critical" | Edit the manifest |
+| Add an input to an action | "Add issue" also asks for a due date | Edit the manifest; new inputs are optional |
+| Change a property's id | `lead` → `owner` | Step |
+| Merge options | "Urgent" and "High" → "High" | Step |
+| Change a unit or format | Hours → minutes | Step |
+| Allow several values | Assignee → assignees | Step |
+| Combine properties | First and last name → name | Step |
+| Make a property required | Every invoice needs a VAT number | Step, with a default |
+| Remove a property | "Estimate" is dropped | Step |
+| Split a property or option | Amount → Net and VAT | Upgrade |
+| Turn a property into files | A milestone gets a page | Upgrade |
 
-## What it costs a developer
+Options that a company has replaced with its own, such as its issue statuses,
+belong to the company. An app's new version doesn't change them.
 
-| You are | You do |
+## What each developer does
+
+| | What they do |
 | --- | --- |
-| Changing your own app's data | Publish one version with its steps, and an upgrade only when no step fits |
-| Reading or writing another app's data in a generic card, form or agent | Nothing for each change, once your app or library knows the steps |
-| Reading it in a screen you built by hand | Nothing, until you want the new property or the old version stops being supported |
-| Writing it from a screen you built by hand | Nothing while you write the old property. Once you write the new one, write both |
+| **The app that changes its data** | Publishes one version with its steps, and an upgrade only when no step fits |
+| **An app that shows widgets** | Nothing. The shared library picks the new control |
+| **An app whose own code uses the property** | Nothing after a step, until it wants to use the new shape. An update after an upgrade, if it edits the property |
+| **An app that doesn't use the shared library** | Applies the steps itself, as the specification describes |
 
-This doesn't make breaking changes free. It moves most of the work to the
-developer who makes the change.
+Always reading the current manifest is a requirement of the protocol, not a
+recommendation. The relay enforces it for writing. For reading, it is one of the
+things to check when an app is reviewed before companies can install it.
 
-## What we borrowed
+## Why it works this way
 
-- **[Stripe](https://stripe.com/blog/api-versioning)** writes each breaking
-  change as a small translation, so old customers keep working. It does this on
-  its own server; here every reader does it.
-- **[Cambria](https://www.inkandswitch.com/cambria/)**, a research project by
-  Ink & Switch, translates between schemas when reading. It is the closest to
-  this proposal, and it also found that one to many can't be made perfect.
-- **[AT Protocol](https://atproto.com/guides/lexicon)** allows only optional
-  additions. Anything else gets a new name. That is simpler, but files under
-  the new name are missing from every app that hasn't learned it.
-- **Nostr** changes small things in place and gives big changes a new number.
-  We found no migration rules, so apps often have to read both shapes for good.
+| Usual approach | Why it doesn't fit |
+| --- | --- |
+| Run API v1 and v2 side by side on the server | No app's server sits between the data and the reader; apps read events directly |
+| Migrate the database | Each company has its own relay, and signed events can't be rewritten |
+| Only ever add | It is simple, but every breaking change creates another type, and apps that haven't learned it show nothing |
+| Write migrated values to every file | Even a rename would write to every file in every company, and people would see edits nobody made |
+| Let an AI read the new API | It works for agents. It doesn't help a designed screen, or data stored in the old shape |
 
-## Problems we haven't solved
+Similar ideas exist elsewhere. [Stripe](https://stripe.com/blog/api-versioning)
+writes each breaking change as a small translation, on its own server.
+[Cambria](https://www.inkandswitch.com/cambria/), a research project by Ink &
+Switch, translates between schemas in both directions, and is the closest to
+this design.
 
-- **An old app after an upgrade.** "Done" was split into "Shipped" and
-  "Released". The next day an old app sets an issue to "Done". Somebody or
-  something has to decide again.
-- **An app older than the oldest supported version** can still write, because
-  the relay doesn't check schemas. Should its writes be ignored, shown as a
-  conflict, or refused by the relay?
-- **A wrong step is wrong in every app at once.** The original values are still
-  there, so a new version can correct how they are read. Values people wrote
-  while seeing the wrong ones stay wrong.
-- **Two changes to one property** within the supported versions mean writing
-  three ids instead of two.
-- **More conflicts.** Two people adding different assignees at the same moment
-  also both set `assignee`, so one of them is refused and has to try again.
-- **Conversions can lose precision.** 100 minutes is 1.67 hours. If an old app
-  rounds that and saves it, the exact value is gone.
-- **Options a company has changed itself.** A company can already define its own
-  statuses, and then no app may change them. A step from the app can't apply
-  there, so an admin has to decide.
+## Tested so far
 
-**Not tested yet:** two independently written apps applying the same steps, a
-one-to-many step in the middle of a long chain, a large upgrade, and speed on a
-phone.
+A model of this design was run with an old and a new app editing the same issue,
+including edits at the same moment, an outdated manifest, and three changes in a
+row with one to many in the middle. 3,600 random edits by three generations of
+apps all gave the right result. An earlier test read 1,540 files through 200
+steps in about 20 ms on one computer.
 
-## Where we want pushback
+Not tested yet: a widget changing its control, two independently written libraries, the relay refusing replaced
+properties in production, a real upgrade, and speed on a phone.
 
-1. **Is this better than only ever adding?** That is the rule today, it is the
-   simplest one, and other protocols live with it.
-2. **Is writing both properties acceptable?** It keeps old apps correct, but
-   everyone who writes the new property has to do it for as long as the old
-   version is supported.
-3. **Would you trust every app to apply the steps in the same way?** Test cases
-   help, but nothing enforces them.
-4. **How does a developer know when to drop an old version?** They can't see who
-   else reads their data. Should the company's workspace report which versions
-   are still in use?
-5. **Would you trust an upgrade from an outside developer**, running in your
-   workspace after an admin approves it? What would you want to see first?
-6. **Which change from your own experience** does this not cover?
+## Open questions
+
+- **Who may change a property that several apps use?** With two project trackers
+  in one company, somebody has to own what an issue's `assignees` means: one of
+  the apps, the company, or Osnova for the common types.
+- **How far ahead must an upgrade be announced?** Too short breaks other apps.
+  Too long holds everyone back.
+- **What about a wrong step?** The original values survive, so the next version
+  can correct how they are read. Values people saved while seeing wrong ones
+  can't be repaired automatically. Trying the steps on a company's own files
+  before installing would catch many mistakes.
