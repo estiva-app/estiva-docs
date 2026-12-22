@@ -222,6 +222,7 @@ heading here.
 What a file is on the wire, for any app and any company: its type, its
 properties and its history.
 
+- [A field name with a colon is Osnova's, and an app names its own field with a dot, its company's name first](a-field-name-with-a-colon-is-osnovas-and-an-app-names-its-own-with-a-dot.md)
 - [A file's type is a shared meaning with its own number, which any app extends with its own properties; what no other app shares yet is a record; and the relay keeps each file's current state, so its changes become its history](a-files-type-is-a-shared-meaning-any-app-extends.md) — Accepted, 2026-10-26; its statuses as fixed options superseded by each-company-defines-its-own-statuses, 2026-10-30
 - [Estiva curates the shared types in public, in a directory of types any builder starts from, and the optional App Store's review helps builders agree but forces no one](estiva-curates-shared-types-in-a-public-directory.md) — Accepted, 2026-10-26
 - [A type of file and its properties are defined by an app's listing or by a person's database, in one schema shape; app types come first, and people's databases come with the Notion-like app](an-apps-listing-or-a-persons-database-defines-a-type.md) — Accepted, 2026-10-26; extended to a third place, a company's own file, by a-companys-statuses-are-its-own-layer-of-a-types-properties, 2026-10-30

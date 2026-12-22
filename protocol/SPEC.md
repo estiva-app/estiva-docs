@@ -1876,7 +1876,9 @@ That is the order Ship's `buildChange` and `@estiva-app/interop` write.
 - A change event is authored by **whoever acts**, not by the object's author,
   so who changed which field is a signed fact. An app writes only the fields
   it changes, and never one it does not know.
-- **A field's name says whose it is** (*added 2026-12-22*). A name with a `:`
+- **A field's name says whose it is** (*added 2026-12-22*, record
+  [a-field-name-with-a-colon-is-osnovas-and-an-app-names-its-own-with-a-dot](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-field-name-with-a-colon-is-osnovas-and-an-app-names-its-own-with-a-dot.md)).
+  A name with a `:`
   is the protocol's, such as `member:<P>`, `lists:<d>` and `property:<id>`:
   this document and TYPES.md define each, and an app writes one only as its
   section says. An app MUST NOT name a field of its own with a `:`. It SHOULD
