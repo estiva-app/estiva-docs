@@ -50,6 +50,7 @@ export const NAV = [
       { file: 'protocol/KINDS.md', slug: 'kinds', title: 'Event kinds' },
       { file: 'protocol/TYPES.md', slug: 'types', title: 'File types' },
       { file: 'protocol/ADDING-A-KIND.md', slug: 'adding-a-kind', title: 'Adding a kind' },
+      { file: 'protocol/CHANGING-AN-APPS-DATA.md', slug: 'changing-an-apps-data', title: 'Changing an app’s data (proposal)' },
       { file: 'protocol/RATIONALE.md', slug: 'rationale', title: 'Rationale' },
       { file: 'protocol/RFC-0.2-RECONCILIATION.md', slug: 'rfc-0-2', title: 'RFC 0.2 reconciliation' },
     ],
