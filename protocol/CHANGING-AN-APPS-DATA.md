@@ -11,8 +11,8 @@ such a change reaches further than the app that makes it.
 This page describes how an app changes its data without breaking the other apps
 or the files a company already has. It comes down to three rules:
 
-1. **An app publishes the change in its manifest**, with *steps* that say how to
-   get from the old shape to the new one.
+1. **Whoever owns the data publishes the change**, with *steps* that say how to
+   get from the old shape to the new one. An app does it in its manifest.
 2. **Every app reads the current manifest** and applies the steps. Most apps show
    other apps' files as widgets, which follow the change by themselves.
 3. **The relay refuses the old shape** once it is replaced, so there is only one
@@ -68,27 +68,59 @@ Today a manifest has no version, and the rule is to only add. A breaking change
 makes a new type of file, which every app has to learn before it shows those
 files. The rest of this page is about lifting that limit.
 
+## Who owns what
+
+Every property has one owner, and only the owner can change it.
+
+| Layer | Examples | Who can change it |
+| --- | --- | --- |
+| **Core** | People, teams, who is a member | Osnova. The relay itself relies on it |
+| **Common types** | Project, issue, document: a title, a status, an assignee | Osnova, in its [directory of types](TYPES.md) |
+| **An app's additions to a common type** | Ship adds milestones to projects, and could add an estimate to issues | The app that added them |
+| **An app's own types** | An invoice, a salary review | The app that defined them |
+| **A company's own options** | Its names for an issue's statuses | The company |
+
+- **An app can add to a common type, but not change it.** Ship can give an issue
+  a milestone. It can't change what an issue's assignee is.
+- **Other apps rely on the common part.** They may show an app's additions under
+  that app's name, or leave them out.
+- **An addition can become common.** When several apps need the same one, Osnova
+  adds it to the common type, with a step from the app's property to the new one.
+
+### Replacing an app or using two
+
+A company replaces Ship with another project tracker, or uses both side by side.
+The other tracker opens the same projects and issues, with their titles,
+statuses and assignees, because those are common. Nothing is exported or
+imported.
+
+It doesn't use Ship's milestones. They stay in the files, and the other tracker
+doesn't touch them when it saves. If the company goes back to Ship, they are
+still there. (Today the directory still lists milestones among the common
+properties.)
+
 ## Publishing a change
 
-Ship wants an issue to have several assignees instead of one, and estimates in
-minutes instead of hours. It publishes a new version:
+An issue in Osnova's common type has one assignee, and it should have several.
+Osnova publishes a new version of the type:
 
 ```jsonc
-// One permanent record per version. The manifest points to the newest.
-// The names in this example are a sketch.
+// One permanent record per version. The names in this example are a sketch.
 {
+  "type": "osnova.issue",
   "version": 7,
-  "appliesTo": "30851",       // an issue
   "properties": {
-    "assignees": { "label": "Assignees", "type": "people" },
-    "estimateMinutes": { "label": "Estimate", "type": "number" }
+    "assignees": { "label": "Assignees", "type": "people" }
   },
   "steps": [
-    { "step": "one-to-many", "from": "assignee", "to": "assignees" },
-    { "step": "convert", "from": "estimateHours", "to": "estimateMinutes", "times": 60 }
+    { "step": "one-to-many", "from": "assignee", "to": "assignees" }
   ]
 }
 ```
+
+An app does the same for what it owns. If Ship had estimates in hours and wanted
+minutes, it would publish a version with one step that converts them, and its
+manifest would point to it.
 
 - **A version is never edited** after it is published. A mistake is corrected by
   the next version.
@@ -120,20 +152,19 @@ the old shape.
 Most apps focus on their own job and show other apps' files as **widgets**. A
 calendar shows an issue as a card, with its status and assignee, and lets people
 change both there. The calendar has no code about issues. The shared widget
-library draws the card from Ship's manifest and picks a control for each
-property:
+library draws the card from the manifest and picks a control for each property:
 
 ```text
- Ship's manifest says                  The card in the calendar shows
+ The manifest says                     The card in the calendar shows
 
  "assignee"   one person        ───→   [ Karel ▾ ]
 
-        Ship publishes version 7
+        version 7 is published
 
  "assignees"  several people    ───→   [ Karel × ] [ Petra × ] [ + ]
 ```
 
-When Ship allows several assignees, the card in the calendar gets the control
+When an issue can have several assignees, the card in the calendar gets the control
 for several people. It isn't limited to the old shape, and the calendar's
 developer does nothing. Issues saved before the change open in the same control,
 with their one person in it.
@@ -250,14 +281,13 @@ take effect at once.
 | Split a property or option | Amount → Net and VAT | Upgrade |
 | Turn a property into files | A milestone gets a page | Upgrade |
 
-Options that a company has replaced with its own, such as its issue statuses,
-belong to the company. An app's new version doesn't change them.
+A new version never changes the options a company has replaced with its own.
 
 ## What each developer does
 
 | | What they do |
 | --- | --- |
-| **The app that changes its data** | Publishes one version with its steps, and an upgrade only when no step fits |
+| **The owner of the data that changes** | Publishes one version with its steps, and an upgrade only when no step fits |
 | **An app that shows widgets** | Nothing. The shared library picks the new control |
 | **An app whose own code uses the property** | Nothing after a step, until it wants to use the new shape. An update after an upgrade, if it edits the property |
 | **An app that doesn't use the shared library** | Applies the steps itself, as the specification describes |
@@ -295,9 +325,9 @@ properties in production, a real upgrade, and speed on a phone.
 
 ## Open questions
 
-- **Who may change a property that several apps use?** With two project trackers
-  in one company, somebody has to own what an issue's `assignees` means: one of
-  the apps, the company, or Osnova for the common types.
+- **When does an app's addition become common?** Too early, and the common types
+  fill up with one app's ideas. Too late, and every tracker has its own
+  milestones.
 - **How far ahead must an upgrade be announced?** Too short breaks other apps.
   Too long holds everyone back.
 - **What about a wrong step?** The original values survive, so the next version
