@@ -41,6 +41,7 @@ export const NAV = [
     section: 'Build an app',
     items: [
       { file: 'guide/QUICKSTART.md', slug: 'quickstart', title: 'Quickstart' },
+      { file: 'guide/MANIFEST.md', slug: 'manifest', title: 'Manifest' },
     ],
   },
   {
@@ -139,6 +140,11 @@ export const isInternal = (file) => INTERNAL.has(file) || INTERNAL_DIRS.some((di
  * page, from architecture/README.md).
  */
 export const DRAWINGS = [
+  // The Manifest page's screenshots: the real apps, with made-up content and no real team's name.
+  'guide/images/manifest-card-in-chat.png',
+  'guide/images/manifest-status-menu-in-document.png',
+  'guide/images/manifest-issue-in-ship.png',
+  'guide/images/manifest-add-issue-form.png',
   // Not a drawing: estiva-html-1's machine-readable allowlist (SPEC §13.7), published as the file it is.
   'protocol/estiva-html-1.json',
   'architecture/claude-s-pages-live-in-leaf-as-artifacts.html',
