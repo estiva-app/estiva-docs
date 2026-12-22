@@ -70,8 +70,7 @@ Proposed:
   runs. It runs inside the company's own workspace, beside the relay, and can
   send nothing out: not in the admin's browser, nor on the developer's server.
   The admin sees counts, and each team's history names the app, the version and
-  who approved it. Content the relay itself cannot read waits until a member
-  opens the app.
+  who approved it. It writes only to the team it read from.
 - **Only the owner of a property publishes its steps**, and no step changes who
   can read a file.
 
@@ -103,7 +102,8 @@ None yet; these are the other options on the brief.
 - Published steps stay readable for good, once files depend on them. A wrong
   step is wrong in every app at once. Publishing another corrects how the
   original values are read, but not what people wrote while seeing wrong ones.
-- Not solved: after an upgrade splits an option, an old app can still write the
+- Not solved: a company's own statuses are the company's, so an app's step
+  cannot change them; after an upgrade splits an option, an old app can still write the
   old one; and an app older than the oldest supported version can still write,
   because the relay does not check schemas.
 - Two people adding different assignees at the same moment both set the former
