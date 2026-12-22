@@ -84,13 +84,27 @@ Proposed:
   send nothing out: not in the admin's browser, nor on the developer's server.
   The admin sees counts, and each team's history names the app, the version and
   who approved it. It writes only to the team it read from.
-- **Only the owner of a property publishes its steps**, and no step changes who
-  can read a file.
+- **Every property has one owner, and only the owner publishes its steps**
+  (Miky, 22 December). Osnova owns the core, such as people and teams, and the
+  common types, such as projects and issues. An app owns what it adds to a
+  common type, and its own types; it cannot change a common property. A company
+  owns the options it replaced with its own. These are the layers of
+  [a-files-type-is-a-shared-meaning-any-app-extends](a-files-type-is-a-shared-meaning-any-app-extends.md).
+- **Another app relies only on the common part.** A company that replaces Ship,
+  or uses a second tracker beside it, keeps its projects and issues; Ship's
+  additions stay in the files untouched.
+- **An app's addition becomes common** when several apps need it, by a step from
+  the app's property to the common one.
+- **Milestones are Ship's addition**, not common properties (Miky, 22 December).
+- No step changes who can read a file.
 
 If accepted, "a breaking change is a new type" is narrowed to changes of what
 the type itself is, and "read and written by the team's members only"
 ([a-private-team-has-a-front-room-and-an-inside-room](a-private-team-has-a-front-room-and-an-inside-room.md))
-gains this one exception, for an approved upgrade.
+gains this one exception, for an approved upgrade. The line that milestones are
+"optional properties of the shared project and issue types", "not Ship's own"
+([a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in](a-milestone-is-a-property-of-its-project-and-an-issue-names-the-one-it-is-in.md))
+is superseded; the rest of that record stands.
 
 ## Rejected alternatives
 
@@ -132,7 +146,10 @@ None yet; these are the other options on the brief.
   project also notes which file each became. The issues need no change.
 - A company's workspace needs a place that runs an upgrade shut off from the
   outside. It does not exist yet.
-- Not decided here: who owns a property that several apps use; how far ahead an
+- Milestones move out of the common types in the type directory. How an app's
+  own property is marked as its own, and whether milestones get a new id for it,
+  is not settled.
+- Not decided here: when an app's addition becomes common; how far ahead an
   upgrade is announced; whether an admin may enter a private team and read it;
   how an app signs an upgrade; and how an app is reviewed, installed and
   updated, which is not built.
