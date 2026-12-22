@@ -293,6 +293,7 @@ on, read in that light; where an older one says a made signal is Proposed, the
 - [A highlight can have several sources, all in one file: passages of one page and its comments, or messages of one topic; it is drawn at each, and a person or Claude adds them](a-highlight-can-have-several-sources-all-in-one-file.md) — Accepted, 2026-12-09
 - [Every app shows a highlight itself, as it shows a conversation: no app claims the type, and an app made for highlights says so as Peek says it is made for conversations](every-app-shows-a-highlight-as-it-shows-a-conversation.md) — Accepted, 2026-11-30
 - [A decision marked Superseded names the one that replaced it, in the same change, so the old one says "Replaced by" and the new one "Replaces"](a-replaced-decision-names-the-one-that-replaced-it.md) — Accepted, 2026-11-30
+- [An app changes the shape of its data by publishing a new version with steps from the one before, which every app applies when reading, and an app update changes stored files only where no step can](an-app-changes-its-data-by-numbered-steps-every-reader-applies.md) — Proposed, 2026-12-22
 
 ## Documents
 
