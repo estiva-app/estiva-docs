@@ -9,8 +9,8 @@
 A developer at another company who wants an issue to have several assignees
 instead of one publishes one new version of their app. Every existing issue
 shows its person in the new shape at once, and an app that has not been updated
-goes on showing one correct person. They contact no other developer and run
-nothing in a customer's workspace.
+goes on showing one correct person and can change them. They contact no other
+developer and run nothing in a customer's workspace.
 
 Miky and Katerina never see an issue missing because one app is newer than
 another. An admin is asked only when an update has to change their files.
@@ -36,10 +36,9 @@ and for the changes a rule cannot make to happen during the app's update.
 - Tested on 22 December, an old app that knows nothing of the change beside a
   new one. When the new app writes only the new property, the old app shows a
   person who was taken off, and its next edit loses the others: five of eight
-  cases went wrong. When the new app also sets the old property in the same
-  change, all eight were right. On production the relay refused the old app's
-  outdated write as a conflict, with no relay change; without the old property
-  it accepted the same write.
+  cases went wrong. When the old app reads the current manifest and the steps
+  work in both directions, all were right with only the new property stored, as
+  were 3,600 random edits by three generations of apps.
 - 200 steps are 14 KB, and are combined once into one lookup per property.
 
 ## Decision
@@ -53,18 +52,32 @@ Proposed:
   renamed, merged, converted, one to many, many to one, default, retired. The
   specification says what each does and carries test cases, so an app applies
   them with our library or without it.
-- **Steps are applied when reading.** They change no stored file.
+- **Every app reads and writes another app's data through its current manifest.**
+  This is a rule of the protocol, met by the shared library or an app's own
+  code, and checked when an app is reviewed. Miky, 22 December: "That's the
+  whole point. All apps on the protocol needs to read the manifest."
+- **Most apps show another app's files as widgets, and a widget follows the
+  newest shape.** The shared library picks each control from the manifest, so
+  when a property goes from one person to several, a card in a calendar offers
+  the control for several. The calendar changes nothing (Miky, 22 December).
+- **Each step also works backwards, for an app whose own code uses the
+  property.** An app built for the old shape goes on reading and saving it. Only the newest shape is stored, and steps change no
+  stored file. Where a step has no way back, such as two names made into one,
+  the old shape is read-only.
 - **A property that changes gets a new id**, and an id is never used again with
-  another meaning.
-- **A writer also sets the property's former id, in the same change, while the
-  older version is supported.** An old app's later edit is read as a swap of
-  the one person or value it could see.
-- **Where no step can do it**, such as one option splitting in two or a
-  property becoming files, the update carries an upgrade that runs in each
-  company. It waits for an admin, who sees what will change and answers the
-  developer's question if there is one. An update with steps only may install
-  by itself. An upgrade can stop and run again, and new apps read files it has
-  not reached.
+  another meaning. A list keeps its people's places, so an old app that swaps
+  the one person it shows goes on showing the new one.
+- **The relay refuses a write to a replaced property.** It knows only the list
+  of replaced ids, not schemas. An app with an outdated manifest reads the new
+  one and tries again.
+- **Where no step can do it**, such as an invoice's amount splitting into net and
+  VAT, or a property becoming files, the version carries an upgrade that runs in
+  each company and is announced with a date. An admin sees what will change,
+  answers the developer's question if there is one, and runs it now or later, up
+  to that date; a default answer is used if nobody gives one. Miky: "force
+  companies to be on latest versions of the app". The old shape is refused from
+  then on. An update with steps only installs by itself. An upgrade can stop and
+  run again.
 - **One approval covers every team, private ones included, and lets no person
   read them.** The upgrade has access for that one version and only while it
   runs. It runs inside the company's own workspace, beside the relay, and can
@@ -92,6 +105,10 @@ None yet; these are the other options on the brief.
 - **An upgrade waits in a private team until a member opens the app** (the
   agent's first version). Miky, 22 December: an admin should always have a way
   to do it. A company's update would never be known to be finished.
+- **A writer also sets the property's former id while the old version is
+  supported** (the agent's second version, tested right in all eight cases).
+  Every fact is saved once for each older shape, and somebody has to decide when
+  that may stop. It served only apps that ignore the manifest.
 - **Each property lists its former ids in the manifest** (the agent's first
   suggestion). Miky: "not scalable. Apps can have hundreds of migrations." The
   list grows inside the one manifest a relay keeps, and an old entry is
@@ -102,23 +119,23 @@ None yet; these are the other options on the brief.
 - Published steps stay readable for good, once files depend on them. A wrong
   step is wrong in every app at once. Publishing another corrects how the
   original values are read, but not what people wrote while seeing wrong ones.
-- Not solved: a company's own statuses are the company's, so an app's step
-  cannot change them; after an upgrade splits an option, an old app can still write the
-  old one; and an app older than the oldest supported version can still write,
-  because the relay does not check schemas.
-- Two people adding different assignees at the same moment both set the former
-  property, so one is refused and tries again.
-- A custom screen still needs code before it uses a new property.
-- When an old version is no longer supported, apps still on it show outdated
-  values, so an app needs to say it must be updated.
+- The relay needs one new rule, the list of replaced properties, and the shared
+  library has to apply the steps.
+- An app that only reads can show an outdated value until it reads the manifest
+  again.
+- Options a company replaced with its own, such as its statuses, are the
+  company's, and an app's version does not change them.
+- The widget library needs a control for several people; today an input names
+  one. A card shows a value read-only when its library lacks the control.
+- An app's own screen still needs code before it uses a new property.
 - A milestone's id is not a file's id, so if milestones become files the
   project also notes which file each became. The issues need no change.
 - A company's workspace needs a place that runs an upgrade shut off from the
   outside. It does not exist yet.
-- Not decided here: whether an admin may enter a private team and read it, which
-  is a question of its own; how an app signs an upgrade, whose version counts in a team
-  two companies share, how long a version is supported, and how an app is
-  installed and updated, which is not built.
+- Not decided here: who owns a property that several apps use; how far ahead an
+  upgrade is announced; whether an admin may enter a private team and read it;
+  how an app signs an upgrade; and how an app is reviewed, installed and
+  updated, which is not built.
 - Not checked: that a large upgrade marks nothing unread, two independently
-  written apps applying the same steps, and a one-to-many step in the middle of
-  a chain.
+  written libraries applying the same steps, and the relay refusing replaced
+  properties in production.
