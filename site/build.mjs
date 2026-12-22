@@ -97,6 +97,7 @@ function renderMarkdown(source, file) {
         const s = child.attrIndex('src')
         const src = rewriteLink(child.attrs[s][1], file)
         if (typeof src === 'string') child.attrs[s][1] = src
+        else problems.push({ from: file, href: child.attrs[s][1] })
         continue
       }
       if (child.type !== 'link_open') continue

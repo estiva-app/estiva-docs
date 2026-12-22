@@ -56,8 +56,9 @@ that, and leave the rest for your app.
 **Give every file a title and a summary that stand alone.** "Fix the sign-up form
 on phones" works anywhere. "Bug 2" works only next to Bug 1.
 
-**Offer the one or two actions people do in passing.** Changing a status or
-assigning someone fits in a conversation. Planning a whole project doesn't.
+**Share every action that makes sense outside your app.** Changing a status fits
+in a conversation, and renaming fits in a document. Other apps and agents can do
+only what you share. Leave out what works only on your own screen.
 
 **Name actions with the words people say.** "Assign" and "Change status" need no
 explanation. The same label appears in every app, so choose it once and well.
@@ -86,7 +87,8 @@ Karel pastes a link to the issue in Peek, a chat app, and it becomes a card.
 Nobody has to open Ship to see that Petra is on it. This is the picture at the
 top of this page.
 
-**In the manifest:** the title, the summary and the fields a card shows.
+**In the manifest:** which fields are the title, the status and the assignee. The
+summary comes with every file, so there is nothing to declare.
 
 ### An action in a document
 
@@ -115,7 +117,8 @@ While chatting, Karel remembers something and types "Add issue". Ship's form
 opens inside Peek, which has no code for it.
 
 **In the manifest:** an action that creates an issue, with its fields and which
-of them are required.
+of them are required. It also says that a new issue belongs to a project, so the
+form asks for one.
 
 ## Changing your data as your app develops
 
@@ -123,8 +126,13 @@ Your app will change. An issue has one assignee today, and next spring it needs
 several. This section is about changing the data without breaking the files
 people already have, or the apps that show them.
 
-> **Not built yet.** Adding things works today. Steps, upgrades and versions are
-> a proposal, described in [Changing an app's data](../protocol/CHANGING-AN-APPS-DATA.md).
+> **Partly planned.** Today you can add to the types your own app defines. Steps,
+> versions, upgrades and adding to a type you don't own are
+> [a proposal](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-changes-its-data-by-numbered-steps-every-reader-applies.md)
+> and aren't built.
+>
+> **Until then,** when an addition isn't enough, add a new field beside the old one
+> and keep reading both. If that isn't possible, make a new type.
 
 ### Before other people use it
 
@@ -135,7 +143,8 @@ separate.
 
 ### Once people use it
 
-Most changes are one of three kinds:
+Most changes are one of three kinds. The first works today, and the other two are
+planned:
 
 | | Example | What you do | What people notice |
 | --- | --- | --- | --- |
@@ -143,15 +152,15 @@ Most changes are one of three kinds:
 | **A change with a rule** | One assignee becomes several, hours become minutes | Publish a new version with a *step* that says how to convert | Old files open in the new shape |
 | **A change that needs an answer** | An invoice's Amount splits into Net and VAT | Publish a new version with an *upgrade* that runs once in each company | An admin is asked, for example, which VAT rate old invoices had |
 
-A step looks like this, and contains no code:
+A step would look like this, and contain no code:
 
 ```jsonc
 { "step": "one-to-many", "from": "assignee", "to": "assignees" }
 ```
 
-Widgets follow the change by themselves. When an issue can have several
-assignees, its card in the chat offers a control for several people, and the chat
-app's developer does nothing:
+Widgets would follow the change by themselves. Once an issue can have several
+assignees, its card in the chat would offer a control for several people (not
+built yet), and the chat app's developer would do nothing:
 
 ```text
   before    [ Petra ▾ ]
@@ -167,14 +176,14 @@ minutes a new name. An app that missed the change may then miss a value, but it
 never shows 120 hours instead of 2.
 
 **Change only what's yours.** Common types, such as issues and projects, belong
-to Osnova. You can add your own fields to them, but you can't change what the
-common ones mean.
+to Osnova. The plan is that you can add your own fields to them, but not change
+what the common ones mean.
 
 **Try it on real files first.** Run the change on a copy of your own workspace and
 look for values that didn't convert.
 
-**Ask an admin only when nobody else knows the answer.** Most updates should
-install without a question. When you must ask, suggest an answer.
+**Ask an admin only when nobody else knows the answer.** Most updates should need
+no question. When you must ask, suggest an answer.
 
 **Tell people before you take something away.** An app that edited the old Amount
 needs time to update, so announce an upgrade with a date.
@@ -184,9 +193,9 @@ needs time to update, so announce an upgrade with a date.
 | To do this | Read |
 | --- | --- |
 | Show another app's files for the first time | [Quickstart](QUICKSTART.md) |
-| Write a manifest: cards, actions, forms, choices and widgets | [Specification, section 7](../protocol/SPEC.md) |
+| Write a manifest: cards, actions, forms, choices and widgets | [Specification, section 7](../protocol/SPEC.md#7.-cross-app-interoperability%3A-the-projection-manifest) |
 | See the common types and their fields | [File types](../protocol/TYPES.md) |
-| Plan a change to your data | [Changing an app's data](../protocol/CHANGING-AN-APPS-DATA.md) |
+| Register your app, so that it may publish a manifest | [Quickstart, step 1](QUICKSTART.md#1.-ask-us-for-access) |
 | Run everything on your computer | [Running locally](../local-dev/RUNNING.md) |
 
 A shortened piece of Ship's manifest, with the status menu from the examples:
