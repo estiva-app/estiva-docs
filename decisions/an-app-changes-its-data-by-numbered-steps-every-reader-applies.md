@@ -101,8 +101,13 @@ None yet; these are the other options on the brief.
 ## Consequences
 
 - Published steps stay readable for good, once files depend on them. A wrong
-  step is wrong in every app at once, and is corrected by publishing another;
-  no stored data changes.
+  step is wrong in every app at once. Publishing another corrects how the
+  original values are read, but not what people wrote while seeing wrong ones.
+- Not solved: after an upgrade splits an option, an old app can still write the
+  old one; and an app older than the oldest supported version can still write,
+  because the relay does not check schemas.
+- Two people adding different assignees at the same moment both set the former
+  property, so one is refused and tries again.
 - A custom screen still needs code before it uses a new property.
 - When an old version is no longer supported, apps still on it show outdated
   values, so an app needs to say it must be updated.
