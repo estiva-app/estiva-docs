@@ -1876,6 +1876,13 @@ That is the order Ship's `buildChange` and `@estiva-app/interop` write.
 - A change event is authored by **whoever acts**, not by the object's author,
   so who changed which field is a signed fact. An app writes only the fields
   it changes, and never one it does not know.
+- **A field's name says whose it is** (*added 2026-12-22*). A name with a `:`
+  is the protocol's, such as `member:<P>`, `lists:<d>` and `property:<id>`:
+  this document and TYPES.md define each, and an app writes one only as its
+  section says. An app MUST NOT name a field of its own with a `:`. It SHOULD
+  name one with a dot, its company's name first, as a type is named (§6.1):
+  `acme.salary-band`. Named so, two companies' fields do not meet on one file,
+  and neither meets a field the protocol adds later.
 - `content` MAY carry a human-readable note. This is what makes an activity feed
   readable. **The note is the change's why** (*added 2026-11-29*, record
   [an-agents-change-says-why-in-its-note](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agents-change-says-why-in-its-note.md)):
@@ -4790,9 +4797,10 @@ Widgets are `card`, `row`, `table`, `stat` — and a manifest may declare others
 
 ### 7.3 Actions
 
-A manifest MAY declare actions a consuming app can take on the object. An action
-is expressed as a change event of the owner's `changeKind` — so **the consumer
-must be permitted by the identity service to sign the owner's kind** (§4.3).
+A manifest MAY declare actions a consuming app can take on the object. A change to
+a file is a `kind:1851` (§6.2), and a comment and a new file have kinds of their
+own (below) — so **the consumer must be permitted by the identity service to sign
+the kind an action emits** (§4.3).
 
 This is a ceiling, not a grant of meaning: it says an app *may sign* the kind,
 not that it decides what one means. The relay still applies its own membership
@@ -4854,10 +4862,40 @@ An action is one of four shapes, decided in this order:
 
 | shape | declared by | the event |
 | --- | --- | --- |
-| **deletion** | `emits.field: "deleted"` on a file's change kind; `emits.kind: 5` for what is not a file | on a file, the `deleted` change, value `true`, with its `prev` and `h` (§6.5); otherwise NIP-09: `a` naming the object, `k` its kind; no `h`. Takes no value, and a consumer asks to confirm it |
-| **creation** | `input.type: "object"` with `properties` | a new root of `emits.kind`: a fresh `d` if addressable, one tag per property, the team tag, `[setTag, <object's address>]` when `toAddressOf` is `"self"`, and one `["p", <key>]` per distinct person a `pubkey` property names |
-| **change** | `emits.field` | `emits.kind` carrying the fold rule's target, field and value tags (§7.1), `h`, `ts` when the rule orders by it, and `["p", <value>]` when the input is `pubkey` and the value is not empty |
-| **comment** | `emits.scope: "address"` | NIP-22 `kind:1111` naming the object (§6.4) |
+| **deletion** | `emits.field: "deleted"` on a file's change kind | the `deleted` change, value `true`, with its `prev` and `h` (§6.5). Offered on files only (below). Takes no value, and a consumer asks to confirm it |
+| **creation** | `input.type: "object"` with `properties`, and `emits.kind` one of `30840`, `30842`, `30850` and `30851` (below); `setTag` is `"a"` or absent | a new root of `emits.kind`: a fresh `d` if addressable, one tag per property, the team tag, `[setTag, <object's address>]` when `toAddressOf` is `"self"`, and one `["p", <key>]` per distinct person a `pubkey` property names |
+| **change** | `emits.kind: 1851` and `emits.field`, one an app may name (below); on a file, under `records` whose tags are `a`, `field` and `value` | a `kind:1851` carrying the fold rule's target, field and value tags (§7.1), `h`, `ts` when the rule orders by it, and `["p", <value>]` when the input is `pubkey` and the value is not empty |
+| **comment** | `emits.kind: 1111` and `emits.scope: "address"` | NIP-22 `kind:1111` naming the object (§6.4) |
+
+**Of the actions a manifest declares, a consumer offers these four and nothing
+else** (*added 2026-12-22*). The protocol's built-in actions, such as a team's
+(§3.2), are offered as their sections say. A declared action that is none of
+the four MUST NOT be offered, and nothing is written for it; the manifest's
+other actions are offered as usual. A button on a card then means the same few
+things in every app, whoever declared it: change this file, comment on it,
+delete it, or make a new one. What follows for an app builder:
+
+- **Delete is offered only on a file.** A deleted file is marked and can be
+  restored (§6.5), so Delete means the same in every app. An app that keeps
+  something that is not a file offers its deletion in the app itself.
+- **A change names a field with no `:`** (§6.2). Fields with one are the
+  protocol's, and each has its own way of being changed: a person is added in
+  the members list, a file is put on a topic's list. Nor does it name `form`,
+  which converts a file (§6.15). Name your own field with a dot:
+  `"field": "acme.salary-band"`.
+- **A creation's property is named as a tag**, since its value is written to the
+  tag of that name (below): two or more letters, digits, `.`, `-` or `_`,
+  starting with a letter. It is a field's name, such as `title`, and never a
+  tag this document uses for something else, such as `prev`, `stage` or
+  `writers`. A dotted name never meets one.
+- **A creation makes a topic, a document, a project or an issue.** It cannot
+  yet make a file of a named type (`30852`, such as `acme.invoice`): that
+  type's first record says its type and carries its values in `set` tags
+  (§6.1), and a declaration has no way to say either yet. Make one in your own
+  app; other apps can then show it from your manifest (§6.1).
+
+`actionProblems` in `@estiva-app/interop` names each action of a manifest that
+will not be offered; run it before you publish.
 
 **Delete is declared as what it writes** (*decided 2026-11-20*, record
 [every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file.md)).
@@ -4876,16 +4914,14 @@ owner cannot enforce it, so the consumer checks. An empty property is omitted,
 not written as an empty tag.
 
 **A creation's text is its first change** (*added 2026-11-18*, §6.1). On a
-creation whose `emits.kind` is a file kind (`30840`, `30842`, `30850`,
-`30851`, `30852`), the property that targets `content` is the new file's text,
+creation, the property that targets `content` is the new file's text,
 not the root's `content`: the consumer writes the root with empty `content`,
 then, when the property has a value, a second event, the `kind:1851`
 `description` change with `prev` the root's id, as §6.10 writes it. The rule
 below for several events holds: a refused root stops it. The declaration's
 shape does not change, so a manifest that declares `"target": "content"` on
 `add-issue` means this on every relay; the relay refuses a root that carries
-it (`text-is-a-change`, §3.3). On any other kind,
-`content` is the event's `content` as before.
+it (`text-is-a-change`, §3.3).
 
 **A staged vocabulary brings its stage** (*added 2026-10-30*). When the
 vocabulary an `enum` names is staged (§7.4), the consumer writes the chosen
@@ -4982,10 +5018,8 @@ the wire value is a string either way:
 make the value mandatory, and it does not refuse a plain one:
 
 - A value **written as a block document** carries the `content-format` tag with
-  the declared format — on the event that carries the value: for a creation of
-  a file kind, the text's first change (above), never the root; for any other
-  creation, the root, where it describes `content`; on the change for a
-  change, where it describes `value`. The tag is
+  the declared format — on the event that carries the value: for a creation,
+  the text's first change (above), never the root; on the change for a change, where it describes `value`. The tag is
   per event (§13.4), so a change's tag describes that change alone.
 - A value **written as plain text** — from a consumer that drew a text box, or
   one that does not know the format — carries **no tag**, and is §13.2 marker
@@ -5714,6 +5748,7 @@ staged field, or writes one, also conforms to these.
 | C74 | **A document is read as it is now** (*added 2026-11-20*, §6.13). A list read of a team's documents and topics with `"fields": "newest"` returns each first record and its fields' current changes, and no text; opening a document with `#d` and `"text": true` returns one text, its current one, however many saves it has had. A word in a document's current title, summary or text finds it for a reader of its team, and a word only an older save had finds nothing |
 | C75 | **A change says its file's type** (*added 2026-11-20*, §6.2). A `title` change to an issue carrying `["K", "osnova.issue"]` after its `O`, and a change setting two fields with the same `K`, are accepted; `{"kinds":[1851], "authors":[<them>], "#K":["osnova.issue"]}` returns both and no change to a document, and the same read with a type no change carries returns nothing. The same change with `["K", "osnova.document"]` is refused `invalid: type-mismatch:` and the field's current change is unchanged; with no `K` it is accepted and found by `#a`, not by `#K`. An `archived` change on a team's `39000:` address carries no `K` and is accepted |
 | C76 | **A file's id is a random lowercase uuid** (*added 2026-11-24*, §6.1, §9.2 R10). A project, an issue, a topic, a document and a `30852` saved with the `d` `PROJ-1`, with a version 4 uuid in capitals, with a version 1 or 7 uuid, and with the all-zero uuid are each refused `invalid: bad-file-id:`, and so is one with two `d` tags; a `1851` whose `a` names `30850:<key>:PROJ-1`, one whose `o` is `PROJ-1`, and a `1852` listing such an `a` are refused the same way, whether or not such a file is stored. The same saves with a random lowercase uuid are accepted (control), and an app setting (`30078`) keeps its own `d` |
+| C77 | **A declared action does one of four things** (*added 2026-12-22*, §6.2, §7.3). The manifest that owns issues declares, for an issue, a `title` change and a change of `acme.salary-band`; beside them a change of `member:<P>`, of `lists:<d>` and of `form`, a creation of a `30852`, one of a `30851` with a property named `prev`, and a `kind:7`; and, for a kind that is not a file, `emits.kind: 5`. The first two are offered and write a `kind:1851`. None of the others is offered, on any object, and nothing is written for one |
 ### 9.1 Reference checks
 
 ```bash
