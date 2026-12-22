@@ -1876,6 +1876,14 @@ That is the order Ship's `buildChange` and `@estiva-app/interop` write.
 - A change event is authored by **whoever acts**, not by the object's author,
   so who changed which field is a signed fact. An app writes only the fields
   it changes, and never one it does not know.
+- **A field's name says whose it is** (*added 2026-12-22*). A name with a `:`
+  is the protocol's: `member:<P>`, `lists:<d>` and `property:<id>` are fields
+  this document defines, one per person, file or property, each with rules of
+  its own. An app MUST NOT name a field of its own with a `:`. It SHOULD name
+  one with a dot, its company's name first, as a type is named (§6.1):
+  `acme.salary-band`. Two companies' fields then never meet on one file, and
+  neither meets a field the protocol adds later. A name with no dot, such as
+  `status`, is best kept for the fields this document and TYPES.md define.
 - `content` MAY carry a human-readable note. This is what makes an activity feed
   readable. **The note is the change's why** (*added 2026-11-29*, record
   [an-agents-change-says-why-in-its-note](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-agents-change-says-why-in-its-note.md)):
@@ -4854,10 +4862,32 @@ An action is one of four shapes, decided in this order:
 
 | shape | declared by | the event |
 | --- | --- | --- |
-| **deletion** | `emits.field: "deleted"` on a file's change kind; `emits.kind: 5` for what is not a file | on a file, the `deleted` change, value `true`, with its `prev` and `h` (§6.5); otherwise NIP-09: `a` naming the object, `k` its kind; no `h`. Takes no value, and a consumer asks to confirm it |
-| **creation** | `input.type: "object"` with `properties` | a new root of `emits.kind`: a fresh `d` if addressable, one tag per property, the team tag, `[setTag, <object's address>]` when `toAddressOf` is `"self"`, and one `["p", <key>]` per distinct person a `pubkey` property names |
-| **change** | `emits.field` | `emits.kind` carrying the fold rule's target, field and value tags (§7.1), `h`, `ts` when the rule orders by it, and `["p", <value>]` when the input is `pubkey` and the value is not empty |
+| **deletion** | `emits.field: "deleted"` on a file's change kind | the `deleted` change, value `true`, with its `prev` and `h` (§6.5). Offered on files only (below). Takes no value, and a consumer asks to confirm it |
+| **creation** | `input.type: "object"` with `properties`, and `emits.kind` one of `30840`, `30842`, `30850` and `30851` (below) | a new root of `emits.kind`: a fresh `d` if addressable, one tag per property, the team tag, `[setTag, <object's address>]` when `toAddressOf` is `"self"`, and one `["p", <key>]` per distinct person a `pubkey` property names |
+| **change** | `emits.field`, a name with no `:` (below) | `emits.kind` carrying the fold rule's target, field and value tags (§7.1), `h`, `ts` when the rule orders by it, and `["p", <value>]` when the input is `pubkey` and the value is not empty |
 | **comment** | `emits.scope: "address"` | NIP-22 `kind:1111` naming the object (§6.4) |
+
+**A consumer offers these four and nothing else** (*added 2026-12-22*). An
+action that is none of them MUST NOT be offered, and nothing is written for it;
+the manifest's other actions are offered as usual. A button on a card then
+means the same few things in every app, whoever declared it: change this file,
+comment on it, delete it, or make a new one. Three rules follow for an app
+builder:
+
+- **Delete is offered only on a file.** A deleted file is marked and can be
+  restored (§6.5), so every app can show the same Delete, with Undo. An app
+  that keeps something that is not a file offers its deletion in the app
+  itself.
+- **A change names a field with no `:`** (§6.2). Fields with one are the
+  protocol's, and each has its own way of being changed: a person is added in
+  the members list, a file is put on a topic's list. Name your own field with a
+  dot: `"field": "acme.salary-band"`. The same goes for a creation's
+  properties.
+- **A creation makes a topic, a document, a project or an issue.** It cannot
+  yet make a file of a named type (`30852`, such as `acme.invoice`): that
+  type's first record says its type and carries its values in `set` tags
+  (§6.1), and a declaration has no way to say either yet. Make one in your own
+  app; every app then draws it as your manifest says.
 
 **Delete is declared as what it writes** (*decided 2026-11-20*, record
 [every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file.md)).
@@ -5714,6 +5744,7 @@ staged field, or writes one, also conforms to these.
 | C74 | **A document is read as it is now** (*added 2026-11-20*, §6.13). A list read of a team's documents and topics with `"fields": "newest"` returns each first record and its fields' current changes, and no text; opening a document with `#d` and `"text": true` returns one text, its current one, however many saves it has had. A word in a document's current title, summary or text finds it for a reader of its team, and a word only an older save had finds nothing |
 | C75 | **A change says its file's type** (*added 2026-11-20*, §6.2). A `title` change to an issue carrying `["K", "osnova.issue"]` after its `O`, and a change setting two fields with the same `K`, are accepted; `{"kinds":[1851], "authors":[<them>], "#K":["osnova.issue"]}` returns both and no change to a document, and the same read with a type no change carries returns nothing. The same change with `["K", "osnova.document"]` is refused `invalid: type-mismatch:` and the field's current change is unchanged; with no `K` it is accepted and found by `#a`, not by `#K`. An `archived` change on a team's `39000:` address carries no `K` and is accepted |
 | C76 | **A file's id is a random lowercase uuid** (*added 2026-11-24*, §6.1, §9.2 R10). A project, an issue, a topic, a document and a `30852` saved with the `d` `PROJ-1`, with a version 4 uuid in capitals, with a version 1 or 7 uuid, and with the all-zero uuid are each refused `invalid: bad-file-id:`, and so is one with two `d` tags; a `1851` whose `a` names `30850:<key>:PROJ-1`, one whose `o` is `PROJ-1`, and a `1852` listing such an `a` are refused the same way, whether or not such a file is stored. The same saves with a random lowercase uuid are accepted (control), and an app setting (`30078`) keeps its own `d` |
+| C77 | **A card offers four things** (*added 2026-12-22*, §6.2, §7.3). A manifest declares, for an issue, a `title` change and a change of `acme.salary-band`; beside them a change of `member:<P>`, a change of `lists:<d>`, a creation of a `30852`, and a `kind:7`; and, for a kind that is not a file, `emits.kind: 5`. The first two are offered and write a `kind:1851`. None of the others is offered, on any object, and nothing is written for one |
 ### 9.1 Reference checks
 
 ```bash
