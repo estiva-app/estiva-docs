@@ -202,7 +202,12 @@ A relay:
   may write;
 - MUST let an admin remove an app with a `kind:9031`, as a member;
 - MUST refuse a `kind:9032` that names an app, or that would make one. An app
-  stops being one only by being removed.
+  stops being one only by being removed;
+- MUST refuse a `kind:31990` whose signer is not on the list as `app` when it is
+  published, whoever it is, an owner or admin included, with `restricted:
+  not-an-app: …`. A person's own agent is refused too, whatever role the list
+  gives its key. With no app on the list the relay refuses every one. A
+  person's `kind:31989` is their own recommendation and is not covered.
 
 **An app's own key may only publish the app's description**, and take it back
 with a `kind:5`; nothing else, the same for every app (record
@@ -222,11 +227,15 @@ key, let in as a step of its own. *Decided 2026-12-22.*
 **Which manifests count.** A manifest counts only while the key that signed it
 is on the list as `app`. With no app on the list, or no list, none counts, and
 a file is shown as a plain file. A removed app's manifest stops counting at
-once, wherever it is still stored.
+once, wherever it is still stored. A relay checks the signer when the manifest
+is published and need not remove one it already holds, so a stored manifest is
+no proof that its signer is an app: a consumer MUST check the list itself. The
+manifest of a key that is added, or added again, counts from then on.
 
-*Moving to this rule (from 2026-12-22):* a consumer that still resolves a
-manifest only as §6.11, §7.4 and §7.8 say SHOULD prefer one signed by an `app`
-key.
+*Moving to this rule:* a consumer built before 2026-12-22 resolves a manifest
+only as §6.11, §7.4 and §7.8 say. Until it checks the list, it SHOULD prefer
+one signed by an `app` key. That is a step on the way and does not meet the
+MUST above: a consumer built since then checks the list from the start.
 
 ---
 
@@ -623,6 +632,9 @@ last owner. No new refusal code. Record
   - `not-a-service` (`invalid:`): a `kind:9030` with `["role", "app"]` names a
     key let in as a person, or one that runs the workspace (§2.1). *Added
     2026-12-22.*
+  - `not-an-app` (`restricted:`): a `kind:31990` is signed by a key that is not
+    on the workspace's list as `app`, or by a person's own agent (§2.1). An
+    app says an admin has to add it first. *Added 2026-12-22.*
   - `agent-not-member` (`invalid:`): a `kind:9000`, or a `kind:9007` `p`, puts
     a person's own agent on a team (§3.3). *Added 2026-12-08.* A `kind:1851`
     setting `member:<A>` to `true` on a file or a place, where `A` is a person's own agent;
@@ -4597,6 +4609,8 @@ another app may **do** to it. This section adds both.
 An app that publishes objects other apps should render MUST publish a
 `kind:31990` handler information event whose `content` is a JSON document with
 `projections`, and with `records` **if and only if it has change events**.
+An owner or admin adds the app's key to the workspace first; until then a relay
+refuses its manifest (§2.1).
 
 `31989` / `31990` MUST be global — not scoped to any team. Discovery has to
 work before you are a member of anything.
@@ -5369,7 +5383,7 @@ invisible from an app whose objects are all addressable.
 `web` is **outbound**: given an object, build a link that opens it. `urls` is
 **inbound**: given a link, recover which object it names. An app MAY declare the
 URL shapes it serves, and a consumer matches a pasted link against the shapes
-from every published `kind:31990`.
+from every `kind:31990` that counts (§2.1).
 
 ```jsonc
 ["urls", "https://example.app/issue/<slug>-<d>", "30851"]
@@ -5798,6 +5812,7 @@ staged field, or writes one, also conforms to these.
 | C75 | **A change says its file's type** (*added 2026-11-20*, §6.2). A `title` change to an issue carrying `["K", "osnova.issue"]` after its `O`, and a change setting two fields with the same `K`, are accepted; `{"kinds":[1851], "authors":[<them>], "#K":["osnova.issue"]}` returns both and no change to a document, and the same read with a type no change carries returns nothing. The same change with `["K", "osnova.document"]` is refused `invalid: type-mismatch:` and the field's current change is unchanged; with no `K` it is accepted and found by `#a`, not by `#K`. An `archived` change on a team's `39000:` address carries no `K` and is accepted |
 | C76 | **A file's id is a random lowercase uuid** (*added 2026-11-24*, §6.1, §9.2 R10). A project, an issue, a topic, a document and a `30852` saved with the `d` `PROJ-1`, with a version 4 uuid in capitals, with a version 1 or 7 uuid, and with the all-zero uuid are each refused `invalid: bad-file-id:`, and so is one with two `d` tags; a `1851` whose `a` names `30850:<key>:PROJ-1`, one whose `o` is `PROJ-1`, and a `1852` listing such an `a` are refused the same way, whether or not such a file is stored. The same saves with a random lowercase uuid are accepted (control), and an app setting (`30078`) keeps its own `d` |
 | C77 | **A declared action does one of four things** (*added 2026-12-22*, §6.2, §7.3). The manifest that owns issues declares, for an issue, a `title` change and a change of `acme.salary-band`; beside them a change of `member:<P>`, of `lists:<d>` and of `form`, a creation of a `30852`, one of a `30851` with a property named `prev`, and a `kind:7`; and, for a kind that is not a file, `emits.kind: 5`. The first two are offered and write a `kind:1851`. None of the others is offered, on any object, and nothing is written for one |
+| C78 | **Only an added app publishes a manifest** (*added 2026-12-22*, §2.1). A `kind:31990` signed by a key listed `member`, by an admin or by a person's own agent, listed `app` or not, is refused `restricted: not-an-app:`. The same manifest from any other key listed `app` is accepted, and so is that key's `kind:5` on it. A `kind:31989` from a member is accepted |
 ### 9.1 Reference checks
 
 ```bash
@@ -5876,6 +5891,7 @@ writing files for it.
 | R9 | refuses a `remove` that takes a topic its author has not archived (a deleted one included) off the only team that lists it (`leaves-by-moving`) |
 | R10 | refuses a file's event whose `d` is not exactly one random (version 4) lowercase uuid, and a change or move aimed at a file by any other id (`bad-file-id`, §6.1, §6.13; *added 2026-11-24*) |
 | R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file or a place where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*); publishes no person's own agent in the `39001` or `39002` of any group but a direct message (`["t", "dm"]`), and takes an old row of one off with no `9001` (§3.3; *added 2026-12-11*) |
+| R12 | refuses a `kind:31990` whose signer is not on the workspace's list as `app`, or is a person's own agent (`not-an-app`, §2.1; *added 2026-12-22*) |
 
 `file_search` (§6.13) is optional; an app without it searches by title
 (§5.2). So is catching up with NIP-77 (§5.3); an app on a relay without it
