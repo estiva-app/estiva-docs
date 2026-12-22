@@ -119,14 +119,16 @@ id, never a `CLOSED`; §5.3 lists them with what a client does on each.
 ### 2.1 Who runs the workspace
 
 The relay keeps one list of who is in the company, `kind:13534`, which it signs:
-one `["member", <pubkey>, <role>]` per key, the role `owner`, `admin` or
-`member`, and a fourth element `"service"` on a key that only does a job
-(§3.4). The workspace's **owners and admins** are the keys listed `owner` or
+one `["member", <pubkey>, <role>]` per key, the role `owner`, `admin`, `member`
+or `app`, and a fourth element `"service"` on a key that only does a job
+(§3.4), which an `app` always carries. The workspace's **owners and admins** are the keys listed `owner` or
 `admin`, and they run it:
 
 - admitting a person (`kind:9030`) and removing one (`kind:9031`), and the
   relay's invite links (`POST /api/invites`, each claim admitting its holder as
   a member);
+- adding an app (`kind:9030` with `["role", "app"]`) and removing one
+  (`kind:9031`), below;
 - giving and taking the admin role (`kind:9032`, the owner only);
 - company-wide settings, such as the workspace icon (`kind:9033`);
 - moderation: the relay's ban, timeout and report commands and its moderation
@@ -176,6 +178,55 @@ A relay:
 
 An invite an agent minted before this rule still admits its holder; a relay
 SHOULD revoke such invites when it adopts it.
+
+**An app is added by its key** (*added 2026-12-22*; record
+[an-app-counts-only-once-the-workspace-adds-it](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-counts-only-once-the-workspace-adds-it.md)).
+An app describes itself with a manifest (§7), signed by a key of its own. An
+owner or admin adds the app by letting that key in with the role `app`: a
+`kind:9030` with `["p", <key>]` and `["role", "app"]`. Its entry on the list is
+`["member", <key>, "app", "service"]`. The role gives the key no authority over
+anyone or anything. An app, the workspace's own or another company's, is
+added the same way and gets the same.
+
+A relay:
+
+- MUST accept a `9030` with `["role", "app"]` from an owner or admin for a key
+  not on the list, and for one listed `member` with `"service"`, which becomes
+  an app where it stands. For a key that is an app already it changes nothing
+  and succeeds;
+- MUST refuse it for any other listed key, a person, an admin or the owner,
+  with `invalid: not-a-service: …`, and for a person's own agent with
+  `invalid: agent-not-member: …`: an app is a key of its own;
+- MUST list every app with `"service"`, whether or not the `9030` carried a
+  `["service"]`, so what §3.4 says of a service holds for it, except that it
+  may write;
+- MUST let an admin remove an app with a `kind:9031`, as a member;
+- MUST refuse a `kind:9032` that names an app, or that would make one. An app
+  stops being one only by being removed.
+
+**An app's own key may only publish the app's description**, and take it back
+with a `kind:5`; nothing else, the same for every app (record
+[an-apps-own-key-may-only-publish-its-description](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-apps-own-key-may-only-publish-its-description.md)).
+The description is its `kind:31990` and the skills that manifest lists, each a
+public piece the same key signs (record
+[an-app-teaches-agents-its-skills-beside-its-actions](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-teaches-agents-its-skills-beside-its-actions.md)).
+A skill has no kind yet, so today it is the `kind:31990` alone.
+A relay MUST refuse any other event the key signs, and MUST serve it nothing
+but apps' descriptions and its own events: no team, file or person of the
+workspace.
+Signing in (`kind:22242`, `kind:27235`) is not publishing, and is allowed.
+What a person does in an app is signed by that person, never by the app. An app
+that works on its own, such as one that syncs a calendar, does it with a second
+key, let in as a step of its own. *Decided 2026-12-22.*
+
+**Which manifests count.** A manifest counts only while the key that signed it
+is on the list as `app`. With no app on the list, or no list, none counts, and
+a file is shown as a plain file. A removed app's manifest stops counting at
+once, wherever it is still stored.
+
+*Moving to this rule (from 2026-12-22):* a consumer that still resolves a
+manifest only as §6.11, §7.4 and §7.8 say SHOULD prefer one signed by an `app`
+key.
 
 ---
 
@@ -569,6 +620,9 @@ last owner. No new refusal code. Record
   - `service-key` (`invalid:`): a `kind:9000` puts a service key on any team,
     or a service key joins one by `kind:9021` (§3.4). Where both apply,
     `service-key` is the one sent.
+  - `not-a-service` (`invalid:`): a `kind:9030` with `["role", "app"]` names a
+    key let in as a person, or one that runs the workspace (§2.1). *Added
+    2026-12-22.*
   - `agent-not-member` (`invalid:`): a `kind:9000`, or a `kind:9007` `p`, puts
     a person's own agent on a team (§3.3). *Added 2026-12-08.* A `kind:1851`
     setting `member:<A>` to `true` on a file or a place, where `A` is a person's own agent;
@@ -877,10 +931,11 @@ last owner. No new refusal code. Record
   [a-service-key-is-let-in-but-is-not-in-the-company](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-service-key-is-let-in-but-is-not-in-the-company.md)).
   Whoever lets a key into the workspace says whether it is someone (a person,
   or a person's agent) or a service: a key that only does a job, such as an
-  app's listing key (§9) or an operator's. A `kind:9030` admitting a service
+  operator's or one that syncs a calendar. A `kind:9030` admitting a service
   carries a bare `["service"]`, and the relay's roster (`kind:13534`) carries
   `"service"` as a fourth element of that key's `member` tag. A service may
-  write like any admitted key, and is on no team: the relay refuses a
+  write like any admitted key, except an app's own key (§2.1), and is on no
+  team: the relay refuses a
   `kind:9000` that names one on any team, and a `kind:9021` join by one
   (`service-key`, sent when `not-in-company` would apply too), and apps do not offer one as a
   person. "Everyone in the company" is every admitted key that is not a
@@ -889,7 +944,8 @@ last owner. No new refusal code. Record
   team's included (§3.3; *2026-12-11*). A person's own agent has no entry on the list of its own and
   cannot be given one (§2.1). Admitting an existing member again with `["service"]`
   marks it a service (an admin may mark a member; the owner, anyone), and
-  the relay takes it off the Company team. A relay upgraded to this marks its
+  the relay takes it off the Company team. An app the workspace added is always
+  a service (§2.1); marking it again changes nothing. A relay upgraded to this marks its
   existing services once, as it names its Company team.
 
 *Built 2026-11-02* (estiva-app/buzz, ticket 84e39a13): the mark, its
@@ -915,8 +971,9 @@ Offboarding is therefore two revocations, neither of which requires cooperation
 from the person leaving.
 
 Admission also says whether the key is someone or a service (§3.4). A service,
-such as an app's listing key, is admitted so it can write; it is not one of the
-company's people and is on no team.
+such as an operator's key, is admitted so it can write; it is not one of the
+company's people and is on no team. The key of an app the workspace added is a
+service with the role `app` (§2.1).
 
 ### 4.2 Profiles
 
@@ -3426,14 +3483,10 @@ signs `1851` (§6.10). Leaf is the first owner, with protocol 0.34.0's
 `buildDocument` and interop 0.56.0 as the reference. The kind is not Leaf's:
 any app MAY claim it the same way.
 
-**Competing claims are not yet settled.** A document's author publishes no
-`kind:31989` recommendation today, so a consumer takes the newest manifest
-claiming `30842`, from any author — the rule §7.8 already states for the
-bare file's opener, with the same exposure: a workspace member publishing a
-newer claim changes every document's noun, actions and "Open in" link. The
-fix is the workspace naming the apps it trusts (the roster role `app`, decided
-2026-10-03 and not yet built); until then a consumer SHOULD prefer a claim from
-a key the workspace has named, where it can tell.
+**Competing claims.** A document's author publishes no `kind:31989`
+recommendation today, so a consumer takes the newest manifest claiming `30842`
+among those of the apps the workspace added (§2.1), as §7.8 states for the bare
+file's opener.
 
 **Why a type and not a bare file.** A topic (`30840`, §6.7) is
 conversation-first and owned by nobody: a generic app shows its conversation,
@@ -5507,11 +5560,9 @@ conversation, the document app writes every file's text. A manifest declaring
 
 "Open in" on a file still goes to its owner.
 
-The newest manifest declaring `document` is the document app, from any author,
-with the exposure the paragraph on the opener below names for `conversation`,
-until the workspace names the apps it trusts (record
-[an-app-counts-only-once-the-workspace-adds-it](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-counts-only-once-the-workspace-adds-it.md),
-not yet built).
+The newest manifest declaring `document`, among those of the apps the workspace
+added, is the document app (§2.1; record
+[an-app-counts-only-once-the-workspace-adds-it](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-counts-only-once-the-workspace-adds-it.md)).
 
 **This is how a bare file gets a link.** §6.7 gives it no handler, so no `web`
 template is its own. A consumer resolving one takes the `naddr` template from
@@ -5527,12 +5578,8 @@ declaring `conversation` MUST publish both `web` templates, `naddr` and
 `nevent`, whatever kinds it owns: with only the first, every linked message and
 comment draws with nowhere to open. *Messages and the team added 2026-10-16.*
 
-The opener is not yet verified, for all four: any workspace member can publish
-a newer manifest declaring `conversation`, and with it every bare file's,
-team's, comment's and message's "Open in" link and app name, as §6.11 says of
-a document's claim. The fix is the workspace naming the apps it trusts (the
-roster role `app`, decided 2026-10-03 and not yet built); until then a consumer
-SHOULD prefer a manifest from a key the workspace has named, where it can tell.
+For all four, only the manifest of an app the workspace added counts (§2.1), as
+§6.11 says of a document's claim.
 
 **A manifest declaring only `aspect` is a whole manifest.** A generic app MAY
 own no kind at all; its `kind:31990` then carries no `k` tag, and a consumer
@@ -5559,10 +5606,10 @@ people call them. As with `aspect`, nothing else in the opener's manifest
 applies to a bare file: its slots, fold rule and actions stay §6.7's.
 `@estiva-app/interop` 0.44.0 reads it.
 
-Neither word is verified. The opener is the newest manifest declaring the
-aspect, from any author, so its `name` and `fileNoun` are exactly as
-trustworthy as its link, until a workspace can name the app it trusts (the
-§6.7 recommendation, still unread). A consumer SHOULD treat a noun or name
+Neither word is verified: both are the app's own claim. The opener is the
+newest manifest declaring the aspect among those of the apps the workspace
+added (§2.1), so its `name` and `fileNoun` are exactly as trustworthy as its
+link. A consumer SHOULD treat a noun or name
 that is not a short word (at most 32 letters, digits, spaces, hyphens or
 apostrophes) as absent, because it prints the noun inside its own sentences.
 

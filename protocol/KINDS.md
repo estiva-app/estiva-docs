@@ -21,10 +21,10 @@ nobody held the whole list.
 | Kind | Name | Notes |
 | --- | --- | --- |
 | `0` | Profile | **Estiva ID is the sole publisher.** `/sign` refuses kind:0 for every app, checked *before* the per-app allowlist so it cannot be granted by editing a database row |
-| `9030` | Add member (admission) | NIP-43 relay admin command. Enrolment admits a pubkey. A bare `["service"]` admits a key that only does a job, such as an app's listing key or an operator's: it may write, and is on no team (SPEC §3.4). A person's own agent neither signs one nor is named by one (`agent-not-admin`, `agent-not-member`; SPEC §2.1) |
-| `13534` | Workspace roster | NIP-43 list the relay signs: one `["member", <pubkey>, <role>]` per admitted key, with a fourth element `"service"` on a service key (SPEC §3.4). Read-only to apps |
-| `9031` | Remove member | Offboarding revokes admission. This is the door, and it is separate from the key |
-| `9032` | Change role | Buzz relay admin command, the owner only: `["p", <key>]`, `["role", "admin"]` or `["role", "member"]`. Never makes a person's own agent admin (SPEC §2.1) |
+| `9030` | Add member (admission) | NIP-43 relay admin command. Enrolment admits a pubkey. A bare `["service"]` admits a key that only does a job, such as an operator's or one that syncs a calendar: it may write, and is on no team (SPEC §3.4). `["role", "app"]` adds an app by its key, always a service; an admin may send it (`not-a-service`; SPEC §2.1). A person's own agent neither signs one nor is named by one (`agent-not-admin`, `agent-not-member`; SPEC §2.1) |
+| `13534` | Workspace roster | NIP-43 list the relay signs: one `["member", <pubkey>, <role>]` per admitted key, the role `owner`, `admin`, `member` or `app` (SPEC §2.1), with a fourth element `"service"` on a service key, which every `app` is (SPEC §3.4). Read-only to apps |
+| `9031` | Remove member | Offboarding revokes admission. This is the door, and it is separate from the key. An admin removes a member or an app; the owner, anyone but an owner (SPEC §2.1) |
+| `9032` | Change role | Buzz relay admin command, the owner only: `["p", <key>]`, `["role", "admin"]` or `["role", "member"]`. Never makes a person's own agent admin, and never makes or changes an app (SPEC §2.1) |
 | `9033` | Workspace icon | Buzz relay admin command, owners and admins: a company-wide setting, never signed by a person's own agent (SPEC §2.1) |
 | `24242` | Blossom auth | BUD-11. Signs avatar uploads to the relay's media store |
 | `27235` | NIP-98 HTTP auth | Authenticates every write to the relay's HTTP bridge. Constrained by URL prefix |
@@ -265,7 +265,7 @@ deleting a team ("deleting a Folder stays Peek's", the seed's own note); Leaf
 only `1852, 1851, 5`, enough to place a document in a team and change it, not
 to make, rename or delete a team. Leaf does not sign `30840`: it offers no
 bare-file creation (SPEC §3.2), and its `31990` (claiming `30842`) is signed by
-a dedicated manifest key the relay admits as a member (`9030`), not here.
+a dedicated manifest key the relay admits as an app (`9030`, SPEC §2.1), not here.
 
 Two things this table teaches:
 
