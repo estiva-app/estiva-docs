@@ -64,12 +64,21 @@ Proposed:
   company. It waits for an admin, who sees what will change and answers the
   developer's question if there is one. An update with steps only may install
   by itself. An upgrade can stop and run again, and new apps read files it has
-  not reached; in a private team it finishes when a member opens the app.
+  not reached.
+- **One approval covers every team, private ones included, and lets no person
+  read them.** The upgrade has access for that one version and only while it
+  runs. It runs inside the company's own workspace, beside the relay, and can
+  send nothing out: not in the admin's browser, nor on the developer's server.
+  The admin sees counts, and each team's history names the app, the version and
+  who approved it. Content the relay itself cannot read waits until a member
+  opens the app.
 - **Only the owner of a property publishes its steps**, and no step changes who
   can read a file.
 
 If accepted, "a breaking change is a new type" is narrowed to changes of what
-the type itself is.
+the type itself is, and "read and written by the team's members only"
+([a-private-team-has-a-front-room-and-an-inside-room](a-private-team-has-a-front-room-and-an-inside-room.md))
+gains this one exception, for an approved upgrade.
 
 ## Rejected alternatives
 
@@ -79,8 +88,11 @@ None yet; these are the other options on the brief.
   own code. Nothing to build. Files of the new type are missing in every app
   that has not learned it, and types multiply.
 - **The update rewrites every file.** No rules for reading. Every ordinary
-  change writes to every file in every company, private teams stay behind, and
+  change writes to every file in every company and needs an approval, and
   an old app shows outdated values.
+- **An upgrade waits in a private team until a member opens the app** (the
+  agent's first version). Miky, 22 December: an admin should always have a way
+  to do it. A company's update would never be known to be finished.
 - **Each property lists its former ids in the manifest** (the agent's first
   suggestion). Miky: "not scalable. Apps can have hundreds of migrations." The
   list grows inside the one manifest a relay keeps, and an old entry is
@@ -96,7 +108,10 @@ None yet; these are the other options on the brief.
   values, so an app needs to say it must be updated.
 - A milestone's id is not a file's id, so if milestones become files the
   project also notes which file each became. The issues need no change.
-- Not decided here: how an app signs an upgrade, whose version counts in a team
+- A company's workspace needs a place that runs an upgrade shut off from the
+  outside. It does not exist yet.
+- Not decided here: whether an admin may enter a private team and read it, which
+  is a question of its own; how an app signs an upgrade, whose version counts in a team
   two companies share, how long a version is supported, and how an app is
   installed and updated, which is not built.
 - Not checked: that a large upgrade marks nothing unread, two independently
