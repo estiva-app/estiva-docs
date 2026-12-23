@@ -247,8 +247,11 @@ that works on its own, such as one that syncs a calendar, does it with a second
 key, let in as a step of its own. *Decided 2026-12-22.*
 
 **Which manifests count.** A manifest counts only while the key that signed it
-is on the list as `app`. With no app on the list, or no list, none counts, and
-a file is shown as a plain file. A removed app's manifest stops counting at
+is on the list as `app`. With no app on the list, none counts, and
+a file is shown as a plain file (§7.11). A list that could not be read, or that
+the relay did not answer with, says nothing about any app: a consumer shows
+that it could not read, never a plain file. A removed app's manifest stops
+counting at
 once, wherever it is still stored. A relay checks the signer when the manifest
 is published and need not remove one it already holds, so a stored manifest is
 no proof that its signer is an app: a consumer MUST check the list itself. The
@@ -1647,9 +1650,9 @@ type's name where a kind takes its number: a `["k", "<type>"]` on its
 declares `acme.invoice` so, with no entry in the directory needed. A consumer resolves a `30852` by its `k`, read from its
 first record: the manifest claiming that type is its owner, chosen as for a
 kind (§7, a recommendation first, then the newest claim). A type's name is
-never a kind number. A `30852` whose type no manifest claims is not listed in a
-team's files and has nowhere to open; a link to it draws as a file a reader
-cannot show. Claiming a type never redefines it: the type's core fields stay
+never a kind number. A `30852` whose type no counted manifest claims is a
+plain file (§7.11, *changed 2026-12-23*). Claiming a type never redefines it:
+the type's core fields stay
 the directory's (TYPES.md), its changes fold by this section's rule, and an
 app's `records` adds only its own fields. Which of two apps that both claim a
 type a company uses is not decided here.
@@ -5534,11 +5537,18 @@ An origin is a scheme, a host and a port together.
   rather than handing it to either. Two equally specific readings of
   different identities name nothing.
 - **A link on no declared origin matches nothing** and MUST render as an
-  ordinary link, whatever its path.
+  ordinary link, whatever its path. *One exception, added 2026-12-23:* a link
+  in a message or a comment, on an origin no counted manifest declares, still
+  names the file that the same event records in an `a` tag when the link's path
+  ends in that file's `d`, or is its `/o/<naddr>`. So a link to a file whose app
+  was removed keeps its chip. It opens the file in the reader's own app, never
+  at the link's host. A link to a message (`?thread=`, an `<id>` shape), and a
+  link in a file's text, which records no `a`, are ordinary links.
 
 The origin check keeps declarations consistent; it is not authentication. A
 reader trusts a manifest's hosts as far as it trusts the manifest. A click
-opens the link as written, in the app its host names (§13.1, §13.6.2).
+opens the link as written, in the app its host names (§13.1, §13.6.2), except
+for a plain file (§7.11), which opens in the reader's own app.
 
 **A block in the fragment** (added 2026-10-07, COM-2). A pattern MAY end in a
 fragment carrying a `<block>` placeholder, which names one block of the object
@@ -5601,8 +5611,10 @@ the app *serving* a path:
 3. **An app's own pages that are not files live under `/app/`**, so a new type
    word can never collide with them. A file's `naddr` form is `/o/<naddr>`.
 4. **The type word is checked, not trusted.** A word no manifest declares falls
-   back to `{kinds: [<every kind a manifest declares a <d> shape for>], "#d":
-   ["<d>"]}`, leaving out the kinds no manifest may claim (§3.2), and never a
+   back to `{kinds: [<every kind a manifest declares a <d> shape for, and every
+   file kind of §6.1>], "#d": ["<d>"]}`, so the address of a file whose app was
+   removed still finds it (*file kinds added 2026-12-23*), leaving out a team's
+   `39000` (§3.2), and never a
    bare `#d`, which would cross a team's two kinds. A file reached by a stale slug, an
    undeclared word or its `naddr` form is drawn at its own word and its current
    slug; when its own app declares no `<d>` shape for the kind, the address it
@@ -5739,7 +5751,9 @@ is the check this section exists to replace.
 `noun` is OPTIONAL, and a manifest published before it existed has none. A
 consumer MUST treat its absence as *"this app does not say"* and use its own
 word, never infer one from the app's `name` or the kind. The bare file (§6.7)
-declares none: a consumer says its own word for a file nobody owns.
+declares none: a consumer says its own word for a file nobody owns. A plain file
+(§7.11) has no manifest to say a word, and is called by the last part of its
+type's name.
 `@estiva-app/interop` 0.39.0 resolves it onto the object as `noun`.
 
 ### 7.10 `words` — the fields search reads
@@ -5767,6 +5781,42 @@ A manifest MAY mark fields as words, per kind, for search (§5.2) to read:
 
 `words` is OPTIONAL. Until a relay knows which apps a workspace has added, it
 reads only the base's word fields, and a manifest's `words` changes nothing.
+
+### 7.11 A plain file: one no app opens
+
+*Added 2026-12-23* (record
+[a-file-no-app-opens-is-shown-plainly-and-still-takes-comments](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-file-no-app-opens-is-shown-plainly-and-still-takes-comments.md)).
+A file belongs to the workspace, not to the app that made it. When the
+workspace's list was read and no counted manifest (§2.1) projects a file's
+kind, or a `30852`'s type, the file is **plain**: its app was removed, or never
+added. A consumer that can read the file:
+
+- **MUST still list it** wherever it would list it with its app: a team's files,
+  a topic's list for the kinds that list looks up (§6.14), a reference, by its
+  title;
+- **reads its core fields** by §6.1 and §6.2, which need no manifest: its
+  `title`, `summary`, `archived` and `deleted`, each as the newest change or its
+  first record gives it. It MUST NOT guess what any other field means;
+- **says what it is** by the last part of its type's name, a hyphen read as a
+  space: "Invoice" for `acme.invoice`. The kinds that carry no `k` read as this
+  document names them: project, issue, document;
+- **opens it itself**, on a page with that title and type that says that no app
+  here opens the file. It MUST NOT send the reader to the removed app, whose
+  address it no longer trusts;
+- **offers comments and nothing else** (§6.4). A comment is the protocol's own
+  object and needs no app, so the file's conversation stays readable and is
+  still answered. No action is borrowed from another app's manifest (§7.3), and
+  no field is changed.
+
+It is never a way around access: a file the reader cannot read is no access, as
+always, and a list that could not be read is a failed read, not a plain file.
+Adding an app that claims the type makes the file that app's again at once,
+with everything it held.
+
+A `30852` with no `k`, or with more than one, is malformed (§6.1) and is not
+drawn. Estiva's shared types (§6.1) are read by every app and are never plain.
+A record that describes another type (its `of` tag, TYPES.md) is not listed as a
+file.
 
 ---
 
@@ -5895,6 +5945,7 @@ staged field, or writes one, also conforms to these.
 | C77 | **A declared action does one of four things** (*added 2026-12-22*, §6.2, §7.3). The manifest that owns issues declares, for an issue, a `title` change and a change of `acme.salary-band`; beside them a change of `member:<P>`, of `lists:<d>` and of `form`, a creation of a `30852`, one of a `30851` with a property named `prev`, and a `kind:7`; and, for a kind that is not a file, `emits.kind: 5`. The first two are offered and write a `kind:1851`. None of the others is offered, on any object, and nothing is written for one |
 | C78 | **Only an added app publishes a manifest** (*added 2026-12-22*, §2.1). A `kind:31990` signed by a key listed `member`, by an admin or by a person's own agent, listed `app` or not, is refused `restricted: not-an-app:`. The same manifest from any other key listed `app` is accepted, and so is that key's `kind:5` on it. A `kind:31989` from a member is accepted |
 | C79 | **An app's own key only publishes the app's description** (*added 2026-12-23*, §2.1). For a key listed `app`: its `kind:31990`, and its `kind:5` on that by `a` or `e`, are accepted; a message, a file, a `kind:9007`, an ephemeral event, an upload, and a `kind:5` naming another key's event are refused `restricted: app-key:`. Its `REQ`, `COUNT` and `NEG-OPEN`, and the same over HTTP, answer `kinds:[31990]` and its own events, and refuse a team's messages, a file, a roster and `[31990]` beside another filter. A session opened while the key was listed `member` is closed when it becomes `app` |
+| C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; I's page offers a comment and no other action, and the comment is accepted; the message's link still draws as I and opens it in the reader's own app; the same link in a message with no `a` is an ordinary link. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
 ### 9.1 Reference checks
 
 ```bash
