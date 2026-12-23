@@ -67,6 +67,6 @@ From the brief "Keys on devices" (2026-12-09):
 - Every app follows a person's chain of keys when it asks who wrote something or who is a member. The shared library and the relay do it; a builder who reads raw events must too.
 - Upstream's "replaced by" statement does not carry authorship over to the new key. Counting a person's chain of keys as one author goes beyond it, and is shaped with the replacement stage.
 - An admin can put a wrong key in a person's place, though only in the open, on the record.
-- Where a passkey cannot lock a key, the person needs a passphrase.
+- Where a passkey cannot lock a key (Windows Hello today), the person opens it with another passkey that can: their phone by code, or one saved in the browser's password manager. There is no passphrase (*changed 2026-12-22*; Miky, 2026-12-11, in a Claude session, after nine runs on four devices. This line first said the person needs a passphrase).
 
 **Hard to undo:** keys born on devices cannot be gathered back, and once a person's key has been replaced, events signed by both keys are on the relay and the chain must be honoured from then on.
