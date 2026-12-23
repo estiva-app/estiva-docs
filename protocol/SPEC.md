@@ -1074,6 +1074,15 @@ An app MUST NOT hold a user's secret key. It builds an unsigned event and asks
     alike. An app with nothing to ask (a page back in view with nothing to
     read) otherwise learns only at its next request. The relay transport
     (`kind:24133`) sends nothing unasked: NIP-46 has no such message.
+  - *Unasked, the other way* (*added 2026-12-23*, PEEKS-32): once somebody is
+    signed in where the signer last found nobody, or another person, a signer in
+    a frame MAY tell the app that framed it, with `{ result: "signed_in" }` and
+    **no `id`**. Only a registered app that has sent it a request hears it
+    (`connect` is enough, and a refused one counts), and only once the person's
+    key is open or never opens on devices. A signer already answered as one
+    person says it of that person only. It names nobody and proves nothing: the
+    app asks `get_public_key` (§4.4). An app MUST ignore a message without an
+    `id` that it does not know.
   - `not_on_device`: this person's key does not open on devices yet. The app
     keeps signing through the identity service (below).
 - **No open key** is NIP-46's challenge: `{ id, result: "auth_url", error: <url> }`.
@@ -1223,6 +1232,21 @@ to Estiva.
   as in RFC 9700 §4.14.2; the short retry is the identity service's policy).
 - **Any 4xx from the refresh grant ends renewal.** The app stops renewing and
   asks the person to sign in on the page they are on, without losing it.
+- **One tap brings the other open apps back** (*added 2026-12-23*, PEEKS-32). An
+  app on its sign-in screen because the sign-in ran out MAY return by itself, to
+  the page it was on, with a `prompt=none` navigation, once its signer's
+  `get_public_key` is the person it was open for. It asks when the screen
+  appears and when its tab is looked at again, and at the signer's `signed_in`
+  (§4.3) even in a tab nobody is looking at.
+  - It MUST NOT return as anyone else: it compares the token response's `pubkey`
+    with that person before it keeps the token, and otherwise keeps nothing and
+    shows its sign-in screen.
+  - After a return that failed it MUST NOT try again until the person clicks, or
+    its signer has found a new sign-in.
+  - **After a sign-out a page left open waits for a click**, whoever signs in
+    next. Whom it was open for is one of the things a sign-out clears (below).
+    An app opened fresh, or reloaded, still asks with `prompt=none` and enters as
+    whoever is signed in.
 - **The lifetime is the identity service's policy.** An app MUST NOT assume one:
   it reads `expires_in` and renews when told to.
 - **Signing out** goes through the discovery document's `end_session_endpoint`,
@@ -1311,11 +1335,13 @@ key from the person's signer (§4.3), never from sign-in.
   into view, every few minutes whether the tab is in view or not, and before
   answering a request when its last check is that old (*added 2026-12-11*,
   Miky): after "Sign out other devices", a device that holds the key stops
-  signing within minutes once online, an open app tab included. It also checks
-  at once when the identity service signs a person in or out on that browser
+  signing within minutes once online, an open app tab included. It SHOULD also
+  check at once when the identity service signs a person in or out on that browser
   and it can hear that (its pages on the same site, for example) (*added 2026-12-21*, PEEKS-20), so an app open in
   another tab shows its sign-in screen within seconds of a sign-out or an
-  account switch there. *Informative:* the reference deployment's own pages
+  account switch there, and comes back within seconds of a sign-in (§4.4,
+  PEEKS-32). A "signed out" asked before the open key was kept says nothing about
+  that key: it stays. *Informative:* the reference deployment's own pages
   post on a `BroadcastChannel` that its signer frames on the same site listen
   to; its `end_session` endpoint does so when the person's key opens on that
   browser.
