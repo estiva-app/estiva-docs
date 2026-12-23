@@ -2,7 +2,7 @@
 
 - Date: 2026-12-22
 - Status: Accepted
-- Decided by: Miky, at the kickoff of WOR-1 (An admin can add an app to the workspace, and Peek, Ship and Leaf are added), 2026-12-22, on the brief "What an added app may do"
+- Decided by: Miky, at the kickoff of WOR-1 (An admin can add an app to the workspace, and Peek, Ship and Leaf are added), 2026-12-22, on the brief "What an added app may do" ([page](briefs/what-an-added-app-may-do.html))
 - Area: Apps & agents
 
 ## Who it affects
