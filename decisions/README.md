@@ -169,6 +169,7 @@ heading here.
 - [When a highlight is deleted, the delete itself names the people it tells, so any app finds what was done to them with one read; naming them this way puts them on nothing](a-delete-names-the-people-it-tells-and-places-them-on-nothing.md) — Accepted, 2026-12-09
 - [A delete or a mark that tells someone also carries the searchable word "told", so any app finds what was done to a person with one small read, apart from everything else that names them](a-change-that-tells-someone-carries-the-word-told.md) — Accepted, 2026-12-11
 - [A Journal entry is new to everyone who can read it, from the first time they open that Journal, until they open the entry; it is a mark in the list, never an Activity row](a-journal-entry-is-new-to-its-teams-readers-from-their-first-look.md) — Accepted, 2026-11-29
+- [Who a mention of a team tells is worked out by each reader's app from the team's member list, and never written in the message](who-a-team-mention-tells-is-worked-out-by-each-readers-app.md) — Accepted, 2026-12-23; what happens to a member after they are told is open
 
 ## Messages
 
@@ -216,6 +217,7 @@ heading here.
 - [While editing a document, a link alone on its line opens a menu with Open and Show as Row or Card; a chip in a sentence offers Open only](a-lone-links-chip-menu-offers-row-or-card.md) — Accepted, 2026-10-19
 - [While editing a description, clicking a chip opens a menu, Open and its card, and a fresh link opens it by itself](clicking-a-chip-while-editing-opens-a-menu.md) — Superseded by the one above, 2026-10-14
 - [Another app's file is labelled by its type ("Topic", "Issue"), and the app's name only says where it opens](a-file-is-labelled-by-its-type-not-its-app.md) — Accepted, 2026-10-02
+- [A team's chat is named in text by its own link, and the team's address always means the team](a-teams-chat-is-named-by-its-own-link.md) — Accepted, 2026-12-23
 
 ## Files
 
@@ -346,15 +348,16 @@ on, read in that light; where an older one says a made signal is Proposed, the
 
 - [The copy on the device is the person's, shared by Peek, Ship and Leaf, so what one app fetched the others already have](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md) — Accepted, 2026-11-04; when Ship adopts it, and what a sign-out wipes until then, amended by the next one, 2026-11-30; when Leaf adopts it amended by "Until the shared copy exists, Leaf keeps its own copy…" below, 2026-12-21
 - [Until the shared copy exists, Ship keeps its own copy on the device; it lasts as long as the Ship sign-in and catches up in the order Peek's does](until-the-shared-copy-ship-keeps-its-own-for-as-long-as-its-sign-in.md) — Superseded by the one below, 2026-12-03
-- [Until the shared copy exists, Ship keeps its own copy on the device and shows a reopened screen as it was last seen while the device holds a sign-in it can use or renew](ship-shows-a-reopened-screen-as-it-was-last-seen-while-the-sign-in-can-still-be-used.md) — Accepted, 2026-12-03; what a sign-out clears amended by "Signing out in one Estiva app clears…" below, 2026-12-22
-- [Until the shared copy exists, Leaf keeps its own copy on the device by Ship's rules, and a document shown from it can be typed in at once](leaf-keeps-its-own-copy-as-ship-does-and-a-document-shown-from-it-can-be-typed-in-at-once.md) — Accepted, 2026-12-21; what a sign-out clears amended by "Signing out in one Estiva app clears…" below, 2026-12-22
-- [Signing out in one Estiva app clears what every Estiva app keeps on that computer, at that moment](a-sign-out-in-any-estiva-app-clears-what-each-app-keeps-on-that-computer.md) — Accepted, 2026-12-22
+- [Until the shared copy exists, Ship keeps its own copy on the device and shows a reopened screen as it was last seen while the device holds a sign-in it can use or renew](ship-shows-a-reopened-screen-as-it-was-last-seen-while-the-sign-in-can-still-be-used.md) — Accepted, 2026-12-03; what a sign-out clears amended by "Signing out clears what every app keeps in that browser…" below, 2026-12-23
+- [Until the shared copy exists, Leaf keeps its own copy on the device by Ship's rules, and a document shown from it can be typed in at once](leaf-keeps-its-own-copy-as-ship-does-and-a-document-shown-from-it-can-be-typed-in-at-once.md) — Accepted, 2026-12-21; what a sign-out clears amended by "Signing out clears what every app keeps in that browser…" below, 2026-12-23
+- [Signing out clears what every app keeps in that browser, what you read and what you typed, whoever makes the app](signing-out-clears-what-every-app-keeps-on-that-computer-what-you-read-and-what-you-typed.md) — Accepted, 2026-12-23
+- [Signing out in one Estiva app clears what every Estiva app keeps on that computer, at that moment](a-sign-out-in-any-estiva-app-clears-what-each-app-keeps-on-that-computer.md) — Superseded by the one above, 2026-12-23
 - [A copy on the device catches up with Nostr's own set reconciliation (NIP-77), so it downloads only what it is missing or no longer may hold](a-copy-on-the-device-catches-up-with-nip-77.md) — Accepted, 2026-11-04; the order of a reopen's catch-up amended by the one below, 2026-11-30
 - [A reopen compares who is in which team in full, asks only what is new for the rest, and compares everything in full in the background after](a-reopen-asks-what-is-new-first-and-compares-in-full-after.md) — Accepted, 2026-11-30; amended by the next one for the times read, and widened from Peek to every app on the shared reopen by "Until the shared copy exists…" above
 - [When each file last changed only grows, so a copy keeps it current by asking only what is new, never by comparing it in full](a-times-answer-only-grows-so-a-copy-asks-only-what-is-new.md) — Accepted, 2026-11-30
 - [A copy catches up a file list with NIP-77 too: the relay compares it against each file's current changes, so a reopen downloads only the files that changed](a-file-list-catches-up-with-nip-77-too.md) — Accepted, 2026-11-25
 - [Signing in to Estiva ID is plain OAuth 2.0 with PKCE, and Estiva's own request format is retired](sign-in-is-plain-oauth.md) — Accepted, 2026-10-16
-- [Peek keeps a plain copy of what it read on the device, until you sign out](peek-keeps-a-plain-copy-on-the-device-until-sign-out.md) — Accepted, 2026-10-14; what a sign-out clears amended by "Signing out in one Estiva app clears…" above, 2026-12-22
+- [Peek keeps a plain copy of what it read on the device, until you sign out](peek-keeps-a-plain-copy-on-the-device-until-sign-out.md) — Accepted, 2026-10-14; what a sign-out clears amended by "Signing out clears what every app keeps in that browser…" above, 2026-12-23
 - [Peek keeps no copy of what it read once the page reloads](peek-keeps-nothing-after-a-reload.md) — Superseded by the one above, 2026-10-07
 
 ## Infrastructure
