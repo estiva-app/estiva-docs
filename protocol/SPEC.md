@@ -216,10 +216,32 @@ The description is its `kind:31990` and the skills that manifest lists, each a
 public piece the same key signs (record
 [an-app-teaches-agents-its-skills-beside-its-actions](https://github.com/estiva-app/estiva-docs/blob/main/decisions/an-app-teaches-agents-its-skills-beside-its-actions.md)).
 A skill has no kind yet, so today it is the `kind:31990` alone.
-A relay MUST refuse any other event the key signs, and MUST serve it nothing
-but apps' descriptions and its own events: no team, file or person of the
-workspace.
+A relay MUST refuse any other event the key signs or sends, and MUST serve it
+nothing but apps' descriptions and its own events: no team, file or person of
+the workspace.
 Signing in (`kind:22242`, `kind:27235`) is not publishing, and is allowed.
+On every way in, a refusal is `restricted: app-key: …`, sent before any other
+code (*built 2026-12-23*). This holds in a workspace that lets keys in by its
+list. Where a workspace is open to any key, the list lets nobody in, so it holds
+nobody back. A relay:
+
+- MUST take from the key only a `kind:31990` it signed, and a `kind:5` it
+  signed whose every `a` and `e` names a `kind:31990` of its own, with at least
+  one, and no `h`. An id the relay does not hold and one that is somebody
+  else's are refused alike;
+- MUST answer a read only when every filter in it has `kinds` of exactly
+  `[31990]` or `authors` of exactly the key itself, narrowed by NIP-01's other
+  fields if the reader likes. One filter that asks for more, a `search`, or a
+  field NIP-01 does not have refuses the whole request, in a `CLOSED`, a
+  `NEG-ERR` or an HTTP `403`;
+- MUST refuse it everything else a member may ask for: an upload or a
+  download, git, a call, the member list, an invite made or claimed;
+- MUST close the key's open sessions, and its agents', when the key becomes an
+  app's, so a session from before does not keep what it could do;
+- MUST NOT let anyone in through it: a key whose owner is an app is not in the
+  workspace. What the key had set up before, a workflow or a scheduled message,
+  does not run.
+
 What a person does in an app is signed by that person, never by the app. An app
 that works on its own, such as one that syncs a calendar, does it with a second
 key, let in as a step of its own. *Decided 2026-12-22.*
@@ -586,7 +608,7 @@ last owner. No new refusal code. Record
   [a-refusal-starts-with-a-reason-code-every-app-reads](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-refusal-starts-with-a-reason-code-every-app-reads.md)),
   so a consumer says it in its own words instead of matching the relay's
   sentence. The `OK` false message is `<prefix>: <code>: <sentence>`; a
-  refused read (`CLOSED`) carries no code yet. The prefix is NIP-01's,
+  refused read (`CLOSED`) carries no code yet, except `app-key`. The prefix is NIP-01's,
   `restricted:` when the signer may not do this and `invalid:` when a rule
   refuses it; the code
   is lowercase letters, digits and hyphens, starting with a letter
@@ -606,8 +628,12 @@ last owner. No new refusal code. Record
     remove an entry's role without a role on the team that may post (below);
     or the command names a file it may not list (below; any kind since
     2026-12-09). Each gets the same
-    answer. Membership is checked before every other code, and a team or
-    channel the relay does not hold fails it.
+    answer. Membership is checked before every other code but `app-key`, and a
+    team or channel the relay does not hold fails it.
+  - `app-key` (`restricted:`): an app's own key asks for anything but to
+    publish the app's description, take it back, or read descriptions and its
+    own events (§2.1). Sent before every other code, and on a refused read too.
+    *Added 2026-12-23.*
   - `changed` (`invalid:`): the lists changed since the sender read them. The
     source no longer lists a topic the move names, or lists none of its
     entries; or another team now lists a topic an `add` or `set` lists.
@@ -627,8 +653,10 @@ last owner. No new refusal code. Record
   - `not-in-company` (`invalid:`): a `kind:9000` puts on the Company team a key
     not in the company, or such a key joins it by `kind:9021` (§3.4).
   - `service-key` (`invalid:`): a `kind:9000` puts a service key on any team,
-    or a service key joins one by `kind:9021` (§3.4). Where both apply,
-    `service-key` is the one sent.
+    a service key joins one by `kind:9021`, or a `kind:9007`, which seats its
+    signer and everyone it names, is signed by one or names one in a `p` (§3.4;
+    the last *since 2026-12-23*, for every type of channel it can create).
+    Where `not-in-company` applies too, `service-key` is the one sent.
   - `not-a-service` (`invalid:`): a `kind:9030` with `["role", "app"]` names a
     key let in as a person, or one that runs the workspace (§2.1). *Added
     2026-12-22.*
@@ -947,10 +975,10 @@ last owner. No new refusal code. Record
   carries a bare `["service"]`, and the relay's roster (`kind:13534`) carries
   `"service"` as a fourth element of that key's `member` tag. A service may
   write like any admitted key, except an app's own key (§2.1), and is on no
-  team: the relay refuses a
-  `kind:9000` that names one on any team, and a `kind:9021` join by one
-  (`service-key`, sent when `not-in-company` would apply too), and apps do not offer one as a
-  person. "Everyone in the company" is every admitted key that is not a
+  team: the relay refuses a `kind:9000` that names one on any team, a
+  `kind:9021` join by one, and a `kind:9007` that one signs or that names one
+  (`service-key`, sent when `not-in-company` would apply too), and apps do not
+  offer one as a person. "Everyone in the company" is every admitted key that is not a
   service; an agent admitted through its owner (§4) counts while its owner
   does, and, like every person's own agent, is on no team's list, the Company
   team's included (§3.3; *2026-12-11*). A person's own agent has no entry on the list of its own and
@@ -5866,6 +5894,7 @@ staged field, or writes one, also conforms to these.
 | C76 | **A file's id is a random lowercase uuid** (*added 2026-11-24*, §6.1, §9.2 R10). A project, an issue, a topic, a document and a `30852` saved with the `d` `PROJ-1`, with a version 4 uuid in capitals, with a version 1 or 7 uuid, and with the all-zero uuid are each refused `invalid: bad-file-id:`, and so is one with two `d` tags; a `1851` whose `a` names `30850:<key>:PROJ-1`, one whose `o` is `PROJ-1`, and a `1852` listing such an `a` are refused the same way, whether or not such a file is stored. The same saves with a random lowercase uuid are accepted (control), and an app setting (`30078`) keeps its own `d` |
 | C77 | **A declared action does one of four things** (*added 2026-12-22*, §6.2, §7.3). The manifest that owns issues declares, for an issue, a `title` change and a change of `acme.salary-band`; beside them a change of `member:<P>`, of `lists:<d>` and of `form`, a creation of a `30852`, one of a `30851` with a property named `prev`, and a `kind:7`; and, for a kind that is not a file, `emits.kind: 5`. The first two are offered and write a `kind:1851`. None of the others is offered, on any object, and nothing is written for one |
 | C78 | **Only an added app publishes a manifest** (*added 2026-12-22*, §2.1). A `kind:31990` signed by a key listed `member`, by an admin or by a person's own agent, listed `app` or not, is refused `restricted: not-an-app:`. The same manifest from any other key listed `app` is accepted, and so is that key's `kind:5` on it. A `kind:31989` from a member is accepted |
+| C79 | **An app's own key only publishes the app's description** (*added 2026-12-23*, §2.1). For a key listed `app`: its `kind:31990`, and its `kind:5` on that by `a` or `e`, are accepted; a message, a file, a `kind:9007`, an ephemeral event, an upload, and a `kind:5` naming another key's event are refused `restricted: app-key:`. Its `REQ`, `COUNT` and `NEG-OPEN`, and the same over HTTP, answer `kinds:[31990]` and its own events, and refuse a team's messages, a file, a roster and `[31990]` beside another filter. A session opened while the key was listed `member` is closed when it becomes `app` |
 ### 9.1 Reference checks
 
 ```bash
@@ -5945,6 +5974,7 @@ writing files for it.
 | R10 | refuses a file's event whose `d` is not exactly one random (version 4) lowercase uuid, and a change or move aimed at a file by any other id (`bad-file-id`, §6.1, §6.13; *added 2026-11-24*) |
 | R11 | counts no person's own agent among the workspace's owners and admins, whatever row it holds, and refuses one that signs what runs the workspace, a `9030` naming one, a `9032` making one admin, and an invite claim by one (`agent-not-admin`, `agent-not-member`, §2.1; *added 2026-12-08*); refuses a `1851` setting `member:<A>`=`true` on a file or a place where `A` is a person's own agent, and accepts `A`'s own `false` (`agent-not-member`, §11.8; *added 2026-12-09*); publishes no person's own agent in the `39001` or `39002` of any group but a direct message (`["t", "dm"]`), and takes an old row of one off with no `9001` (§3.3; *added 2026-12-11*) |
 | R12 | refuses a `kind:31990` whose signer is not on the workspace's list as `app`, or is a person's own agent (`not-an-app`, §2.1; *added 2026-12-22*) |
+| R13 | refuses a key listed `app` everything but publishing its `kind:31990`, taking it back, and reading `kind:31990` and its own events, on every way in (`app-key`, §2.1), and a `kind:9007` that a service signs or that names one (`service-key`, §3.4; *both added 2026-12-23*) |
 
 `file_search` (§6.13) is optional; an app without it searches by title
 (§5.2). So is catching up with NIP-77 (§5.3); an app on a relay without it
