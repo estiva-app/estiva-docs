@@ -2566,6 +2566,10 @@ nested reply). Chat is talking *in* a room (§6.7), and a `kind:1111` scopes to
 an object that a channel message does not have. A reader files a nested one
 under its `root`-marked `e`, which names the thread, rather than dropping it
 because its parent is not a root (1 on production, 2026-09-29).
+An `e` that is not 64 hex names no parent: the relay skips it and stores the
+message as a top-level one, and a reader MUST draw it so (*added 2026-12-23*).
+A reader that meets one on a `kind:1111`, which the relay refuses, does the
+same.
 
 **Why `1111`.** Production held two reply shapes under `kind:1111` comments on
 2026-09-29: **335** live `kind:1111` replies (Peek), and **19** `kind:9` replies
