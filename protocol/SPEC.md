@@ -1229,8 +1229,7 @@ to Estiva.
   with `client_id` and `post_logout_redirect_uri` (an app sends both; there is no
   `id_token_hint`). It ends the sign-in in that browser for every app and stops
   renewal. So a browser holds one sign-in at a time (*added 2026-12-23*,
-  PEEKS-31): signing in there again never leaves an earlier one running. The
-  same person's apps go on renewing.
+  PEEKS-31): signing in there again never leaves an earlier one running.
   Another person signing in on that browser ends an app's sign-in
   too: the app learns it from its signer's `not_signed_in` (§4.3), whatever
   its token says. The identity service MAY end a token before its `exp`, so an app
@@ -1330,7 +1329,8 @@ until the apps sign on the device.
 
 *Informative.* The reference deployment's numbers: a sign-in ends after 7 days
 unused or 14 days after the passkey tap that last signed the person in,
-whichever comes first; a spent refresh
+whichever comes first; the same person signing in again in a browser carries
+their sign-in on, so their open apps go on renewing; a spent refresh
 token can be retried for 30 seconds; and an access token is not ended before
 its `exp` today. It also lets a developer's own test bot, named in the
 deployment's settings, hold a sign-in as its person for a fixed 24 hours,
