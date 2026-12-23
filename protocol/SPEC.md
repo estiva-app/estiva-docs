@@ -5068,8 +5068,10 @@ when `appliesTo` holds exactly that name, case included:
 from the manifest of the app that opens it (§6.1, §7). Any other app the
 workspace added may offer one thing there: a creation of a kind it draws itself,
 such as "New issue" on a customer. A change it declares for another app's type
-MUST NOT be offered. A file no added app opens takes a comment and nothing else
-(§7.11).
+MUST NOT be offered. This is about what the other apps offer: an app that adds
+its own properties to a type it does not open changes them on its own screens
+([a type is a shared meaning any app extends](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-files-type-is-a-shared-meaning-any-app-extends.md)).
+A file no added app opens takes a comment and nothing else (§7.11).
 
 **An action's `id` is its own.** Each `id` in a manifest MUST be used once,
 across all its types, because a consumer names the action to build by it alone.
@@ -5086,7 +5088,7 @@ whatever choices the company's own layer holds for that field (§7.4):
 
 - **On a change**, a consumer MUST NOT offer the action or write it, and MUST
   NOT fall back to a text box: it would put words where the app keeps something
-  else. It MAY show the field's current value, with no control.
+  else. It SHOULD show the field's current value, with no control.
 - **On a creation**, it leaves out such a property when it is optional, and
   MUST NOT offer the creation when `required` names it.
 
@@ -5094,8 +5096,8 @@ So a new kind of value can be added here later without an older app writing
 nonsense into it, and an app that waits for one still has its field shown.
 
 `actionProblems` in `@estiva-app/interop` names what will not be offered of one
-action, and `manifestActionProblems` of a whole manifest, a repeated `id`
-included; run it before you publish.
+action, and `manifestActionProblems` of a whole manifest, a repeated `id` and
+a name its `projections` do not open included; run it before you publish.
 
 **Delete is declared as what it writes** (*decided 2026-11-20*, record
 [every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file.md)).
