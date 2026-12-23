@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an added app may do</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#22252b;--muted:#646a75;--line:#d9d6cd;--box:#fff;--ok:#2f7d57;--okbg:#e8f4ec;--no:#b3483a;--nobg:#fbecea;--pick:#2b5fab;--pickbg:#eaf1fb}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--ink:#e8e6e1;--muted:#a0a5af;--line:#373b43;--box:#1f2228;--ok:#7ccaa0;--okbg:#1b2d24;--no:#ef9a8d;--nobg:#352220;--pick:#93b9f2;--pickbg:#1c2738}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;margin:36px 0 8px}
+h3{font-size:17px;margin:24px 0 6px}
+p,ul{margin:8px 0}li{margin:4px 0}
+.lead{font-size:18px}.muted{color:var(--muted);font-size:14px}
+.pick{border:1px solid var(--pick);background:var(--pickbg);border-radius:8px;padding:12px 16px;margin:16px 0}
+svg{width:100%;height:auto;display:block;margin:12px 0}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+svg .b{font-weight:600}svg .m{fill:var(--muted)}
+.box{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+.yes{fill:var(--okbg);stroke:var(--ok);stroke-width:1.5}.nope{fill:var(--nobg);stroke:var(--no);stroke-width:1.5}
+.aok{stroke:var(--ok);stroke-width:2;fill:none}.ano{stroke:var(--no);stroke-width:2;fill:none;stroke-dasharray:5 4}
+.wrap{overflow-x:auto}table{border-collapse:collapse;min-width:680px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body><main>
+
+<h1>When you add another company's app, may the app itself read your workspace?</h1>
+<p class="lead">Or may it only say what its files are and how to open them?</p>
+
+<div class="pick"><b>Recommended: B, only its own description.</b> Adding an app answers "whose description do we trust". Letting a company read your conversations is a different yes, and should be asked for by name.</div>
+
+<h2>Today</h2>
+<p>Every app has a key of its own. It signs the app's description: what its files are called, where they open, what can be done to them. People don't use that key. When you work in Ship, you sign as yourself and read as yourself.</p>
+<p>The three apps in the workspace are ours, and their keys were let in like any member's. So each could read every open team, and nobody chose that. We hold all three keys, so it has not mattered.</p>
+<p>On 3 October you decided that an admin adds an app before its description counts. On 9 November you decided that an app's key may write and is on no team. Neither decision says whether an added app may read.</p>
+
+<h2>Why it reaches beyond this ticket</h2>
+<p>An outside app's key is held by the company that made it. Its admin adds it "so the links work". If that also opens every open team, nothing on the way says so.</p>
+<p><b>Close to one-way.</b> Allowing more later breaks nobody. Allowing less later breaks every app that came to rely on it. Today it is free: no outside app exists.</p>
+
+<h2>The picture</h2>
+
+<h3>A · Like any key that is let in</h3>
+<svg viewBox="0 0 720 190" role="img"><title>Option A: the app's key reads and writes across the workspace</title>
+<defs><marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ok)"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--no)"/></marker></defs>
+<rect class="box" x="10" y="60" width="190" height="66" rx="8"/><text class="b" x="24" y="88">The other company</text><text class="m" x="24" y="108">holds the app's key</text>
+<rect class="yes" x="440" y="10" width="270" height="44" rx="8"/><text x="454" y="37">The app's description</text>
+<rect class="yes" x="440" y="72" width="270" height="44" rx="8"/><text x="454" y="99">Every open team: chats, files</text>
+<rect class="yes" x="440" y="134" width="270" height="44" rx="8"/><text x="454" y="161">Who is in every team, private too</text>
+<path class="aok" d="M200,82 L436,34" marker-end="url(#g)"/><path class="aok" d="M200,93 L436,94" marker-end="url(#g)"/><path class="aok" d="M200,106 L436,154" marker-end="url(#g)"/>
+<text class="m" x="262" y="44">writes</text><text class="m" x="250" y="86">reads and writes</text><text class="m" x="262" y="150">reads</text>
+</svg>
+
+<h3>B · Only its own description</h3>
+<svg viewBox="0 0 720 250" role="img"><title>Option B: the app's key writes its description only; people use the app as themselves; a bot is a second key</title>
+<rect class="box" x="10" y="14" width="190" height="60" rx="8"/><text class="b" x="24" y="40">The other company</text><text class="m" x="24" y="60">holds the app's key</text>
+<rect class="box" x="10" y="100" width="190" height="60" rx="8"/><text class="b" x="24" y="126">You, using the app</text><text class="m" x="24" y="146">signed in as yourself</text>
+<rect class="box" x="10" y="184" width="190" height="60" rx="8"/><text class="b" x="24" y="210">The app's bot, if any</text><text class="m" x="24" y="230">a second key, own yes</text>
+<rect class="yes" x="440" y="20" width="270" height="48" rx="8"/><text x="454" y="49">The app's description</text>
+<rect class="box" x="440" y="124" width="270" height="70" rx="8"/><text x="454" y="154">Teams, chats, files</text><text class="m" x="454" y="174">what you may read, as today</text>
+<path class="aok" d="M200,44 L436,44" marker-end="url(#g)"/><text class="m" x="280" y="36">writes</text>
+<path class="ano" d="M200,60 L436,134" marker-end="url(#r)"/><text x="330" y="92" fill="var(--no)">refused</text>
+<path class="aok" d="M200,132 L436,152" marker-end="url(#g)"/><text class="m" x="226" y="128">as you</text>
+<path class="aok" d="M200,214 L436,178" marker-end="url(#g)"/><text class="m" x="260" y="226">only when you let it in</text>
+</svg>
+
+<h3>C · What you approve for each app</h3>
+<svg viewBox="0 0 720 130" role="img"><title>Option C: the app asks for permissions and an admin approves a list</title>
+<rect class="box" x="10" y="35" width="190" height="60" rx="8"/><text class="b" x="24" y="61">The app asks for</text><text class="m" x="24" y="81">a list of permissions</text>
+<rect class="box" x="265" y="35" width="190" height="60" rx="8"/><text class="b" x="279" y="61">You approve the list</text><text class="m" x="279" y="81">some, all or none</text>
+<rect class="yes" x="520" y="35" width="190" height="60" rx="8"/><text x="534" y="61">Exactly what you</text><text x="534" y="81">approved</text>
+<path class="aok" d="M200,65 L261,65" marker-end="url(#g)"/><path class="aok" d="M455,65 L516,65" marker-end="url(#g)"/>
+</svg>
+
+<h2>What each one means</h2>
+<h3>A · Like any key that is let in</h3>
+<ul>
+<li><b>You and Katerina see:</b> nothing. The access is silent.</li>
+<li><b>An outside company gets:</b> one key that does everything, so it can sync or index a workspace at once.</li>
+<li><b>What could go wrong:</b> an admin adds a small app for its links, and its maker can read the company's open conversations. If that key leaks, so does all of it.</li>
+</ul>
+<h3>B · Only its own description</h3>
+<ul>
+<li><b>You and Katerina see:</b> no difference. Apps work as today, because you use them as yourself.</li>
+<li><b>An outside company gets:</b> a safe start. An app that works on its own, such as one that syncs a calendar, brings a second key, which an admin lets in as a separate step.</li>
+<li><b>What could go wrong:</b> a maker of such an app has two keys to look after, and that second key still reads every open team, as a service's key does today. It is a visible yes, not yet a narrow one.</li>
+</ul>
+<h3>C · What you approve for each app</h3>
+<ul>
+<li><b>You and Katerina see:</b> a list of permissions when adding an app, as in Slack.</li>
+<li><b>An outside company gets:</b> the most freedom, and a set of permission words to learn.</li>
+<li><b>What could go wrong:</b> we would choose those words before any outside app exists to tell us which ones matter, and then have to keep them.</li>
+</ul>
+
+<h2>Trade-offs</h2>
+<div class="wrap"><table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><th>A</th><td>One yes means two things</td><td>Nothing, and no warning</td><td>One key for everything</td><td>High once an app relies on it</td><td>None</td></tr>
+<tr><th>B</th><td>One yes, one meaning</td><td>No difference</td><td>Safe start; a bot is a second step</td><td>Low: allowing more breaks nobody</td><td>A check wherever the server is read or written; its own issue</td></tr>
+<tr><th>C</th><td>A permission language of our own</td><td>A list to approve</td><td>Most flexible, most to learn</td><td>High: the words become a promise</td><td>A project</td></tr>
+</table></div>
+
+<h2>How others do it</h2>
+<p>Slack apps ask for named permissions, and an admin sees the list before approving (C). They can, because Slack runs the only server and decides every permission. Here any company's server has to understand the same words, which is why they should come from real apps.</p>
+
+<h2>Recommendation</h2>
+<p><b>B.</b> Trusting an app's description and letting its maker read your company are two different things, so they should be two different steps. B says that from the first day, and C can grow out of it when an outside app shows which permissions people need.</p>
+<p>The rule goes into the Specification with this ticket. The server's check is its own issue in this project, finished before any outside app is added. Until then the only added apps are ours.</p>
+
+<h2>Checked</h2>
+<ul>
+<li>The server treats an app's key like any other when it reads; the only rule for it keeps it off teams (server code, 22 December).</li>
+<li>The Specification says anyone let in reads an open team, and can read who is in any team, a private one included.</li>
+<li>All three app keys are on production's list as services (read as QA-1, 22 December).</li>
+<li>The three keys have signed only their descriptions, some deletes, and three leftover test groups by Ship's. Peek's and Ship's publishing scripts also read a few files with the app's key as a self-test; under B those reads move to a test person.</li>
+<li><b>Not checked:</b> how much work the server's check is. It has several ways in: reading, writing, uploads and code repositories.</li>
+</ul>
+
+<p class="muted">For the record: WOR-1, WOR-2; roster role <code>app</code> on kind 13534, added by 9030; under B an <code>app</code> key publishes 31990 and its own 5s, and reads 31990 and its own events. SPEC §2.1, §3.1, §3.2, §3.4. Records: an-app-counts-only-once-the-workspace-adds-it (3 Oct), a-service-key-is-let-in-but-is-not-in-the-company (9 Nov), an-app-defines-the-files-it-needs-and-the-owner-installs-it (2 Nov), which leaves open what installing an outside app grants.</p>
+</main></body></html>
