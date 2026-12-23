@@ -16,6 +16,10 @@ every project's "today" starts from it.
 
 Project pages, newest first:
 
+- [A new type of file works in every app](a-new-type-of-file-works-in-every-app.html)
+  — Shaped, 2026-12-22. A type's manifest counts once an admin has added its
+  app, the shared library picks the app and its actions by the type's name, and
+  Peek, Leaf, Ship and Claude show, change and find such a file from it.
 - [Each sweep catches what got slow, and why](each-sweep-catches-what-got-slow-and-why.html)
   — Shaped, 2026-12-21. The relay's access log, Sentry's page freezes and
   Postgres's statement stats feed one speed watch in the sweep, which files

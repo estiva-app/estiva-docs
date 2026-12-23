@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new type of file works in every app · architecture</title>
+<!--
+  Template for a project's architecture page (process/ARCHITECTURE.md).
+  Copy to architecture/<project-slug>.html, then redraw every example below:
+  the drawings here show the visual language, not any real project.
+  Classes: .b box · .w card · .ok new · .bad goes away · .q undecided (dashed)
+  · .f untouched (faint) · .a arrow · .an new arrow · .aq undecided arrow
+  · .m muted second line · .h bold label · .tag milestone tag.
+-->
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --ink: #1d1f23; --muted: #5b616d; --line: #d9d5cc;
+  --box: #f0ede6; --accent: #2f5bd3; --chip: #e4ebfb; --warn: #b0432b; --warn-bg: #fbe8e2; --ok: #2c7548; --ok-bg: #e3f2e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+    --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --card: #1d2025; --ink: #e8e6e0; --muted: #a3a8b1; --line: #373b43;
+  --box: #252830; --accent: #93b2ff; --chip: #26324d; --warn: #f0896d; --warn-bg: #3b231d; --ok: #7cc898; --ok-bg: #1c3226;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; margin: 20px 0 6px; }
+p, li { margin: 6px 0; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.state { display: inline-block; font-size: .85rem; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--accent); }
+.example { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 0; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: middle; border: 1.5px solid var(--line); background: var(--box); }
+.legend .lnew::before { background: var(--ok-bg); border-color: var(--ok); }
+.legend .lgone::before { background: var(--warn-bg); border-color: var(--warn); }
+.legend .lq::before { background: transparent; border: 1.5px dashed var(--accent); }
+.legend .lf::before { opacity: .45; }
+figure { margin: 14px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* Below 560px a diagram scrolls inside its figure instead of shrinking its text. */
+svg { width: 100%; min-width: 560px; height: auto; display: block; }
+svg text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg .m { fill: var(--muted); font-size: 12px; }
+svg .h { font-weight: 600; }
+svg .tag { fill: var(--accent); font-size: 12px; font-weight: 600; }
+svg .b { fill: var(--box); stroke: var(--line); }
+svg .w { fill: var(--card); stroke: var(--line); }
+svg .ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 1.5; }
+svg .bad { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+svg .q { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .f { opacity: .45; }
+svg .a { stroke: var(--ink); fill: none; stroke-width: 1.4; marker-end: url(#arr); }
+svg .an { stroke: var(--ok); fill: none; stroke-width: 2; marker-end: url(#arr-ok); }
+svg .aq { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arr-q); }
+svg .life { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; text-align: left; }
+th { background: var(--box); }
+tr.new td { background: var(--ok-bg); }
+code { font-size: .88em; background: var(--box); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+</style>
+</head>
+<body>
+<!-- Arrowheads, shared by every diagram on the page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>A new type of file works in every app</h1>
+<p class="sub"><span class="state">Shaped, 2026-12-22</span> · <a href="https://ship.estiva.app/project/a-new-type-of-file-works-in-every-app-6d8d4b8f-b276-46f5-a6d2-0a1167222987">Ship project</a> · Goal: a file of a type no app was built for can be shown, changed and found in Peek, Leaf and Ship and by Claude, from its app’s manifest alone.</p>
+<div class="legend"><span>unchanged</span><span class="lnew">new or changed</span><span class="lgone">doesn’t work today</span><span class="lq">a later project</span></div>
+<h2>Map</h2>
+<h3>Today</h3><figure><svg viewBox="0 0 720 300" role="img"><title>Today a new type of file cannot be changed or found outside its own app</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker><marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker></defs><rect class="bad" x="15" y="14" width="160" height="76" rx="8"/><text x="27" y="36" class="h">Peek</text><text x="27" y="54" class="m">can’t change it</text><text x="27" y="70" class="m">copy: up to 1 hour</text><rect class="bad" x="192" y="14" width="160" height="76" rx="8"/><text x="204" y="36" class="h">Leaf</text><text x="204" y="54" class="m">change not checked</text><text x="204" y="70" class="m">copy: up to 5 min</text><rect class="bad" x="369" y="14" width="160" height="76" rx="8"/><text x="381" y="36" class="h">Ship</text><text x="381" y="54" class="m">can’t change it</text><text x="381" y="70" class="m">own copy built in</text><rect class="bad" x="546" y="14" width="160" height="76" rx="8"/><text x="558" y="36" class="h">Claude</text><text x="558" y="54" class="m">no tool to change it</text><text x="558" y="70" class="m">link list until restart</text><path class="a" d="M95,90 L95,126"/><path class="a" d="M272,90 L272,126"/><path class="a" d="M449,90 L449,126"/><path class="a" d="M626,90 L626,126"/><rect class="bad" x="15" y="130" width="691" height="58" rx="8"/><text x="27" y="152" class="h">Shared library</text><text x="27" y="170" class="m">for a change to a new type, answers with the rules for signals</text><path class="a" d="M200,188 L200,226"/><path class="a" d="M530,188 L530,226"/><rect class="bad" x="15" y="230" width="335" height="58" rx="8"/><text x="27" y="252" class="h">The type’s manifest</text><text x="27" y="270" class="m">any member can publish a newer one and take over</text><rect class="bad" x="371" y="230" width="335" height="58" rx="8"/><text x="383" y="252" class="h">Search on the server</text><text x="383" y="270" class="m">six types on a list; a new one is left out</text></svg><figcaption>A manifest already says what a customer is and what can be done to it. The apps stop short of using it, and nothing says whose manifest to trust. As it was on 22 December 2026: the server has since come to refuse a manifest from an app nobody added.</figcaption></figure>
+<h3>After</h3><figure><svg viewBox="0 0 720 364" role="img"><title>After the project, every app follows the manifest of any type</title><rect class="ok" x="15" y="14" width="160" height="76" rx="8"/><text x="27" y="36" class="h">Peek</text><text x="27" y="54" class="m">changes it on a card</text><text x="27" y="70" class="m">hears of changes</text><rect class="ok" x="192" y="14" width="160" height="76" rx="8"/><text x="204" y="36" class="h">Leaf</text><text x="204" y="54" class="m">changes it on a card</text><text x="204" y="70" class="m">hears of changes</text><rect class="ok" x="369" y="14" width="160" height="76" rx="8"/><text x="381" y="36" class="h">Ship</text><text x="381" y="54" class="m">changes it on a card</text><text x="381" y="70" class="m">hears of changes</text><rect class="ok" x="546" y="14" width="160" height="76" rx="8"/><text x="558" y="36" class="h">Claude</text><text x="558" y="54" class="m">one tool for any type</text><text x="558" y="70" class="m">hears of changes</text><text x="18" y="110" class="tag">M2, M4</text><text x="549" y="110" class="tag">M3, M4</text><path class="an" d="M95,90 L95,126"/><path class="an" d="M272,90 L272,126"/><path class="an" d="M449,90 L449,126"/><path class="an" d="M626,90 L626,126"/><rect class="ok" x="15" y="130" width="691" height="58" rx="8"/><text x="27" y="152" class="h">Shared library</text><text x="27" y="170" class="m">picks the app and its actions by the type’s name, and never edits what it doesn’t know</text><text x="660" y="152" class="tag">M2</text><path class="an" d="M200,188 L200,226"/><path class="an" d="M530,188 L530,226"/><rect class="ok" x="15" y="230" width="335" height="58" rx="8"/><text x="27" y="252" class="h">The type’s manifest</text><text x="27" y="270" class="m">counts once an admin has added its app</text><text x="304" y="252" class="tag">M1</text><rect class="ok" x="371" y="230" width="335" height="58" rx="8"/><text x="383" y="252" class="h">Search on the server</text><text x="383" y="270" class="m">every type described by name</text><text x="660" y="252" class="tag">M5</text><rect class="q" x="15" y="306" width="335" height="46" rx="8"/><text x="27" y="334">Next project: a Leaf database describes one too</text></svg><figcaption>M1 to M5 are the milestones. The dashed box is the next project: the apps won’t care whether a type is described by an app or by a database.</figcaption></figure>
+<h2>Flow</h2>
+<h3>Changing a customer, then renaming a stage</h3><figure><svg viewBox="0 0 720 312" role="img"><title>A customer is changed in Peek and seen in Ship, then a stage is renamed</title><rect class="b" x="15" y="14" width="190" height="40" rx="8"/><text x="27" y="36" class="h">QA-1 · Peek</text><rect class="b" x="265" y="14" width="190" height="40" rx="8"/><text x="277" y="36" class="h">Server</text><rect class="b" x="515" y="14" width="190" height="40" rx="8"/><text x="527" y="36" class="h">QA-2 · Ship (open)</text><line class="life" x1="110" y1="54" x2="110" y2="306"/><line class="life" x1="360" y1="54" x2="360" y2="306"/><line class="life" x1="610" y1="54" x2="610" y2="306"/><text x="122" y="84">1  pastes a link; a card appears</text><path class="an" d="M110,124 L356,124"/><text x="122" y="116">2  picks “Won” on the card</text><path class="a" d="M360,160 L606,160"/><text x="372" y="152">3  sends the change on</text><text x="622" y="164" class="m">sees “Won”</text><path class="a" d="M110,212 L356,212"/><text x="122" y="204">4  the app renames “Lead”</text><path class="an" d="M606,256 L364,256"/><text x="372" y="248">5  reads the manifest again</text><text x="372" y="290">6  shows “Prospect” within 5 min</text></svg><figcaption>No app is released between these steps. The names are made up, for the test accounts.</figcaption></figure>
+<h2>Checked</h2>
+<ul><li><b>Run locally, 22 December:</b> asked for the rules to change a customer, the shared library (0.146.0) answered with those for signals; given the type’s name, it answered with the customer app’s.</li>
+<li><b>Read in code:</b> how long Peek, Leaf and Ship keep a manifest; Ship’s built-in copy; Claude’s list of links; the server’s list of searchable types.</li>
+<li><b>Not checked:</b> how such a card draws in the real apps, and what searching every type costs.</li></ul>
+</main>
+</body>
+</html>
