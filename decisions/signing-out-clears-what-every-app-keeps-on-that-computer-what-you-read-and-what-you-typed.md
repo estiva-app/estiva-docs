@@ -37,7 +37,8 @@ own app on the protocol follows the same rule as Peek, Ship and Leaf.
 3. **Each app is told by the tab passing through a page of its own.** The app
    registers the page with the identity service. The page clears what the app
    keeps and sends the tab back. The visit carries nothing about who signed out.
-   An app that does not answer is skipped, and clears when it is next opened.
+   An app that does not answer is skipped. It clears what was read when it is
+   next opened, and what was typed before anybody else is signed in to it.
 4. **A sign-out that did not start in an app asks the person first**, as OpenID
    Connect RP-Initiated Logout does when it cannot tell who asked.
 
