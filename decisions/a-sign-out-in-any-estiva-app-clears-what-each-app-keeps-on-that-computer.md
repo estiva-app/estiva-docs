@@ -1,7 +1,7 @@
 # Signing out in one Estiva app clears what every Estiva app keeps on that computer, at that moment
 
 - Date: 2026-12-22
-- Status: Accepted
+- Status: Superseded by signing-out-clears-what-every-app-keeps-on-that-computer-what-you-read-and-what-you-typed.md
 - Decided by: Miky, in a Claude session at the kickoff of "Leaf keeps what it read on the device and wipes it at sign-out" (22 December 2026, answer "Clear all three at once"), and by merging the pull request that added this record
 - Area: Devices & sessions
 - Amends: [peek-keeps-a-plain-copy-on-the-device-until-sign-out.md](peek-keeps-a-plain-copy-on-the-device-until-sign-out.md), [ship-shows-a-reopened-screen-as-it-was-last-seen-while-the-sign-in-can-still-be-used.md](ship-shows-a-reopened-screen-as-it-was-last-seen-while-the-sign-in-can-still-be-used.md) and [leaf-keeps-its-own-copy-as-ship-does-and-a-document-shown-from-it-can-be-typed-in-at-once.md](leaf-keeps-its-own-copy-as-ship-does-and-a-document-shown-from-it-can-be-typed-in-at-once.md), on what a sign-out clears
