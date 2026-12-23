@@ -1,7 +1,8 @@
 # A page load's timing also says how much of the page the saved copy had, and whether the copy has ever let data go to make room, so a page that lost its data is told apart from a first visit and from a slow relay
 
 - Date: 2026-12-23
-- Status: Proposed
+- Status: Accepted
+- Decided by: Miky, in a Claude session on "Leaf's copy fills two thirds of its list limit after eight screens" (LEAFO-11, 2026-12-23; the call is a Decision on the issue), and by merging this record's PR
 - Area: Infrastructure
 - Amends: [a-page-open-timing-also-carries-where-its-wait-went-and-a-move-inside-the-app-sends-it-too.md](a-page-open-timing-also-carries-where-its-wait-went-and-a-move-inside-the-app-sends-it-too.md), for two more fields
 
