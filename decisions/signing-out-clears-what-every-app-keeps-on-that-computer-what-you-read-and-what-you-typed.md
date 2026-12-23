@@ -37,9 +37,13 @@ own app on the protocol follows the same rule as Peek, Ship and Leaf.
 3. **Each app is told by the tab passing through a page of its own.** The app
    registers the page with the identity service. The page clears what the app
    keeps and sends the tab back. The visit carries nothing about who signed out.
-   An app that does not answer is skipped. It clears what was read when it is
-   next opened, and what was typed before anybody else is signed in to it.
-4. **A sign-out that did not start in an app asks the person first**, as OpenID
+4. **An app the sign-out could not reach clears when it is next opened, before
+   it shows anything.** It may not have answered, or Sign out was pressed with
+   no network. A sign-out leaves a note in the browser that every app beside the
+   identity service can read, with or without a network: that somebody signed
+   out, never who. An app on another company's address cannot read it, and
+   clears once its sign-in is refused.
+5. **A sign-out that did not start in an app asks the person first**, as OpenID
    Connect RP-Initiated Logout does when it cannot tell who asked.
 
 A sign-in that only runs out is not a sign-out: unsent words are still kept for
@@ -57,6 +61,11 @@ SPEC §4.4 carries the rule out.
   should mean that nothing of the person's is left.
 - **A rule for Estiva's own apps only, or an optional one for everybody else.**
   It would make two classes of app in one ecosystem.
+- **Every app asks the identity service before it shows what it saved.** It would
+  treat every app the same, but each reopen would wait for the answer, and a
+  sign-out made with no network would still be unknown to the identity service.
+- **Accept that a missed app shows the last person's screen for a moment**, and
+  say so when there is no network. It is a weaker promise on a shared computer.
 - **Hidden frames** (OpenID Connect Front-Channel Logout). A frame does not
   reach what the app saved in Safari, nor in Chrome for an app on another
   domain.
@@ -69,6 +78,8 @@ SPEC §4.4 carries the rule out.
 - Every registered app gets the tab for a moment at each sign-out, and learns
   that somebody signed out in that browser, never who. Each one makes the
   sign-out a little longer.
+- Any app on the identity service's domain can leave the note, and so sign a
+  person out in that browser.
 - After signing in again, the first open of each app starts with nothing saved,
   so it is a slow one.
 - Once outside companies have built their page, how an app is told is hard to
