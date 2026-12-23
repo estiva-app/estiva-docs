@@ -1243,8 +1243,10 @@ to Estiva.
     shows its sign-in screen.
   - After a return that failed it MUST NOT try again until the person clicks, or
     its signer has found a new sign-in.
-  - **After a sign-out it waits for a click**, whoever signs in next. Whom it was
-    open for is one of the things a sign-out clears (below).
+  - **After a sign-out a page left open waits for a click**, whoever signs in
+    next. Whom it was open for is one of the things a sign-out clears (below).
+    An app opened fresh, or reloaded, still asks with `prompt=none` and enters as
+    whoever is signed in.
 - **The lifetime is the identity service's policy.** An app MUST NOT assume one:
   it reads `expires_in` and renews when told to.
 - **Signing out** goes through the discovery document's `end_session_endpoint`,
