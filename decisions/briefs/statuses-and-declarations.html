@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statuses and Declarations</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d1d1b;--soft:#5f5d57;--line:#cfccc4;--box:#ffffff;--accent:#2f5fb3;--accentbg:#e7eefa;--warn:#9a5b00;--warnbg:#fff3df;--ok:#2d7a46;--okbg:#e5f4ea;--dash:#8a867d}
+@media (prefers-color-scheme: dark){:root{--bg:#18181a;--ink:#ecebe7;--soft:#a9a69e;--line:#3d3c3a;--box:#232326;--accent:#8fb0ee;--accentbg:#1f2a3d;--warn:#f0b65a;--warnbg:#33281a;--ok:#7fcf98;--okbg:#1c2e22;--dash:#8b877f}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 4px}
+h2{font-size:1.2rem;margin:40px 0 8px;border-top:1px solid var(--line);padding-top:20px}
+h3{font-size:1.02rem;margin:22px 0 6px}
+p,li{margin:6px 0}
+.sub{color:var(--soft);margin:0 0 16px}
+.q{background:var(--accentbg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px;font-weight:600}
+.rec{background:var(--okbg);border-left:4px solid var(--ok);padding:10px 14px;border-radius:4px}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--box)}
+svg{width:100%;height:auto;display:block;margin:10px 0}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .s{fill:var(--soft);font-size:12px}
+svg .b{fill:var(--box);stroke:var(--ink);stroke-width:1.2}
+svg .n{fill:var(--accentbg);stroke:var(--accent);stroke-width:1.4}
+svg .d{fill:none;stroke:var(--dash);stroke-width:1.2;stroke-dasharray:5 4}
+svg .a{stroke:var(--ink);stroke-width:1.3;fill:none;marker-end:url(#h)}
+svg .x{stroke:var(--warn);stroke-width:1.6}
+code{font-size:.88em}
+.opt{border:1px solid var(--line);background:var(--box);border-radius:6px;padding:4px 14px 10px;margin:14px 0}
+small{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Statuses and declarations</h1>
+<p class="sub">Two questions for "Apps declare their types to the relay", 30 Oct. Each is asked on its own. About five minutes.</p>
+
+<h2>1 · Where a company keeps its statuses</h2>
+<p class="q">When a company renames "In Progress" to "Doing" or adds "Blocked", where is that list kept, who may change it, and what does an app that cannot read the list show?</p>
+
+<h3>Today</h3>
+<p>Ship's four project statuses (Planned, In Progress, Completed, Cancelled) are written in Ship's code and published in Ship's listing, each with what it means: not started, started, done or dropped. Peek and Leaf read Ship's listing to draw a status and count progress. Nobody can change them. On 30 Oct you decided that <b>each company defines its own statuses</b>, starting from its tracker's defaults, and that what every app shares is what each status means. That record left three rules for when Ship's projects switch: where the list lives and who changes it, whether a status change carries its meaning, and what an app shows for a status it cannot look up.</p>
+
+<h3>Why it reaches beyond this project</h3>
+<p>It sets where any company's own settings for a shared type live, for every app and an outside company: statuses first, then labels, priorities and anything else a company names its own way. An outside tracker on <code>osnova.project</code> reads the same list, or brings its own.</p>
+<p><b>Door:</b> the list itself is a small file per company, so moving it later is a cheap two-way change. Carrying a status's meaning on each status change is closer to one-way: those changes stay on the relay as written, though a later reader can ignore the extra word.</p>
+
+<h3>The picture</h3>
+<svg viewBox="0 0 720 470" role="img">
+<title>Where the status list lives: today and three options</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+<text x="0" y="16" font-weight="600">Today</text>
+<rect class="b" x="0" y="26" width="200" height="54" rx="5"/><text x="12" y="48">Ship's listing</text><text class="s" x="12" y="66">4 fixed statuses + meaning</text>
+<rect class="b" x="260" y="26" width="160" height="54" rx="5"/><text x="272" y="48">Peek, Leaf</text><text class="s" x="272" y="66">read Ship's listing</text>
+<path class="a" d="M200,53 L258,53" style="color:var(--ink)"/>
+<rect class="b" x="480" y="26" width="220" height="54" rx="5"/><text x="492" y="48">A project's status change</text><text class="s" x="492" y="66">"in_progress" only</text>
+
+<text x="0" y="122" font-weight="600">A · The company's own list, in the Company Folder</text>
+<rect class="n" x="0" y="132" width="230" height="64" rx="5"/><text x="12" y="154">"Project statuses"</text><text class="s" x="12" y="172">a file in the Company Folder</text><text class="s" x="12" y="188">admins change it, in Ship</text>
+<rect class="b" x="290" y="132" width="170" height="64" rx="5"/><text x="302" y="154">Ship, Peek, Leaf,</text><text x="302" y="172">an outside tracker</text><text class="s" x="302" y="188">all read the one list</text>
+<path class="a" d="M230,164 L288,164" style="color:var(--ink)"/>
+<rect class="n" x="500" y="132" width="200" height="64" rx="5"/><text x="512" y="154">Status change</text><text class="s" x="512" y="172">"doing" + means "started"</text><text class="s" x="512" y="188">counts with no list</text>
+
+<text x="0" y="234" font-weight="600">B · The tracker app's list, in its listing</text>
+<rect class="n" x="0" y="244" width="230" height="64" rx="5"/><text x="12" y="266">Ship's listing</text><text class="s" x="12" y="284">this company's statuses,</text><text class="s" x="12" y="300">signed by Ship, edited in Ship</text>
+<rect class="b" x="290" y="244" width="170" height="64" rx="5"/><text x="302" y="266">Peek, Leaf</text><text class="s" x="302" y="284">read Ship's listing</text>
+<path class="a" d="M230,276 L288,276" style="color:var(--ink)"/>
+<rect class="b" x="500" y="244" width="200" height="64" rx="5"/><text x="512" y="266">An outside tracker</text><text class="s" x="512" y="284">its own list, its own words</text><text class="s" x="512" y="300">for the same projects</text>
+<path class="x" d="M470,276 L494,276"/>
+
+<text x="0" y="346" font-weight="600">C · Do less: no shared list, each change says it all</text>
+<rect class="n" x="0" y="356" width="300" height="64" rx="5"/><text x="12" y="378">Status change</text><text class="s" x="12" y="396">"Doing", means "started"</text><text class="s" x="12" y="412">the word and its meaning, on every change</text>
+<rect class="b" x="360" y="356" width="160" height="64" rx="5"/><text x="372" y="378">Any app</text><text class="s" x="372" y="396">draws the word it finds</text>
+<path class="a" d="M300,388 L358,388" style="color:var(--ink)"/>
+<rect class="d" x="560" y="356" width="140" height="64" rx="5"/><text x="572" y="378" style="fill:var(--soft)">Ship's picker</text><text class="s" x="572" y="396">defaults + what's</text><text class="s" x="572" y="412">already been used</text>
+<text class="s" x="0" y="452">Blue: new in that option. Dashed: kept by one app only, not shared.</text>
+</svg>
+
+<h3>Options</h3>
+<div class="opt">
+<p><b>A · The company's own list, kept as a file in the Company Folder.</b> When the workspace adds Ship, the list starts as Ship's four defaults. Admins change it in Ship's settings. Every app reads it. Each status change also says what the status means, so a list of projects counts progress without looking anything up.</p>
+<p><i>Miky and Katerina:</i> Miky adds "Blocked" (means started) in Ship's settings; Peek's project card shows "Blocked" at once and still counts it as underway. <i>Outside company:</i> its tracker reads and writes the same list, so one company has one set of statuses whichever app they use. <i>Locks in:</i> a company's settings for a type are a file the company owns, not an app's. <i>Could go wrong:</i> two trackers disagree on what to offer by default (the first added writes the defaults); a status removed from the list still sits on old projects, so apps draw the word they find; a person who cannot read the Company Folder sees the word but not its colour.</p>
+</div>
+<div class="opt">
+<p><b>B · The tracker app's list, in its listing.</b> Ship's listing on our relay carries our statuses; we change them in Ship, and Ship signs the new listing.</p>
+<p><i>Miky and Katerina:</i> the same in Ship. <i>Outside company:</i> a second tracker on the same projects has its own list, so the company has two sets of statuses for one project, against "each company defines its own". <i>Locks in:</i> company settings belong to whichever app wrote them. <i>Could go wrong:</i> a person's edit must be signed by Ship's key, so Ship needs something that signs for it; removing Ship removes the list.</p>
+</div>
+<div class="opt">
+<p><b>C · Do less: no shared list; each status change carries its word and its meaning.</b> Ship's picker offers its defaults plus any status already used; a new one is typed in.</p>
+<p><i>Miky and Katerina:</i> adding "Blocked" is instant, but renaming "In Progress" means changing every project that has it, and a typo becomes a status. <i>Outside company:</i> needs nothing but the change itself. <i>Locks in:</i> nothing beyond the change. <i>Could go wrong:</i> no single place says which statuses exist, so filters and pickers drift apart between apps.</p>
+</div>
+
+<h3>Trade-offs</h3>
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A</td><td>A company's settings are its own file; changes say their meaning</td><td>One list, edited in Ship, shown everywhere</td><td>Shares the list with us; one set per company</td><td>Low: one small file per company to move</td><td>Medium: a list file, Ship settings, readers</td></tr>
+<tr><td>B</td><td>Settings belong to the app that wrote them</td><td>Same in Ship; a second tracker differs</td><td>Two lists if two trackers</td><td>Medium: lists inside listings</td><td>Medium-high: signing for a person's edit</td></tr>
+<tr><td>C</td><td>Every change self-describing; no settings at all</td><td>Quick to add, hard to rename; drift</td><td>Nothing to share or adopt</td><td>Low</td><td>Low</td></tr>
+</table>
+
+<h3>How others do it</h3>
+<ul>
+<li><b>Linear:</b> project statuses are set for the whole workspace in its settings, each under one of five fixed categories (Backlog, Planned, Started, Completed, Canceled). That is A, with categories as our meanings. Who may edit them we could not confirm from Linear's own docs.</li>
+<li><b>Jira:</b> in a team-managed space, the space's admins create and edit statuses. On an open protocol there is no one server holding the list, so it must be a file someone can read.</li>
+</ul>
+
+<p class="rec"><b>Recommendation: A.</b> "Each company defines its own statuses" makes the list the company's, not an app's, so it lives with the company and every tracker reads the same one. Carrying the meaning on each status change keeps the list read small and lets any app count without the list. Changing the list is an admin's job, like any other company setting.</p>
+
+<h3>Checked</h3>
+<ul>
+<li>Ship's four defaults and their meanings are in Ship's code and published in its listing (<code>estiva-ship src/nostr/kinds.ts:173</code>, <code>src/nostr/manifest.ts:197</code>, 30 Oct).</li>
+<li>A listing is global and signed by the app's key (SPEC §7); a person cannot sign it, which is B's signing problem.</li>
+<li>The three owed rules are quoted from the record "each company defines its own statuses" (Accepted 30 Oct).</li>
+<li>Linear: its changelog of 19 Mar 2024. Jira: Atlassian's page on team-managed statuses. Not verified: who may edit Linear's statuses.</li>
+<li>There is no real moment yet of Miky or Katerina wanting a different status. Asked below.</li>
+</ul>
+
+<h2>2 · Who tells the relay which fields are words</h2>
+<p class="q">For a shared type such as a project, which apps' declarations does the relay read to know which fields search should look in?</p>
+
+<h3>Today</h3>
+<p>Search, as you re-pointed it today, looks in a project's title, summary, key and text, from a table written into the relay's code. You chose on 30 Oct that what the relay knows about a type only changes how files are found, never whether a save is accepted, and that by the time Ship's projects switch, a type's word fields come from the app's declaration, and only from an app the workspace added. Every app already declares its fields in its listing; the listing just doesn't say which are words.</p>
+
+<h3>Why it reaches beyond this project</h3>
+<p>It decides whether a shared type's shape has one author (Estiva's public directory) or is what the company's added apps say together. A builder's own type is unaffected: its app declares it. <b>Door:</b> two-way. A declaration only steers search, so changing whose counts later re-indexes words and breaks nothing.</p>
+
+<svg viewBox="0 0 720 250" role="img">
+<title>Who tells the relay a shared type's word fields</title>
+<defs><marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+<text x="0" y="16" font-weight="600">A · Every added app's listing, together</text>
+<rect class="n" x="0" y="26" width="150" height="46" rx="5"/><text x="12" y="54">Ship's listing</text>
+<rect class="n" x="0" y="80" width="150" height="46" rx="5"/><text x="12" y="108">Leaf's listing</text>
+<rect class="b" x="210" y="50" width="150" height="54" rx="5"/><text x="222" y="72">Relay search</text><text class="s" x="222" y="90">union of word fields</text>
+<path d="M150,49 L208,70" style="stroke:var(--ink);fill:none" marker-end="url(#h2)"/>
+<path d="M150,103 L208,86" style="stroke:var(--ink);fill:none" marker-end="url(#h2)"/>
+<text x="400" y="16" font-weight="600">B · Estiva's directory entry</text>
+<rect class="n" x="400" y="26" width="160" height="54" rx="5"/><text x="412" y="48">Directory: project</text><text class="s" x="412" y="66">signed by Estiva</text>
+<rect class="b" x="400" y="110" width="160" height="46" rx="5"/><text x="412" y="138">Relay search</text>
+<path d="M480,80 L480,108" style="stroke:var(--ink);fill:none" marker-end="url(#h2)"/>
+<rect class="d" x="590" y="26" width="120" height="54" rx="5"/><text x="600" y="48" style="fill:var(--soft)">App listings</text><text class="s" x="600" y="66">only their extras</text>
+<text x="0" y="186" font-weight="600">C · Do less: built in for the four base types</text>
+<rect class="b" x="0" y="196" width="230" height="46" rx="5"/><text x="12" y="224">Relay code: project, issue, …</text>
+<rect class="n" x="290" y="196" width="230" height="46" rx="5"/><text x="302" y="224">Listings: only an app's own types</text>
+</svg>
+
+<div class="opt">
+<p><b>A · Every added app's listing, together (recommended).</b> Ship's listing marks title, summary, key and text as words; Leaf's marks what it shows. The relay searches every field any added app marks. <i>People see:</i> nothing changes; a new app that adds a field makes it searchable. <i>Outside company:</i> its tracker's listing counts on its own relay as soon as it is added. <i>Could go wrong:</i> a careless app marks a long field as words and search ranks oddly; it never hides or refuses anything.</p>
+</div>
+<div class="opt">
+<p><b>B · Estiva's directory entry is the one the relay reads.</b> <i>Outside company:</i> depends on a file Estiva signs, and waits on us to change a shared type. <i>Could go wrong:</i> the directory becomes an authority, which the 26 Oct record ("helps builders agree but forces no one") steered away from.</p>
+</div>
+<div class="opt">
+<p><b>C · Do less: the base types stay built into the relay;</b> listings count only for an app's own new types. <i>Could go wrong:</i> a new field on a project waits for a relay release, the reason "the relay as the workspace's database" was turned down on 26 Oct.</p>
+</div>
+
+<table>
+<tr><th></th><th>Protocol shape</th><th>What people see</th><th>Outside company</th><th>Undo cost</th><th>Build cost</th></tr>
+<tr><td>A</td><td>A type is what its added apps say</td><td>Nothing; new fields searchable</td><td>Its app counts once added</td><td>Low</td><td>Medium</td></tr>
+<tr><td>B</td><td>One author per shared type</td><td>Nothing</td><td>Waits on Estiva</td><td>Low</td><td>Medium</td></tr>
+<tr><td>C</td><td>Base types in relay code</td><td>Nothing</td><td>Its own types only</td><td>Low</td><td>Low</td></tr>
+</table>
+
+<p class="rec"><b>Recommendation: A.</b> A declaration only steers search, so letting every added app contribute is safe, and it keeps a shared type something apps agree on rather than something Estiva or our relay dictates.</p>
+
+<h3>Checked</h3>
+<ul>
+<li>Search's word fields today: ALO-3's Decided lines (title, summary, key; text by its format), re-pointed to current fields 30 Oct.</li>
+<li>"A declaration feeds search, never acceptance": record of 30 Oct. "Only an app the workspace added counts": your framing answer, 30 Oct; record "an app counts only once the workspace adds it" (3 Oct). Not built: WOR-1 and WOR-2 are still to do.</li>
+<li>Upstream Buzz defines no schemas (NIP-AR, 30 Oct); what we declare is ours unless Block takes it.</li>
+</ul>
+
+<h2>For the record</h2>
+<p><small>Listing = NIP-89 <code>kind:31990</code> manifest (SPEC §7), vocabularies <code>{value,label,colour,stage}</code> §7.4. Records: each-company-defines-its-own-statuses, a-types-declaration-changes-how-files-are-found-never-what-is-accepted, an-apps-listing-or-a-persons-database-defines-a-type, estiva-curates-shared-types-in-a-public-directory, an-app-counts-only-once-the-workspace-adds-it, a-files-type-is-a-shared-meaning-any-app-extends (Rejected D). Under A in question 1, a status change sets <code>status</code> and <code>stage</code> together, one several-field change. Project: A load stays the same size as edits pile up: projects (ALO-5 needs question 1). Linear: linear.app/changelog/2024-03-19-custom-statuses-for-projects. Jira: support.atlassian.com, team-managed statuses.</small></p>
+</main>
+</body>
+</html>
