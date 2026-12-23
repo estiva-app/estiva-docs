@@ -41,7 +41,8 @@ own app on the protocol follows the same rule as Peek, Ship and Leaf.
    it shows anything.** It may not have answered, or Sign out was pressed with
    no network. A sign-out leaves a note in the browser that every app beside the
    identity service can read, with or without a network: that somebody signed
-   out, never who. An app on another company's address cannot read it, and
+   out, never who. An app that is already open reads it too, and clears within
+   seconds. An app on another company's address cannot read it, and
    clears once its sign-in is refused.
 5. **A sign-out that did not start in an app asks the person first**, as OpenID
    Connect RP-Initiated Logout does when it cannot tell who asked.
