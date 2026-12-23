@@ -1196,12 +1196,66 @@ to Estiva.
 - **The lifetime is the identity service's policy.** An app MUST NOT assume one:
   it reads `expires_in` and renews when told to.
 - **Signing out** goes through the discovery document's `end_session_endpoint`,
-  with `client_id` and `post_logout_redirect_uri` (both required; there is no
+  with `client_id` and `post_logout_redirect_uri` (an app sends both; there is no
   `id_token_hint`). It ends the sign-in in that browser for every app and stops
   renewal. Another person signing in on that browser ends an app's sign-in
   too: the app learns it from its signer's `not_signed_in` (§4.3), whatever
   its token says. The identity service MAY end a token before its `exp`, so an app
   MUST handle a `401` at any time.
+
+**Signing out clears what every app keeps in that browser** (*added 2026-12-23*;
+record
+[signing-out-clears-what-every-app-keeps-on-that-computer-what-you-read-and-what-you-typed](https://github.com/estiva-app/estiva-docs/blob/main/decisions/signing-out-clears-what-every-app-keeps-on-that-computer-what-you-read-and-what-you-typed.md)).
+One rule for every app, whoever makes it: after a person signs out, in any app
+or at the identity service, nothing an app kept of them stays in that browser,
+neither what they read nor what they typed and never sent. Settings of the
+device that say nothing about the person MAY stay.
+
+- **The app the person signs out in** MUST clear its own before it goes to
+  `end_session_endpoint`.
+- **Every other app is cleared by a page of its own.** An app that keeps
+  anything of the person in the browser MUST register one signed-out page with
+  the identity service: an `https` address on the origin of one of its
+  registered redirect addresses, matched exactly. At a sign-out the identity
+  service sends the tab to each registered app's page in turn, as a top-level
+  navigation, and then to `post_logout_redirect_uri`. Only a page on the app's
+  own address reaches the app's own storage in every browser: a hidden frame, as
+  in OpenID Connect Front-Channel Logout, gets a storage of its own, and
+  `Clear-Site-Data` is not honoured everywhere.
+- **The page** holds `<meta name="signed-out-page" content="1">` in the HTML it
+  is served with, and is served with `Access-Control-Allow-Origin` naming the
+  identity service, which reads it first and passes over an address without the
+  marker. It clears only when `document.referrer` is on the identity service's
+  origin, so a link to it costs nobody anything. It MUST send the tab back,
+  without a history entry, to `/logout/next` on the identity service within
+  500 ms, cleared or not, and SHOULD show nothing.
+- **The visit says nothing about the person.** No name, key, token or `state`
+  goes to an app's page: it learns only that somebody signed out in this browser.
+- **Nothing holds the person.** The identity service passes over an app whose
+  page is missing, fails or stops answering, and limits the whole sign-out; 3
+  seconds is RECOMMENDED.
+- **An app the sign-out could not reach** (it was passed over, or there was no
+  network) MUST clear when it is next opened, before it draws anything it kept.
+  It is told by a note: the cookie `estiva_signed_out`, on the domain the
+  identity service shares with its apps (`example.com` for `id.example.com`),
+  `Path=/`, `SameSite=Lax`, `Secure`, and readable by a page's script. It holds
+  one decimal number, new at every sign-out, and nothing about the person. An app
+  keeps the number it last cleared for, and clears when the cookie holds another.
+  A page that is already open, or that the browser brings back, MUST look too,
+  and clears and takes what it drew off the screen within a few seconds.
+  The app a person signs out in writes the cookie before it clears, with
+  `.unheard` after the number. The identity service ends the browser's session at
+  any request that brings that ending. It sets the number without it at the first
+  page the browser opens there, once it has cleared what it keeps itself.
+  An app on another domain cannot read the note: it MUST clear as soon as it finds
+  no usable sign-in, and what the person typed no later than when somebody else
+  signs in.
+- **A sign-in that only runs out is not a sign-out**: the app MAY keep what the
+  person typed, for the same person.
+- **A link never signs a person out.** The identity service MUST ask first
+  unless the tab came from the app the sign-out names, which it reads from the
+  `Referer` header, or the person pressed its own Sign out. So an app MUST let
+  its sign-out send at least its origin. Refusing leaves everything in place.
 
 **The key opens on the device at sign-in** (*added 2026-12-11*; record
 [a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored.md)).
@@ -1230,9 +1284,8 @@ key from the person's signer (§4.3), never from sign-in.
   another tab shows its sign-in screen within seconds of a sign-out or an
   account switch there. *Informative:* the reference deployment's own pages
   post on a `BroadcastChannel` that its signer frames on the same site listen
-  to; its `end_session` endpoint does so, with a page, when the person's key
-  opens on that browser, and otherwise redirects at once, leaving the
-  signer's next check to notice.
+  to; its `end_session` endpoint does so when the person's key opens on that
+  browser.
 - **An admin's recovery restores the sign-in, never the key.** A passkey made
   through a recovery link, or added from that sign-in, never opens the key.
 
