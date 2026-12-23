@@ -1233,9 +1233,20 @@ device that say nothing about the person MAY stay.
   goes to an app's page: it learns only that somebody signed out in this browser.
 - **Nothing holds the person.** The identity service passes over an app whose
   page is missing, fails or stops answering, and limits the whole sign-out; 3
-  seconds is RECOMMENDED. An app that was passed over MUST clear at its next
-  open: what it kept to read as soon as it finds no usable sign-in, and what the
-  person typed no later than when somebody else signs in.
+  seconds is RECOMMENDED.
+- **An app the sign-out could not reach** (it was passed over, or there was no
+  network) MUST clear when it is next opened, before it draws anything it kept.
+  It is told by a note: the cookie `estiva_signed_out`, on the domain the
+  identity service shares with its apps (`example.com` for `id.example.com`),
+  `Path=/`, `SameSite=Lax`, `Secure`, and readable by a page's script. It holds
+  one decimal number, new at every sign-out, and nothing about the person. An app
+  keeps the number it last cleared for, and clears when the cookie holds another.
+  The app a person signs out in writes the cookie before it leaves, with
+  `.unheard` after the number; the identity service, at the first request that
+  brings that ending, ends the browser's session and sets the number without it.
+  An app on another domain cannot read the note: it MUST clear as soon as it finds
+  no usable sign-in, and what the person typed no later than when somebody else
+  signs in.
 - **A sign-in that only runs out is not a sign-out**: the app MAY keep what the
   person typed, for the same person.
 - **A link never signs a person out.** The identity service MUST ask first
