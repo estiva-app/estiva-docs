@@ -1239,9 +1239,9 @@ device that say nothing about the person MAY stay.
 - **A sign-in that only runs out is not a sign-out**: the app MAY keep what the
   person typed, for the same person.
 - **A link never signs a person out.** The identity service MUST ask first
-  unless the tab came from a registered app's origin or its own, which it reads
-  from the `Referer` header, so an app MUST let its sign-out send at least its
-  origin. Refusing leaves everything in place.
+  unless the tab came from the app the sign-out names, which it reads from the
+  `Referer` header, or the person pressed its own Sign out. So an app MUST let
+  its sign-out send at least its origin. Refusing leaves everything in place.
 
 **The key opens on the device at sign-in** (*added 2026-12-11*; record
 [a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-persons-key-lives-only-on-their-devices-and-a-lost-key-is-replaced-not-restored.md)).
