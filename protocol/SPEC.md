@@ -249,8 +249,9 @@ key, let in as a step of its own. *Decided 2026-12-22.*
 **Which manifests count.** A manifest counts only while the key that signed it
 is on the list as `app`. With no app on the list, none counts, and
 a file is shown as a plain file (§7.11). A list that could not be read, or that
-the relay did not answer with, says nothing about any app: a consumer shows
-that it could not read, never a plain file. A removed app's manifest stops
+the relay did not answer with, says nothing about any app: a consumer
+MUST NOT show a plain file for it, asks again, and SHOULD say it could not read.
+A removed app's manifest stops
 counting at
 once, wherever it is still stored. A relay checks the signer when the manifest
 is published and need not remove one it already holds, so a stored manifest is
@@ -5537,13 +5538,17 @@ An origin is a scheme, a host and a port together.
   rather than handing it to either. Two equally specific readings of
   different identities name nothing.
 - **A link on no declared origin matches nothing** and MUST render as an
-  ordinary link, whatever its path. *One exception, added 2026-12-23:* a link
-  in a message or a comment, on an origin no counted manifest declares, still
-  names the file that the same event records in an `a` tag when the link's path
-  ends in that file's `d`, or is its `/o/<naddr>`. So a link to a file whose app
-  was removed keeps its chip. It opens the file in the reader's own app, never
-  at the link's host. A link to a message (`?thread=`, an `<id>` shape), and a
-  link in a file's text, which records no `a`, are ordinary links.
+  ordinary link, whatever its path. *One exception, added 2026-12-23:* a URL in
+  a message or a comment that no kept shape of a counted manifest reads, because
+  its origin or its type word is declared by none, still names the file that the
+  same event records in an `a` tag, when its path ends in that file's `d` or is
+  its `/o/<naddr>`. So a link to a file whose app was removed keeps its chip, on
+  that app's host or another's. The tag is the sender's word: it never answers
+  for a URL a kept shape does read, nor for an origin written another way than a
+  URL parser writes it (`:443`, an escaped dot). Such a chip MUST NOT open an
+  origin no counted manifest declares: it opens the file in the reader's own app.
+  A link to a message (`?thread=`, an `<id>` shape), a link on words (C24), and a
+  link in a file's text, which records no `a`, stay ordinary links.
 
 The origin check keeps declarations consistent; it is not authentication. A
 reader trusts a manifest's hosts as far as it trusts the manifest. A click
@@ -5789,24 +5794,33 @@ reads only the base's word fields, and a manifest's `words` changes nothing.
 A file belongs to the workspace, not to the app that made it. When the
 workspace's list was read and no counted manifest (§2.1) projects a file's
 kind, or a `30852`'s type, the file is **plain**: its app was removed, or never
-added. A consumer that can read the file:
+added. A bare file (`30840`, §6.7) is never plain: no app claims one and every
+consumer reads it built in. Nor are Estiva's shared types (§6.1). A consumer that
+can read the file:
 
 - **MUST still list it** wherever it would list it with its app: a team's files,
   a topic's list for the kinds that list looks up (§6.14), a reference, by its
   title;
 - **reads its core fields** by §6.1 and §6.2, which need no manifest: its
-  `title`, `summary`, `archived` and `deleted`, each as the newest change or its
-  first record gives it. It MUST NOT guess what any other field means;
+  `title`, `summary`, `archived` and `deleted`, and the parent of a project's
+  issue or a document's sub-page, so a file archived with its parent stays hidden
+  with it. Each is as the newest change or its first record gives it. It MUST NOT
+  guess what any other field means;
 - **says what it is** by the last part of its type's name, a hyphen read as a
   space: "Invoice" for `acme.invoice`. The kinds that carry no `k` read as this
   document names them: project, issue, document;
 - **opens it itself**, on a page with that title and type that says that no app
   here opens the file. It MUST NOT send the reader to the removed app, whose
   address it no longer trusts;
-- **offers comments and nothing else** (§6.4). A comment is the protocol's own
-  object and needs no app, so the file's conversation stays readable and is
-  still answered. No action is borrowed from another app's manifest (§7.3), and
-  no field is changed.
+- **keeps its conversation**, where it shows files' conversations: a comment is
+  the protocol's own object (§6.4) and needs no app, so it stays readable and is
+  still answered;
+- **offers no action that changes the file's fields**, its own or one borrowed
+  from another app's manifest (§7.3). What a person keeps for themselves about a
+  file, such as a bookmark, is not a field of it.
+
+This section asks nothing of a removed app about its own files: once removed, it
+is not one of the workspace's apps.
 
 It is never a way around access: a file the reader cannot read is no access, as
 always, and a list that could not be read is a failed read, not a plain file.
@@ -5814,9 +5828,8 @@ Adding an app that claims the type makes the file that app's again at once,
 with everything it held.
 
 A `30852` with no `k`, or with more than one, is malformed (§6.1) and is not
-drawn. Estiva's shared types (§6.1) are read by every app and are never plain.
-A record that describes another type (its `of` tag, TYPES.md) is not listed as a
-file.
+drawn. A plain file that describes another type (its `of` tag, §6.1), such as a
+company's settings, is not listed, and opens from a link.
 
 ---
 
@@ -5945,7 +5958,7 @@ staged field, or writes one, also conforms to these.
 | C77 | **A declared action does one of four things** (*added 2026-12-22*, §6.2, §7.3). The manifest that owns issues declares, for an issue, a `title` change and a change of `acme.salary-band`; beside them a change of `member:<P>`, of `lists:<d>` and of `form`, a creation of a `30852`, one of a `30851` with a property named `prev`, and a `kind:7`; and, for a kind that is not a file, `emits.kind: 5`. The first two are offered and write a `kind:1851`. None of the others is offered, on any object, and nothing is written for one |
 | C78 | **Only an added app publishes a manifest** (*added 2026-12-22*, §2.1). A `kind:31990` signed by a key listed `member`, by an admin or by a person's own agent, listed `app` or not, is refused `restricted: not-an-app:`. The same manifest from any other key listed `app` is accepted, and so is that key's `kind:5` on it. A `kind:31989` from a member is accepted |
 | C79 | **An app's own key only publishes the app's description** (*added 2026-12-23*, §2.1). For a key listed `app`: its `kind:31990`, and its `kind:5` on that by `a` or `e`, are accepted; a message, a file, a `kind:9007`, an ephemeral event, an upload, and a `kind:5` naming another key's event are refused `restricted: app-key:`. Its `REQ`, `COUNT` and `NEG-OPEN`, and the same over HTTP, answer `kinds:[31990]` and its own events, and refuse a team's messages, a file, a roster and `[31990]` beside another filter. A session opened while the key was listed `member` is closed when it becomes `app` |
-| C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; I's page offers a comment and no other action, and the comment is accepted; the message's link still draws as I and opens it in the reader's own app; the same link in a message with no `a` is an ordinary link. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
+| C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; no action changes a field of either, and a comment on I is accepted; the message's link still draws as I and opens it in the reader's own app, and so does the same link on another app's host; in a message with no `a` both are ordinary links. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
 ### 9.1 Reference checks
 
 ```bash
@@ -8495,7 +8508,7 @@ A reader that cannot resolve links draws the URL.
 
 A chip or card written as a URL opens that URL as written, in the app whose
 host it names, only when it is `https` and its host is the reader's own, the
-one the file opens on, or one a published manifest declares (§7.7); otherwise
+one the file opens on, or one a counted manifest declares (§2.1, §7.7); otherwise
 it opens the file as the reader would open its reference. The same rule in
 every app (clarified 2026-10-27, PEEKM-7; Leaf's rule since WBM-11, now
 `linkReader().opener` in `@estiva-app/interop`).

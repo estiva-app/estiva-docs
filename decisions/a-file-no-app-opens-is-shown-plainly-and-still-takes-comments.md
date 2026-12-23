@@ -39,13 +39,20 @@ same way.
   app and no action on the file's fields.
 - **Its type is the last part of its name**: "Invoice" for `acme.invoice`.
   Project, Issue and Document read as today.
-- **Its conversation is read and answered** as before.
+- **Its conversation is read and answered** as before, in an app that shows
+  files' conversations, as Peek does.
 - **A link to it in a message or a comment keeps its chip**, because the
   message records which file it names. It opens the page in the app you are in,
   never the removed app's site. A link in a file's text has no such record, and
   is an ordinary link.
+- **Nothing is built for the removed app's own site.** Once it is removed, it is
+  not one of the workspace's apps.
 - *Claude's:* a list of apps that could not be read is not the same as a list
   without the app. Nothing is called plain until the list was read.
+- *Claude's:* an issue of an archived project, or a page under an archived page,
+  stays hidden with it, as when its app was there.
+- *Claude's:* a file that only describes another type, such as a company's
+  settings for its issues, is on no list. A link to it opens it.
 
 SPEC §7.11 has the rule, with §2.1, §6.1 and §7.7; the conformance case is C80.
 
@@ -63,7 +70,7 @@ SPEC §7.11 has the rule, with §2.1, §6.1 and §7.7; the conformance case is C
 ## Consequences
 
 - Removing an app is reversible: add it again and its files read as before.
-- Every app needs this page. It is small and the same everywhere.
+- Every app needs this page. It is small.
 - A company that removes an app keeps readable titles and conversations, not
   the file's other fields. Those need an app that claims the type.
 - Hard to undo: nothing. No event changes.
