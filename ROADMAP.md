@@ -107,7 +107,7 @@ Open decisions only. Everything settled is in *Finished* or in the RFC it amende
 
 | work | why not yet | what unblocks it |
 | --- | --- | --- |
-| **`@onboarding-team` mentions** | the reference works today; what is missing is fanning a notification to members | nothing protocol-shaped — a Later line of *Folder & Other Conversation Improvements*, archived (was FOL-7; `ship projects --archived`) |
+| **Naming a team with `@` and its chat with `#`** | no app offers either, and what a team mention does to its members is not decided | shaping the project *Name a team and its chat* (was FOL-7, then PEE-123) |
 | **Association and facets** (RFC 0.5 §2, §3) | parked 2026-09-05; facets withdrawn (§10) | a panel needing §2 |
 | **The upstream NIP proposal** (RFC 0.4 §10.2) | not happening — FOL-1 chose fork | kept as the list to propose if revisited |
 | **The intelligence layer** — cross-app agent actions, per-app harnesses | what it protects is the *persistence*, not the reasoning; see *Highlights on the relay* | the first time a second app's harness needs another app's memories |

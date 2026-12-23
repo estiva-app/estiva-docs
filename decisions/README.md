@@ -169,6 +169,7 @@ heading here.
 - [When a highlight is deleted, the delete itself names the people it tells, so any app finds what was done to them with one read; naming them this way puts them on nothing](a-delete-names-the-people-it-tells-and-places-them-on-nothing.md) — Accepted, 2026-12-09
 - [A delete or a mark that tells someone also carries the searchable word "told", so any app finds what was done to a person with one small read, apart from everything else that names them](a-change-that-tells-someone-carries-the-word-told.md) — Accepted, 2026-12-11
 - [A Journal entry is new to everyone who can read it, from the first time they open that Journal, until they open the entry; it is a mark in the list, never an Activity row](a-journal-entry-is-new-to-its-teams-readers-from-their-first-look.md) — Accepted, 2026-11-29
+- [Who a mention of a team tells is worked out by each reader's app from the team's member list, and never written in the message](who-a-team-mention-tells-is-worked-out-by-each-readers-app.md) — Accepted, 2026-12-23; what happens to a member after they are told is open
 
 ## Messages
 
@@ -216,6 +217,7 @@ heading here.
 - [While editing a document, a link alone on its line opens a menu with Open and Show as Row or Card; a chip in a sentence offers Open only](a-lone-links-chip-menu-offers-row-or-card.md) — Accepted, 2026-10-19
 - [While editing a description, clicking a chip opens a menu, Open and its card, and a fresh link opens it by itself](clicking-a-chip-while-editing-opens-a-menu.md) — Superseded by the one above, 2026-10-14
 - [Another app's file is labelled by its type ("Topic", "Issue"), and the app's name only says where it opens](a-file-is-labelled-by-its-type-not-its-app.md) — Accepted, 2026-10-02
+- [A team's chat is named in text by its own link, and the team's address always means the team](a-teams-chat-is-named-by-its-own-link.md) — Accepted, 2026-12-23
 
 ## Files
 
