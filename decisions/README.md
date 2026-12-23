@@ -228,6 +228,7 @@ properties and its history.
 - [A file's type is a shared meaning with its own number, which any app extends with its own properties; what no other app shares yet is a record; and the relay keeps each file's current state, so its changes become its history](a-files-type-is-a-shared-meaning-any-app-extends.md) — Accepted, 2026-10-26; its statuses as fixed options superseded by each-company-defines-its-own-statuses, 2026-10-30
 - [Estiva curates the shared types in public, in a directory of types any builder starts from, and the optional App Store's review helps builders agree but forces no one](estiva-curates-shared-types-in-a-public-directory.md) — Accepted, 2026-10-26
 - [A type of file and its properties are defined by an app's listing or by a person's database, in one schema shape; app types come first, and people's databases come with the Notion-like app](an-apps-listing-or-a-persons-database-defines-a-type.md) — Accepted, 2026-10-26; extended to a third place, a company's own file, by a-companys-statuses-are-its-own-layer-of-a-types-properties, 2026-10-30
+- [A file no app opens is still listed, opens on a plain page with its title and type, and still takes comments](a-file-no-app-opens-is-shown-plainly-and-still-takes-comments.md) — Accepted, 2026-12-23
 - [An app names the types of file it opens and draws in its own listing, a named type as well as a kind, so an outside company's app declares its own types the same way](an-app-names-the-types-it-opens-in-its-own-listing.md) — Accepted, 2026-11-16; superseded in part, for highlights, by every-app-shows-a-highlight-as-it-shows-a-conversation, 2026-11-30, and for Artifacts by an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page, 2026-12-16
 - [An Artifact is a shared type like a signal: no app claims it, each app shows it where it is used, and the document app draws the whole page](an-artifact-is-shared-like-a-signal-and-the-document-app-draws-the-whole-page.md) — Accepted, 2026-12-16
 - [A file keeps every change and every text save for good, and has a History panel that shows them](a-file-keeps-every-change-for-good.md) — Accepted, 2026-10-26
@@ -314,7 +315,7 @@ on, read in that light; where an older one says a made signal is Proposed, the
 
 ## Apps & agents
 
-- [An app speaks for a file type only once the workspace has added it, and with no app added, nobody does](an-app-counts-only-once-the-workspace-adds-it.md) — Accepted, 2026-10-03
+- [An app speaks for a file type only once the workspace has added it, and with no app added, nobody does](an-app-counts-only-once-the-workspace-adds-it.md) — Accepted, 2026-10-03; superseded in part, for a list the relay does not give, by a-file-no-app-opens-is-shown-plainly-and-still-takes-comments, 2026-12-23
 - [An app's own key may only publish the app's description, the same for every app, ours included](an-apps-own-key-may-only-publish-its-description.md) — Accepted, 2026-12-22
 - [A file's id is unique across every file type and author, deleted files included](a-files-id-is-unique-across-every-kind.md) — Accepted, 2026-10-03
 - [Claude learns each app from the app's own manifest, and what it must know about the app goes in a guide there](claude-learns-each-app-from-its-manifest.md) — Accepted, 2026-10-13; extended with an app's skills by the one below, 2026-11-30

@@ -5,6 +5,11 @@
 - Decided by: Miky, at the kickoff of PRO-23, shaping the project "Workspace apps: the organisation decides which app owns which files"
 - Area: Apps & agents
 
+> Superseded in part, 2026-12-23: "or no roster" in the Decision's "Fail
+> closed" line. When the relay gives no list, a file is not shown as a plain
+> type; the app asks again
+> ([a-file-no-app-opens-is-shown-plainly-and-still-takes-comments](a-file-no-app-opens-is-shown-plainly-and-still-takes-comments.md)).
+
 ## Who it affects
 
 Miky, as a steward, decides which apps belong to the workspace. Only those apps
