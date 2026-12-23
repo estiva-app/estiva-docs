@@ -147,6 +147,7 @@ export const DRAWINGS = [
   'guide/images/manifest-add-issue-form.png',
   // Not a drawing: estiva-html-1's machine-readable allowlist (SPEC §13.7), published as the file it is.
   'protocol/estiva-html-1.json',
+  'architecture/a-new-type-of-file-works-in-every-app.html',
   'architecture/claude-s-pages-live-in-leaf-as-artifacts.html',
   'architecture/our-relay-stays-close-to-upstream-buzz.html',
   'architecture/no-agent-is-listed-in-a-team.html',

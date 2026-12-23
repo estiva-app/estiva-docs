@@ -1649,7 +1649,8 @@ Every named type shares `30852`, so a kind number cannot say which app opens
 one. An app that opens a named type says so in its own listing (§7) with the
 type's name where a kind takes its number: a `["k", "<type>"]` on its
 `kind:31990` beside its `["k", "<kind>"]` tags, and `projections` (and
-`records`, `urls`, `noun`) keyed by `"<type>"`. An outside company's app
+`records`, `urls`, `noun`) keyed by `"<type>"`. Its actions name the type the
+same way, `"appliesTo": "<type>"` (§7.3). An outside company's app
 declares `acme.invoice` so, with no entry in the directory needed. A consumer resolves a `30852` by its `k`, read from its
 first record: the manifest claiming that type is its owner, chosen as for a
 kind (§7, a recommendation first, then the newest claim). A type's name is
@@ -4851,7 +4852,7 @@ and folds it as it folds a child found by `#via`:
 > no request more. Ship's and the agent's own writers carry it too.
 
 **The move is the action whose `emits.field` is the `movedBy` field** and which
-applies to the child kind (§7.3). Its value is an address, so a consumer SHOULD
+applies to the child's kind, or to its type when it is a `30852` (§7.3). Its value is an address, so a consumer SHOULD
 draw it as a choice among objects of the declaring kind rather than a text box
 asking a person to type `30850:<hex>:<uuid>`. A move changes the parent and
 never the child's team, which is its own placement (§7.3).
@@ -5004,7 +5005,7 @@ until MAN-1 the rules below lived only in the reference implementation.
   "label": "Add issue",                  // a button caption
   "description": "File a new issue…",    // prose for a caller choosing between actions
   "effect": "writes",                    // "safe" | "writes" | "destructive"; absent means unknown
-  "appliesTo": "30850",                  // the kind(s) it is offered on, as strings
+  "appliesTo": "30850",                  // what it is offered on: a kind's number, a named type's name, or a list of them (below)
   "emits": { "kind": 30851, "setTag": "a", "toAddressOf": "self" },
   "input": {
     "type": "object",
@@ -5050,8 +5051,51 @@ delete it, or make a new one. What follows for an app builder:
   (§6.1), and a declaration has no way to say either yet. Make one in your own
   app; other apps can then show it from your manifest (§6.1).
 
-`actionProblems` in `@estiva-app/interop` names each action of a manifest that
-will not be offered; run it before you publish.
+**An action is picked for a file by the name its manifest opens the file by**
+(*added 2026-12-23*). `appliesTo` holds one or more names, each a string: the
+kind's number for the four base types (`"30851"`), the type's own name for a
+`30852` (`"acme.customer"`, §6.1), or `"39000"`, a team. It is the same key the
+manifest's `projections` uses. A consumer reads the file's kind, type and
+address together, as the file is now (§6.15), and MUST offer an action only
+when `appliesTo` holds exactly that name, case included:
+
+- `"30852"` is the kind every named type shares, so it names none of them and
+  matches no file. An app with two types says which one each action is for, and
+  a change meant for a customer is never offered on a signal.
+- A base type is named by its number: `"osnova.issue"` matches nothing.
+
+**Whose manifest counts.** A change, a comment and a Delete on a file come only
+from the manifest of the app that opens it (§6.1, §7). Any other app the
+workspace added may offer one thing there: a creation of a kind it draws itself,
+such as "New issue" on a customer. A change it declares for another app's type
+MUST NOT be offered. A file no added app opens takes a comment and nothing else
+(§7.11).
+
+**An action's `id` is its own.** Each `id` in a manifest MUST be used once,
+across all its types, because a consumer names the action to build by it alone.
+The field an action changes is `emits.field`, a fixed name: renaming the
+action's `label` changes no file.
+
+**An app shows what it cannot change** (*added 2026-12-23*). An input's or a
+property's `type` is its **kind of value**. Two are defined, `"string"` (also
+when `type` is absent) and `"pubkey"` (below); `"object"` is a creation's form.
+`format` never names a kind of value: it says how prose is written (below). A
+value a consumer cannot offer rightly is one whose `type` it does not know, such
+as `"date"`, or whose `enum` names a vocabulary the manifest does not carry,
+whatever choices the company's own layer holds for that field (§7.4):
+
+- **On a change**, a consumer MUST NOT offer the action or write it, and MUST
+  NOT fall back to a text box: it would put words where the app keeps something
+  else. It MAY show the field's current value, with no control.
+- **On a creation**, it leaves out such a property when it is optional, and
+  MUST NOT offer the creation when `required` names it.
+
+So a new kind of value can be added here later without an older app writing
+nonsense into it, and an app that waits for one still has its field shown.
+
+`actionProblems` in `@estiva-app/interop` names what will not be offered of one
+action, and `manifestActionProblems` of a whole manifest, a repeated `id`
+included; run it before you publish.
 
 **Delete is declared as what it writes** (*decided 2026-11-20*, record
 [every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file](https://github.com/estiva-app/estiva-docs/blob/main/decisions/every-file-type-is-kept-in-order-and-a-delete-only-marks-the-file.md)).
@@ -5219,7 +5263,7 @@ test, applied per kind and per field, on the owner's projection for that kind:
 
 | Field | Shared when the projection has |
 | --- | --- |
-| `title` | an action with `emits.kind` `1851` and `emits.field` `"title"` whose `appliesTo` includes the kind |
+| `title` | an action with `emits.kind` `1851` and `emits.field` `"title"` that applies to the file (`appliesTo`, above): by the kind, or by the type's name for a `30852` |
 | `summary` | an action with `emits.kind` `1851` and `emits.field` `"summary"`, the same way |
 | `description` (the text) | an action with `emits.kind` `1851`, `emits.field` `"description"` and input format `estiva-blocks-1`, the same way, **and** a `body` slot that is the `description` fold (§7.2), so that nobody edits a text the owner does not show |
 
@@ -5325,8 +5369,9 @@ vocabulary, and **its listing** is that manifest (§7), not a team's listing
 it is the first such app the workspace added. Until then a reader and a
 writer take a base type's default options and their stages from its directory
 entry (TYPES.md), never from a manifest they resolved, and so for every shared
-type the directory lists (`osnova.*`, *added 2026-11-28*: a named type has no
-manifest that can claim it yet, §6.1); for any other kind
+type the directory lists (`osnova.*`, *added 2026-11-28*: no manifest claims a
+shared type, §6.1). An app's own type takes both from the manifest that claims
+it (§6.1, *changed 2026-12-23*). For any other kind
 a reader counts a change with no stage by its own reading of the label. A vocabulary is **staged**
 when its options carry a stage, and a change to a field it maps writes the
 option's stage (§6.2). A vocabulary that is not a status may carry none (Ship's
@@ -5961,6 +6006,7 @@ staged field, or writes one, also conforms to these.
 | C78 | **Only an added app publishes a manifest** (*added 2026-12-22*, §2.1). A `kind:31990` signed by a key listed `member`, by an admin or by a person's own agent, listed `app` or not, is refused `restricted: not-an-app:`. The same manifest from any other key listed `app` is accepted, and so is that key's `kind:5` on it. A `kind:31989` from a member is accepted |
 | C79 | **An app's own key only publishes the app's description** (*added 2026-12-23*, §2.1). For a key listed `app`: its `kind:31990`, and its `kind:5` on that by `a` or `e`, are accepted; a message, a file, a `kind:9007`, an ephemeral event, an upload, and a `kind:5` naming another key's event are refused `restricted: app-key:`. Its `REQ`, `COUNT` and `NEG-OPEN`, and the same over HTTP, answer `kinds:[31990]` and its own events, and refuse a team's messages, a file, a roster and `[31990]` beside another filter. A session opened while the key was listed `member` is closed when it becomes `app` |
 | C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; no action changes a field of either, and a comment on I is accepted; the message's link still draws as I and opens it in the reader's own app, and so does the same link on another app's host; in a message with no `a` both are ordinary links. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
+| C81 | **An action is picked by the type's name** (*added 2026-12-23*, §6.1, §7.3). App A, on the list, opens `acme.customer` and `acme.deal` and declares, for `"acme.customer"`: a change of `stage` from a vocabulary it carries, one of `owner` with `type` `"pubkey"`, one of `met` with `type` `"date"`, and one of `tier` from a vocabulary it does not carry; for `"acme.deal"`, a change of `phase`; for `"30852"`, a change of `note`. A customer offers `stage`, with its choices, and `owner`, and writes each as a `kind:1851` with `["K", "acme.customer"]`; `met` and `tier` are not offered, not written, and have no text box. A deal offers `phase` alone, and a signal none of these. `note` is offered on nothing. A second app on the list declares, for `"acme.customer"`, a creation of a `30851` it draws and a change of `title`: only the creation is offered. A creation with an optional `"date"` property is offered without it, and one that requires it is not offered. A customer whose first record carries `["set", "stage", "lead"]` and an `owner` shows both as its current values |
 ### 9.1 Reference checks
 
 ```bash

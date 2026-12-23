@@ -23,8 +23,9 @@ of `kind:1851` changes the relay keeps in order.
   (record
   [a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name](https://github.com/estiva-app/estiva-docs/blob/main/decisions/a-shared-types-name-can-change-and-the-type-directory-keeps-its-former-name.md)).
 - **An app names its own types** `<company>.<noun>` (`estiva.*`, `acme.*`) and
-  launches with them, asking nobody. A type several apps use can become a
-  shared one.
+  launches with them, asking nobody. Its listing opens the type, and says what
+  can be done to one, by that name ([SPEC §6.1, §7.3](SPEC.md)). A type several
+  apps use can become a shared one.
 - **A field is a name**, set by a change's `field` or `set` ([SPEC §6.2](SPEC.md)).
   A list reads each field's newest change but the text's
   ([SPEC §6.13](SPEC.md)), so every field a list shows is drawn without the
