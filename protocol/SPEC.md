@@ -1241,9 +1241,12 @@ device that say nothing about the person MAY stay.
   `Path=/`, `SameSite=Lax`, `Secure`, and readable by a page's script. It holds
   one decimal number, new at every sign-out, and nothing about the person. An app
   keeps the number it last cleared for, and clears when the cookie holds another.
-  The app a person signs out in writes the cookie before it leaves, with
-  `.unheard` after the number; the identity service, at the first request that
-  brings that ending, ends the browser's session and sets the number without it.
+  A page that is already open, or that the browser brings back, MUST look too,
+  and clears and takes what it drew off the screen within a few seconds.
+  The app a person signs out in writes the cookie before it clears, with
+  `.unheard` after the number. The identity service ends the browser's session at
+  any request that brings that ending. It sets the number without it at the first
+  page the browser opens there, once it has cleared what it keeps itself.
   An app on another domain cannot read the note: it MUST clear as soon as it finds
   no usable sign-in, and what the person typed no later than when somebody else
   signs in.
