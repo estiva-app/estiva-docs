@@ -1622,7 +1622,7 @@ it is a type that will join the base or an app's own:
 | `d` | the file's id, a random (version 4) lowercase uuid; exactly one (below) |
 | `k` | the file's type, such as `acme.invoice` ([TYPES.md](TYPES.md)); exactly one |
 | `h` | the team it is filed in, always; never `buzz-channel` |
-| `set` | `["set", <field>, <value>]`, one per field the creation gives a value, as that field's first value (§6.2); never `description` |
+| `set` | `["set", <field>, <value>]`, one per field the creation gives a value, as that field's first value (§6.2); never `description`, nor a field the protocol keeps for itself: `archived`, `deleted`, `form` or a name with a `:`. A reader ignores any of those here, so nobody makes a file already deleted |
 | `of` | OPTIONAL: the type another file describes, by its name (`osnova.issue`), never a kind number; only on a type that describes another, such as `osnova.schema` (§7.4) |
 | `writers` | OPTIONAL: `["writers", "workspace-admins"]`, only the workspace's owners and admins write the file (below) |
 
@@ -5075,6 +5075,7 @@ A file no added app opens takes a comment and nothing else (§7.11).
 
 **An action's `id` is its own.** Each `id` in a manifest MUST be used once,
 across all its types, because a consumer names the action to build by it alone.
+Of two with one `id`, a consumer offers and builds only the first.
 The field an action changes is `emits.field`, a fixed name: renaming the
 action's `label` changes no file.
 
@@ -5269,7 +5270,8 @@ test, applied per kind and per field, on the owner's projection for that kind:
 | `summary` | an action with `emits.kind` `1851` and `emits.field` `"summary"`, the same way |
 | `description` (the text) | an action with `emits.kind` `1851`, `emits.field` `"description"` and input format `estiva-blocks-1`, the same way, **and** a `body` slot that is the `description` fold (§7.2), so that nobody edits a text the owner does not show |
 
-A consumer finds each action by `emits.field`, never by its `id`. An owner
+A consumer looks for a shared field's action by `emits.field`, never by a
+guessed `id`: an app calls its actions what it likes. An owner
 keeps a field to itself by not declaring its action. The document app (§7.8)
 offers exactly the shared fields, and an owner's other fields (a Ship issue's
 status, assignee or project), its archive and its delete stay with the owner.
@@ -6008,7 +6010,7 @@ staged field, or writes one, also conforms to these.
 | C78 | **Only an added app publishes a manifest** (*added 2026-12-22*, §2.1). A `kind:31990` signed by a key listed `member`, by an admin or by a person's own agent, listed `app` or not, is refused `restricted: not-an-app:`. The same manifest from any other key listed `app` is accepted, and so is that key's `kind:5` on it. A `kind:31989` from a member is accepted |
 | C79 | **An app's own key only publishes the app's description** (*added 2026-12-23*, §2.1). For a key listed `app`: its `kind:31990`, and its `kind:5` on that by `a` or `e`, are accepted; a message, a file, a `kind:9007`, an ephemeral event, an upload, and a `kind:5` naming another key's event are refused `restricted: app-key:`. Its `REQ`, `COUNT` and `NEG-OPEN`, and the same over HTTP, answer `kinds:[31990]` and its own events, and refuse a team's messages, a file, a roster and `[31990]` beside another filter. A session opened while the key was listed `member` is closed when it becomes `app` |
 | C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; no action changes a field of either, and a comment on I is accepted; the message's link still draws as I and opens it in the reader's own app, and so does the same link on another app's host; in a message with no `a` both are ordinary links. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
-| C81 | **An action is picked by the type's name** (*added 2026-12-23*, §6.1, §7.3). App A, on the list, opens `acme.customer` and `acme.deal` and declares, for `"acme.customer"`: a change of `stage` from a vocabulary it carries, one of `owner` with `type` `"pubkey"`, one of `met` with `type` `"date"`, and one of `tier` from a vocabulary it does not carry; for `"acme.deal"`, a change of `phase`; for `"30852"`, a change of `note`. A customer offers `stage`, with its choices, and `owner`, and writes each as a `kind:1851` with `["K", "acme.customer"]`; `met` and `tier` are not offered, not written, and have no text box. A deal offers `phase` alone, and a signal none of these. `note` is offered on nothing. A second app on the list declares, for `"acme.customer"`, a creation of a `30851` it draws and a change of `title`: only the creation is offered. A creation with an optional `"date"` property is offered without it, and one that requires it is not offered. A customer whose first record carries `["set", "stage", "lead"]` and an `owner` shows both as its current values |
+| C81 | **An action is picked by the type's name** (*added 2026-12-23*, §6.1, §7.3). App A, on the list, opens `acme.customer` and `acme.deal` and declares, for `"acme.customer"`: a change of `stage` from a vocabulary it carries, one of `owner` with `type` `"pubkey"`, one of `met` with `type` `"date"`, and one of `tier` from a vocabulary it does not carry; for `"acme.deal"`, a change of `phase`; for `"30852"`, a change of `note`. A customer offers `stage`, with its choices, and `owner`, and writes each as a `kind:1851` with `["K", "acme.customer"]`; `met` and `tier` are not offered, not written, and have no text box. A deal offers `phase` alone, and a signal none of these. `note` is offered on nothing. A second app on the list declares, for `"acme.customer"`, a creation of a `30851` it draws and a change of `title`: only the creation is offered. A creation with an optional `"date"` property is offered without it, and one that requires it is not offered. A customer whose first record carries `["set", "stage", "lead"]` and an `owner` shows both as its current values, and one whose first record carries `["set", "deleted", "true"]` is not deleted. Of two actions with one `id`, only the first is offered |
 ### 9.1 Reference checks
 
 ```bash
