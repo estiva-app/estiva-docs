@@ -247,13 +247,11 @@ that works on its own, such as one that syncs a calendar, does it with a second
 key, let in as a step of its own. *Decided 2026-12-22.*
 
 **Which manifests count.** A manifest counts only while the key that signed it
-is on the list as `app`. With no app on the list, none counts, and
-a file is shown as a plain file (§7.11). A list that could not be read, or that
-the relay did not answer with, says nothing about any app: a consumer
-MUST NOT show a plain file for it, asks again, and SHOULD say it could not read.
-A removed app's manifest stops
-counting at
-once, wherever it is still stored. A relay checks the signer when the manifest
+is on the list as `app`. With no app on the list, none counts, and a file is
+shown as a plain file (§7.11). A list that could not be read, or that the relay
+did not answer with, says nothing about any app: a consumer MUST NOT show a
+plain file for it, asks again, and SHOULD say it could not read. A removed app's
+manifest stops counting at once, wherever it is still stored. A relay checks the signer when the manifest
 is published and need not remove one it already holds, so a stored manifest is
 no proof that its signer is an app: a consumer MUST check the list itself. The
 manifest of a key that is added, or added again, counts from then on.

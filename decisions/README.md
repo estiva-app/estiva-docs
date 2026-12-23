@@ -315,7 +315,7 @@ on, read in that light; where an older one says a made signal is Proposed, the
 
 ## Apps & agents
 
-- [An app speaks for a file type only once the workspace has added it, and with no app added, nobody does](an-app-counts-only-once-the-workspace-adds-it.md) — Accepted, 2026-10-03
+- [An app speaks for a file type only once the workspace has added it, and with no app added, nobody does](an-app-counts-only-once-the-workspace-adds-it.md) — Accepted, 2026-10-03; superseded in part, for a list the relay does not give, by a-file-no-app-opens-is-shown-plainly-and-still-takes-comments, 2026-12-23
 - [An app's own key may only publish the app's description, the same for every app, ours included](an-apps-own-key-may-only-publish-its-description.md) — Accepted, 2026-12-22
 - [A file's id is unique across every file type and author, deleted files included](a-files-id-is-unique-across-every-kind.md) — Accepted, 2026-10-03
 - [Claude learns each app from the app's own manifest, and what it must know about the app goes in a guide there](claude-learns-each-app-from-its-manifest.md) — Accepted, 2026-10-13; extended with an app's skills by the one below, 2026-11-30

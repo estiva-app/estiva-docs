@@ -47,8 +47,12 @@ same way.
   is an ordinary link.
 - **Nothing is built for the removed app's own site.** Once it is removed, it is
   not one of the workspace's apps.
-- *Claude's:* a list of apps that could not be read is not the same as a list
-  without the app. Nothing is called plain until the list was read.
+- **No list is not an empty list.** When the server gives no list of the
+  workspace's apps, nothing is called plain: the app asks again. Miky chose
+  this on 23 December, asked with the other option, "Show plainly". It replaces
+  "or no roster" in
+  [an-app-counts-only-once-the-workspace-adds-it](an-app-counts-only-once-the-workspace-adds-it.md),
+  which otherwise stands.
 - *Claude's:* an issue of an archived project, or a page under an archived page,
   stays hidden with it, as when its app was there.
 - *Claude's:* a file that only describes another type, such as a company's
@@ -64,6 +68,8 @@ SPEC §7.11 has the rule, with §2.1, §6.1 and §7.7; the conformance case is C
   a question already asked on the file, for no gain: a comment needs no app.
 - **Turn old links into plain addresses.** The message still says which file it
   means, so the reader would lose the title for no reason.
+- **Show files plainly when there is no list**, as the earlier record said. One
+  bad answer would tell people that no app opens any of their files.
 - **A different sentence for each type** ("No app here opens invoices."). It
   needs a plural that a type's name does not give.
 
@@ -73,4 +79,6 @@ SPEC §7.11 has the rule, with §2.1, §6.1 and §7.7; the conformance case is C
 - Every app needs this page. It is small.
 - A company that removes an app keeps readable titles and conversations, not
   the file's other fields. Those need an app that claims the type.
+- A workspace whose server never keeps a list of apps sees none of these files
+  until it has one.
 - Hard to undo: nothing. No event changes.
