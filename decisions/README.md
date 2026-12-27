@@ -102,6 +102,7 @@ heading here.
 - [Someone you remove loses access the moment the removal lands](someone-you-remove-loses-access-at-once.md) — Accepted, 2026-10-14
 - [A person's link carries their key: /person/katerina-npub1…](person-links-carry-the-key.md) — Accepted, 2026-10-14
 - [A person's link names their handle: /person/katerina](person-links-name-the-handle.md) — Superseded by the one above, 2026-10-03
+- [A handle in a profile is only a claim: an app uses it when the company's own address, answered live, names the same person](a-handle-is-the-persons-when-the-companys-address-says-so.md) — Accepted, 2026-12-27
 - [Erasing a person's account removes what they said and keeps the work they did](erasing-a-person-removes-what-they-said-and-keeps-the-work.md) — Accepted, 2026-12-11
 
 ## Folders
