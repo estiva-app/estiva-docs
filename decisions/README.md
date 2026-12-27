@@ -348,6 +348,7 @@ on, read in that light; where an older one says a made signal is Proposed, the
 
 ## Devices & sessions
 
+- [An app keeps its own page on the device, so it opens at once, and the first open after a deploy may show the version before it](an-app-keeps-its-own-page-on-the-device-so-it-opens-at-once.md) — Accepted, 2026-12-27
 - [The copy on the device is the person's, shared by Peek, Ship and Leaf, so what one app fetched the others already have](the-copy-on-the-device-is-the-persons-shared-by-every-estiva-app.md) — Accepted, 2026-11-04; when Ship adopts it, and what a sign-out wipes until then, amended by the next one, 2026-11-30; when Leaf adopts it amended by "Until the shared copy exists, Leaf keeps its own copy…" below, 2026-12-21
 - [Until the shared copy exists, Ship keeps its own copy on the device; it lasts as long as the Ship sign-in and catches up in the order Peek's does](until-the-shared-copy-ship-keeps-its-own-for-as-long-as-its-sign-in.md) — Superseded by the one below, 2026-12-03
 - [Until the shared copy exists, Ship keeps its own copy on the device and shows a reopened screen as it was last seen while the device holds a sign-in it can use or renew](ship-shows-a-reopened-screen-as-it-was-last-seen-while-the-sign-in-can-still-be-used.md) — Accepted, 2026-12-03; what a sign-out clears amended by "Signing out clears what every app keeps in that browser…" below, 2026-12-23
