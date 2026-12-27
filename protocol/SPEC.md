@@ -8671,22 +8671,50 @@ at-rules. In short:
 - **SVG is kept as a subset**: shapes, paths, text, gradients, markers, clips,
   masks, patterns and `use`. No `foreignObject`, no `image`, no `href` that does
   not start with `#`.
+- **CSS is taken in as a browser takes it in, before any of it is split.** In a
+  stylesheet, a `style` attribute and an SVG attribute alike, line ends are made
+  one (CR LF, CR and FF become LF) and a null becomes U+FFFD (CSS Syntax §3.3).
+  Splitting the text as it came can end a string where a browser does not.
 - **CSS is kept by property**, never by filtering out tokens: a declaration
   whose property is not listed is dropped, as is any value with `url(` other
-  than `url(#…)` (a gradient or marker inside the page), `image-set(`,
-  `image(`, `element(` or `expression(`. `@import` and `@font-face` are
-  dropped, so are `position: fixed` and `sticky`, and every at-rule but
-  `@media`, `@supports` and `@keyframes`. Custom properties (`--name`) are kept,
-  held to the same value check. A declaration whose strings or brackets do not
-  close is dropped: it would swallow what follows it.
-- **The value check reads CSS as a browser does**, never as raw text: line ends
-  made one (CSS Syntax §3.3), comments taken out but never inside a string,
-  escapes decoded, and only then the functions above looked for. An SVG
-  attribute is read as CSS too and held to the same check, so `fill` and
-  `mask` keep only `url(#…)`.
-- **A selector holding `:host`, `::slotted` or `::part` is dropped**, as is one
-  whose strings or brackets do not close: either would reach past the page's
-  own tree.
+  than a plain `url(#id)` (a gradient or marker inside the page), `image-set(`
+  (`-webkit-image-set(` included), `image(`, `cross-fade(`, `element(`, `src(`
+  or `expression(`. `@import` and `@font-face` are dropped, so are `position:
+  fixed` and `sticky`, and every at-rule but `@media`, `@supports` and
+  `@keyframes`. An at-rule nested inside a rule's block is held to the checks on
+  a selector and its block filtered, whatever its name.
+- **A custom property (`--name`) is kept** when its value passes the same check
+  and its name is plain: `--` and then letters, digits, `-`, `_` or characters
+  outside ASCII. A quote, a bracket, a comment or an escape in a name would
+  change how the rest is read.
+- **The value check reads CSS as a browser does**: a comment is read as a space,
+  but never inside a string, escapes are decoded and letter case is ignored, and
+  only then are the functions above looked for. Reading only the text as written
+  would miss them.
+- **The plain `url(#id)` is matched first, in the text as written**, before any
+  comment is read or escape decoded. The id is letters, digits, `_`, `.`, `:`,
+  `-` or characters outside ASCII, quoted or not. Every other `url(`, an escaped
+  one included, is refused: in an unquoted `url(`, a quote or a `/*` is part of
+  the address and opens nothing, so it could hide what follows it from the check.
+- **A value whose strings, comments or brackets do not close is dropped**, as is
+  one that ends in a lone backslash once the space around it is trimmed: it
+  would swallow what follows it.
+- **An at-rule's condition is held to the same checks as a value**, and the rule
+  goes with its block when it fails. A `<style>`'s `media` attribute is such a
+  condition.
+- **A `<` in the text as written is refused anywhere**: a value, an at-rule's
+  condition, a selector or a name holding one, inside a comment or a string
+  included, is dropped. In a value or a condition an escaped one is refused too.
+  The kept text is stored with the comments inside it, so a `</style` in one
+  would end the stylesheet of a reader that writes it into markup.
+- **An SVG attribute** is read as CSS too and held to the same checks as a
+  value, so `fill` and `mask` keep only `url(#id)`.
+- **A selector is read as a value is**, comments as a space, escapes decoded and
+  letter case ignored, and dropped with its block when it holds `:host`,
+  `::slotted`, `::part` or `url(`, when its strings, comments or brackets do not
+  close, or when it ends in a lone backslash. One holding `-->` as written is
+  dropped too: a browser skips it between rules, so an `@import` after it would
+  load. Each would reach past the page's own tree.
 - **An element the list does not know is dropped and its text kept.** One the
   list drops whole goes with its content. A part that needed a script or an
   outside source to draw (`canvas`, `iframe`, `video`…) leaves a placeholder,
