@@ -13,6 +13,11 @@
 > [where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts](where-claude-would-put-a-to-do-is-a-suggestion-any-app-shows-and-a-person-accepts.md)
 > left open: "The wire shape is not decided here".
 
+> Note, 2026-12-27: a person may also answer a To-do by telling the agent that
+> works for them
+> ([claude-answers-a-to-do-on-the-word-of-the-person-it-works-for](claude-answers-a-to-do-on-the-word-of-the-person-it-works-for.md)).
+> Accepting or declining a suggestion is unchanged: only a person does.
+
 ## Who it affects
 
 Miky opens a project's Issues tab in Ship. Each To-do Claude recorded shows
