@@ -31,13 +31,20 @@ It came up on 9 Dec 2026, while Miky prepared a security presentation: "We don't
 - **A browser that wipes the signer's storage when it quits keeps the device remembered by the signer's own cookie** (*added 2026-12-14*, Miky, in a Claude session, on the brief ["Key after Safari quits"](briefs/key-after-safari-quits.html): B, as recommended). Safari, and every browser on iPhone, keeps the signer's storage inside an app's page only until it quits; its cookies outlive the quit. The device's half of what reopens the key sits in a cookie only the signer reads. A browser sends that cookie with each request for the signer's page (it reads a cookie only at its page's own path, checked in WebKit and Chromium on 2026-12-14), so the identity service drops it as the request arrives, before anything routes, logs or stores the request: it never reads or keeps it (*corrected 2026-12-14*, Miky, in a Claude session: "Yes, strip it on arrival"). Whoever runs the identity service could already take a key by changing the signer's code; a leaked database or log still cannot open one. The service keeps a copy of the key locked to that half, which it cannot open alone. After a quit, the signer puts the two together and nothing asks. A passkey tap is needed again only after a week without use, cleared history, or a sign-out, which deletes both halves. No separate signer app: Estiva ID stays the one signer.
 - **Only the person holds spares**: a second passkey, a second device paired by a scanned code, and a recovery sheet. No admin, company or service has a way to open a person's key.
 - **A key lost for good, or stolen, is replaced.** A company admin signs a statement that the person's new key replaces the old one, from a stated time. The relay and every app treat the chain as one person: their history, memberships and mentions stay theirs. The relay refuses the old key from that time.
-- **Nobody signs for a person who is not there.** What a company says about a person, such as their role or that they left, is the company's own signed statement. Someone who leaves is stopped by the relay refusing their key.
+- **Nobody signs for a person who is not there.** What a company says about a person, such as their role or that they left, is the company's own signed statement, except whose handle is whose, which its address answers live ([record](a-handle-is-the-persons-when-the-companys-address-says-so.md), *added 2026-12-27*). Someone who leaves is stopped by the relay refusing their key.
 - **An agent's key lives where the agent runs**, and its owner vouches for it on their own device. A key that is nobody's, such as a relay's own, stays with whoever runs that service.
 
 - **Every app asks a signer in Nostr's remote-signer words** (who are you, sign this, encrypt, decrypt), so a desktop signer, a hardware key or another company's identity service can answer the same requests (Miky, same session).
 - **The relay stays upstream's.** Where this needs the relay to do something, we take upstream Buzz's spec and code as they are, and propose a gap upstream (Miky, same session).
 
 It is built in stages, each its own project: the apps sign on the device first, then the identity service gives up its copies, then replacement, then agents' keys.
+
+How the identity service gives up its copies (*added 2026-12-27*, Miky, in a Claude session shaping "Estiva ID cannot open anyone's key", on the brief "Every passkey lost": A, as recommended. The brief is published by the project's last issue):
+
+- **A person's copy is deleted once two of their passkeys open their key**, person by person, before replacement is built. Until replacement exists, someone who loses every passkey and has no open device starts again with a new key as a newcomer, and their old key is shut out.
+- **An admin's recovery link gives back the sign-in, never the key.** The same goes for a new invite to someone whose passkeys are all gone.
+- **A key that is not lost is never destroyed by someone else's action.** After a recovery link is used, the person's other passkeys keep working until they make a new key. Making one shuts out the old key and switches its passkeys off, but wipes nothing: an admin can switch back to the old key, which only those passkeys open. Someone removed from the company and later put back is the same person: their passkeys are switched off and on again, and the locked copies those open are kept.
+- **Joining takes one passkey that can lock the key.** Windows Hello alone is not enough. A second passkey is asked for right after the first; it can be skipped, and a reminder stays until there are two.
 
 ## Rejected alternatives
 
@@ -47,6 +54,12 @@ On a browser that wipes the signer's storage when it quits (*added 2026-12-14*, 
 - **Each app keeps its own copy on Apple's browsers.** No tap after a quit, but Peek, Ship and Leaf would each hold the key, and a flaw in any of them could copy it out for good. Turned down because it breaks "none receives the key".
 - **A separate signer app on the phone.** Ruled out by Miky before the brief: "That was the point of Estiva ID."
 - **The device's half kept where no request carries it** (*added 2026-12-14*). The signer would move its page to a path nothing requests, write the cookie there and move back. Neither WebKit nor Chromium sets or reads a cookie at a path the page only moved to, so the half must ride the signer page's own request. Turned down as impossible; Miky kept B with the half dropped on arrival.
+
+On giving up the copies (*added 2026-12-27*, the brief "Every passkey lost"):
+
+- **Build replacement first, delete the copies after.** Nobody would ever start again as a newcomer. Turned down because the copies would stay until the largest part was done.
+- **Only new people's keys are made on their device.** Turned down because "no server can sign as a person" would stay untrue for everyone already there.
+- **A recovery link also gives the key while a copy exists.** Turned down because only the person may hold a way to their key.
 
 From the brief "Keys on devices" (2026-12-09):
 

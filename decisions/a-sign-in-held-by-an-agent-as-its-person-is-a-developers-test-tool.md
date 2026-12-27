@@ -52,6 +52,12 @@ the workspace and left open whether it should exist at all.
   be able to do exactly as me so it can test everything." The refusal CLAU-4
   added for it is taken out.
 - The person's passkey tap, the 24 hours and Revoke stay.
+- **The bot never has the person's key: its browser asks the person's own open
+  device to sign**, in Nostr's remote-signer words, and Revoke makes the device
+  stop answering (*added 2026-12-27*, Miky, in a Claude session shaping "Estiva ID cannot open anyone's key", on the brief
+  "Claude tests as you": A, as recommended. The brief is published by the
+  project's last issue). It works only while one of the person's devices has
+  Estiva open.
 - **The protocol does not offer it.** SPEC stops describing a bot holding a
   person's token as something an identity service supports; it is a note
   about Estiva's own deployment at most.
@@ -74,6 +80,11 @@ the workspace and left open whether it should exist at all.
 - **Write as the person, shown in every app** ("Miky, through Claude", the
   stamp made a protocol rule). Turned down: it is the twin record's rejected
   "As you" as a product feature, and the relay cannot check the stamp.
+- **The bot's browser as one more device holding the key** (*added
+  2026-12-27*). It would work while the person is away. Turned down: Revoke
+  cannot take back a copied key.
+- **Test people only, once the identity service has no copy of the key**
+  (*added 2026-12-27*). Turned down for the same reason as "Never" above.
 - **Everything but running the workspace**, as CLAU-4 left it. Turned down:
   those screens could then not be tested as him.
 
