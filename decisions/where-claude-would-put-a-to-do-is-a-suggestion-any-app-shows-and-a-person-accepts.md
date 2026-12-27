@@ -15,6 +15,12 @@
 > else in it stands: a person still gives every answer, and a To-do keeps the
 > statuses a highlight already has.
 
+> Superseded in part, 2026-12-27, by
+> [claude-answers-a-to-do-on-the-word-of-the-person-it-works-for](claude-answers-a-to-do-on-the-word-of-the-person-it-works-for.md):
+> "a person still gives every answer" and "In our workspace only a person
+> answers a To-do" now read: a person answers it, themselves or by telling the
+> agent that works for them. A person still accepts a suggestion.
+
 ## Who it affects
 
 Miky opens a project's Issues tab in Ship and reads the To-dos that came up
