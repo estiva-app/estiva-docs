@@ -8673,20 +8673,33 @@ at-rules. In short:
   not start with `#`.
 - **CSS is kept by property**, never by filtering out tokens: a declaration
   whose property is not listed is dropped, as is any value with `url(` other
-  than `url(#…)` (a gradient or marker inside the page), `image-set(`,
-  `image(`, `element(` or `expression(`. `@import` and `@font-face` are
+  than a plain `url(#id)` (a gradient or marker inside the page), `image-set(`,
+  `image(`, `element(` or `expression(`. The id is letters, digits, `_`, `.`,
+  `:`, `-` or characters outside ASCII, quoted or not: in an unquoted `url(`, a
+  quote or a `/*` is part of the address and opens nothing, so any other form
+  could hide what follows it from the check. `@import` and `@font-face` are
   dropped, so are `position: fixed` and `sticky`, and every at-rule but
   `@media`, `@supports` and `@keyframes`. Custom properties (`--name`) are kept,
-  held to the same value check. A declaration whose strings or brackets do not
-  close is dropped: it would swallow what follows it.
-- **The value check reads CSS as a browser does**, never as raw text: line ends
-  made one (CSS Syntax §3.3), comments taken out but never inside a string,
-  escapes decoded, and only then the functions above looked for. An SVG
-  attribute is read as CSS too and held to the same check, so `fill` and
-  `mask` keep only `url(#…)`.
+  held to the same value check, when the name is plain: `--` and then letters,
+  digits, `-`, `_` or characters outside ASCII. A quote, a bracket, a comment or
+  an escape in a name would change how the rest is read, so such a declaration
+  is dropped. A declaration whose strings or brackets do not close, or that ends
+  in a lone backslash once the space around it is trimmed, is dropped too: it
+  would swallow what follows it.
+- **The value check reads CSS as a browser does**: line ends made one (CSS
+  Syntax §3.3), a comment read as a space but never inside a string, escapes
+  decoded, and only then the functions above looked for. Reading only the raw text would
+  miss them.
+- **A `<` anywhere is refused, in the raw text too**: a value, an at-rule's
+  condition, a selector or a name holding one, inside a comment or a string
+  included, is dropped. The kept text is stored as it came, so a `</style` in a
+  comment would end the stylesheet of a reader that writes it into markup.
+- **An SVG attribute** is read as CSS too and held to the same checks, so `fill`
+  and `mask` keep only `url(#id)`.
 - **A selector holding `:host`, `::slotted` or `::part` is dropped**, as is one
-  whose strings or brackets do not close: either would reach past the page's
-  own tree.
+  whose strings or brackets do not close, that ends in a lone backslash, or that
+  holds `url(` or `-->` (which a browser skips between rules, so an `@import`
+  after it would load): each would reach past the page's own tree.
 - **An element the list does not know is dropped and its text kept.** One the
   list drops whole goes with its content. A part that needed a script or an
   outside source to draw (`canvas`, `iframe`, `video`…) leaves a placeholder,
