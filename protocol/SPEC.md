@@ -5103,8 +5103,8 @@ when `appliesTo` holds exactly that name, case included:
 
 **Whose manifest counts.** A change and a Delete on a file come only from the
 manifest of the app that opens it (§6.1, §7). A comment comes from no manifest:
-where a consumer shows a file's conversation, it MUST offer one on every file
-that is not archived (§6.5), declared or not (§6.4; *corrected 2026-12-27*,
+where a consumer opens files and shows their conversation, it MUST offer one on
+every file it opens that is not archived (§6.5), declared or not (§6.4; *corrected 2026-12-27*,
 this said a comment was the opening app's too), and MUST read `kind:1111`.
 What that app's manifest declares adds only its label and its `alsoRead`. The
 `id` `comment` is kept for it: an action with that `id` that is not a comment

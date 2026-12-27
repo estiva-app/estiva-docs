@@ -9,10 +9,8 @@
 
 A company adds an app with a type of its own, such as a customer. Whoever wrote
 the app forgot to offer comments, or left them out. Katerina opens a customer
-in Peek, which shows every file's conversation, and can still write a comment
-there. Miky reads it in any other app that shows the customer's conversation.
-An app that only sends people on to the customer's own app, as Ship does, needs
-no comment box for it.
+in Peek or in Leaf and can still write a comment there, and Miky reads it in
+either. Ship does not open customers, so there is nothing to comment on there.
 
 An outside company building an app writes nothing to get comments on its files,
 and cannot turn them off.
@@ -33,9 +31,10 @@ and cannot turn them off.
 
 - **Every file a person can read takes comments**, whatever its app declares.
   A file's own app does not have to offer them and cannot switch them off.
-- **An app that shows a file's conversation lets people write in it**, on every
-  file alike. Which files' conversations an app shows is its own choice.
-  (Claude's)
+- **People comment wherever the file is shown**: in Peek, and on the file's page
+  in Leaf. An app that does not open files of that type, as Ship does not open
+  a customer, has no comment box for them. Asked where, Miky said: "everywhere,
+  but Ship wouldn't show the CRM file at all since it's not supported by Ship".
 - **An archived file stays read-only**, comments included
   ([an-archived-file-is-read-only-in-every-app](an-archived-file-is-read-only-in-every-app.md)).
 - **An app may still declare its comment**, to give it a label or to name an
@@ -58,7 +57,7 @@ SPEC §6.4 and §7.3 carry it, with conformance row C82.
 ## Consequences
 
 - A new app's files have a conversation from the first day, in every app that
-  shows files' conversations.
+  opens them.
 - An app that does not want talk under its files cannot say so. Adding such a
   switch later would be a new record.
 - Comments people have written stay when an app stops declaring them.
