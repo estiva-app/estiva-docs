@@ -21,6 +21,12 @@
 > where Claude would put a To-do is a suggestion a person accepts, not a
 > sentence in its note.
 
+> Superseded in part, 2026-12-27, by
+> [claude-answers-a-to-do-on-the-word-of-the-person-it-works-for](claude-answers-a-to-do-on-the-word-of-the-person-it-works-for.md):
+> "it never answers one" and "In our workspace only a person answers a To-do"
+> now read: a person answers it, themselves or by telling the agent that works
+> for them.
+
 ## Who it affects
 
 Miky opens a project's Issues tab in Ship and sees the To-dos that came up
