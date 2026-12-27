@@ -9,8 +9,10 @@
 
 A company adds an app with a type of its own, such as a customer. Whoever wrote
 the app forgot to offer comments, or left them out. Katerina opens a customer
-in Peek, Ship or Leaf and can still write a comment under it, and Miky sees it
-wherever they open the same customer.
+in Peek, which shows every file's conversation, and can still write a comment
+there. Miky reads it in any other app that shows the customer's conversation.
+An app that only sends people on to the customer's own app, as Ship does, needs
+no comment box for it.
 
 An outside company building an app writes nothing to get comments on its files,
 and cannot turn them off.
@@ -24,13 +26,16 @@ and cannot turn them off.
   ([a-file-no-app-opens-is-shown-plainly-and-still-takes-comments](a-file-no-app-opens-is-shown-plainly-and-still-takes-comments.md)).
 - SPEC §7.3 said the opposite of a file an app does open: "A change, a comment
   and a Delete on a file come only from the manifest of the app that opens it".
-  The apps followed it, so a customer whose app offered no comment had no
-  comment box, and got one the day its app was removed.
+  Peek followed it, so a customer whose app offered no comment had no comment
+  box there, and got one the day its app was removed.
 
 ## Decision
 
 - **Every file a person can read takes comments**, whatever its app declares.
-  No app has to offer them, and none can switch them off.
+  A file's own app does not have to offer them and cannot switch them off.
+- **An app that shows a file's conversation lets people write in it**, on every
+  file alike. Which files' conversations an app shows is its own choice.
+  (Claude's)
 - **An archived file stays read-only**, comments included
   ([an-archived-file-is-read-only-in-every-app](an-archived-file-is-read-only-in-every-app.md)).
 - **An app may still declare its comment**, to give it a label or to name an
@@ -52,7 +57,8 @@ SPEC §6.4 and §7.3 carry it, with conformance row C82.
 
 ## Consequences
 
-- A new app's files have a conversation in every app from the first day.
+- A new app's files have a conversation from the first day, in every app that
+  shows files' conversations.
 - An app that does not want talk under its files cannot say so. Adding such a
   switch later would be a new record.
 - Comments people have written stay when an app stops declaring them.

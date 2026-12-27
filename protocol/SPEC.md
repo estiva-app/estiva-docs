@@ -5103,11 +5103,12 @@ when `appliesTo` holds exactly that name, case included:
 
 **Whose manifest counts.** A change and a Delete on a file come only from the
 manifest of the app that opens it (§6.1, §7). A comment comes from no manifest:
-a consumer that offers comments MUST offer one on every file, declared or not
-(§6.4; *corrected 2026-12-27*, this said a comment was the opening app's too).
+where a consumer shows a file's conversation, it MUST offer one on every file
+that is not archived (§6.5), declared or not (§6.4; *corrected 2026-12-27*,
+this said a comment was the opening app's too), and MUST read `kind:1111`.
 What that app's manifest declares adds only its label and its `alsoRead`. The
 `id` `comment` is kept for it: an action with that `id` that is not a comment
-MUST NOT be offered. Any other app the
+MUST NOT be offered on a file, whichever app declares it. Any other app the
 workspace added may offer one thing there: a creation of a kind it draws itself,
 such as "New issue" on a customer. A change it declares for another app's type
 MUST NOT be offered. This is about what the other apps offer: an app that adds
@@ -5131,8 +5132,7 @@ whatever choices the company's own layer holds for that field (§7.4):
 
 - **On a change**, a consumer MUST NOT offer the action or write it, and MUST
   NOT fall back to a text box: it would put words where the app keeps something
-  else. It SHOULD show the field's current value, with no control, under the
-  label of the slot that draws the field when one does.
+  else. It SHOULD show the field's current value, with no control.
 - **On a creation**, it leaves out such a property when it is optional, and
   MUST NOT offer the creation when `required` names it.
 
@@ -6054,7 +6054,7 @@ staged field, or writes one, also conforms to these.
 | C79 | **An app's own key only publishes the app's description** (*added 2026-12-23*, §2.1). For a key listed `app`: its `kind:31990`, and its `kind:5` on that by `a` or `e`, are accepted; a message, a file, a `kind:9007`, an ephemeral event, an upload, and a `kind:5` naming another key's event are refused `restricted: app-key:`. Its `REQ`, `COUNT` and `NEG-OPEN`, and the same over HTTP, answer `kinds:[31990]` and its own events, and refuse a team's messages, a file, a roster and `[31990]` beside another filter. A session opened while the key was listed `member` is closed when it becomes `app` |
 | C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; no action changes a field of either, and a comment on I is accepted; the message's link still draws as I and opens it in the reader's own app, and so does the same link on another app's host; in a message with no `a` both are ordinary links. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
 | C81 | **An action is picked by the type's name** (*added 2026-12-23*, §6.1, §7.3). App A, on the list, opens `acme.customer` and `acme.deal` and declares, for `"acme.customer"`: a change of `stage` from a vocabulary it carries, one of `owner` with `type` `"pubkey"`, one of `met` with `type` `"date"`, and one of `tier` from a vocabulary it does not carry; for `"acme.deal"`, a change of `phase`; for `"30852"`, a change of `note`. A customer offers `stage`, with its choices, and `owner`, and writes each as a `kind:1851` with `["K", "acme.customer"]`; `met` and `tier` are not offered, not written, and have no text box. A deal offers `phase` alone, and a signal none of these. `note` is offered on nothing. A second app on the list declares, for `"acme.customer"`, a creation of a `30851` it draws and a change of `title`: only the creation is offered. A creation with an optional `"date"` property is offered without it, and one that requires it is not offered. A customer whose first record carries `["set", "stage", "lead"]` and an `owner` shows both as its current values, and one whose first record carries `["set", "deleted", "true"]` is not deleted. Of two actions with one `id`, only the first is offered |
-| C82 | **Every file takes comments** (*added 2026-12-27*, §6.4, §7.3). App A, on the list, opens `acme.customer` and `30851` and declares no comment. A consumer that offers comments offers one on a customer and on an issue, and writes each as a `kind:1111` naming the file by its uppercase `A` and `K`. A declares a comment for `"acme.customer"` with `alsoRead: [9]`: a customer still offers exactly one. A instead gives the `id` `comment` to a change of `stage`: that change is not offered, and the comment is |
+| C82 | **Every file takes comments** (*added 2026-12-27*, §6.4, §7.3). App A, on the list, opens `acme.customer` and `30851` and declares no comment. A consumer that shows files' conversations offers one on a customer and on an issue, and writes each as a `kind:1111` naming the file by its uppercase `A` and `K`. A declares a comment for `"acme.customer"` with `alsoRead: [9]`: a customer still offers exactly one. A instead gives the `id` `comment` to a change of `stage`: that change is not offered, the comment is, and once written it is shown. A second app on the list gives that `id` to a new `30851` on a customer: that is not offered either. A customer that is archived takes none |
 ### 9.1 Reference checks
 
 ```bash
