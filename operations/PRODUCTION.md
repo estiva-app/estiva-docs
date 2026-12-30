@@ -12,6 +12,14 @@ behind the `estiva-prod` Cloudflare Tunnel.
 | Docs | `https://docs.estiva.app` | 8083 | Yes, `estiva-docs-update.timer` |
 | Leaf | `https://leaf.estiva.app` | 8084 | Yes, `estiva-leaf-update.timer` (since 2026-09-30, leaf#7) |
 
+One path of the relay's address goes to Estiva ID instead (since 2026-12-30):
+`https://estiva.estiva.app/.well-known/nostr.json`, which answers whose handle
+is whose, goes to port 8787. The tunnel's routes live only in Cloudflare's
+dashboard (Networking, Tunnels, `estiva-prod`, Routes) and the first match wins,
+so the route with the path `^/\.well-known/nostr\.json$` must stay above the
+plain `estiva.estiva.app` one. Estiva ID's answer carries `cache-control:
+no-store`; the relay's does not, which tells them apart.
+
 CI cannot SSH to the box — the firewall allows TCP 22 from one address — so
 deployment is pull-based: CI builds an image to `ghcr.io/estiva-app/<svc>`, a
 systemd timer on the box polls every 2 minutes and runs `update.sh`.
