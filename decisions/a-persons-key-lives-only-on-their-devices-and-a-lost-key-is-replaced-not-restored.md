@@ -43,6 +43,7 @@ How the identity service gives up its copies (*added 2026-12-27*, Miky, in a Cla
 
 - **A person's copy is deleted once two of their passkeys open their key**, person by person, before replacement is built. Until replacement exists, someone who loses every passkey and has no open device starts again with a new key as a newcomer, and their old key is shut out.
 - **An admin's recovery link gives back the sign-in, never the key.** The same goes for a new invite to someone whose passkeys are all gone.
+- **A recovery link does not give back the admin role by itself** (*added 2026-12-27*, Miky, in a Claude session at the kickoff of the project's prototype: "Once they open their old key"). An admin who signs in with a link is an admin again as soon as one of their own passkeys opens their old key. If they start again with a new key, another admin makes them an admin. A company therefore needs a second admin to bring one back.
 - **A key that is not lost is never destroyed by someone else's action.** After a recovery link is used, the person's other passkeys keep working until they make a new key. Making one shuts out the old key and switches its passkeys off, but wipes nothing: an admin can switch back to the old key, which only those passkeys open. Someone removed from the company and later put back is the same person: their passkeys are switched off and on again, and the locked copies those open are kept.
 - **Joining takes one passkey that can lock the key.** Windows Hello alone is not enough. A second passkey is asked for right after the first; it can be skipped, and a reminder stays until there are two.
 
@@ -60,6 +61,8 @@ On giving up the copies (*added 2026-12-27*, the brief "Every passkey lost"):
 - **Build replacement first, delete the copies after.** Nobody would ever start again as a newcomer. Turned down because the copies would stay until the largest part was done.
 - **Only new people's keys are made on their device.** Turned down because "no server can sign as a person" would stay untrue for everyone already there.
 - **A recovery link also gives the key while a copy exists.** Turned down because only the person may hold a way to their key.
+- **An admin who uses a link stays an admin at once** (*added 2026-12-27*). Turned down because a link that is found or forwarded could then run the company.
+- **A link always ends the admin role, even for someone who then opens their old key** (*added 2026-12-27*). Turned down because opening the key already proves who they are, and it would take a second person every time.
 
 From the brief "Keys on devices" (2026-12-09):
 
