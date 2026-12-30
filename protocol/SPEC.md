@@ -256,6 +256,17 @@ is published and need not remove one it already holds, so a stored manifest is
 no proof that its signer is an app: a consumer MUST check the list itself. The
 manifest of a key that is added, or added again, counts from then on.
 
+**How old a held list may be.** A consumer that remembers which apps count MUST
+follow a change of the keys the list holds as `app` within five minutes, for as
+long as it is open and can reach the relay; what it already shows of a removed
+app's file then turns to the plain file (§7.11). How it learns of the change is
+its own choice: keep a request open (§7, "Following a manifest"), or read the
+list again at most five minutes apart. While it cannot reach the relay, it keeps
+what it shows. *Decided 2026-12-30.*
+
+An app that takes its manifest back, with a `kind:5` naming it by `a` or `e`,
+SHOULD tag that deletion `["k","31990"]`, as NIP-09 asks, so a consumer hears it.
+
 *Moving to this rule:* a consumer built before 2026-12-22 resolves a manifest
 only as §6.11, §7.4 and §7.8 say. Until it checks the list, it SHOULD prefer
 one signed by an `app` key. That is a step on the way and does not meet the
@@ -4749,6 +4760,25 @@ handler found" as "cannot render" will render a team's topics, the team
 itself and every linked message as nothing. Each of them opens in the generic
 app declaring the `conversation` aspect (§7.8).
 
+**Following a manifest.** An app republishes its manifest when it renames a
+choice, moves its links or adds a type. A consumer that is open SHOULD show the
+new one within five minutes, without being reloaded, and MUST follow an app
+added or removed that fast (§2.1). The advised way is one request kept open
+(§5):
+
+```json
+["REQ", "<id>", {"kinds":[31990,13534],"since":<opened>}, {"kinds":[5],"#k":["31990"],"since":<opened>}]
+```
+
+`<opened>` allows for a publisher's clock being behind by as much as the relay
+accepts. What arrives is a reason to read the manifests and the list again,
+never the answer itself, because only the list says which manifests count. The
+list also changes when a person joins or changes role: a consumer compares the
+keys it holds as `app` with the last ones it heard, and reads again only when
+they differ. A read that fails, or comes back without the list, changes nothing
+shown and is made again. A consumer that keeps no request open, or whose request
+the relay closed, reads again at most five minutes apart instead.
+
 ### 7.1 `records` — how to fold this app's objects
 
 **OPTIONAL, and this section used to say otherwise.** An app with no change
@@ -6055,6 +6085,7 @@ staged field, or writes one, also conforms to these.
 | C80 | **A file outlives its app** (*added 2026-12-23*, §7.11). App A, on the list, claims `30851` and `acme.invoice`; issue I and invoice N are listed on team X, and a message carries A's link to I and `["a", I]`. A is taken off the list. A reader of X still draws I and N with their titles and the words "Issue" and "Invoice"; no action changes a field of either, and a comment on I is accepted; the message's link still draws as I and opens it in the reader's own app, and so does the same link on another app's host; in a message with no `a` both are ordinary links. Somebody who cannot read X sees no access, for both. When the read of the list fails, nothing is drawn as a plain file. A is added again: I and N read as before |
 | C81 | **An action is picked by the type's name** (*added 2026-12-23*, §6.1, §7.3). App A, on the list, opens `acme.customer` and `acme.deal` and declares, for `"acme.customer"`: a change of `stage` from a vocabulary it carries, one of `owner` with `type` `"pubkey"`, one of `met` with `type` `"date"`, and one of `tier` from a vocabulary it does not carry; for `"acme.deal"`, a change of `phase`; for `"30852"`, a change of `note`. A customer offers `stage`, with its choices, and `owner`, and writes each as a `kind:1851` with `["K", "acme.customer"]`; `met` and `tier` are not offered, not written, and have no text box. A deal offers `phase` alone, and a signal none of these. `note` is offered on nothing. A second app on the list declares, for `"acme.customer"`, a creation of a `30851` it draws and a change of `title`: only the creation is offered. A creation with an optional `"date"` property is offered without it, and one that requires it is not offered. A customer whose first record carries `["set", "stage", "lead"]` and an `owner` shows both as its current values, and one whose first record carries `["set", "deleted", "true"]` is not deleted. Of two actions with one `id`, only the first is offered |
 | C82 | **Every file takes comments** (*added 2026-12-27*, §6.4, §7.3). App A, on the list, opens `acme.customer` and `30851` and declares no comment. A consumer that shows files' conversations offers one on a customer and on an issue, and writes each as a `kind:1111` naming the file by its uppercase `A` and `K`. A declares a comment for `"acme.customer"` with `alsoRead: [9]`: a customer still offers exactly one. A instead gives the `id` `comment` to a change of `stage`: that change is not offered, the comment is, and once written it is shown. A second app on the list gives that `id` to a new `30851` on a customer: that is not offered either. A customer that is archived takes none |
+| C83 | **An open app follows a manifest** (*added 2026-12-30*, §2.1, §7). App A, on the list, opens `acme.customer` and names a stage "Lead"; a consumer shows customer N and stays open. A republishes with the stage as "Prospect": within five minutes, with no reload, the consumer shows "Prospect". A's key leaves the list: within five minutes N is the plain file, with no action and no link to A. A is added again, then takes its manifest back with a `kind:5` tagged `["k","31990"]`: the same. A person joins, so the list changes and its `app` keys do not: nothing shown changes. The relay answers a read without the list: what is shown stays |
 ### 9.1 Reference checks
 
 ```bash
